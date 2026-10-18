@@ -1,0 +1,124 @@
+# CLAUDE.md
+
+Orientation for agents working in World-Models. Read this before making changes.
+**Last verified: 2026-10-18.**
+
+## What this project is
+
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no code yet. The repo holds the literature review, the chosen methodology, and empty folders for future ML and math work.
+
+The framing is fixed: world models for systems whose rules are known code and whose agents are strategic. The model has three layers: an exact re-implementation of the protocol rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. Pitch every contribution as general ML, with DeFi as the fully observable testbed. A pure DeFi framing reads as a finance application to ICML reviewers.
+
+The paper must be novel and honest about it. The first analysis (2026-10-18) proposed four theorems, and a novelty check found three were already known in whole or in large part. Since then, every claim goes through the novelty rules in [`methodology/README.md`](methodology/README.md#rules-for-future-work) before it is written down as a contribution.
+
+## Vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| **RQ1, RQ2, RQ3** | The three research questions in [`README.md`](README.md): interventional validity, robustness under regime shift, tail dynamics from agent structure |
+| **Exact protocol layer** | Contract logic re-implemented with no learned parameters. Infrastructure, not a contribution, since exact Aave simulators already exist |
+| **z** | Quantities the protocol computes for an agent (health factor, rates, liquidation bonus). Agent policies see the market only through z and prices |
+| **Policy invariance** | The assumption that agents depend on governance parameters only through z |
+| **Composition effect** | Part of an intervention's effect explained by the known rules moving agents to new z, with behavior fixed |
+| **Behavioral effect** | The rest: agents changing how they respond. Our measurement of the Lucas critique |
+| **Liquidation map (μ)** | Distribution of debt over liquidation prices. The RQ3 state variable |
+| **λ, λ̄** | Local branching ratio of a cascade (price impact times forced selling per unit move), and its bound along a price path |
+| **Novelty boundary** | A prior result the paper must cite and must not claim. Listed in two synced tables (see Conventions) |
+| **#n** | Paper n of the 15 selected papers in `vignesh-literature` |
+| **Governance event** | A timestamped risk-parameter change on Aave or Compound, used as a held-out intervention in RQ1 |
+
+## Architecture map
+
+```
+README.md                 overview, RQs (with method notes), Repo Roadmap diagram
+CLAUDE.md                 this file
+methodology/README.md     chosen design per RQ, theory status, novelty-boundary table,
+                          corrections log, rules for future work, open items
+literature-review/
+  vignesh-literature/
+    README.md             field summary, gaps, the 15 selected papers, novelty-boundary references
+    writeup.md            one entry per selected paper and its tie to the RQs
+    references.bib        15 selected entries, then 20 novelty-boundary entries
+    papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
+  shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
+ml-contributions/         future model and method work, empty (.gitkeep)
+math-derivations/         future proofs and derivations, empty (.gitkeep)
+```
+
+## Authoritative sources
+
+| Path | Status | Notes |
+| --- | --- | --- |
+| `methodology/README.md` | **Source of truth for the design** | When asked about "the plan" or "the method", this is it |
+| `README.md` RQ bullets | **Authors' wording** | The bold RQ sentences are the authors' own text. Add method notes beneath them; do not rewrite the questions without asking |
+| `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
+| `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
+| `ml-contributions/`, `math-derivations/` | **Empty, for future work** | New work goes here and must follow the novelty rules |
+
+## Conventions
+
+**Novelty discipline.** Before adding any claim to `ml-contributions/`, `math-derivations/`, or the paper:
+- Check it against the novelty-boundary tables first.
+- Search at least three phrasings across ML, economics, finance, and physics. Most prior art found so far came from outside ML.
+- Record the search date and the closest paper.
+- Claim the narrowest true statement, and pair every theorem with the experiment it predicts.
+
+**Known results we cite but do not claim.**
+- Identification under invariant mechanisms, and the simulation-lemma χ² bound.
+- Sparse or causal inputs beating dense or no inputs under shift.
+- Fire-sale fixed points and jumps.
+- Lipschitz Gaussian models having light tails.
+
+The one candidate new theorem is cascade error amplification near criticality, and it still needs a fresh search before it is claimed.
+
+**Two corrections that must not regress.**
+- Garcia Seuma (2026, arXiv:2608.03616) measured a first-order jump in cross-asset correlation, not in the price drop, and studied crypto perpetual futures, not lending.
+- Richens and Everitt (#5) prove only one direction: robust agents must have learned causal models. Never claim the converse.
+
+**Citations.**
+- Verify every reference's title, authors, and venue against the arXiv API or the publisher before it enters `references.bib`.
+- Every BibTeX entry uses the same fields in the same order: author, title, venue, year, note, url.
+- The selected 15 are balanced: 3 world models, 4 causality, 5 DeFi lending, 3 simulation; at most one paper per research group; REFLEX (#15, the authors' own work) cited once. Adding or swapping a selected paper means rebalancing and updating the counts in the lit-review README.
+- Novelty-boundary references are cited by arXiv link only. Do not store PDFs for them.
+
+**Keep in sync.**
+- RQ wording: `README.md`, the RQ summary at the top of `vignesh-literature/README.md`, and the RQ sections of `methodology/README.md`.
+- Novelty: the boundary table in `methodology/README.md`, the boundary table in `vignesh-literature/README.md`, and `references.bib`.
+- Structure: the Repo Roadmap diagram in `README.md` and this file's architecture map, whenever folders change.
+
+**Writing style.** No em dashes. Start on the claim, one hedge per sentence at most, and bullets under about 40 words. Run the prose-guard linter on edited Markdown. "Robust", "utilization", and financial "leverage" are technical terms here and stay.
+
+**Git.**
+- Commit and push only when asked.
+- Commits are authored by the user and carry **no Claude co-author or attribution line**. This is a standing instruction from the user and overrides any default attribution guidance.
+- Use short to moderate commit messages, and one or two commits per request unless told otherwise.
+- `git fetch` before pushing: the user also commits outside this checkout (the target-venue commit arrived on origin first).
+
+**PDFs.** The repo is private and the PDFs are copyrighted. Never make the repo public with `papers/` in it, and never redistribute the files.
+
+## Commands
+
+There is no build or test yet. These are the commands sessions have used.
+
+```bash
+# Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
+curl -sSL "https://export.arxiv.org/api/query?id_list=2608.16155,2301.04104&max_results=50" -o meta.xml
+
+# Extract PDF text to check a quoted number or claim
+pdftotext papers/09_qin-2021-empirical-defi-liquidations.pdf - | grep -i "807"
+```
+
+The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium <files>`). Check this file's own references with the agent-contract skill's `verify_claude_md.py`.
+
+## Gotchas
+
+- **Windows shell.** Git Bash on Windows. Python prints with cp1252 by default, so non-ASCII author names crash `print`; call `sys.stdout.reconfigure(encoding='utf-8')` first. `PYTHONIOENCODING` is ignored under `python -I`.
+- **Quoting.** Long heredocs with mixed quotes and backslashes (BibTeX accents) broke in bash. Write the script to the scratchpad and run it instead.
+- **Downloads.** Put downloaded files in a fresh scratch folder, run Python on them with `-I`, and check the first bytes are `%PDF-` before trusting them.
+- **Blocked sources.** `gauntlet.xyz` fails TLS verification; do not bypass it. The Kao et al. PDF comes from https://scfab.github.io/2020/FAB2020_p5.pdf. The BIS link https://www.bis.org/publ/work1062.pdf returns an HTML landing page; the real PDF is at https://www.bis.org/publications/working-paper-1062-systemic-fragility-decentralised-markets.pdf.
+- **Line endings.** LF to CRLF warnings on commit are expected and harmless.
+- **Open items.**
+  - The RQ1 governance-event count ran in a separate session, and its results are not in the repo. Check before treating RQ1 as viable.
+  - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
+  - REFLEX's DOI is still a placeholder.
+  - Check the current ICML call's application-driven area wording.
