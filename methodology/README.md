@@ -1,0 +1,147 @@
+# Methodology
+
+The chosen experimental design for the paper, after a claim-by-claim novelty check against prior work. References marked #n are the 15 selected papers in [`vignesh-literature`](../literature-review/vignesh-literature/README.md). Every other reference is in that folder's [novelty-boundary table](../literature-review/vignesh-literature/README.md#novelty-boundary-references) and in its `references.bib`.
+
+Status as of 2026-10-18: design chosen, nothing implemented. RQ1 depends on an open data check (see [Open items](#open-items)).
+
+## Framing
+
+The paper is about world models for systems whose rules are known code and whose agents are strategic. On-chain lending is the testbed because the rules (health factors, interest rate curves, liquidation eligibility, bonuses) are public smart contracts and every agent action is public and timestamped. Pitching the work this way, rather than as a DeFi application, is what lets ML reviewers see a general contribution. It fits ICML's application-driven area, whose 2025 call covered new problems and datasets driven by real applications. Confirm the 2026 or 2027 wording before submission.
+
+## Model
+
+The world model has three layers.
+
+1. **Exact protocol layer.** A re-implementation of the lending contracts, made differentiable by smoothing the liquidation threshold. It has no learned parameters, so it adds no model error.
+   Exact protocol simulators already exist (Spadea and Seneviratne, 2026), so this layer is infrastructure, not a contribution.
+2. **Learned agent layer.** Policies for borrowers, liquidators, and arbitrageurs, trained on per-address on-chain actions. Each policy sees the market only through quantities the protocol computes for that agent, written z: health factor, borrow and supply rates, liquidation bonus, plus prices.
+   - **Borrowers:** a policy with a latent agent type over top up, repay, borrow more, and do nothing.
+   - **Liquidators:** profit-gated. A liquidator acts when bonus minus slippage minus gas is positive, with capacity limited by DEX liquidity (#10). Only the cost parameters are fitted.
+     REFLEX (#15) found that response models anchored to market structure stay stable where free-form ones fail, which supports this choice.
+   - **Arbitrageurs:** a learned policy that links on-chain and DEX prices.
+3. **Sparse exogenous interface.** A learned gate that decides which external inputs (collateral prices, rates, stablecoin pegs, gas) each agent type and the price process can read.
+   It is trained across several pre-crisis regimes with a sparsity penalty and an invariance penalty (#4, #6, #7; Lachapelle et al., 2022).
+
+## RQ1: interventional validity
+
+**Question.** Does a world model trained on observational data predict the effects of governance changes it never saw, and how much of each effect comes from agents changing their behavior?
+
+**Design.**
+
+- **Interventions:** timestamped risk-parameter changes on Aave and Compound (loan-to-value, liquidation threshold, liquidation bonus, close factor, caps, interest rate model). Each event is held out from training and predicted from the pre-event model.
+- **Outcomes:** liquidated volume, bad debt, utilization, and borrow volume over 1, 7, and 30 days, scored with calibrated metrics such as CRPS (continuous ranked probability score).
+- **Placebo windows:** periods with no governance change, matched on market state, to separate ordinary model error from effects of the intervention.
+
+**Estimands.** For each event, split the observed effect into two parts:
+
+- **Composition effect:** what happens when the known protocol layer applies the new parameters and agents keep their pre-event policies. This moves agents to new values of z without changing how they respond to z.
+- **Behavioral effect:** the remainder, meaning agents changed how they respond. This is a direct measurement of the Lucas critique in a system whose rules are fully known.
+
+The behavioral effect is estimated as the post-event prediction residual minus the residual distribution in matched placebo windows. Report it with confidence intervals from a block bootstrap.
+
+**Diagnostic.** Under policy invariance (agents depend on parameters only through z), a standard simulation-lemma argument bounds the rollout error under new parameters θ′:
+
+$$\mathrm{TV}\big(P^{\theta'}_{\pi},\,P^{\theta'}_{\hat\pi}\big) \le \sum_{t=1}^{H} \sqrt{1+\chi^2\big(d_t^{\theta'} \,\|\, d^{\mathrm{obs}}\big)}\;\cdot\;\varepsilon_t$$
+
+Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters, $d^{\mathrm{obs}}$ is its training distribution, and $\varepsilon_t$ is the in-distribution policy error. The protocol layer contributes nothing because it is exact. This is a known technique, so it is a diagnostic, not a theorem we claim. The experiment that uses it: estimate the χ² term per event by density-ratio estimation on z, and test whether prediction error tracks it. Events where overlap is good but error is high are candidates for a behavioral change.
+
+**Confounding.** Governance changes respond to market conditions. Estimating agent policies stays unbiased as long as agent actions are unconfounded given the full on-chain state, so the model conditions on that state and fits only on pre-event data. Off-chain news can break this assumption. State it explicitly, and add a sensitivity analysis if time allows.
+
+**Baselines.** A DreamerV3-style recurrent world model (#2), a transformer world model, and a hand-coded agent-based simulator in the style of Kao et al. (#13). Ablations: learned protocol layer instead of exact, and pooled agents instead of agent types.
+
+## RQ2: robustness under regime shift
+
+**Question.** Does a sparse, learned interface for external factors generalize to held-out crises better than no external inputs or all inputs fed in densely?
+
+**Design.** Leave one crisis out at a time: Black Thursday (March 2020), Terra/LUNA (May 2022), FTX (November 2022), and the USDC depeg (March 2023) (#11, #12). Compare three arms that share everything except the exogenous interface: none, dense, and sparse with the invariance penalty. Merchant et al. (#3) found that the evaluation month explains 97.2% to 99.9% of performance variation, so splits must hold out whole regimes, never random windows.
+
+**Metrics.** Rollout negative log-likelihood, CRPS, and error on liquidations and utilization during each crisis window. Also report which inputs the gate selects, and whether the selection is stable across folds.
+
+**Scope.** The theory for why causal inputs beat dense or no inputs under shift is already known (Peters et al., 2016; Rojas-Carulla et al., 2018; Rothenhäusler et al., 2021; Christiansen et al., 2022). RQ2 contributes evidence on real crises and does not claim a theorem.
+
+## RQ3: tail dynamics from agent structure
+
+**Question.** Do agent policies learned only from per-address actions reproduce the tail statistics of liquidation cascades, including how those tails depend on the map of liquidation prices, where aggregate models fail?
+
+**Design.** Train the agent layer on per-agent action likelihoods only, with no loss on tails. Then evaluate cascade tails out of sample.
+
+- **Cascade definition:** a cluster of liquidations separated from the next cluster by a quiet gap. Fix the gap length before looking at results.
+- **Tail metrics:** Hill estimator of the tail index, CVaR at 99%, Kolmogorov-Smirnov distance on the upper tail, and frequency of large jumps.
+- **Dependence on the liquidation map:** group pre-shock states by how concentrated liquidation prices are near the current price, and compare predicted against realized cascade severity in each group.
+  Garcia Seuma (2026) found that no single pre-crisis number predicts severity and named this map as the open state variable.
+
+**Baselines.** Aggregate world models (DreamerV3-style, transformer), aggregate tail models (Kesten or GARCH type, and Hawkes), a hand-coded agent-based simulator (#13), and an ablation that replaces agents with a single aggregate borrower.
+
+**Honest limit.** Aggregate models with multiplicative noise can produce heavy tails. Their tail index is then a free parameter fitted to past data. The claim to test is narrower and stronger: the agent model predicts how tails shift when the liquidation map or the parameters change, and an aggregate model fitted to past tails cannot.
+
+## Theory
+
+### Candidate new result: cascade error grows near criticality
+
+Let μ be the distribution of debt over liquidation prices, and let $V_\mu(D)$ be the collateral force-sold by positions whose liquidation price lies within a log-price drop D of the current price. After a shock $\delta_0$, the final drop $D^*_\mu$ is the smallest solution of
+
+$$D = T_\mu(D) := \delta_0 + \varphi\big(V_\mu(D)\big),$$
+
+with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
+
+- **Bound.** If the slope of $T_\mu$ stays at or below $\bar\lambda < 1$ along the path, then for any other map ν,
+  $$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\sup_D\big|V_\mu(D)-V_\nu(D)\big|}{1-\bar\lambda}.$$
+  The proof is one line: apply the triangle inequality to $T_\mu(D^*_\mu) - T_\nu(D^*_\nu)$ and use the contraction.
+- **Tightness (to prove).** There are maps an ε apart in this distance whose drops differ by order ε/(1−λ̄), and by order one as λ̄ approaches 1.
+- **Aggregate corollary (to prove).** Two position books can match in total debt, total collateral, and any finite number of moments of the liquidation-price distribution, yet produce arbitrarily different cascades. Any model working on aggregate state therefore cannot predict cascades.
+- **Predictions to test.** The world model's cascade error should blow up as the estimated λ̄ approaches 1 during crises. The agent model's cascade error should track how wrong its predicted liquidation map is.
+
+**Novelty status.** We did not find this bound stated, but it sits next to fire-sale fixed-point theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023) and the branching ratio λ = kρ̃ (Garcia Seuma, 2026). The proof is elementary. Present it as a clean result that explains the experiments, and search again before claiming it.
+
+### Results we use and cite but do not claim
+
+| Result | Where it is used | Source |
+|---|---|---|
+| Identification of new-parameter effects under invariant mechanisms | RQ1 framing | Transportability theory; Todd and Wolpin (2006); Dadgostari and Nazemi (2026) |
+| Simulation lemma with χ² change of measure | RQ1 diagnostic | Standard model-based RL technique |
+| Causal or sparse inputs beat dense or no inputs under shift | RQ2 motivation | Peters et al. (2016); Rojas-Carulla et al. (2018); Rothenhäusler et al. (2021); Christiansen et al. (2022) |
+| Price-impact fixed points, multiple equilibria, jumps | RQ3 background | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11 |
+| Lipschitz models with Gaussian noise cannot produce heavy tails | RQ3 motivation | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) |
+
+## Novelty boundaries
+
+Each earlier proposal, checked against prior work.
+
+| Proposal | Closest prior work | Verdict |
+|---|---|---|
+| Exact protocol layer plus learned agents | Hand-coded agent simulators (#13); exact Aave v3 simulator (Spadea and Seneviratne, 2026); learned per-agent models in agent-based simulation (Cozzi et al., 2025); LLM borrowers (Li, 2026) | Partly novel. The combination, trained on per-address on-chain data, was not found. It is a systems contribution. |
+| Many real, held-out interventions as a test of a learned multi-agent world model | Structural validation on one experiment (Todd and Wolpin, 2006); simulated causal agents (Schofield et al., 2025); hand-built simulator against real deployments (Wang et al., 2026) | Novel as a combination. Depends on the event count. |
+| Measuring the behavioral (Lucas) part of each intervention effect | Adaptive agent-based models target the Lucas critique (Evans et al., 2025), but do not measure it on real interventions | Novel as an empirical finding. Light math. |
+| Identification under policy invariance, with an error bound | Transportability; structural econometrics; Dadgostari and Nazemi (2026) | Not novel as math. Kept as a cited diagnostic. |
+| Sparse beats dense and no-input under shift | Rojas-Carulla et al. (2018); Christiansen et al. (2022); Rothenhäusler et al. (2021) | Known. Cited, not claimed. |
+| Cascade fixed point with jumps | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11; Garcia Seuma (2026) | Mostly known. Background only. |
+| Lipschitz Gaussian models have light tails | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) | Known. Cited, not claimed. |
+| Cascade error amplification near criticality | Fire-sale theory as above | Candidate new result. Modest depth. Recheck before claiming. |
+| Learned policies reproducing map-dependent cascade tails on real lending data | Garcia Seuma (2026) leaves it open for perpetual futures | Novel as an empirical question. |
+
+## Corrections to earlier drafts
+
+- Three of four theorems proposed in the first analysis were already known, in whole or in large part. They are now cited background, not contributions.
+- Garcia Seuma's "first-order transition" is a jump in cross-asset correlation, not a jump in the price drop. Their data are crypto perpetual futures, not lending. Do not map the paper's fixed-point jumps onto their finding.
+- Richens and Everitt (#5) prove that robust agents must have learned an approximate causal model. They do not prove the converse, so the paper must not claim that a causal model guarantees accuracy under intervention.
+- An exact protocol simulator is not new on its own.
+- RQ2 contributes evidence, not a theorem.
+
+## Rules for future work
+
+Anything added to [`ml-contributions/`](../ml-contributions/) or [`math-derivations/`](../math-derivations/) should follow these rules, so the foundation stays novel and honest.
+
+1. **Check the boundary table first.** If a proposed result appears in the novelty-boundaries table above or in the lit review's boundary references, cite it instead of claiming it.
+2. **Search across fields.** Use at least three phrasings on arXiv and one other index, and include economics, finance, and physics, not only ML. Most of the prior art found so far came from outside ML.
+3. **Record the search.** Note the date, the queries, and the closest paper found next to each claim.
+4. **Claim the narrowest true statement.** Prefer "we did not find X stated" over "X is new".
+5. **Pair every theorem with an experiment.** Each result should name the measurement it predicts.
+6. **Verify every reference.** Check title, authors, and venue against arXiv or the publisher before it enters `references.bib`.
+
+## Open items
+
+- **Event count for RQ1 (largest risk).** RQ1 is only credible with enough clean, timestamped interventions with measurable effects. A separate session is counting Aave and Compound parameter changes; its findings are not in this repo yet.
+- **Venue wording.** Confirm the current ICML call's application-driven area.
+- **Non-arXiv references.** Confirm the journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005).
+- **Optional extension.** Guaranteed bounds for interventions outside the data, using monotonicity of the mechanism and of agent responses. Monotone-response bounds are an established area in partial identification, so this needs its own novelty check before any work starts.
+- **Cut unless results arrive early.** Full inverse RL or inverse game theory for agents; online adaptation during a crisis; formal confounding bounds; analysis of feedback when governance itself is driven by models (one discussion sentence at most).
