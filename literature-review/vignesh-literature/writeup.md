@@ -24,7 +24,7 @@ Argues for models built from independent causal mechanisms and states the Sparse
 
 **5. Richens and Everitt (2024).** *Robust Agents Learn Causal World Models.* ICLR 2024. arXiv:2402.10877.
 Proves that any agent satisfying a regret bound under a large set of distributional shifts must have learned an approximate causal model of the data-generating process.
-*Tie:* formal motivation for RQ1 and RQ2. If our model stays accurate under governance interventions and crises, it must have captured causal structure, and if it does not, prediction alone is not enough.
+*Tie:* formal motivation for RQ1 and RQ2. The result runs one way: a model that stays accurate across many interventions and shifts must have learned approximate causal structure. It does not say that a causal model is enough for accuracy, so the paper should not claim the converse.
 
 **6. Wang, Xiao, Xu, Zhu, and Stone (2022).** *Causal Dynamics Learning for Task-Independent State Abstraction.* ICML 2022. arXiv:2206.13452.
 Learns a causal dynamics model that removes unnecessary dependencies between state variables and actions, so it is less exposed to spurious correlations and generalizes better to unseen states.
@@ -50,7 +50,7 @@ Studies liquidations on Compound and Aave, including whether liquidators use the
 
 **11. Klages-Mundt and Minca (2021).** *(In)Stability for the Blockchain: Deleveraging Spirals and Stablecoin Attacks.* Cryptoeconomic Systems. arXiv:1906.02152.
 Models non-custodial stablecoins and shows how deleveraging spirals arise. The paper predicted these spirals in 2019, and they were then observed during Black Thursday in 2020.
-*Tie:* a mechanistic account of the cascades in RQ3, and of Black Thursday, one of the RQ2 crisis regimes.
+*Tie:* a mechanistic account of the cascades in RQ3, and of Black Thursday, one of the RQ2 crisis regimes. Together with the fire-sale literature (see the novelty-boundary references in the README), it means spiral and fixed-point mechanics are background, not a contribution.
 
 **12. Liu, Makarov, and Schoar (2023).** *Anatomy of a Run: The Terra Luna Crash.* NBER Working Paper 31160.
 Documents the May 2022 run on the Anchor lending protocol that erased about 50 billion USD, showing that on-chain transparency let investors watch each other and sped up the run.
@@ -60,7 +60,7 @@ Documents the May 2022 run on the Anchor lending protocol that erased about 50 b
 
 **13. Kao, Chitra, Chiang, and Morrow (2020).** *An Analysis of the Market Risk to Participants in the Compound Protocol.* FAB 2020.
 Uses agent-based simulation to stress-test Compound and concludes that its collateral and liquidation-incentive parameters are sufficient for liquid collateral assets.
-*Tie:* the industry-standard approach we compare against. Its agents and parameters are specified by hand, while our world model learns them (RQ3) and is tested on real parameter changes (RQ1).
+*Tie:* the industry-standard approach we compare against and a required baseline. Its agents and parameters are specified by hand, while our world model learns agent behavior (RQ3) and is tested on real parameter changes (RQ1).
 
 **14. Byrd, Hybinette, and Balch (2019).** *ABIDES: Towards High-Fidelity Market Simulation for AI Research.* arXiv:1904.12066.
 An agent-based discrete-event market simulator with standardized message passing between agents and variable network latency, designed for AI research on equity markets.
