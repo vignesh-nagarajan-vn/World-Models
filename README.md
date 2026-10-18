@@ -1,5 +1,7 @@
 # World-Models
 
+- **Target Venue:** ICML Main Track (https://icml.cc/)
+
 Credit risk models are usually fit to historical outcomes and break when conditions shift, which is exactly when they matter most. This project builds world models for credit: learned simulators of how a lending system evolves given its current state and the external factors acting on it (interest rates, collateral prices, liquidity, network congestion). Instead of only predicting outcomes, a world model can run scenarios that have not happened yet, which makes it useful for stress testing. We use decentralized (on-chain) lending as the testbed, because every loan, collateral position, liquidation, and protocol rule change is public and timestamped. That level of observability is not available for traditional credit.
 
 ## Research Questions
