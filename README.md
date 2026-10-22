@@ -30,5 +30,5 @@ World-Models/
 │   ├── vignesh-literature/        15 selected papers (PDFs), writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model and method work (empty)
-└── math-derivations/              proofs and derivations (empty)
+└── math-derivations/              proofs and derivations (cascade amplification bound)
 ```

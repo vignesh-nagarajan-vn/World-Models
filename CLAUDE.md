@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-10-18.**
+**Last verified: 2026-10-22.**
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no code yet. The repo holds the literature review, the chosen methodology, and empty folders for future ML and math work.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no code yet. The repo holds the literature review, the chosen methodology, the first math derivation, and an empty folder for future ML work.
 
 The framing is fixed: world models for systems whose rules are known code and whose agents are strategic. The model has three layers: an exact re-implementation of the protocol rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. Pitch every contribution as general ML, with DeFi as the fully observable testbed. A pure DeFi framing reads as a finance application to ICML reviewers.
 
@@ -38,11 +38,12 @@ literature-review/
   vignesh-literature/
     README.md             field summary, gaps, the 15 selected papers, novelty-boundary references
     writeup.md            one entry per selected paper and its tie to the RQs
-    references.bib        15 selected entries, then 20 novelty-boundary entries
+    references.bib        15 selected entries, then 22 novelty-boundary entries
     papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/         future model and method work, empty (.gitkeep)
-math-derivations/         future proofs and derivations, empty (.gitkeep)
+math-derivations/
+  cascade-amplification.md  cascade bound, tightness, jumps, aggregate corollary, search log
 ```
 
 ## Authoritative sources
@@ -53,7 +54,7 @@ math-derivations/         future proofs and derivations, empty (.gitkeep)
 | `README.md` RQ bullets | **Authors' wording** | The bold RQ sentences are the authors' own text. Add method notes beneath them; do not rewrite the questions without asking |
 | `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
-| `ml-contributions/`, `math-derivations/` | **Empty, for future work** | New work goes here and must follow the novelty rules |
+| `ml-contributions/`, `math-derivations/` | **Future work** (math has one derivation) | New work goes here and must follow the novelty rules |
 
 ## Conventions
 
@@ -68,8 +69,9 @@ math-derivations/         future proofs and derivations, empty (.gitkeep)
 - Sparse or causal inputs beating dense or no inputs under shift.
 - Fire-sale fixed points and jumps.
 - Lipschitz Gaussian models having light tails.
+- The contraction perturbation bound, and Granovetter's point that threshold distributions, not aggregates, decide cascades.
 
-The one candidate new theorem is cascade error amplification near criticality, and it still needs a fresh search before it is claimed.
+The one candidate new result is cascade error amplification near criticality, proved in `math-derivations/cascade-amplification.md` and searched on 2026-10-22. Claim it only as a combination (model error, map error, branching ratio, shown sharp), not as new mathematics.
 
 **Two corrections that must not regress.**
 - Garcia Seuma (2026, arXiv:2608.03616) measured a first-order jump in cross-asset correlation, not in the price drop, and studied crypto perpetual futures, not lending.

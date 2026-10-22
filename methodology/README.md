@@ -2,7 +2,7 @@
 
 The chosen experimental design for the paper, after a claim-by-claim novelty check against prior work. References marked #n are the 15 selected papers in [`vignesh-literature`](../literature-review/vignesh-literature/README.md). Every other reference is in that folder's [novelty-boundary table](../literature-review/vignesh-literature/README.md#novelty-boundary-references) and in its `references.bib`.
 
-Status as of 2026-10-18: design chosen, nothing implemented. RQ1 depends on an open data check (see [Open items](#open-items)).
+Status as of 2026-10-22: design chosen, nothing implemented. The cascade result under [Theory](#theory) is derived in [`math-derivations/`](../math-derivations/cascade-amplification.md). RQ1 depends on an open data check (see [Open items](#open-items)).
 
 ## Framing
 
@@ -84,14 +84,20 @@ $$D = T_\mu(D) := \delta_0 + \varphi\big(V_\mu(D)\big),$$
 
 with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
 
-- **Bound.** If the slope of $T_\mu$ stays at or below $\bar\lambda < 1$ along the path, then for any other map ν,
-  $$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\sup_D\big|V_\mu(D)-V_\nu(D)\big|}{1-\bar\lambda}.$$
-  The proof is one line: apply the triangle inequality to $T_\mu(D^*_\mu) - T_\nu(D^*_\nu)$ and use the contraction.
-- **Tightness (to prove).** There are maps an ε apart in this distance whose drops differ by order ε/(1−λ̄), and by order one as λ̄ approaches 1.
-- **Aggregate corollary (to prove).** Two position books can match in total debt, total collateral, and any finite number of moments of the liquidation-price distribution, yet produce arbitrarily different cascades. Any model working on aggregate state therefore cannot predict cascades.
-- **Predictions to test.** The world model's cascade error should blow up as the estimated λ̄ approaches 1 during crises. The agent model's cascade error should track how wrong its predicted liquidation map is.
+All four results below are proved in [`math-derivations/cascade-amplification.md`](../math-derivations/cascade-amplification.md).
 
-**Novelty status.** We did not find this bound stated, but it sits next to fire-sale fixed-point theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023) and the branching ratio λ = kρ̃ (Garcia Seuma, 2026). The proof is elementary. Present it as a clean result that explains the experiments, and search again before claiming it.
+**Bound (Theorem 1).** Let $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$ and $r = L_\varphi\eta/(1-\bar\lambda)$. If $T_\mu$ is $\bar\lambda$-Lipschitz on $[\delta_0, D^*_\mu + r]$ with $\bar\lambda < 1$, then for any other map ν,
+
+$$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\eta}{1-\bar\lambda}.$$
+
+Only μ needs a slope, so ν can be the true book of discrete positions. The interval covers both fixed points, and the proof rules out ν's least fixed point jumping below $D^*_\mu - r$.
+
+- **Tightness (Proposition 2).** The bound is attained exactly, so $1/(1-\bar\lambda)$ cannot be improved.
+- **Jumps (Proposition 3).** A wall of positions within distance r of the cascade turns a map error ε into an order-one cascade error, for every ε. Since r grows as λ̄ approaches 1, the reach of such jumps grows near criticality.
+- **Aggregate corollary (Proposition 4).** Two books can match in total debt, total collateral, and any finite number of moments of the liquidation-price distribution, yet have cascades an order-one distance apart. Aggregate-state models therefore have an error floor.
+- **Predictions to test.** The world model's cascade error should blow up as the estimated λ̄ approaches 1 during crises. The agent model's cascade error should track how wrong its predicted liquidation map is. The derivation lists four measurements.
+
+**Novelty status (searched 2026-10-22).** Theorem 1 is a standard fixed-point perturbation bound adapted to least fixed points with a local slope condition. The jump is known fire-sale theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023), and the aggregate corollary echoes Granovetter (1978). We did not find the combination stated: a learned model's cascade error bounded by its map error and the local branching ratio λ = kρ̃ (Garcia Seuma, 2026), shown sharp, with matched experiments. Claim that combination, not new mathematics.
 
 ### Results we use and cite but do not claim
 
@@ -101,6 +107,8 @@ with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
 | Simulation lemma with χ² change of measure | RQ1 diagnostic | Standard model-based RL technique |
 | Causal or sparse inputs beat dense or no inputs under shift | RQ2 motivation | Peters et al. (2016); Rojas-Carulla et al. (2018); Rothenhäusler et al. (2021); Christiansen et al. (2022) |
 | Price-impact fixed points, multiple equilibria, jumps | RQ3 background | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11 |
+| Perturbation bound for fixed points of contractions | Cascade Theorem 1 | Standard fixed-point theory |
+| Threshold distributions, not aggregates, determine cascades | Cascade Proposition 4 | Granovetter (1978); Onaga, Caccioli, and Kobayashi (2022) |
 | Lipschitz models with Gaussian noise cannot produce heavy tails | RQ3 motivation | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) |
 
 ## Novelty boundaries
@@ -116,7 +124,7 @@ Each earlier proposal, checked against prior work.
 | Sparse beats dense and no-input under shift | Rojas-Carulla et al. (2018); Christiansen et al. (2022); Rothenhäusler et al. (2021) | Known. Cited, not claimed. |
 | Cascade fixed point with jumps | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11; Garcia Seuma (2026) | Mostly known. Background only. |
 | Lipschitz Gaussian models have light tails | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) | Known. Cited, not claimed. |
-| Cascade error amplification near criticality | Fire-sale theory as above | Candidate new result. Modest depth. Recheck before claiming. |
+| Cascade error amplification near criticality | Fire-sale theory as above; textbook contraction perturbation bound; Granovetter (1978) | Novel only as a combination: model error, map error, and branching ratio, shown sharp. Searched 2026-10-22. Modest depth. |
 | Learned policies reproducing map-dependent cascade tails on real lending data | Garcia Seuma (2026) leaves it open for perpetual futures | Novel as an empirical question. |
 
 ## Corrections to earlier drafts

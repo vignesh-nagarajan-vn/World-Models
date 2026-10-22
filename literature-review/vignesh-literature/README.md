@@ -1,6 +1,6 @@
 # Literature Review (Vignesh)
 
-A first-pass review of 30 sources for the world-models-for-credit project, narrowed to 15 that we plan to cite. A later novelty check added 20 prior-art references that bound what the paper can claim (see [Novelty-boundary references](#novelty-boundary-references)). The PDFs of the 15 are in [`papers/`](papers/). A short note on each paper and how it ties to RQ1 to RQ3 is in [`writeup.md`](writeup.md). BibTeX entries in one shared format are in [`references.bib`](references.bib). The chosen experimental design is in [`methodology/`](../../methodology/README.md).
+A first-pass review of 30 sources for the world-models-for-credit project, narrowed to 15 that we plan to cite. Later novelty checks added 22 prior-art references that bound what the paper can claim (see [Novelty-boundary references](#novelty-boundary-references)). The PDFs of the 15 are in [`papers/`](papers/). A short note on each paper and how it ties to RQ1 to RQ3 is in [`writeup.md`](writeup.md). BibTeX entries in one shared format are in [`references.bib`](references.bib). The chosen experimental design is in [`methodology/`](../../methodology/README.md).
 
 Research questions (from the top-level [README](../../README.md)):
 
@@ -76,12 +76,12 @@ Added after the novelty check. These are not part of the balanced 15. Each one m
 | Invariance and causal transfer | Peters, Bühlmann, and Meinshausen, JRSS-B 2016 (arXiv:1501.01332); Rojas-Carulla et al., JMLR 2018 (arXiv:1507.05333); Rothenhäusler et al., anchor regression, JRSS-B 2021 (arXiv:1801.06229); Christiansen et al., IEEE TPAMI 2022 (arXiv:2006.07433); Lachapelle et al., CLeaR 2022 (arXiv:2107.10098) | A theorem that sparse or causal inputs beat dense or no inputs under shift |
 | Validating and transporting simulators | Todd and Wolpin, AER 2006 (structural model validated on PROGRESA); Dadgostari and Nazemi, 2026 (arXiv:2607.21667); Wang et al., 2026 (arXiv:2610.03662); Schofield et al., ICRA 2025 (arXiv:2508.01922) | Identification of new-policy effects from invariant mechanisms; being first to validate a simulator against real interventions |
 | Agent-based and economic world models | Evans et al., ADAGE, AAMAS 2025 (arXiv:2501.09429); Cozzi et al., 2025 (arXiv:2505.21426); Han et al., 2026 (arXiv:2608.06020); Spadea and Seneviratne, 2026 (arXiv:2604.14583); Li, 2026 (arXiv:2610.15973) | Learned per-agent behavior in agent-based models in general; an exact Aave protocol simulator; the "economic world model" framing |
-| Cascades and fire sales | Cifuentes, Ferrucci, and Shin, JEEA 2005; Cao and Feinstein, 2023 (arXiv:2311.05977); Thurner, Farmer, and Geanakoplos, Quantitative Finance 2012 (arXiv:0908.1555); Garcia Seuma, 2026 (arXiv:2608.03616) | Price-impact fixed points, multiple equilibria, jumps, and the branching ratio λ = kρ̃ |
+| Cascades and fire sales | Cifuentes, Ferrucci, and Shin, JEEA 2005; Cao and Feinstein, 2023 (arXiv:2311.05977); Thurner, Farmer, and Geanakoplos, Quantitative Finance 2012 (arXiv:0908.1555); Garcia Seuma, 2026 (arXiv:2608.03616); Granovetter, AJS 1978; Onaga, Caccioli, and Kobayashi, 2022 (arXiv:2207.03194) | Price-impact fixed points, multiple equilibria, jumps, and the branching ratio λ = kρ̃; that threshold distributions, not aggregates, determine cascades |
 | Heavy tails and Lipschitz models | Jaini et al., ICML 2020 (arXiv:1907.04481); Ziani, Horvath, and Ballarini, EPEW 2026 (arXiv:2605.18931) | That Lipschitz models with Gaussian noise cannot produce heavy tails |
 
 ## Verification notes
 
-All 45 arXiv IDs in this review (27 from the first pass, 18 from the novelty check) were checked against the arXiv API for title, authors, and date. All 15 PDFs were opened, and their first pages matched the expected title and authors. Novelty-boundary references are cited by arXiv link only, with no PDFs stored.
+All 46 arXiv IDs in this review (27 from the first pass, 19 from the novelty checks) were checked against the arXiv API for title, authors, and date. Granovetter (1978) was checked against Crossref. All 15 PDFs were opened, and their first pages matched the expected title and authors. Novelty-boundary references are cited by arXiv link only, with no PDFs stored.
 
 | How the venue was confirmed | Papers |
 |---|---|
