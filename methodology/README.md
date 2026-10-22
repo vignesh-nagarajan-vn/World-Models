@@ -41,7 +41,7 @@ The behavioral effect is estimated as the post-event prediction residual minus t
 
 **Diagnostic.** Under policy invariance (agents depend on parameters only through z), a standard simulation-lemma argument bounds the rollout error under new parameters θ′:
 
-$$\mathrm{TV}\big(P^{\theta'}_{\pi},\,P^{\theta'}_{\hat\pi}\big) \le \sum_{t=1}^{H} \sqrt{1+\chi^2\big(d_t^{\theta'} \,\|\, d^{\mathrm{obs}}\big)}\;\cdot\;\varepsilon_t$$
+$$\mathrm{TV}\big(P^{\theta'}_ {\pi},\ P^{\theta'}_ {\hat\pi}\big) \le \sum_{t=1}^{H} \sqrt{1+\chi^2\big(d_t^{\theta'} \ \Vert \  d^{\mathrm{obs}}\big)}\ \cdot\ \varepsilon_t$$
 
 Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters, $d^{\mathrm{obs}}$ is its training distribution, and $\varepsilon_t$ is the in-distribution policy error. The protocol layer contributes nothing because it is exact. This is a known technique, so it is a diagnostic, not a theorem we claim. The experiment that uses it: estimate the χ² term per event by density-ratio estimation on z, and test whether prediction error tracks it. Events where overlap is good but error is high are candidates for a behavioral change.
 
@@ -78,7 +78,7 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 
 ### Candidate new result: cascade error grows near criticality
 
-The paper's theory explains when a world model's cascade predictions can be trusted. Let μ be the liquidation map: collateral force-sold by positions, as a measure over their liquidation drops. Let $V_\mu(D)$ be the collateral sold once the log-price drop reaches D. After a shock δ, the final drop $D^*_\mu$ is the smallest solution of
+The paper's theory explains when a world model's cascade predictions can be trusted. Let μ be the liquidation map: collateral force-sold by positions, as a measure over their liquidation drops. Let $V_\mu(D)$ be the collateral sold once the log-price drop reaches D. After a shock δ, the final drop $D^{\ast}_ \mu$ is the smallest solution of
 
 $$D = T_\mu(D) := \delta + \varphi\big(V_\mu(D)\big),$$
 
@@ -86,7 +86,7 @@ with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
 
 **Bound.** Let $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$. If the slope of $T_\mu$ is at most $\bar\lambda < 1$ on an interval covering both fixed points, then
 
-$$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\eta}{1-\bar\lambda}.$$
+$$\big|D^{\ast}_ \mu - D^{\ast}_ \nu\big| \le \frac{L_\varphi\ \eta}{1-\bar\lambda}.$$
 
 - **Tightness.** The factor $1/(1-\bar\lambda)$ cannot be improved, and past criticality a small map error can cause an order-one cascade error.
 - **Aggregate corollary.** Books matching in total debt, total collateral, and any finite number of moments can still have very different cascades, so aggregate-state models have an error floor.
