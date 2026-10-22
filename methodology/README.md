@@ -2,7 +2,7 @@
 
 The chosen experimental design for the paper, after a claim-by-claim novelty check against prior work. References marked #n are the 15 selected papers in [`vignesh-literature`](../literature-review/vignesh-literature/README.md). Every other reference is in that folder's [novelty-boundary table](../literature-review/vignesh-literature/README.md#novelty-boundary-references) and in its `references.bib`.
 
-Status as of 2026-10-22: design chosen, nothing implemented. The cascade result under [Theory](#theory) is derived in [`math-derivations/`](../math-derivations/cascade-amplification.md). RQ1 depends on an open data check (see [Open items](#open-items)).
+This document is the plan. It changes only when the design changes, not as work progresses. Progress on the math is tracked in [`math-derivations/`](../math-derivations/README.md).
 
 ## Framing
 
@@ -37,8 +37,6 @@ The world model has three layers.
 - **Composition effect:** what happens when the known protocol layer applies the new parameters and agents keep their pre-event policies. This moves agents to new values of z without changing how they respond to z.
 - **Behavioral effect:** the remainder, meaning agents changed how they respond. This is a direct measurement of the Lucas critique in a system whose rules are fully known.
 
-For liquidation-threshold changes, the composition effect on cascades has a closed form: the change acts as an exact shift of the shock (Proposition 7 in [`math-derivations/`](../math-derivations/cascade-amplification.md#proposition-7-governance-changes-as-shock-shifts)).
-
 The behavioral effect is estimated as the post-event prediction residual minus the residual distribution in matched placebo windows. Report it with confidence intervals from a block bootstrap.
 
 **Diagnostic.** Under policy invariance (agents depend on parameters only through z), a standard simulation-lemma argument bounds the rollout error under new parameters θ′:
@@ -71,7 +69,6 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 - **Tail metrics:** Hill estimator of the tail index, CVaR at 99%, Kolmogorov-Smirnov distance on the upper tail, and frequency of large jumps.
 - **Dependence on the liquidation map:** group pre-shock states by how concentrated liquidation prices are near the current price, and compare predicted against realized cascade severity in each group.
   Garcia Seuma (2026) found that no single pre-crisis number predicts severity and named this map as the open state variable.
-- **Tail error theory:** model tails are bracketed by true tails under shocks shifted by the map error (Proposition 6 in [`math-derivations/`](../math-derivations/cascade-amplification.md#proposition-6-tails-inherit-the-bracket)).
 
 **Baselines.** Aggregate world models (DreamerV3-style, transformer), aggregate tail models (Kesten or GARCH type, and Hawkes), a hand-coded agent-based simulator (#13), and an ablation that replaces agents with a single aggregate borrower.
 
@@ -81,32 +78,21 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 
 ### Candidate new result: cascade error grows near criticality
 
-Let μ be the liquidation map: the collateral force-sold by positions, as a measure over their liquidation drops. Let $V_\mu(D)$ be the collateral sold once the log-price drop reaches D. After a shock δ, the final drop $D^*_\mu$ is the smallest solution of
+The paper's theory explains when a world model's cascade predictions can be trusted. Let μ be the liquidation map: collateral force-sold by positions, as a measure over their liquidation drops. Let $V_\mu(D)$ be the collateral sold once the log-price drop reaches D. After a shock δ, the final drop $D^*_\mu$ is the smallest solution of
 
 $$D = T_\mu(D) := \delta + \varphi\big(V_\mu(D)\big),$$
 
-with price impact φ nondecreasing and $L_\varphi$-Lipschitz. Map error is $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$.
+with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
 
-Every result below is proved in [`math-derivations/cascade-amplification.md`](../math-derivations/cascade-amplification.md) and tested on random books by [`cascade_checks.py`](../math-derivations/cascade_checks.py).
-
-**Map error is shock error (Lemma 1).** With no conditions, $D^*_\mu(\delta - L_\varphi\eta) \le D^*_\nu(\delta) \le D^*_\mu(\delta + L_\varphi\eta)$. All cascade-size error comes from reading this shock error off a curve of slope $1/(1-\lambda)$.
-
-**Bound (Theorem 1).** Let $r = L_\varphi\eta/(1-\bar\lambda)$. If $T_\mu$ is $\bar\lambda$-Lipschitz on $[\delta, D^*_\mu + r]$ with $\bar\lambda < 1$, then for any other map ν,
+**Bound.** Let $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$. If the slope of $T_\mu$ is at most $\bar\lambda < 1$ on an interval covering both fixed points, then
 
 $$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\eta}{1-\bar\lambda}.$$
 
-Only μ needs a slope, so ν can be the true book of discrete positions. Liquidated volume obeys the same bound with $\eta/(1-\bar\lambda)$ (Corollary 2).
+- **Tightness.** The factor $1/(1-\bar\lambda)$ cannot be improved, and past criticality a small map error can cause an order-one cascade error.
+- **Aggregate corollary.** Books matching in total debt, total collateral, and any finite number of moments can still have very different cascades, so aggregate-state models have an error floor.
+- **Predictions to test.** Cascade error should grow as the estimated λ̄ approaches 1 during crises, and should track the error in the model's liquidation map.
 
-- **Tightness (Proposition 2).** The bound is attained exactly, so $1/(1-\bar\lambda)$ cannot be improved.
-- **Jumps (Proposition 3).** A wall of positions within distance r of the cascade turns any map error ε into an order-one cascade error. Since r grows as λ̄ approaches 1, the reach of such jumps grows near criticality.
-- **Aggregate corollary (Proposition 4).** Books can match total debt, total collateral, and any finite number of moments, yet have cascades an order-one distance apart. Aggregate-state models have an error floor.
-- **Breach shocks (Proposition 5).** The shock needed to push a cascade past a level is predicted to within $L_\varphi\eta$, with no slope condition. It stays reliable near criticality, where cascade sizes do not.
-- **Tails (Proposition 6).** The model's VaR and CVaR are bracketed by the true ones under shocks shifted by $\pm L_\varphi\eta$, and are within r̄ when the deep map is subcritical.
-- **Governance (Proposition 7).** A threshold change of $s = \log(\mathrm{LT}'/\mathrm{LT})$ gives exactly $D^*_{\text{new}}(\delta) = s + D^*_{\text{old}}(\delta - s)$, a closed-form composition effect for RQ1. Bonus changes have a first-order formula.
-- **Several assets (Theorem 8).** The bound holds componentwise with the branching matrix: $r = (I - \Lambda)^{-1} K\eta$ when Λ has spectral radius below 1.
-- **Predictions to test.** The derivation lists nine measurements, one or more per result.
-
-**Novelty status (searched 2026-10-22).** The 1/(1−λ) multiplier is classic (Brunnermeier and Pedersen, 2009), as is its matrix form (Greenwood, Landier, and Thesmar, 2015). Lemma 1 is monotone comparative statics, and Theorem 1 is a standard fixed-point perturbation bound adapted to least fixed points with a local slope condition. The jump is known fire-sale theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023), and the aggregate corollary echoes Granovetter (1978). Propositions 5 to 7 were not found stated but are short. What we did not find is the package: a learned model's cascade error split into map error and the branching ratio λ = kρ̃ (Garcia Seuma, 2026), shown sharp, with the stable quantities and the governance identity, each paired with an experiment. Claim that package, not new mathematics.
+**Claim policy.** The 1/(1−λ) multiplier is classic (Brunnermeier and Pedersen, 2009), and the result sits next to fire-sale fixed-point theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023) and the branching ratio λ = kρ̃ (Garcia Seuma, 2026). Claim it only as a package: model error split into map error and branching ratio, shown sharp, paired with experiments. Proofs, extensions, and the novelty search are in [`math-derivations/`](../math-derivations/README.md).
 
 ### Results we use and cite but do not claim
 
@@ -116,9 +102,6 @@ Only μ needs a slope, so ν can be the true book of discrete positions. Liquida
 | Simulation lemma with χ² change of measure | RQ1 diagnostic | Standard model-based RL technique |
 | Causal or sparse inputs beat dense or no inputs under shift | RQ2 motivation | Peters et al. (2016); Rojas-Carulla et al. (2018); Rothenhäusler et al. (2021); Christiansen et al. (2022) |
 | Price-impact fixed points, multiple equilibria, jumps | RQ3 background | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11 |
-| Perturbation bound for fixed points of contractions; monotone comparative statics | Cascade Lemma 1, Theorems 1 and 8 | Standard fixed-point theory |
-| 1/(1−λ) shock multiplier and its matrix form | Cascade results throughout | Brunnermeier and Pedersen (2009); Greenwood, Landier, and Thesmar (2015) |
-| Threshold distributions, not aggregates, determine cascades | Cascade Proposition 4 | Granovetter (1978); Onaga, Caccioli, and Kobayashi (2022) |
 | Lipschitz models with Gaussian noise cannot produce heavy tails | RQ3 motivation | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) |
 
 ## Novelty boundaries
@@ -134,7 +117,7 @@ Each earlier proposal, checked against prior work.
 | Sparse beats dense and no-input under shift | Rojas-Carulla et al. (2018); Christiansen et al. (2022); Rothenhäusler et al. (2021) | Known. Cited, not claimed. |
 | Cascade fixed point with jumps | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11; Garcia Seuma (2026) | Mostly known. Background only. |
 | Lipschitz Gaussian models have light tails | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) | Known. Cited, not claimed. |
-| Cascade error amplification near criticality | Fire-sale theory as above; loss-spiral multiplier (Brunnermeier and Pedersen, 2009); textbook contraction perturbation bound; Granovetter (1978) | Novel only as a package: model error split into map error and branching ratio, shown sharp, plus breach-shock, tail, and governance results. Searched 2026-10-22. Modest depth. |
+| Cascade error amplification near criticality | Fire-sale theory as above; the 1/(1−λ) loss-spiral multiplier (Brunnermeier and Pedersen, 2009) | Candidate new result as a package with its experiments. Modest depth. |
 | Learned policies reproducing map-dependent cascade tails on real lending data | Garcia Seuma (2026) leaves it open for perpetual futures | Novel as an empirical question. |
 
 ## Corrections to earlier drafts
@@ -156,10 +139,8 @@ Anything added to [`ml-contributions/`](../ml-contributions/) or [`math-derivati
 5. **Pair every theorem with an experiment.** Each result should name the measurement it predicts.
 6. **Verify every reference.** Check title, authors, and venue against arXiv or the publisher before it enters `references.bib`.
 
-## Open items
+## Scope and risks
 
-- **Event count for RQ1 (largest risk).** RQ1 is only credible with enough clean, timestamped interventions with measurable effects. A separate session is counting Aave and Compound parameter changes; its findings are not in this repo yet.
-- **Venue wording.** Confirm the current ICML call's application-driven area.
-- **Non-arXiv references.** Confirm the journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005).
+- **Largest risk: event count for RQ1.** RQ1 is only credible with enough clean, timestamped interventions with measurable effects. If there are too few, RQ1 becomes a case study and RQ3 leads the paper.
 - **Optional extension.** Guaranteed bounds for interventions outside the data, using monotonicity of the mechanism and of agent responses. Monotone-response bounds are an established area in partial identification, so this needs its own novelty check before any work starts.
 - **Cut unless results arrive early.** Full inverse RL or inverse game theory for agents; online adaptation during a crisis; formal confounding bounds; analysis of feedback when governance itself is driven by models (one discussion sentence at most).

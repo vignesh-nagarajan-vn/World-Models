@@ -32,8 +32,8 @@ The paper must be novel and honest about it. The first analysis (2026-10-18) pro
 ```
 README.md                 overview, RQs (with method notes), Repo Roadmap diagram
 CLAUDE.md                 this file
-methodology/README.md     chosen design per RQ, theory status, novelty-boundary table,
-                          corrections log, rules for future work, open items
+methodology/README.md     stable plan: design per RQ, theory plan, novelty-boundary table,
+                          corrections log, rules for future work, scope and risks
 literature-review/
   vignesh-literature/
     README.md             field summary, gaps, the 15 selected papers, novelty-boundary references
@@ -43,6 +43,7 @@ literature-review/
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/         future model and method work, empty (.gitkeep)
 math-derivations/
+  README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
   cascade-amplification.md  cascade error results (Lemma 1 to Theorem 8), predictions, search log
   cascade_checks.py         numerical checks for every result in that file (numpy)
 ```
@@ -51,11 +52,12 @@ math-derivations/
 
 | Path | Status | Notes |
 | --- | --- | --- |
-| `methodology/README.md` | **Source of truth for the design** | When asked about "the plan" or "the method", this is it |
+| `methodology/README.md` | **Source of truth for the design** | When asked about "the plan" or "the method", this is it. It is a stable plan, not a todo list: no status, dates, or open items. Change it only when the design changes, and ask first |
 | `README.md` RQ bullets | **Authors' wording** | The bold RQ sentences are the authors' own text. Add method notes beneath them; do not rewrite the questions without asking |
 | `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
-| `ml-contributions/`, `math-derivations/` | **Future work** (math has one derivation) | New work goes here and must follow the novelty rules |
+| `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
+| `ml-contributions/` | **Empty, for future work** | New work goes here and must follow the novelty rules |
 
 ## Conventions
 
@@ -87,7 +89,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 **Keep in sync.**
 - RQ wording: `README.md`, the RQ summary at the top of `vignesh-literature/README.md`, and the RQ sections of `methodology/README.md`.
-- Novelty: the boundary table in `methodology/README.md`, the boundary table in `vignesh-literature/README.md`, and `references.bib`.
+- Novelty: the boundary table in `vignesh-literature/README.md` and `references.bib`. Design-level boundaries also go in `methodology/README.md`; math-level ones go in the derivation file's Novelty section instead.
 - Structure: the Repo Roadmap diagram in `README.md` and this file's architecture map, whenever folders change.
 
 **Writing style.** No em dashes. Start on the claim, one hedge per sentence at most, and bullets under about 40 words. Run the prose-guard linter on edited Markdown. "Robust", "utilization", and financial "leverage" are technical terms here and stay.
