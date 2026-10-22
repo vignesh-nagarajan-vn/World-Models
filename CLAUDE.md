@@ -38,7 +38,7 @@ literature-review/
   vignesh-literature/
     README.md             field summary, gaps, the 15 selected papers, novelty-boundary references
     writeup.md            one entry per selected paper and its tie to the RQs
-    references.bib        15 selected entries, then 24 novelty-boundary entries
+    references.bib        15 selected entries, then 31 novelty-boundary entries
     papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/
@@ -48,6 +48,8 @@ math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
   cascade-amplification.md  cascade error results (Lemma 1 to Theorem 8), predictions, search log
   cascade_checks.py         numerical checks for every result in that file (numpy)
+  intervention-evaluation.md  RQ1 estimands, overlap diagnostic, placebo test (all cited technique)
+  intervention_checks.py      numerical checks for that file (numpy, about 10 seconds)
 ```
 
 ## Authoritative sources
@@ -76,6 +78,7 @@ math-derivations/
 - Lipschitz Gaussian models having light tails.
 - The contraction perturbation bound, and Granovetter's point that threshold distributions, not aggregates, decide cascades.
 - The 1/(1−λ) shock multiplier and its matrix form (Brunnermeier and Pedersen; Greenwood, Landier, and Thesmar).
+- Placebo inference (Abadie, Diamond, and Hainmueller), classifier density ratios (Bickel et al.), and the mechanical and behavioral split of a policy effect (Saez, Slemrod, and Giertz).
 
 The one candidate new result is cascade error amplification near criticality, proved in `math-derivations/cascade-amplification.md` and searched on 2026-10-22. Claim it only as a package (map error as shock error, the 1/(1−λ) slope, sharpness, breach shocks, tails, the threshold identity), not as new mathematics.
 
@@ -106,7 +109,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build yet. One script checks the cascade derivation, and one reproduces the RQ1 event count. These are the commands sessions have used.
+There is no build yet. Two scripts check the math derivations, and one reproduces the RQ1 event count. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
@@ -114,6 +117,9 @@ curl -sSL "https://export.arxiv.org/api/query?id_list=2608.16155,2301.04104&max_
 
 # Check every result in math-derivations/cascade-amplification.md (about 1.5 minutes, exits nonzero on failure)
 python math-derivations/cascade_checks.py
+
+# Check every result in math-derivations/intervention-evaluation.md (about 10 seconds)
+python math-derivations/intervention_checks.py
 
 # Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt

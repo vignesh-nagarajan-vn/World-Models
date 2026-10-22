@@ -13,10 +13,10 @@ The paper has 8 pages of main text, shared with the model and three sets of expe
 | ID | Derivation | Serves | Main text | Appendix | Status | Pages |
 |---|---|---|---|---|---|---|
 | M1 | **Cascade error theory.** A model's cascade error splits into map error, which acts as a shock error, and the slope $1/(1-\lambda)$. The bound is sharp, fails by order one at walls, and aggregate state has an error floor | RQ3, and RQ1 through threshold changes | About 1 page: setup, Lemma 1, Theorem 1 with tightness in one sentence, Proposition 4 | Proofs, Propositions 3 and 5 to 7, Theorem 8 | **Done** 2026-10-22. 9 results proved, 13 numerical checks pass | [Derivation](cascade-amplification.md), [checks](cascade_checks.py) |
-| M2 | **Intervention evaluation.** Composition and behavioral estimands, the assumptions that identify them (policy invariance, no confounding given on-chain state), the placebo-residual estimator, and the χ² overlap diagnostic with its density-ratio estimate | RQ1 | About 0.5 page: estimand definitions and the diagnostic inequality | Diagnostic derivation, estimator details | Not started. The χ² bound is cited, not claimed. M1 Proposition 7 gives the composition effect of threshold changes | [M1 Prop. 7](cascade-amplification.md#proposition-7-governance-changes-as-shock-shifts) |
+| M2 | **Intervention evaluation.** Composition and behavioral estimands, the assumptions that identify them (policy invariance, no confounding given on-chain state), the placebo-residual estimator, and the χ² overlap diagnostic with its density-ratio estimate | RQ1 | About 0.5 page: estimand definitions and the diagnostic inequality | Diagnostic derivation, estimator details | **Done** 2026-10-22. 7 results proved, all cited technique; 7 numerical checks pass | [Derivation](intervention-evaluation.md), [checks](intervention_checks.py) |
 | M3 | **Model-layer guarantees.** The outcome error from smoothing the liquidation threshold, so the protocol layer is exact up to a stated tolerance. The price impact ($L_\varphi$, K) implied by the profit-gated liquidator, which M1 takes as given | Model, feeds M1 | One sentence each | Both derivations | Not started | |
 
-Order: M2 first, since RQ1 is the lead question if the governance-event count holds up. M3 can run alongside the model build.
+Order: M3 next, alongside the model build. The [event count](../ml-contributions/rq1-governance-events/README.md) found 85 clean proposals, so RQ1 stays the lead question.
 
 ## Not derivations
 
