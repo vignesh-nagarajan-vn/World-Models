@@ -38,12 +38,13 @@ literature-review/
   vignesh-literature/
     README.md             field summary, gaps, the 15 selected papers, novelty-boundary references
     writeup.md            one entry per selected paper and its tie to the RQs
-    references.bib        15 selected entries, then 22 novelty-boundary entries
+    references.bib        15 selected entries, then 24 novelty-boundary entries
     papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/         future model and method work, empty (.gitkeep)
 math-derivations/
-  cascade-amplification.md  cascade bound, tightness, jumps, aggregate corollary, search log
+  cascade-amplification.md  cascade error results (Lemma 1 to Theorem 8), predictions, search log
+  cascade_checks.py         numerical checks for every result in that file (numpy)
 ```
 
 ## Authoritative sources
@@ -70,8 +71,9 @@ math-derivations/
 - Fire-sale fixed points and jumps.
 - Lipschitz Gaussian models having light tails.
 - The contraction perturbation bound, and Granovetter's point that threshold distributions, not aggregates, decide cascades.
+- The 1/(1−λ) shock multiplier and its matrix form (Brunnermeier and Pedersen; Greenwood, Landier, and Thesmar).
 
-The one candidate new result is cascade error amplification near criticality, proved in `math-derivations/cascade-amplification.md` and searched on 2026-10-22. Claim it only as a combination (model error, map error, branching ratio, shown sharp), not as new mathematics.
+The one candidate new result is cascade error amplification near criticality, proved in `math-derivations/cascade-amplification.md` and searched on 2026-10-22. Claim it only as a package (map error as shock error, the 1/(1−λ) slope, sharpness, breach shocks, tails, the threshold identity), not as new mathematics.
 
 **Two corrections that must not regress.**
 - Garcia Seuma (2026, arXiv:2608.03616) measured a first-order jump in cross-asset correlation, not in the price drop, and studied crypto perpetual futures, not lending.
@@ -100,11 +102,14 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build or test yet. These are the commands sessions have used.
+There is no build yet. The one test script checks the cascade derivation. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
 curl -sSL "https://export.arxiv.org/api/query?id_list=2608.16155,2301.04104&max_results=50" -o meta.xml
+
+# Check every result in math-derivations/cascade-amplification.md (about 1.5 minutes, exits nonzero on failure)
+python math-derivations/cascade_checks.py
 
 # Extract PDF text to check a quoted number or claim
 pdftotext papers/09_qin-2021-empirical-defi-liquidations.pdf - | grep -i "807"

@@ -37,6 +37,8 @@ The world model has three layers.
 - **Composition effect:** what happens when the known protocol layer applies the new parameters and agents keep their pre-event policies. This moves agents to new values of z without changing how they respond to z.
 - **Behavioral effect:** the remainder, meaning agents changed how they respond. This is a direct measurement of the Lucas critique in a system whose rules are fully known.
 
+For liquidation-threshold changes, the composition effect on cascades has a closed form: the change acts as an exact shift of the shock (Proposition 7 in [`math-derivations/`](../math-derivations/cascade-amplification.md#proposition-7-governance-changes-as-shock-shifts)).
+
 The behavioral effect is estimated as the post-event prediction residual minus the residual distribution in matched placebo windows. Report it with confidence intervals from a block bootstrap.
 
 **Diagnostic.** Under policy invariance (agents depend on parameters only through z), a standard simulation-lemma argument bounds the rollout error under new parameters θ′:
@@ -69,6 +71,7 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 - **Tail metrics:** Hill estimator of the tail index, CVaR at 99%, Kolmogorov-Smirnov distance on the upper tail, and frequency of large jumps.
 - **Dependence on the liquidation map:** group pre-shock states by how concentrated liquidation prices are near the current price, and compare predicted against realized cascade severity in each group.
   Garcia Seuma (2026) found that no single pre-crisis number predicts severity and named this map as the open state variable.
+- **Tail error theory:** model tails are bracketed by true tails under shocks shifted by the map error (Proposition 6 in [`math-derivations/`](../math-derivations/cascade-amplification.md#proposition-6-tails-inherit-the-bracket)).
 
 **Baselines.** Aggregate world models (DreamerV3-style, transformer), aggregate tail models (Kesten or GARCH type, and Hawkes), a hand-coded agent-based simulator (#13), and an ablation that replaces agents with a single aggregate borrower.
 
@@ -78,26 +81,32 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 
 ### Candidate new result: cascade error grows near criticality
 
-Let μ be the distribution of debt over liquidation prices, and let $V_\mu(D)$ be the collateral force-sold by positions whose liquidation price lies within a log-price drop D of the current price. After a shock $\delta_0$, the final drop $D^*_\mu$ is the smallest solution of
+Let μ be the liquidation map: the collateral force-sold by positions, as a measure over their liquidation drops. Let $V_\mu(D)$ be the collateral sold once the log-price drop reaches D. After a shock δ, the final drop $D^*_\mu$ is the smallest solution of
 
-$$D = T_\mu(D) := \delta_0 + \varphi\big(V_\mu(D)\big),$$
+$$D = T_\mu(D) := \delta + \varphi\big(V_\mu(D)\big),$$
 
-with price impact φ nondecreasing and $L_\varphi$-Lipschitz.
+with price impact φ nondecreasing and $L_\varphi$-Lipschitz. Map error is $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$.
 
-All four results below are proved in [`math-derivations/cascade-amplification.md`](../math-derivations/cascade-amplification.md).
+Every result below is proved in [`math-derivations/cascade-amplification.md`](../math-derivations/cascade-amplification.md) and tested on random books by [`cascade_checks.py`](../math-derivations/cascade_checks.py).
 
-**Bound (Theorem 1).** Let $\eta = \sup_D\big|V_\mu(D)-V_\nu(D)\big|$ and $r = L_\varphi\eta/(1-\bar\lambda)$. If $T_\mu$ is $\bar\lambda$-Lipschitz on $[\delta_0, D^*_\mu + r]$ with $\bar\lambda < 1$, then for any other map ν,
+**Map error is shock error (Lemma 1).** With no conditions, $D^*_\mu(\delta - L_\varphi\eta) \le D^*_\nu(\delta) \le D^*_\mu(\delta + L_\varphi\eta)$. All cascade-size error comes from reading this shock error off a curve of slope $1/(1-\lambda)$.
+
+**Bound (Theorem 1).** Let $r = L_\varphi\eta/(1-\bar\lambda)$. If $T_\mu$ is $\bar\lambda$-Lipschitz on $[\delta, D^*_\mu + r]$ with $\bar\lambda < 1$, then for any other map ν,
 
 $$\big|D^*_\mu - D^*_\nu\big| \le \frac{L_\varphi\,\eta}{1-\bar\lambda}.$$
 
-Only μ needs a slope, so ν can be the true book of discrete positions. The interval covers both fixed points, and the proof rules out ν's least fixed point jumping below $D^*_\mu - r$.
+Only μ needs a slope, so ν can be the true book of discrete positions. Liquidated volume obeys the same bound with $\eta/(1-\bar\lambda)$ (Corollary 2).
 
 - **Tightness (Proposition 2).** The bound is attained exactly, so $1/(1-\bar\lambda)$ cannot be improved.
-- **Jumps (Proposition 3).** A wall of positions within distance r of the cascade turns a map error ε into an order-one cascade error, for every ε. Since r grows as λ̄ approaches 1, the reach of such jumps grows near criticality.
-- **Aggregate corollary (Proposition 4).** Two books can match in total debt, total collateral, and any finite number of moments of the liquidation-price distribution, yet have cascades an order-one distance apart. Aggregate-state models therefore have an error floor.
-- **Predictions to test.** The world model's cascade error should blow up as the estimated λ̄ approaches 1 during crises. The agent model's cascade error should track how wrong its predicted liquidation map is. The derivation lists four measurements.
+- **Jumps (Proposition 3).** A wall of positions within distance r of the cascade turns any map error ε into an order-one cascade error. Since r grows as λ̄ approaches 1, the reach of such jumps grows near criticality.
+- **Aggregate corollary (Proposition 4).** Books can match total debt, total collateral, and any finite number of moments, yet have cascades an order-one distance apart. Aggregate-state models have an error floor.
+- **Breach shocks (Proposition 5).** The shock needed to push a cascade past a level is predicted to within $L_\varphi\eta$, with no slope condition. It stays reliable near criticality, where cascade sizes do not.
+- **Tails (Proposition 6).** The model's VaR and CVaR are bracketed by the true ones under shocks shifted by $\pm L_\varphi\eta$, and are within r̄ when the deep map is subcritical.
+- **Governance (Proposition 7).** A threshold change of $s = \log(\mathrm{LT}'/\mathrm{LT})$ gives exactly $D^*_{\text{new}}(\delta) = s + D^*_{\text{old}}(\delta - s)$, a closed-form composition effect for RQ1. Bonus changes have a first-order formula.
+- **Several assets (Theorem 8).** The bound holds componentwise with the branching matrix: $r = (I - \Lambda)^{-1} K\eta$ when Λ has spectral radius below 1.
+- **Predictions to test.** The derivation lists nine measurements, one or more per result.
 
-**Novelty status (searched 2026-10-22).** Theorem 1 is a standard fixed-point perturbation bound adapted to least fixed points with a local slope condition. The jump is known fire-sale theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023), and the aggregate corollary echoes Granovetter (1978). We did not find the combination stated: a learned model's cascade error bounded by its map error and the local branching ratio λ = kρ̃ (Garcia Seuma, 2026), shown sharp, with matched experiments. Claim that combination, not new mathematics.
+**Novelty status (searched 2026-10-22).** The 1/(1−λ) multiplier is classic (Brunnermeier and Pedersen, 2009), as is its matrix form (Greenwood, Landier, and Thesmar, 2015). Lemma 1 is monotone comparative statics, and Theorem 1 is a standard fixed-point perturbation bound adapted to least fixed points with a local slope condition. The jump is known fire-sale theory (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023), and the aggregate corollary echoes Granovetter (1978). Propositions 5 to 7 were not found stated but are short. What we did not find is the package: a learned model's cascade error split into map error and the branching ratio λ = kρ̃ (Garcia Seuma, 2026), shown sharp, with the stable quantities and the governance identity, each paired with an experiment. Claim that package, not new mathematics.
 
 ### Results we use and cite but do not claim
 
@@ -107,7 +116,8 @@ Only μ needs a slope, so ν can be the true book of discrete positions. The int
 | Simulation lemma with χ² change of measure | RQ1 diagnostic | Standard model-based RL technique |
 | Causal or sparse inputs beat dense or no inputs under shift | RQ2 motivation | Peters et al. (2016); Rojas-Carulla et al. (2018); Rothenhäusler et al. (2021); Christiansen et al. (2022) |
 | Price-impact fixed points, multiple equilibria, jumps | RQ3 background | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11 |
-| Perturbation bound for fixed points of contractions | Cascade Theorem 1 | Standard fixed-point theory |
+| Perturbation bound for fixed points of contractions; monotone comparative statics | Cascade Lemma 1, Theorems 1 and 8 | Standard fixed-point theory |
+| 1/(1−λ) shock multiplier and its matrix form | Cascade results throughout | Brunnermeier and Pedersen (2009); Greenwood, Landier, and Thesmar (2015) |
 | Threshold distributions, not aggregates, determine cascades | Cascade Proposition 4 | Granovetter (1978); Onaga, Caccioli, and Kobayashi (2022) |
 | Lipschitz models with Gaussian noise cannot produce heavy tails | RQ3 motivation | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) |
 
@@ -124,7 +134,7 @@ Each earlier proposal, checked against prior work.
 | Sparse beats dense and no-input under shift | Rojas-Carulla et al. (2018); Christiansen et al. (2022); Rothenhäusler et al. (2021) | Known. Cited, not claimed. |
 | Cascade fixed point with jumps | Cifuentes, Ferrucci, and Shin (2005); Cao and Feinstein (2023); #11; Garcia Seuma (2026) | Mostly known. Background only. |
 | Lipschitz Gaussian models have light tails | Jaini et al. (2020); Ziani, Horvath, and Ballarini (2026) | Known. Cited, not claimed. |
-| Cascade error amplification near criticality | Fire-sale theory as above; textbook contraction perturbation bound; Granovetter (1978) | Novel only as a combination: model error, map error, and branching ratio, shown sharp. Searched 2026-10-22. Modest depth. |
+| Cascade error amplification near criticality | Fire-sale theory as above; loss-spiral multiplier (Brunnermeier and Pedersen, 2009); textbook contraction perturbation bound; Granovetter (1978) | Novel only as a package: model error split into map error and branching ratio, shown sharp, plus breach-shock, tail, and governance results. Searched 2026-10-22. Modest depth. |
 | Learned policies reproducing map-dependent cascade tails on real lending data | Garcia Seuma (2026) leaves it open for perpetual futures | Novel as an empirical question. |
 
 ## Corrections to earlier drafts
