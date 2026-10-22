@@ -1,0 +1,92 @@
+EMODE category rows (excluded from headline): 605 | large: 2 {'ltv': 208, 'liquidation_threshold': 209, 'liquidation_bonus': 188}
+rows since 2020 (all): 4594 | non-initial changes (requested classes): 3303 | initial/listing: 515
+
+**Changes by protocol x parameter class**
+
+| protocol | borrow_cap | interest_rate_model | liquidation_bonus | liquidation_threshold | ltv | reserve_factor | supply_cap | total |
+|---|---|---|---|---|---|---|---|---|
+| aave_v2_amm | 0 | 5 | 20 | 20 | 20 | 25 | 0 | 90 |
+| aave_v2_main | 0 | 127 | 72 | 190 | 105 | 241 | 0 | 735 |
+| aave_v3_core | 308 | 453 | 8 | 41 | 77 | 94 | 528 | 1509 |
+| aave_v3_prime | 42 | 263 | 0 | 8 | 18 | 12 | 75 | 418 |
+| compound_v2 | 34 | 0 | 0 | 0 | 156 | 28 | 0 | 218 |
+| compound_v3 | 0 | 113 | 33 | 24 | 30 | 0 | 133 | 333 |
+| **total** | 384 | 961 | 133 | 283 | 406 | 400 | 736 | 3303 |
+
+**Changes by year x protocol**
+
+| year | aave_v2_amm | aave_v2_main | aave_v3_core | aave_v3_prime | compound_v2 | compound_v3 | total |
+|---|---|---|---|---|---|---|---|
+| 2020 | 0 | 53 | 0 | 0 | 18 | 0 | 71 |
+| 2021 | 80 | 91 | 0 | 0 | 31 | 0 | 202 |
+| 2022 | 0 | 89 | 0 | 0 | 42 | 11 | 142 |
+| 2023 | 0 | 266 | 178 | 0 | 41 | 33 | 518 |
+| 2024 | 10 | 190 | 429 | 77 | 77 | 119 | 902 |
+| 2025 | 0 | 37 | 527 | 276 | 9 | 96 | 945 |
+| 2026 | 0 | 9 | 375 | 65 | 0 | 74 | 523 |
+| **total** | 90 | 735 | 1509 | 418 | 218 | 333 | 3303 |
+
+**Changes by year x parameter class**
+
+| year | borrow_cap | interest_rate_model | liquidation_bonus | liquidation_threshold | ltv | reserve_factor | supply_cap | total |
+|---|---|---|---|---|---|---|---|---|
+| 2020 | 5 | 1 | 13 | 13 | 18 | 21 | 0 | 71 |
+| 2021 | 1 | 2 | 52 | 42 | 82 | 23 | 0 | 202 |
+| 2022 | 13 | 3 | 18 | 36 | 57 | 5 | 10 | 142 |
+| 2023 | 49 | 81 | 20 | 113 | 76 | 112 | 67 | 518 |
+| 2024 | 125 | 311 | 15 | 51 | 94 | 166 | 140 | 902 |
+| 2025 | 117 | 433 | 15 | 24 | 39 | 53 | 264 | 945 |
+| 2026 | 74 | 130 | 0 | 4 | 40 | 20 | 255 | 523 |
+| **total** | 384 | 961 | 133 | 283 | 406 | 400 | 736 | 3303 |
+
+Unique (protocol,tx): 1138 | unique tx: 1078
+Unique (protocol,asset,tx) asset-interventions: 2455
+By protocol unique tx: {'aave_v3_core': 589, 'compound_v3': 77, 'aave_v2_main': 97, 'aave_v3_prime': 314, 'compound_v2': 59, 'aave_v2_amm': 2}
+Governance-vote-linked rows: 1730 of 3303 | unique linked tx: 336
+By protocol linked share: {'aave_v2_amm': '10/90', 'aave_v2_main': '682/735', 'aave_v3_core': '602/1509', 'aave_v3_prime': '65/418', 'compound_v2': '202/218', 'compound_v3': '169/333'}
+
+LARGE (ltv/lt, |d|>=2pp, old>0, non-initial): 525 rows; 421 asset-interventions; 114 tx
+  |d|>=1pp (ltv/lt, old>0): 557
+  |d|>=2pp (ltv/lt, old>0): 525
+  |d|>=5pp (ltv/lt, old>0): 386
+  |d|>=10pp (ltv/lt, old>0): 168
+
+**Large changes**
+
+| protocol | liquidation_threshold | ltv | total |
+|---|---|---|---|
+| aave_v2_main | 162 | 91 | 253 |
+| aave_v3_core | 27 | 47 | 74 |
+| aave_v3_prime | 0 | 2 | 2 |
+| compound_v2 | 0 | 144 | 144 |
+| compound_v3 | 23 | 29 | 52 |
+| **total** | 212 | 313 | 525 |
+
+**Large changes by year**
+
+| year | aave_v2_main | aave_v3_core | aave_v3_prime | compound_v2 | compound_v3 | total |
+|---|---|---|---|---|---|---|
+| 2020 | 2 | 0 | 0 | 4 | 0 | 6 |
+| 2021 | 54 | 0 | 0 | 25 | 0 | 79 |
+| 2022 | 58 | 0 | 0 | 24 | 0 | 82 |
+| 2023 | 118 | 18 | 0 | 34 | 0 | 170 |
+| 2024 | 21 | 25 | 1 | 57 | 20 | 124 |
+| 2025 | 0 | 14 | 0 | 0 | 26 | 40 |
+| 2026 | 0 | 17 | 1 | 0 | 6 | 24 |
+| **total** | 253 | 74 | 2 | 144 | 52 | 525 |
+
+Large direction: decreases 343 increases 182
+
+CRISIS (within 30d, either side), all core changes / large changes / large asset-interventions:
+  Black Thursday: all=0 large=0 (after-only large=0) large asset-interventions=0 protocols={}
+  Terra/UST: all=23 large=18 (after-only large=7) large asset-interventions=17 protocols={'aave_v2_main': 13, 'compound_v2': 10}
+  FTX: all=28 large=13 (after-only large=2) large asset-interventions=7 protocols={'aave_v2_main': 14, 'compound_v2': 13, 'compound_v3': 1}
+  USDC depeg: all=45 large=3 (after-only large=3) large asset-interventions=2 protocols={'aave_v2_main': 6, 'aave_v3_core': 33, 'compound_v2': 1, 'compound_v3': 5}
+  any crisis: all 96 large 34 ; after-only all 47 large 12
+
+CLEAN candidates (large ltv/lt, outside crisis+-30d, no other tx on same asset +-7d): 455 rows; 364 asset-interventions; 93 tx
+ by protocol: {'aave_v2_main': 206, 'aave_v3_core': 67, 'compound_v2': 133, 'compound_v3': 49} by year: {2020: 4, 2021: 77, 2022: 51, 2023: 150, 2024: 117, 2025: 38, 2026: 18}
+ governance-linked clean: 423
+
+Median rows per tx: 1 max 80
+Date range: 2020-01-21 2026-10-16

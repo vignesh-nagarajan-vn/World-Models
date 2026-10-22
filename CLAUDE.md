@@ -5,7 +5,7 @@ Orientation for agents working in World-Models. Read this before making changes.
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no code yet. The repo holds the literature review, the chosen methodology, the first math derivation, and an empty folder for future ML work.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no model code yet. The repo holds the literature review, the chosen methodology, the math derivations, and the RQ1 governance-event count.
 
 The framing is fixed: world models for systems whose rules are known code and whose agents are strategic. The model has three layers: an exact re-implementation of the protocol rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. Pitch every contribution as general ML, with DeFi as the fully observable testbed. A pure DeFi framing reads as a finance application to ICML reviewers.
 
@@ -41,7 +41,9 @@ literature-review/
     references.bib        15 selected entries, then 24 novelty-boundary entries
     papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
-ml-contributions/         future model and method work, empty (.gitkeep)
+ml-contributions/
+  rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
+                           CSV, raw Blockscout logs, fetch and analysis scripts
 math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
   cascade-amplification.md  cascade error results (Lemma 1 to Theorem 8), predictions, search log
@@ -57,7 +59,7 @@ math-derivations/
 | `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Empty, for future work** | New work goes here and must follow the novelty rules |
+| `ml-contributions/` | **Model, data, and experiment work** | New work goes here and must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts |
 
 ## Conventions
 
@@ -104,7 +106,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build yet. The one test script checks the cascade derivation. These are the commands sessions have used.
+There is no build yet. One script checks the cascade derivation, and one reproduces the RQ1 event count. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
@@ -112,6 +114,9 @@ curl -sSL "https://export.arxiv.org/api/query?id_list=2608.16155,2301.04104&max_
 
 # Check every result in math-derivations/cascade-amplification.md (about 1.5 minutes, exits nonzero on failure)
 python math-derivations/cascade_checks.py
+
+# Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
+cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
 
 # Extract PDF text to check a quoted number or claim
 pdftotext papers/09_qin-2021-empirical-defi-liquidations.pdf - | grep -i "807"
@@ -125,9 +130,10 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Quoting.** Long heredocs with mixed quotes and backslashes (BibTeX accents) broke in bash. Write the script to the scratchpad and run it instead.
 - **Downloads.** Put downloaded files in a fresh scratch folder, run Python on them with `-I`, and check the first bytes are `%PDF-` before trusting them.
 - **Blocked sources.** `gauntlet.xyz` fails TLS verification; do not bypass it. The Kao et al. PDF comes from https://scfab.github.io/2020/FAB2020_p5.pdf. The BIS link https://www.bis.org/publ/work1062.pdf returns an HTML landing page; the real PDF is at https://www.bis.org/publications/working-paper-1062-systemic-fragility-decentralised-markets.pdf.
+- **Blockscout and public nodes.** Blockscout's keyless API rate-limits hard (penalties up to an hour). Public Ethereum RPC nodes (publicnode, llamarpc, drpc) failed the TLS handshake from this machine; do not bypass it.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
-  - The RQ1 governance-event count ran in a separate session, and its results are not in the repo. Check before treating RQ1 as viable.
+  - RQ1 has 85 clean governance proposals (`ml-contributions/rq1-governance-events/`), but nobody has checked yet that their outcomes are measurable above noise. Do that before building the RQ1 experiments.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

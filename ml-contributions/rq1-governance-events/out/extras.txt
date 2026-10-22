@@ -1,0 +1,55 @@
+== per crisis windows (+-30d): rows by class, protocols; first change at/after crisis date
+Black Thursday 2020-03-12 window rows 0 pre 0 post 0 {} {}
+   unique tx in window: 0 ; first change after crisis: 2020-05-27 compound_v2 cSAI collateral_factor | days: 76
+Terra/UST 2022-05-09 window rows 23 pre 16 post 7 {'aave_v2_main': 13, 'compound_v2': 10} {'ltv': 14, 'liquidation_threshold': 5, 'liquidation_bonus': 3, 'borrow_cap': 1}
+   unique tx in window: 7 ; first change after crisis: 2022-05-19 aave_v2_main stETH ltv | days: 10
+     large: 2022-04-10 aave_v2_main DAI ltv 75.0 -> 77.0 Aave gov v2 on-chain proposal id 69
+     large: 2022-04-10 aave_v2_main LINK liquidation_threshold 75.0 -> 78.0 Aave gov v2 on-chain proposal id 69
+     large: 2022-04-10 aave_v2_main USDC ltv 82.5 -> 85.5 Aave gov v2 on-chain proposal id 69
+     large: 2022-05-01 aave_v2_main SNX ltv 45.0 -> 49.0 Aave gov v2 on-chain proposal id 70
+     large: 2022-05-01 aave_v2_main stETH ltv 70.0 -> 73.0 Aave gov v2 on-chain proposal id 70
+     large: 2022-05-01 aave_v2_main UNI liquidation_threshold 70.0 -> 75.0 Aave gov v2 on-chain proposal id 70
+FTX 2022-11-08 window rows 28 pre 15 post 13 {'aave_v2_main': 14, 'compound_v2': 13, 'compound_v3': 1} {'ltv': 7, 'liquidation_threshold': 6, 'liquidation_bonus': 1, 'reserve_factor': 2, 'borrow_cap': 11, 'supply_cap': 1}
+   unique tx in window: 9 ; first change after crisis: 2022-11-26 aave_v2_main REN ltv | days: 18
+     large: 2022-10-16 aave_v2_main stETH ltv 69.0 -> 72.0 Aave gov v2 on-chain proposal id 108
+     large: 2022-10-16 aave_v2_main stETH liquidation_threshold 81.0 -> 83.0 Aave gov v2 on-chain proposal id 108
+     large: 2022-10-16 aave_v2_main WBTC ltv 70.0 -> 72.0 Aave gov v2 on-chain proposal id 108
+     large: 2022-10-16 aave_v2_main WBTC liquidation_threshold 80.0 -> 82.0 Aave gov v2 on-chain proposal id 108
+     large: 2022-10-25 aave_v2_main BAT ltv 75.0 -> 65.0 Aave gov v2 on-chain proposal id 111
+     large: 2022-10-25 aave_v2_main BAT liquidation_threshold 80.0 -> 70.0 Aave gov v2 on-chain proposal id 111
+USDC depeg 2023-03-11 window rows 45 pre 18 post 27 {'aave_v2_main': 6, 'aave_v3_core': 33, 'compound_v2': 1, 'compound_v3': 5} {'interest_rate_model': 3, 'ltv': 2, 'liquidation_threshold': 1, 'reserve_factor': 9, 'supply_cap': 18, 'borrow_cap': 11, 'liquidation_bonus': 1}
+   unique tx in window: 18 ; first change after crisis: 2023-03-12 aave_v2_main MKR ltv | days: 1
+     large: 2023-03-12 aave_v2_main MKR ltv 62.0 -> 59.0 Aave gov v2 on-chain proposal id 174
+     large: 2023-03-12 aave_v2_main MKR liquidation_threshold 67.0 -> 64.0 Aave gov v2 on-chain proposal id 174
+     large: 2023-03-14 compound_v2 cWBTC collateral_factor 70.0 -> 60.0 Compound proposal #153
+== unique txs by year & protocol (core)
+(2020, 'aave_v2_main') 3
+(2020, 'compound_v2') 13
+(2021, 'aave_v2_amm') 1
+(2021, 'aave_v2_main') 12
+(2021, 'compound_v2') 10
+(2022, 'aave_v2_main') 20
+(2022, 'compound_v2') 15
+(2022, 'compound_v3') 4
+(2023, 'aave_v2_main') 29
+(2023, 'aave_v3_core') 69
+(2023, 'compound_v2') 9
+(2023, 'compound_v3') 11
+(2024, 'aave_v2_amm') 1
+(2024, 'aave_v2_main') 28
+(2024, 'aave_v3_core') 152
+(2024, 'aave_v3_prime') 49
+(2024, 'compound_v2') 11
+(2024, 'compound_v3') 34
+(2025, 'aave_v2_main') 4
+(2025, 'aave_v3_core') 235
+(2025, 'aave_v3_prime') 223
+(2025, 'compound_v2') 1
+(2025, 'compound_v3') 15
+(2026, 'aave_v2_main') 1
+(2026, 'aave_v3_core') 133
+(2026, 'aave_v3_prime') 42
+(2026, 'compound_v3') 13
+== asset-interventions per protocol for large Counter({'aave_v2_main': 191, 'compound_v2': 144, 'aave_v3_core': 52, 'compound_v3': 32, 'aave_v3_prime': 2})
+top assets large [('CRV', 24), ('SNX', 20), ('cSUSHI', 19), ('UNI', 18), ('ZRX', 18), ('MKR', 17), ('cLINK', 17), ('cMKR', 17), ('cYFI', 17), ('ENJ', 16), ('cAAVE', 15), ('cZRX', 14)] distinct assets 89
+distinct (protocol,asset) with any large: 105
