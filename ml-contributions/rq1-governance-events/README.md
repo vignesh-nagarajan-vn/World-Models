@@ -16,7 +16,7 @@ Data run: Ethereum mainnet, 2020-01-01 to 2026-10-16 (block 26,221,339). Pulled 
 
 A transaction often changes many assets at once (median 1 row, maximum 80), so the unit of intervention is the proposal, not the row.
 
-**Clean transactions by protocol.** Aave v2: 33. Compound v2: 30. Aave v3 Core: 21. Compound v3: 11. Aave v3 Prime: 0.
+**Clean transactions by protocol.** Aave v2: 33. Compound v2: 30. Aave v3 Core: 21. Compound v3: 11. Aave v3 Prime: 0. These sum to 95 because two transactions changed two protocols at once (Aave proposal 277, Compound #295).
 
 **Clean rows by year.** 2020: 4. 2021: 77. 2022: 51. 2023: 150. 2024: 117. 2025: 38. 2026: 18.
 
@@ -28,7 +28,7 @@ Full tables by protocol, parameter class and year are in [`out/summary.txt`](out
 
 - **Usable levers.** Collateral parameters, reserve factors, caps and rate models vary. Close factor never changed on any covered protocol, and Compound v2's liquidation incentive never changed, so neither can be a held-out intervention.
 - **Black Thursday.** No parameter changes fall in its window, so it cannot test RQ1. It remains a valid RQ2 crisis holdout.
-- **Scope.** Aave v2 and Compound v2 hold 63 of the 93 clean transactions, run 2020 to 2023, and are almost entirely voted governance. They are the natural first targets for the exact protocol layer, with Aave v3 and Compound v3 as an out-of-sample test.
+- **Scope.** Aave v2 and Compound v2 hold 63 of the 93 clean transactions, run 2020 to 2024, and are almost entirely voted governance. They are the natural first targets for the exact protocol layer, with Aave v3 and Compound v3 as an out-of-sample test.
 - **Shift after 2025.** Most Aave v3 changes since 2025 are not tied to a governance vote (about 19% linked in 2025), so voted-governance events thin out in recent years.
 - **Timing and confounding.** Most large changes follow risk-vendor recommendations (Gauntlet, Chaos Labs) posted on the forum days or weeks earlier. The treatment time for anticipation is the announcement, not the on-chain execution. Announcement dates are not collected yet.
 - **Splits.** Split train and test by proposal or by time, so that assets changed by one proposal never straddle the split.

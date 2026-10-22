@@ -21,8 +21,8 @@ The paper must be novel and honest about it. The first analysis (2026-10-18) pro
 | **Policy invariance** | The assumption that agents depend on governance parameters only through z |
 | **Composition effect** | Part of an intervention's effect explained by the known rules moving agents to new z, with behavior fixed |
 | **Behavioral effect** | The rest: agents changing how they respond. Our measurement of the Lucas critique |
-| **Liquidation map (μ)** | Distribution of debt over liquidation prices. The RQ3 state variable |
-| **λ, λ̄** | Local branching ratio of a cascade (price impact times forced selling per unit move), and its bound along a price path |
+| **Liquidation map (μ)** | Collateral that positions would force-sell, as a measure over their liquidation drops. The RQ3 state variable |
+| **λ, λ̄** | Local branching ratio of a cascade (price impact times forced selling per unit move), and its bound on the interval the cascade can reach |
 | **Novelty boundary** | A prior result the paper must cite and must not claim. Listed in two synced tables (see Conventions) |
 | **#n** | Paper n of the 15 selected papers in `vignesh-literature` |
 | **Governance event** | A timestamped risk-parameter change on Aave or Compound, used as a held-out intervention in RQ1 |
@@ -42,6 +42,7 @@ literature-review/
     papers/               PDFs of the 15, named NN_firstauthor-year-shortname.pdf
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/
+  README.md                tracker: ICML bar, page budget, work items, status, links
   rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
                            CSV, raw Blockscout logs, fetch and analysis scripts
 math-derivations/
@@ -61,7 +62,8 @@ math-derivations/
 | `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | New work goes here and must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts |
+| `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts |
 
 ## Conventions
 

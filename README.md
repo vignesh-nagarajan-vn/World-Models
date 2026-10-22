@@ -29,6 +29,6 @@ World-Models/
 ├── literature-review/
 │   ├── vignesh-literature/        15 selected papers (PDFs), writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
-├── ml-contributions/              model, data, and experiment work (RQ1 governance-event count)
-└── math-derivations/              proofs and derivations (cascade error results, with numerical checks)
+├── ml-contributions/              model, data, and experiment work: tracker, RQ1 governance-event count
+└── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation
 ```
