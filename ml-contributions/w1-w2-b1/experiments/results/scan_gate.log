@@ -1,0 +1,9 @@
+/tmp/claude-0/-home-user-World-Models/06af7e0c-49ef-5746-8c77-09e593342e64/scratchpad/world-models-layer2/wmcredit/agents/price_process.py:45: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return {"mu": float(self.mu), "psi": float(self.psi), "sigma0": float(torch.exp(self.s0)), "w": self.w.detach().numpy().round(4).tolist()}
+ls=0.005 li=5.0 rounds=12 acc=1.000 gate={'borrower': ['gas'], 'liquidator': ['gas'], 'arbitrageur': ['spur_a'], 'price': ['vol_index']} VALIDATION nll borrower=0.1514 price=-3.1880 liq=0.1264 | crisis (information only) borrower=0.2411 price=-2.0212 sigma0=0.0121
+ls=0.002 li=2.0 rounds=12 acc=1.000 gate={'borrower': ['gas'], 'liquidator': ['gas'], 'arbitrageur': ['spur_a'], 'price': ['vol_index']} VALIDATION nll borrower=0.1514 price=-3.1862 liq=0.1275 | crisis (information only) borrower=0.2379 price=-2.0017 sigma0=0.0118
+ls=0.01 li=5.0 rounds=12 acc=1.000 gate={'borrower': ['gas'], 'liquidator': [], 'arbitrageur': [], 'price': ['vol_index']} VALIDATION nll borrower=0.1515 price=-3.1884 liq=0.1351 | crisis (information only) borrower=0.2401 price=-2.0272 sigma0=0.0121
+ls=0.005 li=20.0 rounds=12 acc=1.000 gate={'borrower': ['gas'], 'liquidator': ['gas'], 'arbitrageur': ['gas'], 'price': ['vol_index', 'spur_a']} VALIDATION nll borrower=0.1516 price=-3.1283 liq=0.1246 | crisis (information only) borrower=0.2271 price=-1.0090 sigma0=0.0154
+dense VALIDATION nll borrower=0.1515 price=-3.1843 | crisis (information only) borrower=0.2315 price=-2.0133 sigma0=0.0182
+none VALIDATION nll borrower=0.1520 price=-3.1135 | crisis (information only) borrower=0.2330 price=1.6152 sigma0=0.0107
