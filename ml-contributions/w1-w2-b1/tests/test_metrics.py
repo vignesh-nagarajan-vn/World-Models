@@ -62,7 +62,8 @@ def test_forced_sale_curve_and_map_error():
     assert lambda_hat(m, 1.0, 0.0, 0.5, h=0.05) > 0
 
 
-REPO = "/home/user/World-Models/math-derivations"
+# tests/ sits at ml-contributions/w1-w2-b1/tests, three levels below the repository root.
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "math-derivations"))
 
 
 @pytest.mark.skipif(not os.path.exists(os.path.join(REPO, "cascade_checks.py")), reason="repo not available")

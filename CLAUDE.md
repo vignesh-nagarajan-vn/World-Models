@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-10-22.**
+**Last verified: 2026-11-11.**
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). There is no model code yet. The repo holds the literature review, the chosen methodology, the math derivations, and the RQ1 governance-event count.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). The model code runs only on a synthetic world so far: no real chain data has been loaded, because data access (D1) is undecided.
 
 The framing is fixed: world models for systems whose rules are known code and whose agents are strategic. The model has three layers: an exact re-implementation of the protocol rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. Pitch every contribution as general ML, with DeFi as the fully observable testbed. A pure DeFi framing reads as a finance application to ICML reviewers.
 
@@ -45,6 +45,14 @@ ml-contributions/
   README.md                tracker: ICML bar, page budget, work items, status, links
   rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
                            CSV, raw Blockscout logs, fetch and analysis scripts
+  w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
+    wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay),
+                           agents/, sim/, baselines/, eval/, data/ (synthetic worlds), world_model.py
+    tests/                 pytest suite (694 tests, about 2 minutes here), including a cross-check
+                           against the M1 solver in math-derivations/cascade_checks.py
+    experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; results/ holds its output
+    docs/                  W1, W2, B1 notes, M3 draft, data schema D1 must deliver, draft paper text
+    VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
 math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
   cascade-amplification.md  cascade error results (Lemma 1 to Theorem 8), predictions, search log
@@ -63,7 +71,7 @@ math-derivations/
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results |
 
 ## Conventions
 
@@ -111,7 +119,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build yet. Two scripts check the math derivations, and one reproduces the RQ1 event count. These are the commands sessions have used.
+There is no build step. Two scripts check the math derivations, one reproduces the RQ1 event count, and the model package has a test suite and a synthetic experiment. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
@@ -125,6 +133,12 @@ python math-derivations/intervention_checks.py
 
 # Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
+
+# Model package tests (numpy, scipy, pandas, torch; about 2 minutes on this machine, 12 on Shriraghav's)
+cd ml-contributions/w1-w2-b1 && python -m pytest -q
+
+# Synthetic end-to-end run of the RQ1 to RQ3 protocols (--quick about 6 minutes; full run about 26)
+cd ml-contributions/w1-w2-b1 && python experiments/run_smoke.py --quick
 
 # Extract PDF text to check a quoted number or claim
 pdftotext papers/09_qin-2021-empirical-defi-liquidations.pdf - | grep -i "807"
@@ -141,7 +155,8 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Blockscout and public nodes.** Blockscout's keyless API rate-limits hard (penalties up to an hour). Public Ethereum RPC nodes (publicnode, llamarpc, drpc) failed the TLS handshake from this machine; do not bypass it.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
+  - Data access (D1) blocks the real W1 replay, G1, and E1 to E3. Only the user can create the accounts. Three chain values must be confirmed before the replay (see `w1-w2-b1/docs/W1_protocol_layer.md`).
   - RQ1 has 85 clean governance proposals (`ml-contributions/rq1-governance-events/`), but nobody has checked yet that their outcomes are measurable above noise. Do that before building the RQ1 experiments.
-  - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
+  - The M3 draft lives in `w1-w2-b1/docs/` and still needs review and a move into `math-derivations/`.  - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.
