@@ -11,7 +11,7 @@ Last updated: 2026-11-13.
 | 1 | Introduction | 1 | [`1-introduction.md`](1-introduction.md) | Drafted 2026-11-13. Results sentences are placeholders |
 | 2 | Related work | 0.5 | [`2-related-work.md`](2-related-work.md) | Drafted 2026-11-13. About 585 words, so trim to about 450 when laid out in the template |
 | 3 | Model | 1.25 | [`paper_text.md`](../ml-contributions/w1-w2-b1/docs/paper_text.md), model section | Drafted 2026-11-06 by Shriraghav |
-| 4 | Theory | 1.5 | `4-theory.md` | Next |
+| 4 | Theory | 1.5 | [`4-theory.md`](4-theory.md) | Drafted 2026-11-13. About 1,290 words with displays, so check the fit in the template |
 | 5 | Experiments | 3.25 | Not started | Waits on D1 and G1. Baseline paragraph and table rows are in `paper_text.md` |
 | 6 | Conclusion | 0.5 | Not started | Write last |
 | A | Exact protocol layer | Appendix | `paper_text.md`, Appendix A | Drafted; replay statistics wait on D1 |
