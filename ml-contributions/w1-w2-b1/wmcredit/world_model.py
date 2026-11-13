@@ -110,26 +110,26 @@ class WorldModel:
 
     def transmitted_impact(self, state: WorldState):
         """The price-impact map phi that reaches liquidation eligibility once
-        arbitrage has resolved (docs/M3_smoothing_and_impact.md, part 2):
-        a DEX sale of v moves the DEX log price by phi_dex(v); the arbitrageur
-        buys back (1 - f)/(2 - f) of that log move in ETH per unit reserve and
-        sells it on the exchange, where the price process moves by psi per unit
-        flow; the exchange move narrows the remaining gap, so the resolved move
-        is k / (1 + k) * phi_dex(v) with k = psi (1 - f) / (2 - f). The closing
-        fraction a sets only the speed. Returns (phi, L_phi), with
-        L_phi = phi'(0) = psi (1 - f) / (X (1 + k)), X the reserve the price
-        process was fitted on."""
+        arbitrage has resolved (math-derivations/model-layer-guarantees.md,
+        part 2): a DEX sale of v moves the DEX log price by phi_dex(v); closing
+        a log gap g on the current reserve X takes about g (1 - f) X / (2 - f)
+        ETH, which is sold on the exchange, where the price process moves by
+        psi per unit of flow (ETH over the fitted reserve X0). The exchange move
+        narrows the remaining gap, so the resolved move is k / (1 + k) * phi_dex(v)
+        with k = psi (1 - f) X / ((2 - f) X0). The closing fraction a sets only
+        the speed. Returns (phi, L_phi), with
+        L_phi = phi'(0) = psi (1 - f) / (X0 (1 + k))."""
         dex = state.dex
         X0 = self.cfg.dex_eth_reserve
+        X = dex.x
         f = dex.fee
         psi = abs(float(self.price.fitted.get("psi", 0.0))) if hasattr(self.price, "fitted") else abs(float(getattr(self.price, "psi", 0.0)))
-        k = psi * (1.0 - f) / (2.0 - f)
+        k = psi * (1.0 - f) * X / ((2.0 - f) * X0)
         coef = k / (1.0 + k)
 
         def phi(v):
-            # phi_dex is in log price; flow is measured per unit of the fitted reserve
-            return coef * dex.log_impact_of_sale(v) * (dex.x / X0)
-        return phi, coef * (2.0 - f) / X0
+            return coef * dex.log_impact_of_sale(v)
+        return phi, coef * (2.0 - f) / X
 
     def cascade(self, state: WorldState, shock: float, max_rounds: Optional[int] = None) -> Dict[str, float]:
         """Deterministic cascade D* = least fixed point of D = shock + phi(V(D)):

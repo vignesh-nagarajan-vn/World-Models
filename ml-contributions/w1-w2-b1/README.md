@@ -11,7 +11,7 @@ repository. It delivers the three tracker items that were "Not started":
 | **B1** Baselines | DreamerV3-style RSSM, transformer world model, hand-coded ABM (Kao et al. style), marked Hawkes, GARCH(1,1)-t with an aggregate liquidation response, single-aggregate-borrower ablation; shared metrics (CRPS, NLL, Hill, CVaR, upper-tail KS, jump frequency) and cascade clustering | `wmcredit/baselines/`, `wmcredit/eval/`, `docs/B1_baselines.md` |
 
 Also included: an independent verification of every result in M1 and M2
-(`VERIFICATION.md`), the M3 statements W1 relies on (`docs/M3_smoothing_and_impact.md`),
+(`VERIFICATION.md`), the M3 statements W1 relies on (now reviewed in `math-derivations/model-layer-guarantees.md`),
 the data schemas D1 must deliver (`docs/data_schema.md`), draft paper text for the model
 section, the W1 sentence, two appendices and the baseline paragraph (`docs/paper_text.md`),
 a synthetic ground-truth world for end-to-end validation, a test suite, and an end-to-end
@@ -88,7 +88,7 @@ repo's CLAUDE.md notes.
 
 - Model section (1.25 pages): `docs/paper_text.md`, from the implemented W2.
 - W1 sentence and Appendix A: `docs/paper_text.md`; appendix statistics wait for D1.
-- Appendix B (M3): `docs/M3_smoothing_and_impact.md`.
+- Appendix B (M3): `math-derivations/model-layer-guarantees.md`.
 - Baseline rows: every table produced by `experiments/run_smoke.py` already carries them.
 - Novelty: nothing here claims new mathematics or a new result; the two M3 statements are
   labelled elementary and the gate's theory is cited, following the repo's rules.

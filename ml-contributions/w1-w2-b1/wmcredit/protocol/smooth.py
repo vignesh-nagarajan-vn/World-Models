@@ -7,30 +7,33 @@ layer the indicator is replaced by a logistic ramp in the log health factor:
     s_h(x) = sigmoid(-x / h),   x = log HF,   so  s_h(x) -> 1[x < 0]  as h -> 0.
 
 Two tolerance statements, both checked numerically in `tests/test_smooth.py`
-and in `smooth_checks()` below.
+and in `smooth_checks()` below. The reviewed statements, with proofs and the
+constants used here, are in math-derivations/model-layer-guarantees.md.
 
 Proposition S1 (outcome error). For any weights w_i >= 0 (collateral at risk
 per position) and any d > 0,
 
     | sum_i w_i 1[x_i < 0] - sum_i w_i s_h(x_i) |
-        <= sum_{i: |x_i| < d} w_i  +  W * sigmoid(-d / h),      W = sum_i w_i,
+        <= (1/2) sum_{i: |x_i| < d} w_i  +  W * sigmoid(-d / h),      W = sum_i w_i,
 
-because |1[x < 0] - s_h(x)| = sigmoid(-|x| / h) for x != 0 (and 1/2 at x = 0,
-which is below the first term's budget). If the weights have a density at most
-rho near the threshold (no wall at HF = 1), the first term is at most 2 rho d,
-and choosing d = h log(W / (2 rho h)) gives an error of order
-2 rho h (1 + log(W / (2 rho h))): linear in h up to a log.
+because |1[x < 0] - s_h(x)| = sigmoid(-|x| / h) <= 1/2. If the weights have a
+density at most rho near the threshold (no wall at HF = 1), the first term is
+at most rho d, and choosing d = h log(W / (rho h)) gives an error of at most
+rho h (1 + log(W / (rho h))): linear in h up to a log.
 
 Proposition S2 (map error, feeds M1). Let V_mu(D) = mu((-inf, D]) be the
 forced-sale curve and V_mu^h(D) = int sigmoid((D - x) / h) dmu(x) its smoothed
 version. If mu has a density at most rho then
 
-    eta_h = sup_D |V_mu(D) - V_mu^h(D)| <= 2 rho h log 2,
+    eta_h = sup_D |V_mu(D) - V_mu^h(D)| <= rho h log 2,
 
-because int_R sigmoid(-|u| / h) du = 2 h log 2. Theorem 1 of M1 then bounds the
-smoothed cascade: |D*_mu - D*_{mu^h}| <= L_phi eta_h / (1 - lambda_bar). Atoms
-(walls) add at most half their mass to eta_h, which is why the model's map is
-the one to smooth (Corollary 1 of M1).
+because the error at D is a difference of two nonnegative terms, one from
+mass below D and one from mass above, each at most rho * int_0^inf
+sigmoid(-u / h) du = rho h log 2. A block of uniform density attains it.
+Theorem 1 of M1 then bounds the smoothed cascade:
+|D*_mu - D*_{mu^h}| <= L_phi eta_h / (1 - lambda_bar). An atom of mass m puts
+eta_h at m / 2 or more for every h, which is why the model's map is the one to
+smooth (Corollary 1 of M1).
 
 Both results are elementary; they are stated so that the paper can say the
 protocol layer is exact up to a tolerance that the experiments set.
@@ -55,7 +58,7 @@ def exact_indicator(log_hf: np.ndarray) -> np.ndarray:
 def outcome_error_bound(log_hf: np.ndarray, w: np.ndarray, h: float, d: float) -> float:
     """Right-hand side of Proposition S1."""
     x, w = np.asarray(log_hf, float), np.asarray(w, float)
-    near = w[np.abs(x) < d].sum()
+    near = 0.5 * w[np.abs(x) < d].sum()
     return float(near + w.sum() / (1.0 + math.exp(d / h)))
 
 
@@ -77,8 +80,8 @@ def exact_forced_sale_curve(drops: np.ndarray, masses: np.ndarray, D: np.ndarray
 
 
 def map_error_bound(rho: float, h: float) -> float:
-    """Proposition S2: eta_h <= 2 rho h log 2 for a map with density <= rho."""
-    return 2.0 * rho * h * math.log(2.0)
+    """Proposition S2: eta_h <= rho h log 2 for a map with density <= rho."""
+    return rho * h * math.log(2.0)
 
 
 def smooth_checks(seed: int = 20261105, n_cases: int = 60) -> dict:

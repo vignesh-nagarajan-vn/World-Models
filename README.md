@@ -32,5 +32,5 @@ World-Models/
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
 │   ├── rq1-governance-events/     on-chain count of the 85 clean governance proposals for RQ1
 │   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests
-└── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation
+└── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees
 ```

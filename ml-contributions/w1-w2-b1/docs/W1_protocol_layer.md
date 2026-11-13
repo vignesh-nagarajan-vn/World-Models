@@ -16,7 +16,7 @@ in the model section plus an appendix. The sentence and the appendix text are in
 | `aave_v2.py` | LendingPool deposit, withdraw, borrow (variable and stable), repay, collateral toggling, flash-loan premium; ReserveLogic indices and treasury minting; DefaultReserveInterestRateStrategy; GenericLogic account data, health factor and balance-decrease check; ValidationLogic; LendingPoolCollateralManager.liquidationCall with the close factor, the bonus and the collateral cap; aToken, variable-debt and stable-debt token accounting |
 | `compound_v2.py` | CToken accrueInterest, exchange rate, borrow balances, mint, redeem, borrow, repay, liquidateBorrow and seize (with protocolSeizeShare); Comptroller markets, hypothetical liquidity, borrow caps, close factor, liquidation incentive, liquidateCalculateSeizeTokens; WhitePaper, JumpRate v1 and v2 models and a fixed per-block model for replay |
 | `fast.py` | Float, vectorised versions of the same rules for simulation (health factors, liquidation drops, seized collateral, both rate curves), tested against the exact engines to 1e-9 |
-| `smooth.py` | The differentiable threshold with its tolerance (M3 part 1, see `docs/M3_smoothing_and_impact.md`) |
+| `smooth.py` | The differentiable threshold with its tolerance (M3 part 1, see `math-derivations/model-layer-guarantees.md`) |
 | `params.py` | Parameter schedule built from the repo's governance-event CSV, with helpers that apply each change to an engine |
 | `replay.py` | History replay: feeds an event stream through the engines and checks every on-chain liquidation (eligibility, close factor, amounts) and, for Compound, every AccrueInterest event |
 

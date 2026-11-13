@@ -51,7 +51,7 @@ ml-contributions/
     tests/                 pytest suite (694 tests, about 2 minutes here), including a cross-check
                            against the M1 solver in math-derivations/cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; results/ holds its output
-    docs/                  W1, W2, B1 notes, M3 draft, data schema D1 must deliver, draft paper text
+    docs/                  W1, W2, B1 notes, data schema D1 must deliver, draft model text and appendices
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
 math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
@@ -59,6 +59,8 @@ math-derivations/
   cascade_checks.py         numerical checks for every result in that file (numpy)
   intervention-evaluation.md  RQ1 estimands, overlap diagnostic, placebo test (all cited technique)
   intervention_checks.py      numerical checks for that file (numpy, about 10 seconds)
+  model-layer-guarantees.md   M3: smoothing tolerance (S1 to S4), price impact from pool and arbitrage (P1 to P4)
+  model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
 ```
 
 ## Authoritative sources
@@ -119,7 +121,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build step. Two scripts check the math derivations, one reproduces the RQ1 event count, and the model package has a test suite and a synthetic experiment. These are the commands sessions have used.
+There is no build step. Three scripts check the math derivations, one reproduces the RQ1 event count, and the model package has a test suite and a synthetic experiment. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
@@ -130,6 +132,9 @@ python math-derivations/cascade_checks.py
 
 # Check every result in math-derivations/intervention-evaluation.md (about 10 seconds)
 python math-derivations/intervention_checks.py
+
+# Check every result in math-derivations/model-layer-guarantees.md (about 10 seconds)
+python math-derivations/model_layer_checks.py
 
 # Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
@@ -157,6 +162,6 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Open items.**
   - Data access (D1) blocks the real W1 replay, G1, and E1 to E3. Only the user can create the accounts. Three chain values must be confirmed before the replay (see `w1-w2-b1/docs/W1_protocol_layer.md`).
   - RQ1 has 85 clean governance proposals (`ml-contributions/rq1-governance-events/`), but nobody has checked yet that their outcomes are measurable above noise. Do that before building the RQ1 experiments.
-  - The M3 draft lives in `w1-w2-b1/docs/` and still needs review and a move into `math-derivations/`.  - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
+  - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

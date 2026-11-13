@@ -49,8 +49,9 @@ def test_resolved_transmitted_impact_matches_closed_form():
     # and the stated L_phi is the slope of the model's phi at zero
     wm = WorldModel(cfg, _NoBorrower(), TrueLiquidator(), arb, price, None)
     phi, L = wm.transmitted_impact(state)
-    assert abs(phi(1e-6) / 1e-6 - L) / L < 1e-3          # phi'(0) = coef (2-f)/x * x/X0 = L
-    assert abs(L - psi * (1 - f) / (cfg.dex_eth_reserve * (1 + k))) < 1e-12
+    assert abs(phi(1e-6) / 1e-6 - L) / L < 1e-3          # phi'(0) = coef (2-f)/X = L
+    kx = psi * (1 - f) * state.dex.x / ((2 - f) * cfg.dex_eth_reserve)   # k at the current reserve
+    assert abs(L - psi * (1 - f) / (cfg.dex_eth_reserve * (1 + kx))) < 1e-12
 
 
 def test_pool_cash_accounting():

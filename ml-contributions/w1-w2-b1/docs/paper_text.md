@@ -98,21 +98,24 @@ seize share is applied from each market's upgrade block.
 B.1 The liquidation indicator 1[log HF < 0] can be replaced by sigmoid(-log HF / h) when
 an objective needs gradients through eligibility; the fits reported here do not. For
 outcomes that are weighted sums over positions, the error is at most the weight within
-distance d of the threshold plus the total weight times sigmoid(-d / h); with a density
-bound rho near the threshold this is of order 2 rho h (1 + log(W / 2 rho h)). For a map
-with density at most rho the forced-sale curve's sup error is at most 2 rho h log 2, so
-when L_phi rho < 1 Theorem 1 puts the smoothed cascade within 2 L_phi rho h log 2 / (1 - L_phi rho)
-of the exact one. A discrete book has no density: each atom contributes half its mass to
-the sup error at its own drop for every h, so the smoothed map is the model's, not the book's.
+distance d of the threshold, halved, plus the total weight times sigmoid(-d / h); with a
+density bound rho near the threshold this is at most rho h (1 + log(W / rho h)). For a map
+with density at most rho the forced-sale curve's sup error is at most rho h log 2, which is
+attained, so when L_phi rho < 1 Theorem 1 puts the smoothed cascade within
+L_phi rho h log 2 / (1 - L_phi rho) of the exact one. A discrete book has no density: each
+atom keeps the sup error at half its mass or more for every h, so the smoothed map is the
+model's, not the book's. Statements and proofs: math-derivations/model-layer-guarantees.md.
 
 B.2 On a constant-product pool with collateral reserve X and fee f, selling v moves the
 log price by log(X + v) + log(X + (1 - f) v) - 2 log X, a concave function with Lipschitz
-constant (2 - f)/X. The arbitrage trade that closes a log gap g costs g (1 - f) X / (2 - f)
-of collateral, which is sold on the exchange with permanent impact psi per unit of flow;
-since the exchange move narrows the gap, the resolved exchange move is k g / (1 + k) with
-k = psi (1 - f) / (2 - f). The map phi that enters eligibility therefore has
-L_phi = psi (1 - f) / (X (1 + k)), independent of how fast arbitrage closes the gap, and the
-liquidator's optimal sale is (sqrt(X Y (1 - f)(1 + b)/p) - X)/(1 - f), capped by the close factor.
+constant (2 - f)/X. The arbitrage trade that closes a log gap g costs about
+g (1 - f) X / (2 - f) of collateral, which is sold on the exchange with permanent impact psi
+per unit of flow (collateral over the fitted reserve X0); since the exchange move narrows
+the gap, the resolved exchange move is k g / (1 + k) with k = psi (1 - f) X / ((2 - f) X0).
+The map phi that enters eligibility therefore has L_phi = psi (1 - f) / (X0 (1 + k)),
+independent of how fast arbitrage closes the gap; an arbitrage threshold tau adds a shock
+error of at most k tau / (1 + k). The liquidator's optimal sale is
+(sqrt(X Y (1 - f)(1 + b)/p) - X)/(1 - f), capped by the close factor.
 
 ## Baseline paragraph (experiments section)
 
