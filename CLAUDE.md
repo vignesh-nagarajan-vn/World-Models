@@ -61,6 +61,10 @@ math-derivations/
   intervention_checks.py      numerical checks for that file (numpy, about 10 seconds)
   model-layer-guarantees.md   M3: smoothing tolerance (S1 to S4), price impact from pool and arbitrage (P1 to P4)
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
+paper/
+  README.md               section plan with pages, sources, status; placeholder and citation rules
+  1-introduction.md, 2-related-work.md, 4-theory.md   drafted sections (the model section is in
+                          w1-w2-b1/docs/paper_text.md)
 ```
 
 ## Authoritative sources
@@ -72,6 +76,7 @@ math-derivations/
 | `vignesh-literature/` | **Curated and verified** | Changes must keep the balance rules below |
 | `shriraghav-literature/` | **Shriraghav's space** | Do not add files unless asked |
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
+| `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results |
 
