@@ -98,6 +98,11 @@ class StepLog:
     total_collateral_value: float
     bad_debt: float
     hf_quantiles: np.ndarray
+    # raw protocol inputs and outputs at the eligibility check, kept so a
+    # learned protocol layer can be fitted from observed rule behaviour
+    # (protocol/learned.py). Optional: older logs do not carry them.
+    lev: Optional[np.ndarray] = None       # [n] debt value / collateral value when eligibility was decided (nan without debt)
+    liq_frac: Optional[np.ndarray] = None  # [n] share of the position's debt repaid by its liquidation (nan if not liquidated)
 
 
 class Simulator:
@@ -154,6 +159,11 @@ class Simulator:
         state.price[ETH] = state.cex_price
         hf = fast.health_factor(state.collateral, state.debt, state.price, p.lt)
         eligible = (hf < 1.0) & (state.debt[:, USDC] > 0)
+        cv_e = fast.collateral_value(state.collateral, state.price)
+        dv_e = fast.debt_value(state.debt, state.price)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            lev = np.where((dv_e > 0) & (cv_e > 0), dv_e / np.where(cv_e > 0, cv_e, 1.0), np.nan)
+        liq_frac = np.full(n, np.nan)
         # 6. liquidators
         xl = self.gated(x, "liquidator")
         gas_price_gwei = float(np.exp(x[0]))
@@ -171,12 +181,14 @@ class Simulator:
                 if d <= 0:
                     continue
                 if self.liquidator.decide(net, gas_usd_per_unit, xl, rng):
+                    debt_before = float(state.debt[i, USDC])
                     repaid, seized = fast.apply_liquidation(state.collateral, state.debt, state.price, p.bonus,
                                                             np.array([i]), USDC, ETH, np.array([d]))
                     state.dex.sell(float(seized[0]))      # forced sale on the DEX
                     liq_volume += float(repaid[0] * state.price[USDC])
                     liq_coll += float(seized[0])
                     liquidated[i] = True
+                    liq_frac[i] = float(repaid[0]) / debt_before if debt_before > 0 else np.nan
         # bad debt: positions whose collateral no longer covers debt
         cv = fast.collateral_value(state.collateral, state.price)
         dv = fast.debt_value(state.debt, state.price)
@@ -207,7 +219,7 @@ class Simulator:
         hfq = np.quantile(np.where(np.isfinite(hf), hf, 10.0), [0.05, 0.25, 0.5]) if n else np.zeros(3)
         return StepLog(state.t, z, x.copy(), action, frac, eligible, liquidated, liq_inputs, flow, liq_volume, liq_coll,
                        int(liquidated.sum()), ret, state.cex_price, gap, arb_trade, dex_log_move, u2, br2,
-                       float(dv.sum()), float(cv.sum()), state.bad_debt, hfq)
+                       float(dv.sum()), float(cv.sum()), state.bad_debt, hfq, lev, liq_frac)
 
     def _apply_borrower_actions(self, state: WorldState, action: np.ndarray, frac: np.ndarray) -> None:
         p = state.params

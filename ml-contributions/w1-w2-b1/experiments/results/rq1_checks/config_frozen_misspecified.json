@@ -1,0 +1,73 @@
+{
+ "hash": "75ccb264f15b7090",
+ "sections": [
+  "ci",
+  "rq1_test",
+  "rq1_overlap",
+  "misspecified"
+ ],
+ "config": {
+  "ci": {
+   "level": 0.95,
+   "method": "Student-t interval over seeds",
+   "bootstrap_B": 400
+  },
+  "rq1_test": {
+   "placebo_alpha": 0.1,
+   "bh_q": 0.1,
+   "primary_outcomes": [
+    "liq_volume",
+    "borrow_volume"
+   ],
+   "min_placebos_note": "a placebo test with n windows cannot give p below 1/(n+1); with two primary outcomes at alpha 0.10 it needs n >= 19"
+  },
+  "rq1_overlap": {
+   "chi2_abs_max": null,
+   "ratio_to_placebo_max": 2.0,
+   "off_support_max": 0.02,
+   "support_margin": 0.05,
+   "weight_clip": 50.0,
+   "blocks": 4,
+   "holdout_fraction": 0.3,
+   "max_ref": 8000,
+   "max_target": 4000,
+   "l2": 0.001
+  },
+  "misspecified": {
+   "n": 80,
+   "H": 48,
+   "n_placebo": 39,
+   "n_samples": 8,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "n_overlap_placebos": 12,
+   "worlds": [
+    "well_specified",
+    "invariance_broken",
+    "invariance_broken_anticipated",
+    "confounder_at_event",
+    "confounder_persistent",
+    "large_change",
+    "poor_overlap",
+    "poor_overlap_moderate"
+   ]
+  }
+ },
+ "revisions": [
+  "2026-11-14 v1: first frozen protocol. Sizes, the quiet gap of 6 steps, the Hill fraction 0.10, the KS quantile 0.90 and the gate penalties are the values the first smoke run (2026-11-06) already used. The RQ1 overlap thresholds, the G1 pass rule, the tuning budget and the M1 wall definition are new and were set before the code that uses them was run.",
+  "2026-11-14 v1, before any E1 result: rq1_overlap.chi2_abs_max changed from 10.0 to None. The first run of the diagnostic on a well-specified control showed per-block chi-squared in the hundreds for the placebo windows themselves (the market-wide parts of an observation are almost constant within a block of steps, so the density ratio is large by construction). An absolute cut would have flagged every window. The ratio to the placebo median and the off-support share are unchanged.",
+  "2026-11-14 v1, before any E1 result: e1_synthetic and misspecified n_placebo raised from 19 to 39 and rq1_test.primary_outcomes added, so that the Bonferroni p over two outcomes can fall below alpha.",
+  "2026-11-14 v1: the list of misspecified worlds was renamed to the scenarios of data/synthetic_events.py.",
+  "2026-11-14 v1: the two poor-overlap scenarios were rebuilt after their first run. In the first version the book drifted toward liquidation during the history, so the model had data almost everywhere and the placebo test alone made no false detection: the scenario did not test the diagnostic. The new version uses a safe book with no leverage-seeking borrowers and a larger threshold cut. No threshold changed. The world large_change (the same cut with the true policies as the model) was added to separate model error from a noisier event window."
+ ]
+}

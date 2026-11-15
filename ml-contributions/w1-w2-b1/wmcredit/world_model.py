@@ -43,6 +43,7 @@ class WorldModel:
     price: object
     gate: Optional[SparseGate]
     types: Optional[np.ndarray] = None       # per-address types (posterior mode) for known addresses
+    protocol: Optional[object] = None        # None = exact rules; a protocol.learned.LearnedProtocol for the ablation
 
     def simulator(self) -> Simulator:
         b = self.borrower
@@ -57,6 +58,9 @@ class WorldModel:
             borrower = _Typed()
         else:
             borrower = b
+        if self.protocol is not None:
+            from .protocol.learned import LearnedProtocolSimulator
+            return LearnedProtocolSimulator(self.protocol, self.cfg, borrower, self.liquidator, self.arbitrageur, self.price, self.gate)
         return Simulator(self.cfg, borrower, self.liquidator, self.arbitrageur, self.price, self.gate)
 
     def with_price_path(self, eps: np.ndarray) -> "WorldModel":
@@ -64,7 +68,7 @@ class WorldModel:
         innovations, keeping the model's own fitted impact coefficient psi."""
         from .agents.price_process import ReplayPriceProcess
         psi = float(getattr(self.price, "psi", 0.0)) if not hasattr(self.price, "fitted") else float(self.price.fitted.get("psi", 0.0))
-        return WorldModel(self.cfg, self.borrower, self.liquidator, self.arbitrageur, ReplayPriceProcess(eps, psi), self.gate, self.types)
+        return WorldModel(self.cfg, self.borrower, self.liquidator, self.arbitrageur, ReplayPriceProcess(eps, psi), self.gate, self.types, self.protocol)
 
     def rollout(self, state: WorldState, X: np.ndarray, n_samples: int = 20, seed: int = 0,
                 params: Optional[fast.MarketParams] = None) -> np.ndarray:

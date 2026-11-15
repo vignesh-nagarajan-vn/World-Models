@@ -53,20 +53,54 @@ whose truth is known, not paper results.
 The quick configuration (`--quick`) under-trains the types (150 addresses, 6 EM rounds) and
 is only a pipeline check.
 
+## Added 2026-11-14: statistical care, ablations and analysis code
+
+Eight pieces the tracker's ICML bar asks for, all on the synthetic world. Methods are in
+[`docs/experiment_methods.md`](docs/experiment_methods.md). Nothing below is a paper result.
+
+| Piece | Where | Output |
+|---|---|---|
+| Frozen protocol: seeds, sizes, splits, thresholds, tuning budget, hashed per experiment | `experiments/protocol_config.py` | `config_frozen*.json` in each results folder |
+| Multi-seed runs with t-intervals over 5 seeds | `experiments/run_multiseed.py`, `run_smoke.py --seed` | `experiments/results/multiseed_quick/`, `multiseed_full/` |
+| Ablation grid: protocol layer, agent types, exogenous gate (18 cells) | `experiments/run_ablations.py`, `wmcredit/protocol/learned.py` | `experiments/results/ablations_quick/` |
+| G1 outcome check and E1 split with placebo tests and the χ² overlap diagnostic | `wmcredit/eval/outcome_check.py`, `wmcredit/eval/intervention.py`, `experiments/run_rq1_checks.py` | `experiments/results/rq1_checks/g1_e1.md` |
+| Misspecified worlds: broken invariance, hidden confounders, poor overlap | `wmcredit/data/synthetic_events.py` | `experiments/results/rq1_checks/misspecified.md` |
+| M1 predictions on learned models, cross-checked against `cascade_checks.py` | `wmcredit/eval/m1_predictions.py`, `experiments/run_m1_learned.py` | `experiments/results/m1_learned_quick/` |
+| Tail statistics and estimators for L_φ, K and λ̂ with intervals | `wmcredit/eval/tails.py`, `estimators.py`, `stats.py` | used by the scripts above |
+| ABI decoders from raw Aave v2 and Compound v2 logs to the replay stream | `wmcredit/data/abi.py` | tested on the real logs in `rq1-governance-events/raw` |
+| Baseline fairness harness: one tuning budget for every model | `wmcredit/baselines/harness.py`, `experiments/run_fairness.py` | `experiments/results/fairness_quick/` |
+
+What these runs showed about the method, as opposed to the pipeline:
+
+| Finding | Evidence on the synthetic world |
+|---|---|
+| The 30-day G1 window does not fit the Aave v2 calendar | With 30 days either side and a 5-day buffer, no clean Aave v2 proposal has a window clear of another clean one. The count uses event dates only (`g1_e1.md`) |
+| The placebo test fails for large changes even with a perfect model | In the `large_change` world the model is the truth and behavior is fixed, yet the test alone reports a change in 9 of 10 seeds. The event window is far noisier than any calm placebo, so M2's assumption A4 breaks. The overlap flags withheld all 10 |
+| Hidden confounders give confident wrong answers | The full analysis reported an uncaused behavior change in 2 of 10 seeds (confounder at the event) and 1 of 10 (persistent). M2 lists this as untestable (A5) |
+| One poor-overlap run passed every check and was wrong | In `poor_overlap_moderate`, 1 of 10 seeds returned "behavior change detected" with no blocking flag |
+| The overlap diagnostic is conservative | It withheld the verdict on 3 of 10 well-specified events. Each threshold change also raises the "unidentified direction" warning, because the threshold is part of z and never varied in training |
+| The synthetic RQ1 event is too weak to show the exact layer matters | The learned protocol layer ignores the threshold change and still matches the exact layer there. The true composition effect is small next to the noise |
+| The synthetic world is far from critical | λ̂ stays below 0.07, so the M1 run also rescales the impact slope to reach 0.4, 0.7 and 0.9. Corollary 1 and the breach-shock bound held in each case |
+| `run_smoke.py` cannot reject at its own level | With 4 or 6 placebo windows the smallest placebo p is 0.20 or 0.14. The new E1 code uses 39 |
+| `run_smoke.py` gives the world model more data than the sequence baselines | Its arms train on whole regimes, while the RSSM and transformer hold out the last 20%. The fairness harness gives each model the same 80% split |
+
 ## Layout
 
 ```
 wmcredit/
-  protocol/   fixedpoint.py aave_v2.py compound_v2.py fast.py smooth.py params.py replay.py
+  protocol/   fixedpoint.py aave_v2.py compound_v2.py fast.py smooth.py params.py replay.py learned.py
   agents/     features.py borrower.py liquidator.py arbitrageur.py price_process.py exogate.py train.py
   sim/        amm.py exogenous.py simulator.py
-  baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py
-  eval/       metrics.py cascades.py
+  baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py harness.py
+  eval/       metrics.py cascades.py stats.py tails.py estimators.py outcome_check.py intervention.py m1_predictions.py
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
+              synthetic_events.py (governance events with known effects) abi.py (log decoders)
   world_model.py
-tests/        pytest suite (W1 exactness and replay, W2 recovery, B1 recovery, metrics)
-experiments/  run_smoke.py and results/
-docs/         W1, W2, B1, M3, data schema, paper text
+tests/        pytest suite, 750 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
+              decoders, tail statistics, RQ1 analysis, M1 measurements, harness)
+experiments/  protocol_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
+              run_rq1_checks.py run_m1_learned.py run_fairness.py scan_gate.py and results/
+docs/         W1, W2, B1, M3, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
 
@@ -74,10 +108,15 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # about 15 minutes on 4 cores; the smoothing check is the slow one
+pytest -q                       # 750 tests; about 3 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
+python experiments/run_multiseed.py --quick   # 5 seeds with intervals, about 12 minutes on 16 cores
+python experiments/run_ablations.py --quick   # ablation grid; reuses the multi-seed checkpoints
+python experiments/run_rq1_checks.py          # G1, E1 and the misspecified worlds
+python experiments/run_m1_learned.py --quick  # M1 predictions on learned models
+python experiments/run_fairness.py --quick    # every baseline under one tuning budget
 ```
 
 Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git Bash,
@@ -95,10 +134,13 @@ repo's CLAUDE.md notes.
 
 ## What to do next, in order
 
-1. Decide D1 data access (archive node, Dune, The Graph or BigQuery), export the event
-   streams in `docs/data_schema.md`, run `Replayer` on Aave v2 and Compound v2, and record
-   the match rate and every mismatch in Appendix A.
-2. G1 outcome check on 10 to 15 clean proposals with the replayed state, before E1.
+1. Decide D1 data access (archive node, Dune, The Graph or BigQuery), decode the logs
+   with `wmcredit/data/abi.py` into the event streams in `docs/data_schema.md`, run
+   `Replayer` on Aave v2 and Compound v2, and record the match rate and every mismatch in
+   Appendix A.
+2. G1 outcome check on 10 to 15 clean proposals with the replayed state, before E1. The
+   code is ready (`wmcredit/eval/outcome_check.py`); the window length needs a decision
+   first, because 30 days leaves no clean Aave v2 window.
 3. Build the per-address datasets from the replayed state, fit W2 per protocol with
    hyperparameters chosen on pre-crisis held-out likelihood, and run E1 to E3 with the
    runner's protocol.
