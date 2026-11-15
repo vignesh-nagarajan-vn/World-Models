@@ -11,7 +11,7 @@ One JSON object per line, ordered by (block, log index). Common fields:
 |---|---|---|
 | `reserve_init` | asset, decimals, ltv, lt, bonus (bps, 10500 style), reserve_factor, stable_borrowing_enabled, strategy {optimal_utilization, base_variable_rate, variable_slope1, variable_slope2, stable_slope1, stable_slope2, market_borrow_rate} (ray) | LendingPoolConfigurator events plus the strategy contract's constants |
 | `price` | asset, price (wei of ETH per 10**decimals) | AaveOracle / Chainlink `AnswerUpdated`, or `getAssetPrice` at the block from an archive node |
-| `param` | parameter (ltv, liquidation_threshold, liquidation_bonus, reserve_factor, strategy), asset, new | the repo's `risk_parameter_changes.csv` (`params.py` converts it) |
+| `param` | parameter (ltv, liquidation_threshold, liquidation_bonus, reserve_factor, strategy, collateral_configuration), asset, new. For `collateral_configuration`, `new` is {ltv, liquidation_threshold, liquidation_bonus} and the three are applied together | LendingPoolConfigurator `CollateralConfigurationChanged`, `ReserveFactorChanged`, `ReserveInterestRateStrategyChanged`; or the repo's `risk_parameter_changes.csv` (`params.py` converts it) |
 | `deposit` / `withdraw` | user, asset, amount (null = all), on_behalf_of | LendingPool `Deposit` / `Withdraw` |
 | `borrow` / `repay` | user, asset, amount, rate_mode (1 stable, 2 variable), on_behalf_of | `Borrow` / `Repay` |
 | `set_collateral` | user, asset, use | `ReserveUsedAsCollateralEnabled/Disabled` |
@@ -34,6 +34,35 @@ One JSON object per line, ordered by (block, log index). Common fields:
 The per-block oracle price is the one field that logs alone do not give for every
 liquidation; an archive node (`eth_call` at the block) or an indexed price table is
 needed. Everything else comes from event logs.
+
+### From raw logs to this stream (`wmcredit/data/abi.py`)
+
+`LogDecoder(AddressBook(...)).decode(logs)` turns raw logs into the events above. It reads
+the BigQuery layout written by `d1-data-pipeline/scripts/bq_logs.py` and the Blockscout
+layout saved in `rq1-governance-events/raw`. It needs no network and no extra package.
+
+- **Collateral changes are one event.** The contract checks ltv, threshold and bonus as a
+  set, so one `CollateralConfigurationChanged` log becomes one `collateral_configuration`
+  event. Applied one value at a time, a real change can pass through a rejected state.
+- **Borrow.** The debt belongs to `onBehalfOf`, so that address is the event's `user`. The
+  caller is kept as `caller`.
+- **Repay.** The log has no rate mode. The decoder takes it from the debt-token `Burn` log
+  of the same transaction when the address book lists the debt tokens. Otherwise it leaves
+  the field out and the replayer assumes variable.
+- **Compound redeem.** The event is the same for `redeem` and `redeemUnderlying`. The
+  decoder replays by tokens and keeps the underlying amount as `amount_out`, so cash can
+  differ from the chain by less than one exchange-rate unit after a `redeemUnderlying`.
+- **Not in any log.** Reserve decimals, rate constants, market metadata, Compound oracle
+  prices and a liquidation's `debt_to_cover_input` come from the address book or an
+  archive node. A log that needs a missing fact goes to `unresolved` with the reason.
+
+Topic hashes come from the event signatures through a Keccak-256 written in the module.
+Seventeen of them are confirmed by real logs saved in the repo, and twelve more match
+hashes written down independently in `tests/test_abi.py`. Fourteen are unconfirmed until
+real logs arrive: `Withdraw`, `Swap`, `RebalanceStableBorrowRate`, the two `ReserveUsedAsCollateral`
+events, `FlashLoan`, `ReserveDataUpdated`, the two debt-token `Burn` events, the
+three-argument `AccrueInterest`, `ReservesAdded`, `ReservesReduced`, `MarketExited` and
+`ActionPaused`.
 
 ## 2. Per-address action data for W2 (`wmcredit/sim/simulator.py`)
 

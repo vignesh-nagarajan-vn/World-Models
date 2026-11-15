@@ -18,7 +18,9 @@ ordered by (block, log_index). Types and fields:
 
   aave_v2:   reserve_init(asset, decimals, ltv, lt, bonus, reserve_factor, strategy{...})
              price(asset, price)            oracle quote, wei of ETH per 10**decimals
-             param(parameter, asset, new)   ltv | liquidation_threshold | liquidation_bonus | reserve_factor
+             param(parameter, asset, new)   ltv | liquidation_threshold | liquidation_bonus | reserve_factor |
+                                            collateral_configuration (new = {ltv, liquidation_threshold,
+                                            liquidation_bonus}, applied together as the contract does)
              deposit(user, asset, amount)   withdraw(user, asset, amount|null)
              borrow(user, asset, amount, rate_mode)   repay(user, asset, amount|null, rate_mode)
              set_collateral(user, asset, use)   flashloan(asset, premium)
@@ -152,7 +154,7 @@ class Replayer:
             p.set_price(ev["asset"], int(ev["price"]))
         elif t == "param":
             c = p.reserves[ev["asset"]].config
-            new = int(ev["new"])
+            new = int(ev["new"]) if not isinstance(ev["new"], dict) else None
             if ev["parameter"] == "ltv":
                 p.configure_collateral(ev["asset"], new, c.liquidation_threshold_bps, c.liquidation_bonus_bps)
             elif ev["parameter"] == "liquidation_threshold":
@@ -161,6 +163,11 @@ class Replayer:
                 p.configure_collateral(ev["asset"], c.ltv_bps, c.liquidation_threshold_bps, new)
             elif ev["parameter"] == "reserve_factor":
                 p.set_reserve_factor(ev["asset"], new)
+            elif ev["parameter"] == "collateral_configuration":
+                # one CollateralConfigurationChanged log: the three values change
+                # together, and the contract validates them only as a set
+                n = ev["new"]
+                p.configure_collateral(ev["asset"], int(n["ltv"]), int(n["liquidation_threshold"]), int(n["liquidation_bonus"]))
             elif ev["parameter"] == "strategy":
                 p.set_strategy(ev["asset"], _strategy(ev["new"]))
             else:
