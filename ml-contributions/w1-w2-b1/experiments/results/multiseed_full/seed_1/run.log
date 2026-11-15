@@ -1,0 +1,134 @@
+[    2.5s] truth regime calm_2021: 513 liquidations, liq volume 2.57e+06 USD, final price 1796
+[    4.7s] truth regime calm_2023: 199 liquidations, liq volume 2.5e+06 USD, final price 1591
+C:\Users\nrvig\Projects\World Models\ml-contributions\w1-w2-b1\wmcredit\agents\liquidator.py:79: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:839.)
+  return {"alpha": float(torch.exp(self.log_alpha)), "gas_units": float(torch.exp(self.log_gas_units)),
+[  223.3s] W2 arm sparse: types [142, 66, 92], gate {'borrower': ['gas'], 'liquidator': [], 'arbitrageur': ['spur_a'], 'price': ['vol_index']}, liquidator {'alpha': 0.08165771514177322, 'gas_units': 445355.46875, 'margin': 11.526216506958008, 'wx': [-0.14959999918937683, -0.16670000553131104, 0.21729999780654907, -0.11869999766349792, -0.28299999237060547, -0.037700001150369644]}, price {'mu': -0.0002710155677050352, 'psi': -0.5002180933952332, 'sigma0': 0.011977527290582657, 'w': [-0.01720000058412552, -0.28450000286102295, 0.9480999708175659, 0.10750000178813934, 0.010599999688565731, -0.003000000026077032]}
+[  419.1s] W2 arm dense: types [142, 66, 92], gate {'borrower': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'liquidator': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'arbitrageur': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'price': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c']}, liquidator {'alpha': 0.09388163685798645, 'gas_units': 349796.9375, 'margin': 10.769882202148438, 'wx': [-0.3628999888896942, -0.1396999955177307, -0.9678999781608582, 0.45350000262260437, -0.8629000186920166, -0.1388999968767166]}, price {'mu': -0.0001297930139116943, 'psi': -0.4776971936225891, 'sigma0': 0.011115158908069134, 'w': [0.024299999698996544, 3.010699987411499, 0.9932000041007996, -0.013799999840557575, 0.018699999898672104, 0.0031999999191612005]}
+[  613.5s] W2 arm none: types [66, 92, 142], gate {'borrower': [], 'liquidator': [], 'arbitrageur': [], 'price': []}, liquidator {'alpha': 0.07877957820892334, 'gas_units': 479405.5625, 'margin': 12.236346244812012, 'wx': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, price {'mu': -0.00011960860865656286, 'psi': -0.4790800213813782, 'sigma0': 0.010430095717310905, 'w': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+[ 1590.9s] sequence models: rssm val nll -1.276 (lr 0.001), transformer val nll -2.917 (lr 0.0002)
+[ 1606.8s] B1 fits: hawkes HawkesFit(mu=np.float64(0.03309798095576758), alpha=np.float64(0.11820777780942972), beta=np.float64(0.19258924183111795), gamma=np.float64(0.014863160931740449), branching_ratio=np.float64(0.622904570856518)), garch GARCHFit(mu=np.float64(-0.00015160362801597046), omega=1.1083769543211627e-05, a=0.08842467797251945, b=0.8149140406250074, nu=10.123491931904413, k=1.6825250502018538, c=np.float64(0.005), q=1.5), abm hf_topup=1.2 p=0.5
+[ 1606.8s] RQ2: held-out crisis
+[ 1608.0s] crisis truth: 384 liquidations, bad debt 1.59e+03, min price 1054
+[ 1932.2s] RQ2 CRPS (liq_volume): wm_sparse=3.68e+04, wm_dense=4.72e+04, wm_none=2.75e+05, abm=5.45e+05, aggregate_borrower=4.56e+05, aggregate_book_k3=4.86e+05, rssm=4.91e+05, transformer=3.72e+05
+[ 1932.2s] RQ1: governance event
+[ 2272.7s] RQ1 no_behavior_change: truth C=1.54e+03 B=0 (liq volume); wm_sparse: C=1.46e+04 B=-1.17e+04 p=0.86, wm_dense: C=1.16e+04 B=-1.55e+04 p=0.86, wm_none: C=9.16e+03 B=-1.29e+04 p=1.00
+[ 2617.8s] RQ1 behavior_change: truth C=-5.85e+03 B=-2.83e+04 (liq volume); wm_sparse: C=8.19e+03 B=-1.57e+04 p=0.57, wm_dense: C=7.56e+03 B=-1.49e+04 p=0.86, wm_none: C=9.52e+03 B=-2.15e+04 p=0.71
+[ 2617.8s] RQ3: cascade tails
+[ 3094.6s] RQ3 tails (own series): wm_sparse: hill 1.37 vs 1.13, ks 0.25; wm_dense: hill 1.67 vs 1.13, ks 0.30; wm_none: hill 2.93 vs 1.13, ks 0.64; abm: hill nan vs 1.13, ks nan; aggregate_borrower: hill 4.01 vs 1.13, ks 0.67; aggregate_book_k3: hill 8.85 vs 1.13, ks 0.59; hawkes: hill 2.03 vs 1.13, ks 0.41; garch: hill 2.74 vs 1.13, ks 0.57; rssm: hill 3.24 vs 1.13, ks 0.48; transformer: hill 3.47 vs 1.13, ks 0.64
+[ 3151.8s] M1 check (Corollary 1): 108 subcritical cases, max error/bound 0.6467202355918125, slope corr 0.522
+# Smoke-run results (synthetic world)
+
+Config: {'n': 300, 'T_train': 1500, 'T_crisis': 700, 'H': 168, 'quick': False, 'seed': 1, 'protocol_hash': 'a99966d043c2a889'}. Runtime 3152 s. All numbers are on the synthetic ground truth of
+`wmcredit/data/synthetic_world.py`; they validate the pipeline, not the paper's claims.
+
+## W2 recovery
+
+| Arm | Type accuracy | Gate selection | Liquidator (alpha, gas units, margin) | Price (psi, sigma0) |
+|---|---|---|---|---|
+| sparse | 1.000 | {'borrower': ['gas'], 'liquidator': [], 'arbitrageur': ['spur_a'], 'price': ['vol_index']} | 0.082, 445355, 11.5 | -0.500, 0.0120 |
+| dense | 1.000 | {'borrower': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'liquidator': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'arbitrageur': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c'], 'price': ['gas', 'peg', 'vol_index', 'spur_a', 'spur_b', 'spur_c']} | 0.094, 349797, 10.8 | -0.478, 0.0111 |
+| none | 1.000 | {'borrower': [], 'liquidator': [], 'arbitrageur': [], 'price': []} | 0.079, 479406, 12.2 | -0.479, 0.0104 |
+| truth | 1.000 | gas, peg, vol_index (causal) | 0.080, 450000, 15.0 | -0.500, 0.0120 |
+
+## RQ2: held-out crisis
+
+Held-out negative log-likelihood per row (lower is better; the arbitrageur column is the Gaussian NLL of the closed fraction on active rows):
+
+| Arm | borrower | liquidator | arbitrageur | price |
+|---|---|---|---|---|
+| sparse | 0.2033 | 0.0567 | -2.2233 | -1.9418 |
+| dense | 0.1714 | 0.0805 | -2.2757 | -1.9458 |
+| none | 0.3514 | 0.0565 | -2.3121 | 2.3315 |
+
+Rollout CRPS over the horizon, mean over crisis windows (lower is better):
+
+| Model | liq_volume | bad_debt | utilization | borrow_volume | n_liq | max_drawdown |
+|---|---|---|---|---|---|---|
+| wm_sparse | 3.68e+04 | 193 | 0.0332 | 1.95e+05 | 8.85 | 0.0481 |
+| wm_dense | 4.72e+04 | 260 | 0.0352 | 2.61e+05 | 9.3 | 0.0581 |
+| wm_none | 2.75e+05 | 521 | 0.0564 | 4.7e+05 | 71.2 | 0.249 |
+| abm | 5.45e+05 | 521 | 0.0686 | 6.5e+05 | 106 | 0.255 |
+| aggregate_borrower | 4.56e+05 | 521 | 0.0244 | 2.49e+05 | 106 | 0.0529 |
+| aggregate_book_k3 | 4.86e+05 | 521 | 0.0842 | 5.64e+05 | 105 | 0.0496 |
+| rssm | 4.91e+05 | 521 | 0.13 | 5.88e+05 | 184 | 0.0836 |
+| transformer | 3.72e+05 | 521 | 0.209 | 1.5e+06 | 76.8 | 0.0719 |
+
+Same, with every simulator conditioned on the realised exogenous innovations (M2 common random numbers):
+
+| Model | liq_volume | bad_debt | utilization | borrow_volume | n_liq | max_drawdown |
+|---|---|---|---|---|---|---|
+| wm_sparse | 2.35e+04 | 59.5 | 0.00551 | 2.86e+04 | 5.39 | 0.000343 |
+| wm_dense | 2.18e+04 | 45.1 | 0.0091 | 3.06e+04 | 5.06 | 0.00213 |
+| wm_none | 2.64e+04 | 45.3 | 0.00284 | 3.39e+04 | 6.75 | 0.00202 |
+| abm | 5.43e+05 | 521 | 0.0675 | 6.43e+05 | 105 | 0.0019 |
+| aggregate_borrower | 3.9e+05 | 521 | 0.0254 | 2.58e+05 | 105 | 0.00126 |
+| aggregate_book_k3 | 7.22e+05 | 521 | 0.0581 | 5.28e+05 | 104 | 0.00309 |
+
+## RQ1: held-out governance change (LT 82.5% -> 80%, LTV 80% -> 77.5%)
+
+### no_behavior_change
+
+Liquidated volume over the post-event window (USD). Truth from the true policies; models from M2's estimators with placebo windows.
+
+| Model | composition | behavioral | placebo p (liq. vol.) | CRPS post-event, conditioned on realised innovations (liq. vol., simulators only) | CRPS post-event, own prices (liq. vol.) |
+|---|---|---|---|---|---|
+| truth | 1.54e+03 | 0 | | | |
+| wm_sparse | 1.46e+04 (se 4.5e+03) | -1.17e+04 | 0.86 | 7.03e+03 | 7.56e+03 |
+| wm_dense | 1.16e+04 (se 4.7e+03) | -1.55e+04 | 0.86 | 5.11e+03 | 7.26e+03 |
+| wm_none | 9.16e+03 (se 6.3e+03) | -1.29e+04 | 1.00 | 3.46e+03 | 9.82e+03 |
+| abm | 7.88e+03 |  |  | 9.17e+04 | 9.65e+04 |
+| aggregate_borrower |  |  |  | 9.92e+04 | 9.76e+04 |
+| rssm |  |  |  |  | 1.74e+05 |
+| transformer |  |  |  |  | 2.84e+05 |
+
+### behavior_change
+
+Liquidated volume over the post-event window (USD). Truth from the true policies; models from M2's estimators with placebo windows.
+
+| Model | composition | behavioral | placebo p (liq. vol.) | CRPS post-event, conditioned on realised innovations (liq. vol., simulators only) | CRPS post-event, own prices (liq. vol.) |
+|---|---|---|---|---|---|
+| truth | -5.85e+03 | -2.83e+04 | | | |
+| wm_sparse | 8.19e+03 (se 5.3e+03) | -1.57e+04 | 0.57 | 1e+04 | 9.38e+03 |
+| wm_dense | 7.56e+03 (se 4.4e+03) | -1.49e+04 | 0.86 | 3.61e+03 | 1.02e+04 |
+| wm_none | 9.52e+03 (se 6.8e+03) | -2.15e+04 | 0.71 | 7.46e+03 | 1.37e+04 |
+| abm | 7.53e+03 |  |  | 9.92e+04 | 1.04e+05 |
+| aggregate_borrower |  |  |  | 1.05e+05 | 1.05e+05 |
+| rssm |  |  |  |  | 1.69e+05 |
+| transformer |  |  |  |  | 2.76e+05 |
+
+## RQ3: cascade tails in the crisis
+
+Realised cascades: 183 (quiet gap 6 steps): Hill 1.13 [0.87, 1.88], CVaR95 8.66e+05 [5.19e+05, 1.18e+06], jump frequency 0.055. Brackets are bootstrap 95% intervals.
+
+Every model generates its own series (simulators through their exogenous interface; Hawkes, GARCH, RSSM and transformer through their own dynamics):
+
+| Model | n cascades | Hill | CVaR95 | KS upper | jump freq |
+|---|---|---|---|---|---|
+| wm_sparse | 687 | 1.37 [1.15, 1.69] | 7.04e+05 [5.65e+05, 8.65e+05] | 0.249 | 0.035 |
+| wm_dense | 663 | 1.67 [1.37, 2.09] | 6.18e+05 [5.21e+05, 6.95e+05] | 0.296 | 0.039 |
+| wm_none | 578 | 2.93 [2.40, 4.09] | 4.77e+05 [4.13e+05, 5.4e+05] | 0.643 | 0.016 |
+| abm | 0 | nan [nan, nan] | 0 [nan, nan] | nan | 0.000 |
+| aggregate_borrower | 16 | 4.01 [1.01, 16.53] | 5.32e+06 [2.92e+06, 5.32e+06] | 0.667 | 0.812 |
+| aggregate_book_k3 | 25 | 8.85 [1.58, 28.23] | 4.27e+06 [3.55e+06, 4.38e+06] | 0.588 | 0.840 |
+| hawkes | 501 | 2.03 [1.64, 2.85] | 3.7e+05 [3.01e+05, 4.38e+05] | 0.408 | 0.008 |
+| garch | 681 | 2.74 [2.30, 3.49] | 1.97e+05 [1.71e+05, 2.25e+05] | 0.572 | 0.000 |
+| rssm | 775 | 3.24 [2.70, 3.83] | 6.24e+05 [5.69e+05, 6.76e+05] | 0.483 | 0.049 |
+| transformer | 831 | 3.47 [2.99, 4.38] | 4.74e+05 [4.32e+05, 5.17e+05] | 0.644 | 0.022 |
+
+Diagnostic, simulators only, conditioned on the realised exogenous innovations (isolates agent structure):
+
+| Model | n cascades | Hill | CVaR95 | KS upper | jump freq |
+|---|---|---|---|---|---|
+| wm_sparse | 583 | 1.19 [0.99, 1.47] | 8.88e+05 [6.8e+05, 1.07e+06] | 0.120 | 0.045 |
+| wm_dense | 598 | 1.12 [0.99, 1.47] | 8.57e+05 [6.57e+05, 1.02e+06] | 0.127 | 0.050 |
+| wm_none | 566 | 1.28 [1.03, 1.57] | 9.01e+05 [6.78e+05, 1.08e+06] | 0.196 | 0.049 |
+| abm | 7 | 0.59 [0.38, 4.43] | 7.61e+04 [2.54e+04, 7.61e+04] | nan | 0.000 |
+| aggregate_borrower | 12 | 2.17 [1.41, 9.16] | 4.71e+06 [2.51e+06, 4.71e+06] | 0.708 | 1.000 |
+| aggregate_book_k3 | 23 | 2.84 [1.01, 11.32] | 5.01e+06 [2.64e+06, 5.26e+06] | 0.722 | 0.565 |
+
+### M1 check on the synthetic books (Corollary 1 with a smoothed map)
+
+108 of 108 (map error, shock) cases are subcritical for the smoothed map: max error / Corollary-1 bound = 0.647 (must be <= 1); correlation of the cascade error with eta-hat / (1 - lambda-hat), the covariate the paper regresses on, = 0.522.
+
+[ 3151.8s] done

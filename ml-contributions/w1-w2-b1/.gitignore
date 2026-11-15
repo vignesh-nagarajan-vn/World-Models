@@ -1,0 +1,4 @@
+experiments/results/**/ckpt_*.pkl
+__pycache__/
+.pytest_cache/
+experiments/results/**/m1_learned_cases.json

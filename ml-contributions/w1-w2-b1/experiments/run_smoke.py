@@ -16,7 +16,10 @@ paper's three experimental protocols (methodology/README.md):
 Everything here is synthetic. The numbers validate the pipeline and the
 estimators, not the paper's claims, which need the real data of D1.
 
-Run:  python experiments/run_smoke.py [--quick]
+Sizes, splits and thresholds come from experiments/protocol_config.py. For
+several seeds with confidence intervals use experiments/run_multiseed.py.
+
+Run:  python experiments/run_smoke.py [--quick] [--seed N]
 """
 from __future__ import annotations
 
@@ -32,6 +35,9 @@ import numpy as np
 import torch
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from protocol_config import CONFIG, SMOKE_SECTIONS, config_hash
 
 from wmcredit.data.synthetic_world import make_true_world, build_book, aave_v2_params, TrueWorld, world_in_regime
 from wmcredit.sim.exogenous import DEFAULT_REGIMES, sample_inputs, INPUT_NAMES
@@ -88,17 +94,18 @@ def checkpoint(name, obj=None):
     return obj
 
 
-def main(quick: bool):
-    n, T_train, T_crisis, H = (150, 700, 500, 120) if quick else (300, 1500, 700, 168)
-    em_rounds = 6 if quick else 12
-    seq_steps = 300 if quick else 1500
-    n_samples = 10 if quick else 24
-    seed = 0
-    results = {"config": {"n": n, "T_train": T_train, "T_crisis": T_crisis, "H": H, "quick": quick}}
+def main(quick: bool, seed: int = 0):
+    sz = CONFIG["sizes"]["quick" if quick else "full"]
+    n, T_train, T_crisis, H = sz["n"], sz["T_train"], sz["T_crisis"], sz["H"]
+    em_rounds, seq_steps, n_samples = sz["em_rounds"], sz["seq_steps"], sz["n_samples"]
+    SP, TR, TH = CONFIG["splits"], CONFIG["training"], CONFIG["thresholds"]
+    ctx = SP["rq2_context_steps"]
+    results = {"config": {"n": n, "T_train": T_train, "T_crisis": T_crisis, "H": H, "quick": quick, "seed": seed,
+                          "protocol_hash": config_hash(SMOKE_SECTIONS)}}
 
     # ------------------------------------------------------------------ truth
     world, _ = make_true_world(n, seed)
-    train_names = ["calm_2021", "calm_2023"]
+    train_names = list(SP["train_regimes"])
     acts, liqs, sers, agg_series, train_logs, train_states = [], [], [], [], {}, {}
     for k, name in enumerate(train_names):
         st = build_book(n, np.random.default_rng(seed + 100 + k))
@@ -120,7 +127,7 @@ def main(quick: bool):
     for mode in ["sparse", "dense", "none"]:
         if mode in arms:
             continue
-        tr = JointTrainer(TrainConfig(gate_mode=mode, em_rounds=em_rounds, epochs_per_round=2, lambda_inv=5.0, lambda_sparse=5e-3, seed=seed)).fit(A_all, L_all, S_all)
+        tr = JointTrainer(TrainConfig(gate_mode=mode, em_rounds=em_rounds, epochs_per_round=TR["epochs_per_round"], lambda_inv=TR["lambda_inv"], lambda_sparse=TR["lambda_sparse"], seed=seed)).fit(A_all, L_all, S_all)
         arms[mode] = tr
         checkpoint("arms", arms)
         sel = {c: [INPUT_NAMES[j] for j in v] for c, v in tr.gate.selection().items()}
@@ -135,7 +142,7 @@ def main(quick: bool):
                               "in_sample_nll": tr.held_out_nll(A_all, L_all, S_all, tr.resp)}
     results["w2"]["truth"] = {"liquidator": world.liquidator.fitted, "price": world.price.fitted,
                               "type_counts": np.bincount(true_types, minlength=3).tolist()}
-    k1 = checkpoint("k1") or checkpoint("k1", JointTrainer(TrainConfig(K=1, gate_mode="sparse", em_rounds=em_rounds, epochs_per_round=2, lambda_inv=5.0, lambda_sparse=5e-3, seed=seed)).fit(A_all, L_all, S_all))
+    k1 = checkpoint("k1") or checkpoint("k1", JointTrainer(TrainConfig(K=1, gate_mode="sparse", em_rounds=em_rounds, epochs_per_round=TR["epochs_per_round"], lambda_inv=TR["lambda_inv"], lambda_sparse=TR["lambda_sparse"], seed=seed)).fit(A_all, L_all, S_all))
 
     def wm_of(tr, types=None):
         return WorldModel(world.cfg, tr.borrower, tr.liquidator, tr.arbitrageur, tr.price, tr.gate, types)
@@ -146,12 +153,12 @@ def main(quick: bool):
         # same selection protocol as the world model: a pre-crisis validation
         # split (last 20% of each training regime), early stopping on validation
         # NLL, and a small learning-rate grid for the sequence models
-        split = int(0.8 * T_train)
+        split = int((1.0 - SP["val_fraction"]) * T_train)
         train_part = [(y[:split], u[:split]) for y, u in agg_series]
         val_part = [(y[split:], u[split:]) for y, u in agg_series]
-        cands = [RSSMBaseline(RSSMConfig(steps=seq_steps, seed=seed, lr=lr)).fit(train_part, val_series=val_part) for lr in (1e-3, 3e-4)]
+        cands = [RSSMBaseline(RSSMConfig(steps=seq_steps, seed=seed, lr=lr)).fit(train_part, val_series=val_part) for lr in TR["rssm_lr_grid"]]
         rssm = min(cands, key=lambda m: m.val_nll)
-        cands = [TransformerBaseline(TWMConfig(steps=seq_steps, seed=seed, lr=lr)).fit(train_part, val_series=val_part) for lr in (5e-4, 2e-4)]
+        cands = [TransformerBaseline(TWMConfig(steps=seq_steps, seed=seed, lr=lr)).fit(train_part, val_series=val_part) for lr in TR["transformer_lr_grid"]]
         twm = min(cands, key=lambda m: m.val_nll)
         log(f"sequence models: rssm val nll {rssm.val_nll:.3f} (lr {rssm.cfg.lr}), transformer val nll {twm.val_nll:.3f} (lr {twm.cfg.lr})")
         abm = ABMBaseline(world.cfg).calibrate(train_logs["calm_2021"][0], train_states["calm_2021"], train_logs["calm_2021"][1], seed)
@@ -172,7 +179,7 @@ def main(quick: bool):
     state_c0 = st_c.copy()
     rng_c = np.random.default_rng(seed + 400)
     Xc = sample_inputs(DEFAULT_REGIMES["crisis"], T_crisis, rng_c)
-    windows = list(range(48, T_crisis - H, max(H, (T_crisis - H - 48) // 4)))[:5]
+    windows = list(range(ctx, T_crisis - H, max(H, (T_crisis - H - ctx) // 4)))[:SP["rq2_max_windows"]]
     logs_c, snaps_c = run_with_snapshots(world_in_regime(world, DEFAULT_REGIMES["crisis"]).simulator(), st_c, Xc, rng_c, set(windows))
     if rq2_done is not None:
         results["rq2"] = rq2_done
@@ -199,7 +206,7 @@ def main(quick: bool):
             crps_rows[name].append(crps_vector(samp, obs))
             samp_g = m.with_price_path(eps_c[w: w + H]).rollout(snaps_c[w], Xw, n_samples, seed)
             crps_given[name].append(crps_vector(samp_g, obs))
-        yctx, uctx = y_c[max(0, w - 48): w], u_c[max(0, w - 48): w]
+        yctx, uctx = y_c[max(0, w - ctx): w], u_c[max(0, w - ctx): w]
         for name, m in (("rssm", rssm), ("transformer", twm)):
             samp = m.predict_outcomes(yctx, uctx, u_c[w: w + H], snaps_c[w].debt[:, 1].sum(), n_samples, seed)
             crps_rows[name].append(crps_vector(samp, obs))
@@ -227,12 +234,12 @@ def main(quick: bool):
             continue
         st_e = build_book(n, np.random.default_rng(seed + 500))
         rng_e = np.random.default_rng(seed + 600)
-        T_e = 6 * H
-        Xe = sample_inputs(DEFAULT_REGIMES["calm_2021"], T_e, rng_e)
-        t_event = 4 * H
-        n_placebo = 4 if quick else 6
+        T_e = SP["rq1_history_multiple_of_H"] * H
+        Xe = sample_inputs(DEFAULT_REGIMES[SP["rq1_event_regime"]], T_e, rng_e)
+        t_event = SP["rq1_event_at_multiple_of_H"] * H
+        n_placebo = sz["n_placebo"]
         placebo_starts = [H // 2 + i * ((t_event - H - H // 2) // n_placebo) for i in range(n_placebo)]
-        world_e = world_in_regime(world, DEFAULT_REGIMES["calm_2021"])
+        world_e = world_in_regime(world, DEFAULT_REGIMES[SP["rq1_event_regime"]])
         sim_true = world_e.simulator()
         # borrowers after the event: identical, or the cautious type grows more cautious
         world_post = copy.deepcopy(world_e)
@@ -295,7 +302,7 @@ def main(quick: bool):
         y_e, u_e = aggregate_series(logs_e, params_old)
         u_post = u_e[t_event: t_event + H].copy(); u_post[:, 6:9] = [params_new.lt[0], params_new.ltv[0], params_new.bonus[0]]
         for name, mdl in (("rssm", rssm), ("transformer", twm)):
-            samp = mdl.predict_outcomes(y_e[t_event - 48: t_event], u_e[t_event - 48: t_event], u_post, debt_at(t_event), n_samples, seed)
+            samp = mdl.predict_outcomes(y_e[t_event - ctx: t_event], u_e[t_event - ctx: t_event], u_post, debt_at(t_event), n_samples, seed)
             row["models"][name] = {"crps_post_event_own_prices": crps_vector(samp, obs).tolist()}
         rq1[variant] = row
         checkpoint("rq1", rq1)
@@ -305,10 +312,10 @@ def main(quick: bool):
 
     # ------------------------------------------------------------------ RQ3: cascade tails
     log("RQ3: cascade tails")
-    quiet_gap = 6
+    quiet_gap = TH["cascade_quiet_gap_steps"]
     real_sizes = []
     crisis_runs = []
-    n_crisis = 4 if quick else 8
+    n_crisis = sz["n_crisis"]
     for s in range(n_crisis):
         st = build_book(n, np.random.default_rng(seed + 700 + s)); st0 = st.copy()
         rng = np.random.default_rng(seed + 800 + s)
@@ -364,7 +371,7 @@ def main(quick: bool):
         ss = []
         for st0, X, logs in crisis_runs:
             y, u = aggregate_series(logs, st0.params)
-            series = mdl.sample_series(y[:48], u[:48], u[48:], n_samples=3, seed=seed)
+            series = mdl.sample_series(y[:ctx], u[:ctx], u[ctx:], n_samples=3, seed=seed)
             for yy in series:
                 v = np.expm1(np.maximum(yy[:, 0], 0))
                 ev = np.array([[t, v[t]] for t in range(len(v)) if v[t] >= garch.v_event]).reshape(-1, 2)
@@ -478,4 +485,6 @@ def write_tables(R):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    main(ap.parse_args().quick)
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args()
+    main(a.quick, a.seed)
