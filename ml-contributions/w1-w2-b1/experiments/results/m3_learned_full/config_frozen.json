@@ -1,0 +1,182 @@
+{
+ "hash": "0cdeeec1bb7e85fd",
+ "sections": [
+  "seeds",
+  "ci",
+  "sizes",
+  "splits",
+  "training",
+  "thresholds",
+  "rq1_test",
+  "m3"
+ ],
+ "config": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "ci": {
+   "level": 0.95,
+   "method": "Student-t interval over seeds",
+   "bootstrap_B": 400
+  },
+  "sizes": {
+   "quick": {
+    "n": 150,
+    "T_train": 700,
+    "T_crisis": 500,
+    "H": 120,
+    "em_rounds": 6,
+    "seq_steps": 300,
+    "n_samples": 10,
+    "n_placebo": 4,
+    "n_crisis": 4
+   },
+   "full": {
+    "n": 300,
+    "T_train": 1500,
+    "T_crisis": 700,
+    "H": 168,
+    "em_rounds": 12,
+    "seq_steps": 1500,
+    "n_samples": 24,
+    "n_placebo": 6,
+    "n_crisis": 8
+   }
+  },
+  "splits": {
+   "train_regimes": [
+    "calm_2021",
+    "calm_2023"
+   ],
+   "validation": "last 20% of each training regime, by time",
+   "val_fraction": 0.2,
+   "held_out_regime": "crisis",
+   "rq2_context_steps": 48,
+   "rq2_max_windows": 5,
+   "rq1_event_regime": "calm_2021",
+   "rq1_event_at_multiple_of_H": 4,
+   "rq1_history_multiple_of_H": 6,
+   "selection_uses": "validation only; the crisis and the event windows are never used to choose anything"
+  },
+  "training": {
+   "lambda_inv": 5.0,
+   "lambda_sparse": 0.005,
+   "epochs_per_round": 2,
+   "rssm_lr_grid": [
+    0.001,
+    0.0003
+   ],
+   "transformer_lr_grid": [
+    0.0005,
+    0.0002
+   ]
+  },
+  "thresholds": {
+   "cascade_quiet_gap_steps": 6,
+   "cascade_min_events": 1,
+   "hill_k_fraction": 0.1,
+   "hill_k_min": 5,
+   "ks_upper_quantile": 0.9,
+   "ks_alpha": 0.05,
+   "ks_permutations": 999,
+   "jump_quantile_of_realised": 0.95,
+   "cvar_min_tail_points": 10,
+   "cvar_max_level": 0.99,
+   "m1_smoothing_h": 0.01
+  },
+  "rq1_test": {
+   "placebo_alpha": 0.1,
+   "bh_q": 0.1,
+   "primary_outcomes": [
+    "liq_volume",
+    "borrow_volume"
+   ],
+   "min_placebos_note": "a placebo test with n windows cannot give p below 1/(n+1); with two primary outcomes at alpha 0.10 it needs n >= 19"
+  },
+  "m3": {
+   "version": 1,
+   "horizons": [
+    0,
+    24,
+    72
+   ],
+   "n_shocks": 12,
+   "shock_range": [
+    0.02,
+    0.35
+   ],
+   "lambda_targets": [
+    0.4,
+    0.7,
+    0.9
+   ],
+   "smoothing_widths": [
+    0.02,
+    0.01,
+    0.005
+   ],
+   "convergence_widths": [
+    0.001,
+    0.0001
+   ],
+   "convergence_shock_stride": 3,
+   "impulse_small_sale_share": 1e-06,
+   "impulse_sale_shares": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.05
+   ],
+   "impulse_reserve_ratios": [
+    0.6,
+    1.0,
+    1.4
+   ],
+   "impulse_steps": 80,
+   "impulse_log_gas": 4.0,
+   "impulse_reps": 3,
+   "regression_horizons": [
+    1,
+    6,
+    24
+   ],
+   "depth_scales": [
+    1.0,
+    0.1,
+    0.02
+   ],
+   "model_roll_steps_p4": null,
+   "pass_rules": {
+    "S1": "no (state, drop, width) case with the outcome error above the S1 bound",
+    "S3": "eta_h at or above half the largest atom at every width",
+    "S2_via_M1": "no subcritical case with |D* - D*_h| above L eta_h / (1 - lambda_h)",
+    "S4": "at the native pool, the mean |D* - D*_h| at the smallest width is below a tenth of its value at the largest of the three main widths",
+    "psi_sign": "every learned model's fitted psi is negative, so its simulator checks can run",
+    "recorder": "the instrumented run reproduces the logged run exactly",
+    "P2_impulse": "simulated slope within p2_slope_rel of the formula, at every reserve ratio",
+    "P2_draft_control": "the pre-review constant (k at the fitted reserve) misses by more than p2_draft_min_miss at a reserve ratio other than 1",
+    "P3_impulse": "shortfall at or below (1 + p3_first_order_slack) k tau / (1 + k), k at the post-sale reserve",
+    "P3_cascade": "no subcritical case with the cascade error above the bound built from the measured distance between P2's map and the resolved impact; cases where the resolved impact is not nondecreasing are outside P3's assumption and are counted apart",
+    "P4": "no liquidation by a profit-gated liquidator above c*; the slippage-blind control must exceed c* at the shallowest pool"
+   },
+   "tolerances": {
+    "p2_slope_rel": 0.002,
+    "p2_draft_min_miss": 0.01,
+    "p3_first_order_slack": 0.02,
+    "p4_rtol": 1e-09,
+    "bound_rtol": 1e-09
+   }
+  }
+ },
+ "revisions": [
+  "2026-11-17 v1: first frozen protocol for the M3 measurements. States, shocks and lambda targets are those of m1_learned. The three smoothing widths bracket thresholds.m1_smoothing_h. Tolerances are the ones math-derivations/model_layer_checks.py uses for the same statements (2e-3 for the slope, 1 + 1e-2 for the dead zone, widened here to 2e-2 because a learned arbitrageur closes a noisy fraction). Before this file was written, the module had been run once on one crisis run of seed 0 at quick size to see that it executes. That run showed the regression of returns on sales has the wrong sign even on noise-free returns, which is why the gap control and its coefficient were added to the report.",
+  "2026-11-17 v1, after a trial of the whole script on seed 0 at quick size and before the 5-seed run. Every check passed in that trial. Two things changed in the report, and no tolerance changed. First, the P3 cascade rule now counts apart the cases where the resolved impact is not nondecreasing, because P3 assumes it is and the round iteration is not a least fixed point otherwise; the trial had no violation in either group. Second, the distance between P2's map and the resolved impact is split into a linearization part and a dead-zone part, because at shallow pools the trial showed the first is far larger than P3's first-order constant.",
+  "2026-11-17 v1: the 5-seed quick run was repeated once. Between the two runs the test suite found a wrong value for an empty model book (never produced by this script), and two changes were made for speed and numerics: the arbitrage rounds stop at a gap of 1e-13 instead of 1e-15, and the resolved impact is cached per state. No tolerance, pass rule, seed or size changed, and all ten verdicts were the same in both runs.",
+  "2026-11-17 v1, after an independent review of the code and before the runs shipped here. The review found no wrong computation. It found that lambda was taken from a grid maximum of the smoothed density, which can sit up to 3% below the true sup; both cascade bounds now use an upper bound on the sup (density_sup_upper). It also found pass rules that could not fail. Changes: a non-finite simulator ratio now fails its rule, a learned psi of the wrong sign is a rule of its own, the recorder check is a rule, and the S2 and S3 rules need at least one case. S4 is now also reported on the shallower pools; its rule stays on the native pool. No tolerance changed."
+ ]
+}
