@@ -84,6 +84,25 @@ What these runs showed about the method, as opposed to the pipeline:
 | `run_smoke.py` cannot reject at its own level | With 4 or 6 placebo windows the smallest placebo p is 0.20 or 0.14. The new E1 code uses 39 |
 | `run_smoke.py` gives the world model more data than the sequence baselines | Its arms train on whole regimes, while the RSSM and transformer hold out the last 20%. The fairness harness gives each model the same 80% split |
 
+## Added 2026-11-17: M3 predictions on learned models
+
+Shriraghav's measurement of the four rows of M3's "Predictions to test" table, on the
+synthetic world. Methods are in [`docs/M3_predictions.md`](docs/M3_predictions.md). Nothing
+below is a paper result.
+
+| Piece | Where | Output |
+|---|---|---|
+| S1 to S4 smoothing checks, P2 transmitted slope, P3 dead zone, P4 liquidator capacity | `wmcredit/eval/m3_predictions.py`, `experiments/run_m3_learned.py`, frozen rules in `experiments/m3_config.py` | `experiments/results/m3_learned_quick/`, `m3_learned_full/` |
+
+All 12 pass rules hold over 5 seeds in both runs. What the full run showed about the method:
+
+| Finding | Evidence on the synthetic world |
+|---|---|
+| The P2 regression M3 names for real data cannot recover the slope | About 90% of liquidation sales sit inside the arbitrage dead zone. At one step the slope misses the prediction in 5 of 5 seeds, with a standard error 2.6 times the prediction. The gap coefficient k/(1+k) is recovered in 5 of 5 |
+| Smoothing error is not linear in h | The change in liquidated volume has a log-log slope of 0.61 to 0.74 in h across pools, where M3's table says linear |
+| P3's first-order form fails on shallow pools | It failed in 521 dead-zone-only cases, none at the native pool. It is reported, not a pass rule, since M3 states it to first order |
+| D1 needs two more fields | The pool reserve per step, and the pool reserves each liquidation saw, from the swap log or the previous `Sync` event |
+
 ## Layout
 
 ```
@@ -93,14 +112,15 @@ wmcredit/
   sim/        amm.py exogenous.py simulator.py
   baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py harness.py
   eval/       metrics.py cascades.py stats.py tails.py estimators.py outcome_check.py intervention.py m1_predictions.py
+              m3_predictions.py
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
   world_model.py
-tests/        pytest suite, 750 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
-              decoders, tail statistics, RQ1 analysis, M1 measurements, harness)
-experiments/  protocol_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
-              run_rq1_checks.py run_m1_learned.py run_fairness.py scan_gate.py and results/
-docs/         W1, W2, B1, M3, data schema, experiment methods, paper text
+tests/        pytest suite, 809 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
+              decoders, tail statistics, RQ1 analysis, M1 and M3 measurements, harness)
+experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
+              run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_fairness.py scan_gate.py and results/
+docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
 
@@ -108,7 +128,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 750 tests; about 3 minutes on 16 cores, longer on 4
+pytest -q                       # 809 tests; about 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -116,6 +136,7 @@ python experiments/run_multiseed.py --quick   # 5 seeds with intervals, about 12
 python experiments/run_ablations.py --quick   # ablation grid; reuses the multi-seed checkpoints
 python experiments/run_rq1_checks.py          # G1, E1 and the misspecified worlds
 python experiments/run_m1_learned.py --quick  # M1 predictions on learned models
+python experiments/run_m3_learned.py --quick  # M3 predictions on learned models, about 2 minutes per seed
 python experiments/run_fairness.py --quick    # every baseline under one tuning budget
 ```
 

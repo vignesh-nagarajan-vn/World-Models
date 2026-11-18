@@ -2,7 +2,7 @@
 
 The math the paper needs, with its status. The plan it serves is in [`methodology/`](../methodology/README.md). Each row is one derivation file, plus a check script where the result can be tested numerically.
 
-Last updated: 2026-11-13.
+Last updated: 2026-11-17.
 
 ## Budget
 
@@ -14,9 +14,13 @@ The paper has 8 pages of main text, shared with the model and three sets of expe
 |---|---|---|---|---|---|---|
 | M1 | **Cascade error theory.** A model's cascade error splits into map error, which acts as a shock error, and the slope $1/(1-\lambda)$. The bound is sharp, fails by order one at walls, and aggregate state has an error floor | RQ3, and RQ1 through threshold changes | About 1 page: setup, Lemma 1, Theorem 1 with tightness in one sentence, Proposition 4 | Proofs, Propositions 3 and 5 to 7, Theorem 8 | **Done** 2026-10-22. 9 results proved, 13 numerical checks pass | [Derivation](cascade-amplification.md), [checks](cascade_checks.py) |
 | M2 | **Intervention evaluation.** Composition and behavioral estimands, the assumptions that identify them (policy invariance, no confounding given on-chain state), the placebo-residual estimator, and the χ² overlap diagnostic with its density-ratio estimate | RQ1 | About 0.5 page: estimand definitions and the diagnostic inequality | Diagnostic derivation, estimator details | **Done** 2026-10-22. 7 results proved, all cited technique; 7 numerical checks pass | [Derivation](intervention-evaluation.md), [checks](intervention_checks.py) |
-| M3 | **Model-layer guarantees.** The outcome error from smoothing the liquidation threshold, so the protocol layer is exact up to a stated tolerance. The price impact ($L_\varphi$, K) implied by the profit-gated liquidator, which M1 takes as given | Model, feeds M1 | One sentence each | Both derivations | **Done** 2026-11-13. Drafted by Shriraghav, reviewed here: 8 results proved, all elementary; two bounds tightened by 2 and the impact constant fixed for reserve drift; 16 numerical checks pass | [Derivation](model-layer-guarantees.md), [checks](model_layer_checks.py) |
+| M3 | **Model-layer guarantees.** The outcome error from smoothing the liquidation threshold, so the protocol layer is exact up to a stated tolerance. The price impact ($L_\varphi$, K) implied by the profit-gated liquidator, which M1 takes as given | Model, feeds M1 | One sentence each | Both derivations | **Done** 2026-11-13. Drafted by Shriraghav, reviewed here: 8 results proved, all elementary; two bounds tightened by 2 and the impact constant fixed for reserve drift; 16 numerical checks pass. Its four predictions were measured on learned models on the synthetic world on 2026-11-17, and every pass rule holds. Two predictions need another look (see below) | [Derivation](model-layer-guarantees.md), [checks](model_layer_checks.py), [predictions on learned models](../ml-contributions/w1-w2-b1/docs/M3_predictions.md) |
 
 All three derivations are done. The [event count](../ml-contributions/rq1-governance-events/README.md) found 85 clean proposals, so RQ1 stays the lead question. M1 and M2 were re-derived and re-checked independently on 2026-11-05 ([verification](../ml-contributions/w1-w2-b1/VERIFICATION.md)); every result held.
+
+The M3 run on learned models ([results](../ml-contributions/w1-w2-b1/experiments/results/m3_learned_full/m3_learned.md)) found two predictions in M3's "Predictions to test" table that need another look. The proved bounds all held.
+- **S1, S2 "linear in h".** The change in liquidated volume scales with a log-log slope of 0.61 to 0.74 in h, not 1. S1 allows a logarithm, which alone would give about 0.78 over these widths.
+- **P2 regression.** The regression on logged sales does not recover the predicted slope, because most sales sit inside the arbitrage dead zone. Only the gap coefficient k/(1+k) is recovered.
 
 ## Not derivations
 

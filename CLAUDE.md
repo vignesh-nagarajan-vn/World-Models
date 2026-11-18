@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-11-11.**
+**Last verified: 2026-11-17.**
 
 ## What this project is
 
@@ -48,12 +48,13 @@ ml-contributions/
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay),
                            agents/, sim/, baselines/, eval/, data/ (synthetic worlds), world_model.py
-    tests/                 pytest suite (750 tests, about 3 minutes here), including a cross-check
+    tests/                 pytest suite (809 tests, about 4 minutes here), including a cross-check
                            against the M1 solver in math-derivations/cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; run_multiseed, run_ablations, run_rq1_checks,
-                           run_m1_learned and run_fairness add seeds, ablations and checks (protocol_config.py fixes
-                           seeds, splits and thresholds); results/ holds their output
-    docs/                  W1, W2, B1 notes, data schema D1 must deliver, experiment methods, draft model text and appendices
+                           run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks
+                           (protocol_config.py and m3_config.py fix seeds, splits and thresholds); results/ holds their output
+    docs/                  W1, W2, B1 notes, M3 prediction methods, data schema D1 must deliver, experiment methods,
+                           draft model text and appendices
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
 math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
@@ -146,7 +147,7 @@ python math-derivations/model_layer_checks.py
 # Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
 
-# Model package tests (numpy, scipy, pandas, torch; about 3 minutes on this machine, longer on Shriraghav's)
+# Model package tests (numpy, scipy, pandas, torch; about 4 minutes on this machine, longer on Shriraghav's)
 cd ml-contributions/w1-w2-b1 && python -m pytest -q
 
 # Synthetic end-to-end run of the RQ1 to RQ3 protocols (--quick about 6 minutes; full run about 26)
