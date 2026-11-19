@@ -111,7 +111,7 @@ Both findings above were followed up on the synthetic world. Nothing below is a 
 |---|---|---|
 | Smoothing error on books of positions: the error is a signed sum, so it scales between h and h^(1/2) (M3 Proposition S5) | `experiments/run_s1_scaling.py` | `experiments/results/s1_scaling/`; positions within h are 3 to 12, plug-in slope 0.61 against measured 0.69 |
 | P2 with the dead zone in the regression | `m3_predictions.p2_dead_zone_regression`, `experiments/run_p2_dead_zone.py` | `experiments/results/p2_dead_zone/`; the gap at a sale step is outside the dead zone 98% of the time, and the rest-of-gap coefficient recovers a k in 5 of 5 seeds |
-| Keyless JSON-RPC log source for D1 | `wmcredit/data/rpc_logs.py`, `experiments/d1_confirm_topics.py` | Works for recent blocks; the public node prunes older ones and rate-limits, so the topic confirmation did not finish |
+| Keyless JSON-RPC log source for D1 | `wmcredit/data/rpc_logs.py`, `experiments/d1_confirm_topics.py` | Works for recent blocks only. Eight of the fourteen unconfirmed decoder hashes are now confirmed on real logs; six rare ones need an archive provider |
 
 The first reading of the P2 miss, that sales sit inside the dead zone, was wrong. A sale's own
 impact is within tau, but the gap at that step is not, because the price fall opened it.
@@ -130,7 +130,7 @@ wmcredit/
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
               rpc_logs.py (keyless JSON-RPC log source)
   world_model.py
-tests/        pytest suite, 820 tests, 3 of which skip until real-log samples exist (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
+tests/        pytest suite, 820 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
               decoders, RPC source, tail statistics, RQ1 analysis, M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
               run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_p2_dead_zone.py run_s1_scaling.py
@@ -143,7 +143,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 820 tests (3 skip); about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 820 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime

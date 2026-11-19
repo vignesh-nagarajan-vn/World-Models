@@ -65,17 +65,21 @@ the replay needs, so D1 still needs BigQuery or a keyed archive provider.
 
 Topic hashes come from the event signatures through a Keccak-256 written in the module.
 Seventeen of them are confirmed by real logs saved in the repo, and twelve more match
-hashes written down independently in `tests/test_abi.py`. Fourteen are unconfirmed until
+hashes written down independently in `tests/test_abi.py`. Fourteen were unconfirmed until
 real logs arrive: `Withdraw`, `Swap`, `RebalanceStableBorrowRate`, the two `ReserveUsedAsCollateral`
 events, `FlashLoan`, `ReserveDataUpdated`, the two debt-token `Burn` events, the
 three-argument `AccrueInterest`, `ReservesAdded`, `ReservesReduced`, `MarketExited` and
 `ActionPaused`.
 
 `experiments/d1_confirm_topics.py` searches real logs for those fourteen and saves samples
-that `tests/test_rpc_logs.py` decodes. Its first run, on 2026-11-19 against the public
-node, did not finish: the node answered "pruned history" and then rate-limited `eth_getLogs`.
-The three sample tests skip until a run completes, for example with `--url` set to an
-archive provider.
+to `tests/data/rpc_topic_samples.jsonl`, which `tests/test_rpc_logs.py` decodes. A run on
+2026-11-19 over the last 30,000 blocks confirmed eight: `Withdraw`, both
+`ReserveUsedAsCollateral` events, `FlashLoan`, `ReserveDataUpdated`, the variable debt-token
+`Burn`, the three-argument `AccrueInterest` and `ReservesAdded`. A real repay also took its
+rate mode from a real `Burn`. Six stay unconfirmed because they are rare in that span:
+`Swap`, `RebalanceStableBorrowRate`, the stable debt-token `Burn`, `MarketExited`,
+`ActionPaused` and `ReservesReduced`. Longer windows failed on the public node, so they
+need `--url` set to an archive provider.
 
 ## 2. Per-address action data for W2 (`wmcredit/sim/simulator.py`)
 

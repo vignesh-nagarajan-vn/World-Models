@@ -52,7 +52,7 @@ ml-contributions/
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay),
                            agents/, sim/, baselines/, eval/, data/ (synthetic worlds, log decoders,
                            keyless RPC log source rpc_logs.py), world_model.py
-    tests/                 pytest suite (820 tests, 3 skip until real-log samples exist; about 2 to 4 minutes here), including a cross-check
+    tests/                 pytest suite (820 tests, about 2 to 4 minutes here), including a cross-check
                            against the M1 solver in math-derivations/cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; run_multiseed, run_ablations, run_rq1_checks,
                            run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks;

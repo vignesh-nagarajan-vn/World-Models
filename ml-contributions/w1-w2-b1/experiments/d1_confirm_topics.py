@@ -17,10 +17,10 @@ A chunk that still fails after the client's retries is skipped and counted, so
 a flaky node gives a partial answer instead of none. Rare events can go
 unfound; the report says so.
 
-Status on 2026-11-19: the public Flashbots node answered "pruned history" for
-most of that span and then rate-limited eth_getLogs, so the run did not finish
-and tests/data/rpc_topic_samples.jsonl was not written. Rerun it against an
-archive provider with --url once D1 has one.
+Status on 2026-11-19: with --blocks 400000 the public Flashbots node answered
+"pruned history" and then rate-limited eth_getLogs. With --blocks 30000 the run
+finished and confirmed eight of the fourteen hashes; the six rare ones need a
+longer window on an archive provider (--url).
 
 Run: python experiments/d1_confirm_topics.py [--blocks N] [--url URL]   (network; one process at a time)
 """
