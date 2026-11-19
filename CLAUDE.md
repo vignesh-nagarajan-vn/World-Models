@@ -1,11 +1,13 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-11-17.**
+**Last verified: 2026-11-19.**
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). The model code runs only on a synthetic world so far: no real chain data has been loaded, because data access (D1) is undecided.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). The model code runs only on a synthetic world so far: no per-position chain data has been loaded, because data access (D1) is undecided. The one real outcome data in the repo is DefiLlama's daily supply per Aave v2 asset, used by the G1 pilot.
+
+A 4-page theory version of the paper (M1 to M3 only, no experiments) is in a separate private repo, `vignesh-nagarajan-vn/AAAI-FinFM`, for the non-archival FinFM workshop at AAAI 2027. Edit that repo through the GitHub API only; keep no local clone of it.
 
 The framing is fixed: world models for systems whose rules are known code and whose agents are strategic. The model has three layers: an exact re-implementation of the protocol rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. Pitch every contribution as general ML, with DeFi as the fully observable testbed. A pure DeFi framing reads as a finance application to ICML reviewers.
 
@@ -44,14 +46,18 @@ literature-review/
 ml-contributions/
   README.md                tracker: ICML bar, page budget, work items, status, links
   rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
-                           CSV, raw Blockscout logs, fetch and analysis scripts
+                           CSV, raw Blockscout logs, fetch and analysis scripts, and the G1 pilot
+                           (outcomes_llama.py, raw/defillama/, out/outcome_check.*)
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay),
-                           agents/, sim/, baselines/, eval/, data/ (synthetic worlds), world_model.py
-    tests/                 pytest suite (809 tests, about 4 minutes here), including a cross-check
+                           agents/, sim/, baselines/, eval/, data/ (synthetic worlds, log decoders,
+                           keyless RPC log source rpc_logs.py), world_model.py
+    tests/                 pytest suite (820 tests, 3 skip until real-log samples exist; about 2 to 4 minutes here), including a cross-check
                            against the M1 solver in math-derivations/cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; run_multiseed, run_ablations, run_rq1_checks,
-                           run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks
+                           run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks;
+                           run_p2_dead_zone and run_s1_scaling revise two M3 predictions; d1_confirm_topics
+                           checks decoder topic hashes against real logs
                            (protocol_config.py and m3_config.py fix seeds, splits and thresholds); results/ holds their output
     docs/                  W1, W2, B1 notes, M3 prediction methods, data schema D1 must deliver, experiment methods,
                            draft model text and appendices
@@ -62,7 +68,7 @@ math-derivations/
   cascade_checks.py         numerical checks for every result in that file (numpy)
   intervention-evaluation.md  RQ1 estimands, overlap diagnostic, placebo test (all cited technique)
   intervention_checks.py      numerical checks for that file (numpy, about 10 seconds)
-  model-layer-guarantees.md   M3: smoothing tolerance (S1 to S4), price impact from pool and arbitrage (P1 to P4)
+  model-layer-guarantees.md   M3: smoothing tolerance (S1 to S5), price impact from pool and arbitrage (P1 to P4)
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
 paper/
   README.md               section plan with pages, sources, status; placeholder and citation rules
@@ -129,7 +135,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 
 ## Commands
 
-There is no build step. Three scripts check the math derivations, one reproduces the RQ1 event count, and the model package has a test suite and a synthetic experiment. These are the commands sessions have used.
+There is no build step. Three scripts check the math derivations, two reproduce the RQ1 event count and outcome pilot, and the model package has a test suite and a synthetic experiment. These are the commands sessions have used.
 
 ```bash
 # Verify arXiv metadata (title, authors, date, journal_ref, comment) for a list of IDs
@@ -146,6 +152,9 @@ python math-derivations/model_layer_checks.py
 
 # Rebuild the RQ1 event CSV and summary from the saved raw logs (seconds; re-fetching takes hours)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python analyze.py && SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
+
+# G1 pilot: supply around the clean Aave v2 events from the saved DefiLlama copy (seconds; --protocol aave_v3_core for v3, --refresh re-downloads)
+cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python outcomes_llama.py
 
 # Model package tests (numpy, scipy, pandas, torch; about 4 minutes on this machine, longer on Shriraghav's)
 cd ml-contributions/w1-w2-b1 && python -m pytest -q
@@ -165,11 +174,14 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Quoting.** Long heredocs with mixed quotes and backslashes (BibTeX accents) broke in bash. Write the script to the scratchpad and run it instead.
 - **Downloads.** Put downloaded files in a fresh scratch folder, run Python on them with `-I`, and check the first bytes are `%PDF-` before trusting them.
 - **Blocked sources.** `gauntlet.xyz` fails TLS verification; do not bypass it. The Kao et al. PDF comes from https://scfab.github.io/2020/FAB2020_p5.pdf. The BIS link https://www.bis.org/publ/work1062.pdf returns an HTML landing page; the real PDF is at https://www.bis.org/publications/working-paper-1062-systemic-fragility-decentralised-markets.pdf.
-- **Blockscout and public nodes.** Blockscout's keyless API rate-limits hard (penalties up to an hour). Public Ethereum RPC nodes (publicnode, llamarpc, drpc) failed the TLS handshake from this machine; do not bypass it.
+- **Blockscout and public nodes.** Blockscout's keyless API rate-limits hard (penalties up to an hour), and on 2026-11-19 its topic-filtered `getLogs` returned no logs for queries that have them. Public Ethereum RPC nodes (publicnode, llamarpc, drpc and others) failed the TLS handshake from this machine; do not bypass it.
+- **Flashbots RPC.** `https://rpc.flashbots.net` serves keyless `eth_getLogs` over at most 2,000 blocks, with timestamps. Only recent blocks are reliable; many backends answer "pruned history" even for 2024. Two processes at once trigger HTTP 429, so run one, through `ml-contributions/w1-w2-b1/wmcredit/data/rpc_logs.py`.
+- **DefiLlama.** `https://api.llama.fi/protocol/aave-v2` is keyless and gives daily tokens held and borrowed per asset since 2020-11-29. Aave v2 is no longer in its yields API.
+- **Heredocs and stdin.** `python - <<'EOF' ... < /dev/null` runs nothing, because the redirect replaces the heredoc. A bare `cat > file` with no input blocks until the tool times out.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
-  - Data access (D1) blocks the real W1 replay, G1, and E1 to E3. Only the user can create the accounts. Three chain values must be confirmed before the replay (see `w1-w2-b1/docs/W1_protocol_layer.md`).
-  - RQ1 has 85 clean governance proposals (`ml-contributions/rq1-governance-events/`), but nobody has checked yet that their outcomes are measurable above noise. Do that before building the RQ1 experiments.
+  - Data access (D1) blocks the real W1 replay, per-position G1, and E1 to E3. Only the user can create the accounts. Three chain values must be confirmed before the replay (see `w1-w2-b1/docs/W1_protocol_layer.md`).
+  - The G1 pilot (2026-11-19) found aggregate supply moves above noise only for wind-downs and large cuts. Whether to reframe RQ1, and whether to add the 2023-07-30 Curve exploit to the crisis windows, are the authors' decisions.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

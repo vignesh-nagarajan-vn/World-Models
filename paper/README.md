@@ -22,6 +22,8 @@ Last updated: 2026-11-13.
 
 - **Placeholders.** Any sentence that needs a real result says `[TBD: ...]`. Never fill one from `ml-contributions/w1-w2-b1/experiments/`, whose numbers are synthetic pipeline checks.
 - **Dependencies.** The introduction leads with RQ1. If the G1 outcome check finds governance effects inside the noise, RQ1 becomes a case study, RQ3 leads, and the introduction's order and contributions change.
+- **G1 so far.** The 2026-11-19 pilot on aggregate supply found only wind-downs and large cuts above the noise ([pilot](../ml-contributions/rq1-governance-events/README.md#outcome-check-g1-pilot)). The per-position check still waits on D1.
+- **FinFM version.** A 4-page theory-only version (M1 to M3, no experiments) is in the private repo `vignesh-nagarajan-vn/AAAI-FinFM`, for a non-archival AAAI 2027 workshop. ICML allows prior presentation at such workshops. Keep the two from contradicting each other.
 - **Citations.** Cite as author and year in the text. Every source is in [`references.bib`](../literature-review/vignesh-literature/references.bib), except the two in the table below. REFLEX (#15) is cited once, in related work.
 - **Claims.** Each claim follows the methodology's [rules for future work](../methodology/README.md#rules-for-future-work). The novelty-boundary tables decide what is cited and what is claimed.
 - **Style.** No em dashes, one hedge per sentence at most, and the prose-guard linter on every edit.

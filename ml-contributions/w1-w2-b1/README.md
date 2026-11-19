@@ -103,6 +103,19 @@ All 12 pass rules hold over 5 seeds in both runs. What the full run showed about
 | P3's first-order form fails on shallow pools | It failed in 521 dead-zone-only cases, none at the native pool. It is reported, not a pass rule, since M3 states it to first order |
 | D1 needs two more fields | The pool reserve per step, and the pool reserves each liquidation saw, from the swap log or the previous `Sync` event |
 
+## Added 2026-11-19: the two missed predictions, and an RPC log source
+
+Both findings above were followed up on the synthetic world. Nothing below is a paper result.
+
+| Piece | Where | Output |
+|---|---|---|
+| Smoothing error on books of positions: the error is a signed sum, so it scales between h and h^(1/2) (M3 Proposition S5) | `experiments/run_s1_scaling.py` | `experiments/results/s1_scaling/`; positions within h are 3 to 12, plug-in slope 0.61 against measured 0.69 |
+| P2 with the dead zone in the regression | `m3_predictions.p2_dead_zone_regression`, `experiments/run_p2_dead_zone.py` | `experiments/results/p2_dead_zone/`; the gap at a sale step is outside the dead zone 98% of the time, and the rest-of-gap coefficient recovers a k in 5 of 5 seeds |
+| Keyless JSON-RPC log source for D1 | `wmcredit/data/rpc_logs.py`, `experiments/d1_confirm_topics.py` | Works for recent blocks; the public node prunes older ones and rate-limits, so the topic confirmation did not finish |
+
+The first reading of the P2 miss, that sales sit inside the dead zone, was wrong. A sale's own
+impact is within tau, but the gap at that step is not, because the price fall opened it.
+
 ## Layout
 
 ```
@@ -115,11 +128,13 @@ wmcredit/
               m3_predictions.py
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
+              rpc_logs.py (keyless JSON-RPC log source)
   world_model.py
-tests/        pytest suite, 809 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
-              decoders, tail statistics, RQ1 analysis, M1 and M3 measurements, harness)
+tests/        pytest suite, 820 tests, 3 of which skip until real-log samples exist (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
+              decoders, RPC source, tail statistics, RQ1 analysis, M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
-              run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_fairness.py scan_gate.py and results/
+              run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_p2_dead_zone.py run_s1_scaling.py
+              d1_confirm_topics.py run_fairness.py scan_gate.py and results/
 docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
@@ -128,7 +143,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 809 tests; about 4 minutes on 16 cores, longer on 4
+pytest -q                       # 820 tests (3 skip); about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -137,6 +152,8 @@ python experiments/run_ablations.py --quick   # ablation grid; reuses the multi-
 python experiments/run_rq1_checks.py          # G1, E1 and the misspecified worlds
 python experiments/run_m1_learned.py --quick  # M1 predictions on learned models
 python experiments/run_m3_learned.py --quick  # M3 predictions on learned models, about 2 minutes per seed
+python experiments/run_p2_dead_zone.py        # P2 with the dead zone, seconds
+python experiments/run_s1_scaling.py          # S1 slope against positions within h, seconds
 python experiments/run_fairness.py --quick    # every baseline under one tuning budget
 ```
 
@@ -161,7 +178,8 @@ repo's CLAUDE.md notes.
    Appendix A.
 2. G1 outcome check on 10 to 15 clean proposals with the replayed state, before E1. The
    code is ready (`wmcredit/eval/outcome_check.py`); the window length needs a decision
-   first, because 30 days leaves no clean Aave v2 window.
+   first, because 30 days leaves no clean Aave v2 window. A per-market supply pilot ran on
+   2026-11-19 (see `rq1-governance-events/README.md`).
 3. Build the per-address datasets from the replayed state, fit W2 per protocol with
    hyperparameters chosen on pre-crisis held-out likelihood, and run E1 to E3 with the
    runner's protocol.
