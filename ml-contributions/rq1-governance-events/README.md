@@ -2,7 +2,7 @@
 
 The count of real, timestamped risk-parameter changes that RQ1 can use as held-out interventions. It answers the methodology's largest risk: whether there are enough clean events to test interventional validity.
 
-**Verdict: RQ1 is viable on volume.** There are 85 clean governance proposals with large collateral-parameter changes, across 98 assets. Whether each one has a measurable outcome is a separate question and is not checked yet (see [Next step](#next-step)).
+**Verdict: RQ1 is viable on volume.** There are 85 clean governance proposals with large collateral-parameter changes, across 98 assets. A first outcome check on the 33 Aave v2 proposals (2026-11-19, [below](#outcome-check-g1-pilot)) finds that aggregate supply moves above noise only when a threshold is cut to about zero. Ordinary moves of 2 to 10 points sit inside the noise of that outcome.
 
 Data run: Ethereum mainnet, 2020-01-01 to 2026-10-16 (block 26,221,339). Pulled from Blockscout's keyless logs API on 2026-10-18. The analysis was re-run from the saved raw logs on 2026-10-22 and reproduced the CSV byte for byte.
 
@@ -71,7 +71,9 @@ Governance executions come from Aave governance v2 (`0xEC568fffba86c094cf06b2213
 | `out/summary.txt`, `out/extras.txt` | Count tables, crisis-window detail, and top assets |
 | `raw/` | Raw event logs from Blockscout, one JSON file per contract and event |
 | `ext/` | Asset symbol lookups: Aave address book files (MIT) and Compound's `networks/mainnet.json` |
-| `scripts/` | `fetch*.py` pull logs, `decode.py` turns logs into changes, `analyze.py` adds flags and writes the CSV, `summary.py` and `extras.py` print the tables |
+| `scripts/` | `fetch*.py` pull logs, `decode.py` turns logs into changes, `analyze.py` adds flags and writes the CSV, `summary.py` and `extras.py` print the tables, `outcomes_llama.py` runs the outcome check |
+| `raw/defillama/` | Daily tokens held and borrowed per asset on Aave v2 Ethereum, trimmed from DefiLlama, with the fetch time in `FETCHED.txt` |
+| `out/outcome_check.md`, `out/outcome_check.csv` | The outcome check: summary, per-event statistics and placebo p-values |
 
 ## Reproduce
 
@@ -87,6 +89,37 @@ SP="$(cd .. && pwd -W)" python summary.py > ../out/summary.txt
 
 Re-fetching is slow. Blockscout's keyless API rate-limits hard, so `lib.py` waits 9 seconds per call, and `fetch3.py` and `fetch4.py` sleep up to an hour to let penalties expire. `fetch4.py` resumes the missing cToken logs, since cached files are skipped.
 
+## Outcome check (G1 pilot)
+
+Run on 2026-11-19 by [`scripts/outcomes_llama.py`](scripts/outcomes_llama.py). Full tables are in [`out/outcome_check.md`](out/outcome_check.md), and every number is in [`out/outcome_check.csv`](out/outcome_check.csv).
+
+**Data.** DefiLlama's keyless protocol endpoint gives the tokens Aave v2 holds and lends for each asset on each day since 2020-11-29. Supply is held plus borrowed, in token units, so price moves do not enter. A trimmed copy is in `raw/defillama/`. It covers the main and AMM markets together, which matters only for WETH, WBTC and stablecoins. It has no per-position data, so liquidations and health factors are not checked.
+
+**Design.** One asset per clean Aave v2 main proposal, 33 in all: the asset with the largest threshold move. The outcome is supply growth over 14 or 30 days after the change. Each event is ranked against placebo days in the same asset's history within a year, excluding windows that hold any other change to it. The rank p is two-sided.
+
+**Results.** Post-change growth over 30 days, without the 7 events near the Curve exploit (26 events):
+
+| Change | Events | Rank p at or below 0.10 | In the expected direction |
+|---|---|---|---|
+| Threshold or LTV raised | 12 | 0 | 6 |
+| Cut by 2 to 20 points | 8 | 2 | 5 |
+| Cut to 1% or less (wind-down) | 6 | 4 | 6 |
+| All | 26 | 6 (5 at 0.05, binomial tail 0.009) | 17 |
+
+With Benjamini-Hochberg at q = 0.10 over the same 26 events, four survive: xSUSHI, ENS, UNI and TUSD. All four are cuts and all are outflows.
+
+This pilot is per market: its placebo days exclude only changes to the same asset. That answers the window problem in the tracker, where no clean Aave v2 proposal has a 30-day window clear of every other one. The pre-registered G1 check in `w1-w2-b1/wmcredit/eval/outcome_check.py` uses protocol-level outcomes (borrow growth, liquidated volume, health-factor quantiles) that need D1, so it has not run on real data.
+
+- **Wind-downs are visible.** xSUSHI, BAL and ENS lost 26% to 71% of supply within 30 days, each at rank p of 0.04 or lower. CRV's wind-down reached p 0.09; BAT's and ZRX's did not.
+- **Large cuts can be.** UNI's cut from 40 to 20 lost 48% of supply (p 0.003), and TUSD's from 75 to 65 lost 47% (p 0.01). Neither has been checked for other news in its window.
+- **Small moves are not.** None of the 12 raises reaches p of 0.10, and none of the six other cuts does either. Most of those moves were 2 to 6 points.
+- **Anticipation is real.** ZRX supply fell from 40.5 million to 0.5 million tokens about two weeks before its wind-down executed. Measured from execution, it looks like a reversal. The treatment time should be the announcement, as the timing note above says.
+- **A missing crisis.** The Curve exploit of 2023-07-30, and the CRV unwinding that followed, sit inside the clean tier because the crisis list does not include them. Seven clean events fall within 30 days of it.
+
+**What it means for RQ1.** Aggregate supply is too blunt an outcome for ordinary threshold moves. The rules move positions near the threshold, which aggregates average away. M1's Proposition 7 says the same: a threshold change is a shock shift, so its first effect is liquidations and health factors near the threshold. Testing RQ1 on ordinary changes therefore needs per-position outcomes, which need D1. Wind-downs give clean, large effects, but they are few and close to deterministic. Whether to reframe RQ1 around wind-downs, or to wait for per-position data, is a design decision for the authors.
+
 ## Next step
 
-Check that the clean interventions have measurable outcomes before building the model. For 10 to 15 clean proposals, reconstruct borrow volume, liquidations and the health-factor distribution 30 days before and after, and compare each effect with ordinary day-to-day noise. Collect forum or Snapshot announcement dates for the same sample. If the effects sit inside the noise, RQ1 needs reframing.
+- Add the Curve exploit (2023-07-30) to the crisis windows and rerun `analyze.py`, if the authors agree.
+- Collect announcement dates (forum and Snapshot) for the clean sample, and rerun the check from them.
+- Once D1 delivers per-address logs, measure liquidations and the health-factor distribution near the threshold for the same 33 events.
