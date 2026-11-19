@@ -25,6 +25,8 @@ Part 2, price impact from the pool and arbitrage (P1 to P4)
   p2_slope_regression       the check M3 names for P2: returns after sales on
                             sale size over pool depth, with an optional control
                             for the gap the sale did not cause
+  p2_dead_zone_regression   P2 with the dead zone: the sale's and the rest of
+                            the gap's coefficients, inside and outside it
   fit_dead_zone             tau from the (gap, trade) series
   dead_zone_shock_error     k tau / (1 + k)
   p3_cascade_case           P3: cascade under the resolved impact against the
@@ -438,7 +440,7 @@ def _nw_blocks(blocks: List[Tuple[np.ndarray, np.ndarray]], lags: int) -> dict:
             G = g[lag:].T @ g[:-lag]
             S += (1.0 - lag / (lags + 1.0)) * (G + G.T)
     cov = XtX_inv @ S @ XtX_inv
-    return {"beta": beta, "se": np.sqrt(np.maximum(np.diag(cov), 0.0)), "n": int(n)}
+    return {"beta": beta, "se": np.sqrt(np.maximum(np.diag(cov), 0.0)), "n": int(n), "cov": cov}
 
 
 def p2_slope_regression(histories: Sequence[dict], horizon: int = 6, control_gap: bool = False, f: float = 0.003,
@@ -486,6 +488,77 @@ def p2_slope_regression(histories: Sequence[dict], horizon: int = 6, control_gap
     if control_gap:
         out.update({"gap_coef": float(r["beta"][2]), "gap_se": float(r["se"][2]),
                     "gap_ci": (float(r["beta"][2] - z * r["se"][2]), float(r["beta"][2] + z * r["se"][2]))})
+    return out
+
+
+def p2_dead_zone_regression(histories: Sequence[dict], tau: float, f: float = 0.003, horizon: int = 1,
+                            level: float = 0.95) -> dict:
+    """P2 with the dead zone in the regression. The arbitrageur acts only when
+    the pool-to-exchange gap after the step's sales exceeds tau, so a sale
+    reaches the exchange only through that gap and only when the gap is
+    outside the dead zone. Each history is a dict as for p2_slope_regression,
+    with `gap` required.
+
+    The gap splits into the sale's part s = -phi_dex(sale) and the rest
+    o = gap - s. The exchange log return over the next `horizon` steps is
+    regressed on s and o, each split by the indicator A = |gap| > tau:
+
+        ret = c + b_sA s A + b_oA o A + b_sI s (1 - A) + b_oI o (1 - A).
+
+    One arbitrage round closing a fraction a of the gap moves the exchange by
+    a k gap in the next step (P2's proof), so P2 predicts b_sA = b_oA = a k
+    at horizon 1, which is k / (1 + k) when a (1 + k) = 1, and b_sI = b_oI = 0.
+    The sale has no channel of its own: b_sA = b_oA is the test that the sale
+    acts only through the gap. Standard errors are Newey-West inside each
+    history, as in p2_slope_regression. Returns the four coefficients with
+    standard errors and intervals, the active share of sale steps, and the
+    Wald statistic for b_sA = b_oA."""
+    blocks, n_sales, n_active_sales = [], 0, 0
+    for hst in histories:
+        sold, ret, res, gap = (np.asarray(hst[key], float) for key in ("sold", "ret", "reserve", "gap"))
+        T = len(ret)
+        if T <= horizon + 2:
+            continue
+        c = np.concatenate([[0.0], np.cumsum(ret)])
+        fwd = c[horizon + 1: T + 1] - c[1: T - horizon + 1]
+        s = -np.array([pool_impact(v, X, f) if v > 0 else 0.0 for v, X in zip(sold, res[:T])])
+        o = gap - s
+        A = (np.abs(gap) > tau).astype(float)
+        m = T - horizon
+        cols = [np.ones(m), (s * A)[:m], (o * A)[:m], (s * (1 - A))[:m], (o * (1 - A))[:m]]
+        blocks.append((np.stack(cols, 1), fwd))
+        n_sales += int((sold[:m] > 0).sum())
+        n_active_sales += int(((sold[:m] > 0) & (A[:m] > 0)).sum())
+    nan = float("nan")
+    names = ["sale_active", "rest_active", "sale_inactive", "rest_inactive"]
+    if not blocks or n_active_sales < 3:
+        return {**{nm: nan for nm in names}, "n_sales": n_sales, "n_active_sales": n_active_sales, "n": 0}
+    Xs = np.concatenate([b[0] for b in blocks])
+    if np.linalg.matrix_rank(Xs) < Xs.shape[1]:
+        # a column with no variation (e.g. no inactive steps): drop it from the fit
+        keep = [0] + [j for j in range(1, Xs.shape[1]) if np.any(Xs[:, j] != 0)]
+        blocks = [(b[0][:, keep], b[1]) for b in blocks]
+    else:
+        keep = list(range(Xs.shape[1]))
+    r = _nw_blocks(blocks, horizon)
+    z = _z(level)
+    out = {"n_sales": n_sales, "n_active_sales": n_active_sales, "active_share_of_sales": n_active_sales / max(n_sales, 1),
+           "n": r["n"], "horizon": horizon, "tau": float(tau), "level": level}
+    pos = {j: i for i, j in enumerate(keep)}
+    for j, nm in enumerate(names, start=1):
+        if j in pos:
+            b, se = float(r["beta"][pos[j]]), float(r["se"][pos[j]])
+        else:
+            b, se = nan, nan
+        out[nm] = b
+        out[nm + "_se"] = se
+        out[nm + "_ci"] = (b - z * se, b + z * se)
+    if 1 in pos and 2 in pos and "cov" in r:
+        # Wald test of b_sA = b_oA from the same Newey-West covariance
+        d = np.zeros(len(keep)); d[pos[1]] = 1.0; d[pos[2]] = -1.0
+        diff, var = float(d @ r["beta"]), float(d @ r["cov"] @ d)
+        out["equal_diff"] = diff
+        out["equal_wald_z"] = diff / math.sqrt(var) if var > 0 else nan
     return out
 
 

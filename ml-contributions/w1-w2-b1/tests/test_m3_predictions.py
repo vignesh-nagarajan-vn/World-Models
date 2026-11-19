@@ -579,6 +579,54 @@ def test_p2_regression_edges():
     assert two["slope"] == pytest.approx(one["slope"], rel=1e-9) and two["se"] == pytest.approx(one["se"] / math.sqrt(2), rel=1e-9)
 
 
+def _dead_zone_histories(rng, tau, ak, sale_extra=0.0, n_hist=3, T=4000, f=0.003, X=1e4):
+    """Series where the exchange moves by a k times the gap in the next step,
+    only when the gap after sales is outside the dead zone. `sale_extra` adds
+    a separate channel for the sale, which P2 says does not exist."""
+    hist = []
+    for _ in range(n_hist):
+        sold = np.where(rng.random(T) < 0.2, rng.exponential(30.0, T), 0.0)
+        s = -np.array([M.pool_impact(v, X, f) if v > 0 else 0.0 for v in sold])
+        other = rng.normal(0, 0.006, T)
+        gap = other + s
+        A = np.abs(gap) > tau
+        ret = rng.normal(0, 2e-4, T)
+        ret[1:] += (ak * gap * A)[:-1] + sale_extra * s[:-1]
+        hist.append({"sold": sold, "ret": ret, "reserve": np.full(T + 1, X), "gap": gap})
+    return hist
+
+
+def test_p2_dead_zone_regression_recovers_a_k_outside_and_zero_inside():
+    rng = np.random.default_rng(91)
+    tau, ak = 0.004, 0.2
+    r = M.p2_dead_zone_regression(_dead_zone_histories(rng, tau, ak), tau, horizon=1)
+    for k in ("sale_active", "rest_active"):
+        assert abs(r[k] - ak) < 4 * r[k + "_se"], k
+    for k in ("sale_inactive", "rest_inactive"):
+        assert abs(r[k]) < 4 * r[k + "_se"] + 1e-3, k
+    assert abs(r["equal_wald_z"]) < 3
+    assert 0 < r["active_share_of_sales"] < 1 and r["n_active_sales"] > 100
+
+
+def test_p2_dead_zone_regression_detects_a_separate_sale_channel():
+    rng = np.random.default_rng(92)
+    r = M.p2_dead_zone_regression(_dead_zone_histories(rng, 0.004, 0.2, sale_extra=0.6), 0.004, horizon=1)
+    assert r["equal_wald_z"] > 4                 # the sale's coefficient exceeds the rest's
+    # the same series without the dead zone in the regression mixes the regimes
+    plain = M.p2_slope_regression(_dead_zone_histories(np.random.default_rng(92), 0.004, 0.2), horizon=1, control_gap=True)
+    assert abs(plain["gap_coef"] - 0.2) > 0.01
+
+
+def test_p2_dead_zone_regression_edges():
+    r = M.p2_dead_zone_regression([{"sold": np.zeros(50), "ret": np.zeros(50), "reserve": np.ones(51), "gap": np.zeros(50)}], 0.004)
+    assert math.isnan(r["sale_active"]) and r["n_active_sales"] == 0
+    # every gap outside the zone: the inactive columns are dropped, not fitted
+    rng = np.random.default_rng(93)
+    h = _dead_zone_histories(rng, 0.0, 0.2, n_hist=1, T=1500)
+    r = M.p2_dead_zone_regression(h, 0.0)
+    assert math.isnan(r["sale_inactive"]) and math.isnan(r["rest_inactive"]) and abs(r["rest_active"] - 0.2) < 0.02
+
+
 # ---- P3 -----------------------------------------------------------------------------------
 def test_fit_dead_zone_brackets_the_threshold_and_narrows_with_data():
     rng = np.random.default_rng(13)

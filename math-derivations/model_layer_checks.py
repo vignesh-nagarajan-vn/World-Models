@@ -338,6 +338,54 @@ def check_transmission(rng):
     report("Resolved impact is L_phi-Lipschitz", worst_lip <= 1 + 2e-3, f"max slope/L_phi {worst_lip:.4f}")
 
 
+def check_s5(rng):
+    """S5: moments and scaling of the one-drop error for a Poisson book."""
+    c1, c2, c4 = 2 * np.log(2), 2 * np.log(2) - 1, 2 * np.log(2) - 4 / 3
+    # the constants, by quadrature
+    v = np.linspace(0, 60, 600001)
+    quad = [2 * np.trapezoid(sig(-v) ** p, v) for p in (1, 2, 4)]
+    report("S5 constants c1, c2, c4", max(abs(a - b) for a, b in zip(quad, (c1, c2, c4))) < 1e-6,
+           f"quadrature {quad[0]:.6f} {quad[1]:.6f} {quad[2]:.6f}")
+    ok_m2, ok_mean, ok_bounds, slopes = True, True, True, {}
+    worst_m2 = 0.0
+    for nh in (0.02, 0.2, 2.0, 20.0):
+        h, B = 0.01, 25.0                      # window of +-B h; sigma(-25) ~ 1e-11
+        n = nh / h
+        errs, Em, Em2, Em4 = [], 1.0, 2.0, 24.0  # exponential masses with mean 1
+        for _ in range(4000):
+            k = rng.poisson(2 * B * h * n)
+            u = rng.uniform(-B * h, B * h, k)
+            m = rng.exponential(1.0, k)
+            errs.append(float((np.where(u <= 0, 1.0, -1.0) * m * sig(-np.abs(u) / h)).sum()))
+        e = np.asarray(errs)
+        m2 = c2 * n * Em2 * h
+        se_m2 = np.std(e ** 2) / np.sqrt(len(e))
+        worst_m2 = max(worst_m2, abs(np.mean(e ** 2) - m2) / max(se_m2, 1e-12))
+        ok_m2 &= abs(np.mean(e ** 2) - m2) <= 4 * se_m2
+        ok_mean &= abs(e.mean()) <= 4 * e.std() / np.sqrt(len(e)) + 1e-12
+        up = min(c1 * n * Em * h, np.sqrt(m2))
+        lo = np.sqrt(m2) / np.sqrt(3 + c4 * Em4 / (c2 ** 2 * n * Em2 ** 2 * h))
+        mabs, se_abs = np.mean(np.abs(e)), np.std(np.abs(e)) / np.sqrt(len(e))
+        ok_bounds &= (mabs <= up + 4 * se_abs) and (mabs >= lo - 4 * se_abs)
+    report("S5 mean zero and E err^2 = c2 n E[m^2] h", ok_m2 and ok_mean, f"worst |m2 - formula| / se {worst_m2:.2f}")
+    report("S5 E|err| between the lower and upper bounds", ok_bounds, "nh from 0.02 to 20")
+    # scaling: slope of E|err| in h at fixed intensity, sparse and dense
+    for n, lab, reps in ((5.0, "sparse", 60000), (20000.0, "dense", 3000)):
+        hs = np.array([0.004, 0.002, 0.001])
+        means = []
+        for h in hs:
+            vals = []
+            for _ in range(reps):
+                k = rng.poisson(2 * 25 * h * n)
+                u = rng.uniform(-25 * h, 25 * h, k)
+                m = rng.exponential(1.0, k)
+                vals.append(abs(float((np.where(u <= 0, 1.0, -1.0) * m * sig(-np.abs(u) / h)).sum())))
+            means.append(np.mean(vals))
+        slopes[lab] = np.polyfit(np.log(hs), np.log(means), 1)[0]
+    report("S5 slope near 1 when sparse, near 1/2 when dense", abs(slopes["sparse"] - 1) < 0.1 and abs(slopes["dense"] - 0.5) < 0.1,
+           f"sparse {slopes['sparse']:.3f}, dense {slopes['dense']:.3f}")
+
+
 def main():
     rng = np.random.default_rng(20261113)
     check_s1(rng)
@@ -345,6 +393,7 @@ def main():
     check_s2(rng)
     check_atom_floor(rng)
     check_s3(rng)
+    check_s5(np.random.default_rng(20261119))
     check_amm(rng)
     check_transmission(rng)
     n_fail = RESULTS.count(False)

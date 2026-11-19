@@ -9,7 +9,7 @@ Shriraghav drafted this file on 2026-11-06 next to the W1 code. It was reviewed 
 | Result | Main text | Appendix | Used by |
 |---|---|---|---|
 | Propositions S1 and S2 | One sentence: the protocol layer is exact up to a tolerance linear in h | Statements and proofs | W1, M1 Corollary 1 |
-| Propositions S3 and S4 | None | One paragraph | M1 Corollary 1, the RQ3 cascade check |
+| Propositions S3 to S5 | None | One paragraph | M1 Corollary 1, the RQ3 cascade check |
 | Propositions P1 to P4 | One sentence: $L_\varphi$ comes from pool depth and exchange impact | Statements and derivation | M1 Theorem 1, the liquidator in W2 |
 
 ## Part 1: smoothing the liquidation threshold
@@ -80,6 +80,26 @@ So $T^h$ has no fixed point in $[\delta, D^{\ast}_ \mu - \varepsilon]$, and $D^{
 
 **Reading.** The draft stated this for shocks whose fixed point is not at an atom. Step 1 shows that case never occurs when φ is strictly increasing, which the impact map of Part 2 is. Convergence is not uniform in δ: near a shock where the exact cascade jumps, the h needed shrinks. In the checks, one such case was still 0.21 away at $h = 10^{-3}$ and converged by $h = 10^{-5}$.
 
+### Proposition S5: the one-drop error of a book of positions
+
+Added 2026-11-19. The M3 run on learned models measured a log-log slope of about 0.69 for the one-drop error against h, where the first version of "Predictions to test" said 1. S1 bounds the error by a sum with no cancellation. The error itself is a signed sum: with $u_i = x_i - D$,
+
+$$\mathrm{err}_h(D) = \sum_i m_i\ \epsilon_h(u_i), \qquad \epsilon_h(u) = \mathrm{sign}(-u)\ \sigma(-|u|/h),$$
+
+with sign(0) = 1, so positions on the two sides of D cancel. Write $c_p = 2\int_0^\infty \sigma(-v)^p\ dv$, so $c_1 = 2\log 2$, $c_2 = 2\log 2 - 1 \approx 0.386$ and $c_4 = 2\log 2 - 4/3 \approx 0.053$.
+
+**Proposition S5.** Let the liquidation drops form a Poisson process of constant intensity n on $\mathbb{R}$, with masses $m_i \ge 0$ drawn independently of the drops and of each other, and $E[m^4] < \infty$. At any drop D:
+
+1. $E[\mathrm{err}_h] = 0$ and $E[\mathrm{err}_h^2] = c_2\ n E[m^2]\ h$.
+2. $E|\mathrm{err}_h| \le \min\big(c_1\ nE[m]\ h,\ \sqrt{c_2\ nE[m^2]\ h}\big)$.
+3. $E|\mathrm{err}_h| \ge \sqrt{c_2\ nE[m^2]\ h}\ \Big/ \sqrt{3 + c_4 E[m^4] / \big(c_2^2\ n E[m^2]^2\ h\big)}$.
+
+So the typical error is of order h when $nh \ll 1$, at most one position within the width, and of order $h^{1/2}$ when $nh \gg 1$. If the intensity is $C^2$ instead of constant, the mean becomes $-(\pi^2/6)\ E[m]\ n'(D)\ h^2 + O(h^3)$, the Sommerfeld term, which dominates once $nh$ is large enough that the fluctuation is smaller.
+
+**Proof.** The error is a compound Poisson sum, so its cumulants are $\kappa_p = n E[m^p] \int \epsilon_h(u)^p\ du$ (Campbell's theorem). $\epsilon_h$ is odd up to the point 0, so $\kappa_1 = \kappa_3 = 0$, and $\int \epsilon_h^p = c_p h$ for even p, which gives part 1. For part 2, $|\mathrm{err}_h| \le \sum_i m_i \sigma(-|u_i|/h)$, whose mean is $c_1 nE[m]h$, and Jensen gives the square-root bound. For part 3, $E[\mathrm{err}^4] = \kappa_4 + 3\kappa_2^2$, and Hölder's inequality with exponents 3/2 and 3 gives $E|X| \ge (E X^2)^{3/2} / (E X^4)^{1/2}$. Substituting the cumulants gives the bound. For a $C^2$ intensity, expand $n(D+u) = n(D) + n'(D)u + O(u^2)$ in $E[\mathrm{err}] = E[m]\int n(D+u)\epsilon_h(u)\ du$. The constant term vanishes. The linear term uses $\int u\ \epsilon_h(u)\ du = -2h^2\int_0^\infty v\sigma(-v)\ dv = -\pi^2h^2/6$. ∎
+
+**Reading.** The lower bound in part 3 is linear in h when $nh \ll 1$ and of order $h^{1/2}$ when $nh \gg 1$, and the upper bound matches both, so the slope moves from 1 to 1/2 as positions fill the width. Smoothing a book of positions is thus noisier than smoothing a density: the error does not cancel to the $h^2$ of the Sommerfeld expansion until the book is dense enough for its intensity gradient to dominate. The synthetic books sit in between, with 3 to 12 positions within h of the drop at the three main widths and a measured slope of 0.69, the M3 run's value. The plug-in scale $\sqrt{\sum_i m_i^2 \sigma(-|u_i|/h)^2}$ has slope 0.61 on the same books ([`run_s1_scaling.py`](../ml-contributions/w1-w2-b1/experiments/run_s1_scaling.py)). S1 and S2 are unchanged: they bound the error, and the bounds hold in every case.
+
 ## Part 2: price impact from the liquidator and arbitrageur
 
 A liquidator sells seized collateral on a constant-product pool with collateral reserve X, numeraire reserve Y and fee f. An arbitrageur closes the gap between the pool and the centralized exchange, whose price is the oracle price. The price process moves the exchange log price by ψ per unit of flow, where flow is collateral sold there divided by a fixed reference reserve $X_0$, the one the price process was fitted on ([`price_process.py`](../ml-contributions/w1-w2-b1/wmcredit/agents/price_process.py)).
@@ -136,8 +156,8 @@ capped in addition by the close factor. So capacity is set by pool depth, as Leh
 
 | Result | Prediction | Measurement |
 |---|---|---|
-| S1, S2 | Smoothing changes outcomes by an amount linear in h | Rerun the RQ3 cascade check at three widths h and report the change in liquidated volume |
-| P2 | Liquidation sales reach the oracle with slope $\hat L_\varphi$ | Regress the exchange log return after each liquidation sale on the sale size over pool depth, and compare the slope with $\hat L_\varphi$ from fitted ψ and reserves |
+| S1, S2, S5 | The bounds scale like h. The error itself scales like h when at most one position sits within h of the drop, and like $h^{1/2}$ when several do. Revised 2026-11-19 from "linear in h" | Rerun the RQ3 cascade check at three widths h. Report the change in liquidated volume and the number of positions within h, and compare the slope with the plug-in scale |
+| P2 | Outside the arbitrage dead zone, the exchange moves by $ak$ times the pool-to-exchange gap in the next step, $k/(1+k)$ once resolved. A liquidation sale acts only through that gap. Revised 2026-11-19 | Regress the next exchange return on the sale's part of the gap and the rest of it, each split by whether the gap exceeds $\hat\tau$. Both active coefficients should equal $ak$, and both inactive ones 0. A regression on sale size alone omits the gap and is biased |
 | P3 | Arbitrage thresholds add a fixed shock error | Fit τ from the arbitrage series, and check that cascade error at small map error stays near $k\tau/((1+k)(1-\hat\lambda))$ |
 | P4 | Liquidated amounts never exceed $c^{\ast}$ | Compare each on-chain liquidation's sale with $c^{\ast}$ computed from the pool state in the same block |
 
@@ -152,6 +172,7 @@ capped in addition by the close factor. So capacity is set by pool depth, as Leh
 [`model_layer_checks.py`](model_layer_checks.py) tests every result above on random books and pools:
 
 - S1 and its rate, S2 with its sharpness at a block edge, S3, and S4, including shocks chosen to make the exact cascade tangent at an atom.
+- S5's constants by quadrature, its mean and second moment on Poisson books, its two-sided bound on the mean absolute error, and a slope near 1 for a sparse book and near 1/2 for a dense one.
 - P1 against an exact pool, P2's slope and its independence from a, P3's shortfall, and P4's marginal price.
 
 Negative controls check that S1 fails without its near-threshold term, that half of S2's bound fails, and that the draft's P2 constant misses when $X \ne X_0$. Run it with `python math-derivations/model_layer_checks.py`. It takes about 10 seconds and exits nonzero on any failure. The package's own `smooth_checks()` and `tests/test_smooth.py` use the same constants.
@@ -168,7 +189,7 @@ Negative controls check that S1 fails without its near-threshold term, that half
 | arXiv (alphaXiv) | impact transmitted from a constant-product pool to an exchange through arbitrage; liquidation slippage; liquidator capacity from pool depth | McFarlane, arXiv:2510.10171: a slippage-aware liquidation condition on a constant-product pool, closest to P4. Li, Dahmani, and Cai, arXiv:2605.06060: arbitrage and pool price tracking. Baude, Challet, and Muni Toke, arXiv:2601.03799: impact in Uniswap v2 and v3 |
 | Web (finance) | permanent impact shared across venues linked by arbitrage | Yang, Ching, Gu, and Siu, arXiv:1607.04553, which splits permanent impact across venues with fixed weights. P2's share $k/(1+k)$ is such a split, derived from pool depth and exchange impact |
 
-**What we can and cannot claim.** Nothing in this file is new. S1 to S3 are elementary smoothing bounds, S4 is a short continuity argument, and P1 to P4 are constant-product arithmetic with a geometric series. The file exists so the paper can state the protocol layer's tolerance and the origin of $L_\varphi$ in one sentence each, with the derivation in an appendix.
+**What we can and cannot claim.** Nothing in this file is new. S1 to S3 are elementary smoothing bounds, S5 is Campbell's theorem for a compound Poisson sum with Hölder's inequality and the Sommerfeld term, S4 is a short continuity argument, and P1 to P4 are constant-product arithmetic with a geometric series. The file exists so the paper can state the protocol layer's tolerance and the origin of $L_\varphi$ in one sentence each, with the derivation in an appendix.
 
 ## Review log
 

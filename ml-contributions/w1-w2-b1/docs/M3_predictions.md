@@ -78,6 +78,30 @@ regression without a control therefore mixes two opposite effects. `control_gap=
 the part of the gap the sale did not cause, `gap + phi_dex(sale)`. P2's proof puts its
 coefficient at k / (1 + k), so that coefficient is a second test of P2.
 
+**The dead-zone form (added 2026-11-19).** The full M3 run found that the regression on sale
+size misses. `p2_dead_zone_regression` replaces it. It splits the gap after a step's sales into
+the sale's part, `-phi_dex(sale)`, and the rest. Each part is split again by whether the gap
+exceeds tau. One arbitrage round moves the exchange by `a k` times the gap in the next step, so
+both active coefficients should equal `a k`, both inactive ones 0, and a Wald test checks that
+the sale has no channel apart from the gap. `experiments/run_p2_dead_zone.py` runs it on the
+same crisis runs, with tau fitted from the series.
+
+What the run showed on the synthetic world: a sale's own impact is within tau at 90% of sale
+steps, but the gap is outside tau at 98% of them, because the price fall that triggered the
+liquidation opened it. The sale makes about 1% of the gap. The rest-of-gap coefficient
+recovers `a k` on noisy returns in 5 of 5 seeds. The sale's own coefficient agrees with it but
+is weakly identified. The regression on sale size alone omits the gap, which falls with the
+sale, and so gets the wrong sign.
+
+## S1 on books of positions (added 2026-11-19)
+
+The full run measured a log-log slope of about 0.69 for the S1 error, where the first table said
+1. Proposition S5 in the derivation explains it. The error is a signed sum over positions, so it
+scales like h when at most one position sits within h of the drop and like h^(1/2) when several
+do. `experiments/run_s1_scaling.py` counts the positions within h on the same books, 3 to 12 at
+the main widths, and reports the slope of the plug-in scale `sqrt(sum m_i^2 sigma_i^2)`, which
+is 0.61 against the measured 0.69.
+
 ## P3: the arbitrage dead zone
 
 - **Fitting tau.** The arbitrageur trades when the gap exceeds tau. `fit_dead_zone`
@@ -166,7 +190,7 @@ were fixed.
 
 ## Tests
 
-`tests/test_m3_predictions.py` holds 59 tests.
+`tests/test_m3_predictions.py` holds 62 tests.
 
 - Each statement is tested on random books and pools, with a negative control where a
   weakened bound must fail.
@@ -188,7 +212,7 @@ decides the P3 bound.
 ## Reproduce
 
 ```bash
-python -m pytest tests/test_m3_predictions.py -q     # 59 tests, about 40 seconds
+python -m pytest tests/test_m3_predictions.py -q     # 62 tests, about 40 seconds
 python experiments/run_m3_learned.py --quick         # 5 seeds, about 6 minutes on 4 cores
 python experiments/run_m3_learned.py                 # full size
 ```
