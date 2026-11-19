@@ -38,8 +38,15 @@ needed. Everything else comes from event logs.
 ### From raw logs to this stream (`wmcredit/data/abi.py`)
 
 `LogDecoder(AddressBook(...)).decode(logs)` turns raw logs into the events above. It reads
-the BigQuery layout written by `d1-data-pipeline/scripts/bq_logs.py` and the Blockscout
-layout saved in `rq1-governance-events/raw`. It needs no network and no extra package.
+the BigQuery layout written by `d1-data-pipeline/scripts/bq_logs.py`, the Blockscout
+layout saved in `rq1-governance-events/raw`, and the JSON-RPC layout of
+`wmcredit/data/rpc_logs.py` (Blockscout's with `blockTimestamp` for `timeStamp`). It needs
+no network and no extra package.
+
+`rpc_logs.fetch_logs` is a keyless source for that layout. It pulls `eth_getLogs` in
+2,000-block chunks from the public Flashbots node, resumes from a progress file, and paces
+and retries calls. That node serves recent blocks reliably, but not the 2020 to 2024 history
+the replay needs, so D1 still needs BigQuery or a keyed archive provider.
 
 - **Collateral changes are one event.** The contract checks ltv, threshold and bonus as a
   set, so one `CollateralConfigurationChanged` log becomes one `collateral_configuration`
@@ -63,6 +70,12 @@ real logs arrive: `Withdraw`, `Swap`, `RebalanceStableBorrowRate`, the two `Rese
 events, `FlashLoan`, `ReserveDataUpdated`, the two debt-token `Burn` events, the
 three-argument `AccrueInterest`, `ReservesAdded`, `ReservesReduced`, `MarketExited` and
 `ActionPaused`.
+
+`experiments/d1_confirm_topics.py` searches real logs for those fourteen and saves samples
+that `tests/test_rpc_logs.py` decodes. Its first run, on 2026-11-19 against the public
+node, did not finish: the node answered "pruned history" and then rate-limited `eth_getLogs`.
+The three sample tests skip until a run completes, for example with `--url` set to an
+archive provider.
 
 ## 2. Per-address action data for W2 (`wmcredit/sim/simulator.py`)
 

@@ -303,11 +303,14 @@ def _timestamp(v) -> Optional[int]:
 
 
 def normalise_log(raw: dict) -> RawLog:
-    """Either input layout -> RawLog. Null topics (Blockscout pads to four) are dropped."""
+    """BigQuery, Blockscout or JSON-RPC layout -> RawLog. The RPC layout is
+    Blockscout's with `blockTimestamp` in place of `timeStamp` (see
+    rpc_logs.py). Null topics (Blockscout pads to four) are dropped."""
     if "block_number" in raw:
         blk, ts, li, tx = raw["block_number"], raw.get("block_timestamp"), raw.get("log_index", 0), raw.get("transaction_hash", "")
     else:
-        blk, ts, li, tx = raw["blockNumber"], raw.get("timeStamp"), raw.get("logIndex", 0), raw.get("transactionHash", "")
+        ts = raw.get("timeStamp", raw.get("blockTimestamp"))
+        blk, li, tx = raw["blockNumber"], raw.get("logIndex", 0), raw.get("transactionHash", "")
     topics = tuple(t.lower() for t in (raw.get("topics") or []) if t)
     return RawLog(_int(blk), _timestamp(ts), _int(li), str(tx).lower(), str(raw["address"]).lower(), topics, _hex_bytes(raw.get("data")))
 
