@@ -1,4 +1,4 @@
-"""G1 pilot: do clean Aave v2 governance events move supply above noise?
+"""G1 pilot: do clean Aave governance events move supply above noise?
 
 Outcome data: DefiLlama's public protocol endpoint (https://api.llama.fi/protocol/aave-v2),
 which needs no key. It gives, per day since 2020-11-29, the tokens of each asset
@@ -36,8 +36,13 @@ Expected sign: a higher threshold or LTV makes the asset better collateral, so
 supply growth should rise; a cut, and above all a cut to about zero that winds
 the asset down, should lower it.
 
-Run from scripts/:  SP="$(cd .. && pwd -W)" python outcomes_llama.py [--refresh]
-Writes out/outcome_check.csv and out/outcome_check.md.
+Aave v3 Core (--protocol aave_v3_core) uses https://api.llama.fi/protocol/aave-v3
+the same way. Its Ethereum series sums every v3 market on Ethereum (Core, Prime,
+EtherFi, Horizon), so an asset listed in more than one is mixed; events on assets
+the event CSV also shows in Prime are flagged.
+
+Run from scripts/:  SP="$(cd .. && pwd -W)" python outcomes_llama.py [--protocol aave_v3_core] [--refresh]
+Writes out/outcome_check[_aave_v3].csv and out/outcome_check[_aave_v3].md.
 """
 import argparse
 import datetime as dt
@@ -50,8 +55,10 @@ import pandas as pd
 
 SP = os.environ["SP"]
 RAW = os.path.join(SP, "raw", "defillama")
-TRIM = os.path.join(RAW, "aave_v2_ethereum_daily.csv")
-URL = "https://api.llama.fi/protocol/aave-v2"
+PROTOCOLS = {  # event-CSV protocol -> (DefiLlama slug, trimmed file, output suffix, label)
+    "aave_v2_main": ("aave-v2", "aave_v2_ethereum_daily.csv", "", "Aave v2"),
+    "aave_v3_core": ("aave-v3", "aave_v3_ethereum_daily.csv", "_aave_v3", "Aave v3 Core"),
+}
 DAY = 86400
 LENGTHS = (14, 30)
 SPAN = 365
@@ -60,8 +67,9 @@ CURVE_EXPLOIT = "2023-07-30"   # Curve pool exploit; not in the event count's cr
 ALIAS = {"xSUSHI": "XSUSHI", "ONE_INCH": "1INCH", "KNC": "KNCL"}
 
 
-def fetch():
-    req = urllib.request.Request(URL, headers={"User-Agent": "research-client"})
+def fetch(slug, trim):
+    url = f"https://api.llama.fi/protocol/{slug}"
+    req = urllib.request.Request(url, headers={"User-Agent": "research-client"})
     with urllib.request.urlopen(req, timeout=180) as r:
         d = json.loads(r.read().decode("utf-8"))
     rows = {}
@@ -74,15 +82,18 @@ def fetch():
                 rows.setdefault((day, sym), {"date": day, "symbol": sym, "held": 0.0, "borrowed": 0.0})[col] = float(amt)
     os.makedirs(RAW, exist_ok=True)
     df = pd.DataFrame(rows.values()).sort_values(["symbol", "date"])
-    df.to_csv(TRIM, index=False, float_format="%.6g")
-    with open(os.path.join(RAW, "FETCHED.txt"), "w") as fh:
-        fh.write(f"{URL} fetched {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}; "
+    df.to_csv(trim, index=False, float_format="%.6g")
+    with open(trim.replace(".csv", ".FETCHED.txt"), "w") as fh:
+        fh.write(f"{url} fetched {dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')}; "
                  f"{df.date.min()} to {df.date.max()}, {df.symbol.nunique()} symbols\n")
     return df
 
 
 def series(df, sym):
-    s = df[df.symbol == ALIAS.get(sym, sym)].copy()
+    name = ALIAS.get(sym, sym)
+    if not (df.symbol == name).any():
+        name = name.upper()
+    s = df[df.symbol == name].copy()
     s["supplied"] = s.held + s.borrowed
     s = s.set_index(pd.to_datetime(s.date)).supplied.asfreq("D")
     return s
@@ -122,11 +133,15 @@ def growth_change(logS, c, L):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="download DefiLlama again")
+    ap.add_argument("--protocol", default="aave_v2_main", choices=sorted(PROTOCOLS))
     args = ap.parse_args()
-    df = fetch() if args.refresh or not os.path.exists(TRIM) else pd.read_csv(TRIM)
+    slug, trim_name, suffix, label = PROTOCOLS[args.protocol]
+    trim = os.path.join(RAW, trim_name)
+    df = fetch(slug, trim) if args.refresh or not os.path.exists(trim) else pd.read_csv(trim)
 
     ch = pd.read_csv(os.path.join(SP, "out", "risk_parameter_changes.csv"))
-    v2 = ch[ch.protocol == "aave_v2_main"]
+    v2 = ch[ch.protocol == args.protocol]
+    in_prime = set(ch[ch.protocol == "aave_v3_prime"].symbol.str.upper()) if args.protocol == "aave_v3_core" else set()
     clean = v2[(v2.clean_candidate == 1) & (v2.large_collateral_change == 1)].copy()
     clean["absd"] = clean.delta_pp.abs()
     clean["is_lt"] = clean.param_class == "liquidation_threshold"
@@ -154,6 +169,7 @@ def main():
         row = {"date": ev.date, "symbol": ev.symbol, "proposal": str(ev.proposal_label), "param": move.param_class,
                "old_pct": move.old_pct, "new_pct": move.new_pct, "sign": sign, "winddown": winddown,
                "other_changes_within_30d": int(np.sum(np.abs(other_idx - c_ev) <= 30)), "note": ""}
+        row["also_in_prime"] = ev.symbol.upper() in in_prime
         row["near_curve_exploit"] = bool(abs((pd.Timestamp(ev.date) - pd.Timestamp(CURVE_EXPLOIT)).days) <= 30)
         for L in LENGTHS:
             cs = [c for c in range(max(c_ev - SPAN, first_ok, L), min(c_ev + SPAN, len(logS) - L))
@@ -164,12 +180,13 @@ def main():
                 row.update({f"{stat}g{L}": g, f"{stat}z{L}": z, f"{stat}p{L}": pval, f"{stat}signed_z{L}": sign * z, f"n_placebo{L}": n_p})
         rows.append(row)
     out = pd.DataFrame(rows)
-    out.to_csv(os.path.join(SP, "out", "outcome_check.csv"), index=False, float_format="%.5g")
+    out.to_csv(os.path.join(SP, "out", f"outcome_check{suffix}.csv"), index=False, float_format="%.5g")
 
-    fetched = open(os.path.join(RAW, "FETCHED.txt")).read().strip() if os.path.exists(os.path.join(RAW, "FETCHED.txt")) else ""
-    md = ["# G1 pilot: supply response to clean Aave v2 governance events", "",
+    fp = trim.replace(".csv", ".FETCHED.txt")
+    fetched = open(fp).read().strip() if os.path.exists(fp) else ""
+    md = [f"# G1 pilot: supply response to clean {label} governance events", "",
           f"Generated by `scripts/outcomes_llama.py`. Data: {fetched}.", "",
-          f"One asset per clean Aave v2 main proposal ({len(out)} proposals). The statistic is the change in log-supply "
+          f"One asset per clean {label} proposal ({len(out)} proposals). The statistic is the change in log-supply "
           "growth across the change, against placebo days in the same asset's history (see the script's docstring). "
           "Supply is in token units, so price moves do not enter.", ""]
     for L in LENGTHS:
@@ -200,11 +217,14 @@ def main():
             md.append(f"| {r.date} | {r.symbol} | | | | | | {r.note} | | | | | |")
             continue
         cell = lambda L: f"{r[f'z{L}']:+.2f} ({r[f'p{L}']:.3f})" if np.isfinite(r[f"p{L}"]) else "n/a"  # noqa: E731
-        md.append(f"| {r.date} | {r.symbol} | {r.proposal.replace('Aave gov ', '').replace(' (mainnet PayloadsController)', '')} | "
-                  f"{r.param} | {r.old_pct:g} to {r.new_pct:g} | {r.other_changes_within_30d} | {'yes' if r.near_curve_exploit else ''} | "
+        md.append(f"| {r.date} | {r.symbol} | {'' if r.proposal == 'nan' else r.proposal.replace('Aave gov ', '').replace(' (mainnet PayloadsController)', '')} | "
+                  f"{r.param} | {r.old_pct:g} to {r.new_pct:g} | {int(r.other_changes_within_30d)} | {'yes' if r.near_curve_exploit else ''} | "
                   f"{r.g14:+.3f} | {cell(14)} | {r.postg14:+.3f} ({r.postp14:.3f}) | {r.g30:+.3f} | {cell(30)} | {r.postg30:+.3f} ({r.postp30:.3f}) |")
     text = "\n".join(md) + "\n"
-    with open(os.path.join(SP, "out", "outcome_check.md"), "w", encoding="utf-8") as fh:
+    if in_prime:
+        mixed = sorted(set(out[out.also_in_prime.fillna(False).astype(bool) & (out.note.fillna('') == '')].symbol))
+        text += "\nAssets also listed in Aave v3 Prime, whose DefiLlama series mixes both markets: " + (", ".join(mixed) or "none") + ".\n"
+    with open(os.path.join(SP, "out", f"outcome_check{suffix}.md"), "w", encoding="utf-8") as fh:
         fh.write(text)
     print(text)
 

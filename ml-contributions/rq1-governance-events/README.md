@@ -72,8 +72,8 @@ Governance executions come from Aave governance v2 (`0xEC568fffba86c094cf06b2213
 | `raw/` | Raw event logs from Blockscout, one JSON file per contract and event |
 | `ext/` | Asset symbol lookups: Aave address book files (MIT) and Compound's `networks/mainnet.json` |
 | `scripts/` | `fetch*.py` pull logs, `decode.py` turns logs into changes, `analyze.py` adds flags and writes the CSV, `summary.py` and `extras.py` print the tables, `outcomes_llama.py` runs the outcome check |
-| `raw/defillama/` | Daily tokens held and borrowed per asset on Aave v2 Ethereum, trimmed from DefiLlama, with the fetch time in `FETCHED.txt` |
-| `out/outcome_check.md`, `out/outcome_check.csv` | The outcome check: summary, per-event statistics and placebo p-values |
+| `raw/defillama/` | Daily tokens held and borrowed per asset on Aave v2 and v3 Ethereum, trimmed from DefiLlama, with each fetch time in a `.FETCHED.txt` file |
+| `out/outcome_check*.md`, `out/outcome_check*.csv` | The outcome check for Aave v2 and, with the `_aave_v3` suffix, v3 Core: summary, per-event statistics and placebo p-values |
 
 ## Reproduce
 
@@ -116,7 +116,9 @@ This pilot is per market: its placebo days exclude only changes to the same asse
 - **Anticipation is real.** ZRX supply fell from 40.5 million to 0.5 million tokens about two weeks before its wind-down executed. Measured from execution, it looks like a reversal. The treatment time should be the announcement, as the timing note above says.
 - **A missing crisis.** The Curve exploit of 2023-07-30, and the CRV unwinding that followed, sit inside the clean tier because the crisis list does not include them. Seven clean events fall within 30 days of it.
 
-**What it means for RQ1.** Aggregate supply is too blunt an outcome for ordinary threshold moves. The rules move positions near the threshold, which aggregates average away. M1's Proposition 7 says the same: a threshold change is a shock shift, so its first effect is liquidations and health factors near the threshold. Testing RQ1 on ordinary changes therefore needs per-position outcomes, which need D1. Wind-downs give clean, large effects, but they are few and close to deterministic. Whether to reframe RQ1 around wind-downs, or to wait for per-position data, is a design decision for the authors.
+**Aave v3 Core.** The same check on the 22 clean v3 Core proposals (`--protocol aave_v3_core`; [results](out/outcome_check_aave_v3.md)) finds nothing. Of 21 events with a series, none reaches rank p of 0.10 on post-change growth at either window. Its nine wind-downs are mostly LTV set to zero, which stops new borrowing but forces no sale. DefiLlama's v3 series also sums every v3 market on Ethereum, which mixes USDS and rsETH with Prime.
+
+**What it means for RQ1.** Aggregate supply is too blunt an outcome for ordinary threshold moves. The rules move positions near the threshold, which aggregates average away. M1's Proposition 7 says the same: a threshold change is a shock shift, so its first effect is liquidations and health factors near the threshold. Testing RQ1 on ordinary changes therefore needs per-position outcomes, which need D1. Threshold wind-downs on v2 give clean, large effects, but they are few and close to deterministic. Whether to reframe RQ1 around wind-downs, or to wait for per-position data, is a design decision for the authors.
 
 ## Next step
 
