@@ -1,0 +1,1276 @@
+{
+ "what": "The panel's tokens borrowed and supplied per reserve against DefiLlama's daily series for Aave v2 on Ethereum (rq1-governance-events/raw/defillama/aave_v2_ethereum_daily.csv). Day D of the panel is set against DefiLlama's date D + 1. DefiLlama adds the AMM market to the main one for the reserves both list. run_w1_real_replay.panel_vs_llama says how debt and supply are compared.",
+ "summary": {
+  "what": "Debt: reserves listed in the main market only, the unsupported one left out; days with debt in both sources. Supply: every reserve but the unsupported one, on the days described in panel_vs_llama.",
+  "reserves": 30,
+  "days": 37296,
+  "within_1_percent": 36391,
+  "within_1_percent_either_way": 36392,
+  "within_0_1_percent_either_way": 35706,
+  "matching_variable_debt_alone": 3,
+  "off": 904,
+  "off_with_the_panel_higher": 100,
+  "days_off_by_month": {
+   "2021-02": 1,
+   "2022-03": 136,
+   "2022-04": 276,
+   "2022-05": 235,
+   "2022-06": 105,
+   "2022-07": 22,
+   "2022-08": 7,
+   "2022-09": 15,
+   "2022-10": 14,
+   "2022-11": 22,
+   "2022-12": 10,
+   "2023-01": 5,
+   "2023-02": 3,
+   "2023-03": 7,
+   "2023-04": 2,
+   "2023-05": 4,
+   "2023-06": 7,
+   "2023-07": 2,
+   "2023-08": 4,
+   "2023-09": 1,
+   "2023-10": 1,
+   "2023-12": 1,
+   "2024-01": 2,
+   "2024-03": 2,
+   "2024-04": 7,
+   "2024-05": 4,
+   "2024-06": 2,
+   "2024-07": 2,
+   "2024-08": 4,
+   "2024-09": 1
+  },
+  "supplied": {
+   "reserves": 36,
+   "days": 41514,
+   "within_1_percent": 38604,
+   "reserves_with_under_95_percent_of_days_within_1_percent": [
+    "BAL",
+    "DPI",
+    "FEI",
+    "LUSD",
+    "TUSD",
+    "UNI",
+    "USDP",
+    "UST",
+    "YFI"
+   ]
+  }
+ },
+ "reserves": {
+  "AAVE": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1,
+    "median_abs_relative_difference": 0.0,
+    "share_of_days_within_1_percent": 1.0,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 0.0,
+    "median_signed_relative_difference_either_way": 0.0,
+    "share_of_days_within_1_percent_either_way": 1.0,
+    "share_of_days_within_0_1_percent_either_way": 1.0,
+    "days_off_either_way": 0,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {},
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1,
+    "median_abs_relative_difference": 2.5759593877960896e-06,
+    "median_signed_relative_difference": 2.5759593877960896e-06,
+    "share_of_days_within_1_percent": 1.0
+   }
+  },
+  "AMPL": {
+   "days": 1257,
+   "also_in_amm_market": false,
+   "not_comparable": true,
+   "borrowed": {
+    "days": 1257,
+    "median_abs_relative_difference": 3.6576203719107525e-06,
+    "share_of_days_within_1_percent": 0.9681782020684169,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.6576203719107525e-06,
+    "median_signed_relative_difference_either_way": -1.2712817454296754e-06,
+    "share_of_days_within_1_percent_either_way": 0.9681782020684169,
+    "share_of_days_within_0_1_percent_either_way": 0.9618138424821002,
+    "days_off_either_way": 40,
+    "days_off_with_the_panel_higher": 31,
+    "days_off_by_month": {
+     "2022-03": 4,
+     "2022-04": 3,
+     "2022-05": 4,
+     "2022-06": 4,
+     "2022-07": 4,
+     "2022-08": 4,
+     "2022-09": 6,
+     "2022-10": 4,
+     "2022-11": 6,
+     "2024-07": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1209,
+    "median_abs_relative_difference": 130.21393741958966,
+    "median_signed_relative_difference": 130.21393741958966,
+    "share_of_days_within_1_percent": 0.004962779156327543
+   }
+  },
+  "BAL": {
+   "days": 1429,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1429,
+    "median_abs_relative_difference": 8.350175779936464e-06,
+    "share_of_days_within_1_percent": 0.9923023093072079,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 8.350175779936464e-06,
+    "median_signed_relative_difference_either_way": -1.5849495206277098e-06,
+    "share_of_days_within_1_percent_either_way": 0.9923023093072079,
+    "share_of_days_within_0_1_percent_either_way": 0.986703988803359,
+    "days_off_either_way": 11,
+    "days_off_with_the_panel_higher": 9,
+    "days_off_by_month": {
+     "2022-04": 3,
+     "2022-05": 2,
+     "2022-06": 1,
+     "2022-07": 1,
+     "2022-09": 2,
+     "2022-10": 1,
+     "2023-07": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1410,
+    "median_abs_relative_difference": 0.0029920936316849,
+    "median_signed_relative_difference": -0.00298924773285969,
+    "share_of_days_within_1_percent": 0.7673758865248227
+   }
+  },
+  "BAT": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 2.2731375315387936e-06,
+    "share_of_days_within_1_percent": 0.9382964453386988,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 2.2731375315387936e-06,
+    "median_signed_relative_difference_either_way": -6.97182421238729e-07,
+    "share_of_days_within_1_percent_either_way": 0.9382964453386988,
+    "share_of_days_within_0_1_percent_either_way": 0.9382964453386988,
+    "days_off_either_way": 92,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 31,
+     "2022-06": 17
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0124627604074155
+   },
+   "supplied": {
+    "days": 1399,
+    "median_abs_relative_difference": 1.9216898641261082e-05,
+    "median_signed_relative_difference": -3.438918553921866e-06,
+    "share_of_days_within_1_percent": 1.0
+   }
+  },
+  "BUSD": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.0586924219957439e-05,
+    "share_of_days_within_1_percent": 0.9329309188464118,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.0586924219957439e-05,
+    "median_signed_relative_difference_either_way": -8.487417055835778e-07,
+    "share_of_days_within_1_percent_either_way": 0.9329309188464118,
+    "share_of_days_within_0_1_percent_either_way": 0.9040912139503688,
+    "days_off_either_way": 100,
+    "days_off_with_the_panel_higher": 5,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 31,
+     "2022-06": 17,
+     "2022-09": 1,
+     "2022-10": 1,
+     "2022-11": 1,
+     "2022-12": 1,
+     "2023-01": 1,
+     "2023-03": 1,
+     "2023-04": 1,
+     "2024-04": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1348,
+    "median_abs_relative_difference": 9.423723533741324e-06,
+    "median_signed_relative_difference": -4.8287736371110945e-06,
+    "share_of_days_within_1_percent": 0.9577151335311572
+   }
+  },
+  "CRV": {
+   "days": 1466,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1465,
+    "median_abs_relative_difference": 7.117948595203316e-06,
+    "share_of_days_within_1_percent": 0.9911262798634812,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 7.117948595203316e-06,
+    "median_signed_relative_difference_either_way": -8.715921306912122e-07,
+    "share_of_days_within_1_percent_either_way": 0.9911262798634812,
+    "share_of_days_within_0_1_percent_either_way": 0.9726962457337884,
+    "days_off_either_way": 13,
+    "days_off_with_the_panel_higher": 5,
+    "days_off_by_month": {
+     "2022-03": 1,
+     "2022-04": 3,
+     "2022-05": 2,
+     "2022-10": 1,
+     "2022-11": 4,
+     "2024-01": 1,
+     "2024-08": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1425,
+    "median_abs_relative_difference": 1.8967866446395476e-05,
+    "median_signed_relative_difference": -3.591582593331921e-06,
+    "share_of_days_within_1_percent": 0.9719298245614035
+   }
+  },
+  "CVX": {
+   "days": 933,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 928,
+    "median_abs_relative_difference": 1.0709230999050856e-05,
+    "share_of_days_within_1_percent": 0.9870689655172413,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.0709230999050856e-05,
+    "median_signed_relative_difference_either_way": -4.868568563798359e-06,
+    "share_of_days_within_1_percent_either_way": 0.9870689655172413,
+    "share_of_days_within_0_1_percent_either_way": 0.978448275862069,
+    "days_off_either_way": 12,
+    "days_off_with_the_panel_higher": 6,
+    "days_off_by_month": {
+     "2022-06": 5,
+     "2022-07": 2,
+     "2022-09": 2,
+     "2022-10": 3
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 908,
+    "median_abs_relative_difference": 0.00021785173897287402,
+    "median_signed_relative_difference": -1.3280746695154555e-06,
+    "share_of_days_within_1_percent": 0.9889867841409692
+   }
+  },
+  "DAI": {
+   "days": 1491,
+   "also_in_amm_market": true,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 0.0006622937975642174,
+    "share_of_days_within_1_percent": 0.9711602951039571,
+    "days_matching_variable_debt_alone": 2,
+    "median_abs_relative_difference_either_way": 0.0006619830178331565,
+    "median_signed_relative_difference_either_way": -0.0006407792045879379,
+    "share_of_days_within_1_percent_either_way": 0.9745137491616365,
+    "share_of_days_within_0_1_percent_either_way": 0.5781354795439303,
+    "days_off_either_way": 38,
+    "days_off_with_the_panel_higher": 5,
+    "days_off_by_month": {
+     "2021-03": 1,
+     "2021-04": 22,
+     "2022-05": 2,
+     "2022-06": 1,
+     "2022-10": 1,
+     "2023-03": 2,
+     "2023-05": 1,
+     "2023-06": 1,
+     "2023-08": 2,
+     "2024-03": 2,
+     "2024-07": 1,
+     "2024-08": 1,
+     "2024-10": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.1287363790946283
+   },
+   "supplied": {
+    "days": 860,
+    "median_abs_relative_difference": 0.0008693147496088294,
+    "median_signed_relative_difference": -0.0008490506654982299,
+    "share_of_days_within_1_percent": 0.986046511627907
+   }
+  },
+  "DPI": {
+   "days": 1229,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1229,
+    "median_abs_relative_difference": 3.8169863092463174e-06,
+    "share_of_days_within_1_percent": 0.9967453213995118,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.8169863092463174e-06,
+    "median_signed_relative_difference_either_way": -5.902290853843084e-07,
+    "share_of_days_within_1_percent_either_way": 0.9967453213995118,
+    "share_of_days_within_0_1_percent_either_way": 0.9926769731489016,
+    "days_off_either_way": 4,
+    "days_off_with_the_panel_higher": 2,
+    "days_off_by_month": {
+     "2022-07": 1,
+     "2022-08": 1,
+     "2022-11": 1,
+     "2024-07": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1220,
+    "median_abs_relative_difference": 0.00012415008253369164,
+    "median_signed_relative_difference": -0.00010136899052842763,
+    "share_of_days_within_1_percent": 0.7877049180327869
+   }
+  },
+  "ENJ": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.6686031150126013e-06,
+    "share_of_days_within_1_percent": 0.9865861837692823,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.6686031150126013e-06,
+    "median_signed_relative_difference_either_way": -5.546568059289214e-07,
+    "share_of_days_within_1_percent_either_way": 0.9865861837692823,
+    "share_of_days_within_0_1_percent_either_way": 0.9309188464118041,
+    "days_off_either_way": 20,
+    "days_off_with_the_panel_higher": 3,
+    "days_off_by_month": {
+     "2022-05": 16,
+     "2022-07": 3,
+     "2023-06": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0013691616810263
+   },
+   "supplied": {
+    "days": 1388,
+    "median_abs_relative_difference": 1.8997288675492996e-06,
+    "median_signed_relative_difference": -1.2155941040425944e-06,
+    "share_of_days_within_1_percent": 0.9992795389048992
+   }
+  },
+  "ENS": {
+   "days": 1031,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1031,
+    "median_abs_relative_difference": 2.1673168617564187e-06,
+    "share_of_days_within_1_percent": 0.991270611057226,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 2.1673168617564187e-06,
+    "median_signed_relative_difference_either_way": -1.408976590955291e-07,
+    "share_of_days_within_1_percent_either_way": 0.991270611057226,
+    "share_of_days_within_0_1_percent_either_way": 0.9903006789524733,
+    "days_off_either_way": 9,
+    "days_off_with_the_panel_higher": 4,
+    "days_off_by_month": {
+     "2022-04": 3,
+     "2022-05": 2,
+     "2022-08": 1,
+     "2022-10": 1,
+     "2022-11": 1,
+     "2024-06": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1021,
+    "median_abs_relative_difference": 1.7247026913302932e-06,
+    "median_signed_relative_difference": -8.71609462160805e-07,
+    "share_of_days_within_1_percent": 0.9941234084231146
+   }
+  },
+  "FEI": {
+   "days": 1198,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1197,
+    "median_abs_relative_difference": 1.5051985096770082e-05,
+    "share_of_days_within_1_percent": 0.9983291562238931,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.5051985096770082e-05,
+    "median_signed_relative_difference_either_way": -2.1048907361542746e-06,
+    "share_of_days_within_1_percent_either_way": 0.9983291562238931,
+    "share_of_days_within_0_1_percent_either_way": 0.9974937343358395,
+    "days_off_either_way": 2,
+    "days_off_with_the_panel_higher": 1,
+    "days_off_by_month": {
+     "2022-05": 1,
+     "2022-07": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1194,
+    "median_abs_relative_difference": 0.018403909659154394,
+    "median_signed_relative_difference": -0.018403909659154394,
+    "share_of_days_within_1_percent": 0.35845896147403683
+   }
+  },
+  "FRAX": {
+   "days": 1208,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1205,
+    "median_abs_relative_difference": 3.6876999175428082e-06,
+    "share_of_days_within_1_percent": 0.9900414937759336,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.6876999175428082e-06,
+    "median_signed_relative_difference_either_way": -1.6952357355659586e-06,
+    "share_of_days_within_1_percent_either_way": 0.9900414937759336,
+    "share_of_days_within_0_1_percent_either_way": 0.9692946058091286,
+    "days_off_either_way": 12,
+    "days_off_with_the_panel_higher": 4,
+    "days_off_by_month": {
+     "2022-04": 2,
+     "2022-05": 1,
+     "2022-11": 2,
+     "2022-12": 2,
+     "2023-03": 2,
+     "2023-08": 2,
+     "2024-05": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1168,
+    "median_abs_relative_difference": 2.0573036953352997e-05,
+    "median_signed_relative_difference": -6.223560664098127e-06,
+    "share_of_days_within_1_percent": 0.9948630136986302
+   }
+  },
+  "GUSD": {
+   "days": 1459,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1459,
+    "median_abs_relative_difference": 3.2670978118432004e-06,
+    "share_of_days_within_1_percent": 0.9910897875257025,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.2670978118432004e-06,
+    "median_signed_relative_difference_either_way": -9.870286490354374e-07,
+    "share_of_days_within_1_percent_either_way": 0.9910897875257025,
+    "share_of_days_within_0_1_percent_either_way": 0.9849211788896505,
+    "days_off_either_way": 13,
+    "days_off_with_the_panel_higher": 9,
+    "days_off_by_month": {
+     "2022-05": 1,
+     "2022-06": 2,
+     "2022-07": 1,
+     "2022-09": 1,
+     "2022-11": 1,
+     "2022-12": 2,
+     "2023-01": 2,
+     "2023-02": 1,
+     "2023-03": 1,
+     "2023-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1437,
+    "median_abs_relative_difference": 2.0245559485321252e-05,
+    "median_signed_relative_difference": -6.49546100661702e-06,
+    "share_of_days_within_1_percent": 0.9686847599164927
+   }
+  },
+  "KNC": {
+   "days": 598,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 598,
+    "median_abs_relative_difference": 1.1747946120355124e-06,
+    "share_of_days_within_1_percent": 0.8461538461538461,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.1747946120355124e-06,
+    "median_signed_relative_difference_either_way": -4.23205775479385e-07,
+    "share_of_days_within_1_percent_either_way": 0.8461538461538461,
+    "share_of_days_within_0_1_percent_either_way": 0.8461538461538461,
+    "days_off_either_way": 92,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 31,
+     "2022-06": 17
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0005645747195249
+   },
+   "supplied": {
+    "days": 506,
+    "median_abs_relative_difference": 6.065692795542699e-06,
+    "median_signed_relative_difference": -6.043084789852937e-06,
+    "share_of_days_within_1_percent": 1.0
+   }
+  },
+  "LINK": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.5667412733844088e-06,
+    "share_of_days_within_1_percent": 0.9778672032193159,
+    "days_matching_variable_debt_alone": 1,
+    "median_abs_relative_difference_either_way": 1.5667412733844088e-06,
+    "median_signed_relative_difference_either_way": -8.05118457236631e-07,
+    "share_of_days_within_1_percent_either_way": 0.9778672032193159,
+    "share_of_days_within_0_1_percent_either_way": 0.9342723004694836,
+    "days_off_either_way": 33,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 18,
+     "2022-06": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0007384613599006
+   },
+   "supplied": {
+    "days": 1392,
+    "median_abs_relative_difference": 0.00023277077978961502,
+    "median_signed_relative_difference": -0.0002129075894971577,
+    "share_of_days_within_1_percent": 0.9978448275862069
+   }
+  },
+  "LUSD": {
+   "days": 856,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 855,
+    "median_abs_relative_difference": 6.422230585778621e-06,
+    "share_of_days_within_1_percent": 0.9812865497076023,
+    "days_matching_variable_debt_alone": 1,
+    "median_abs_relative_difference_either_way": 6.364995485341751e-06,
+    "median_signed_relative_difference_either_way": -3.3526581327825156e-06,
+    "share_of_days_within_1_percent_either_way": 0.9824561403508771,
+    "share_of_days_within_0_1_percent_either_way": 0.9777777777777777,
+    "days_off_either_way": 15,
+    "days_off_with_the_panel_higher": 6,
+    "days_off_by_month": {
+     "2022-10": 5,
+     "2022-11": 4,
+     "2022-12": 2,
+     "2023-01": 2,
+     "2023-03": 1,
+     "2023-10": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0056749521622068
+   },
+   "supplied": {
+    "days": 835,
+    "median_abs_relative_difference": 0.0002377476013883939,
+    "median_signed_relative_difference": 0.0001667457090097635,
+    "share_of_days_within_1_percent": 0.755688622754491
+   }
+  },
+  "MANA": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 2.461582607082846e-06,
+    "share_of_days_within_1_percent": 0.9537223340040242,
+    "days_matching_variable_debt_alone": 1,
+    "median_abs_relative_difference_either_way": 2.461582607082846e-06,
+    "median_signed_relative_difference_either_way": -7.770933599937635e-07,
+    "share_of_days_within_1_percent_either_way": 0.9537223340040242,
+    "share_of_days_within_0_1_percent_either_way": 0.9248826291079812,
+    "days_off_either_way": 69,
+    "days_off_with_the_panel_higher": 4,
+    "days_off_by_month": {
+     "2021-02": 1,
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 20,
+     "2022-07": 1,
+     "2022-11": 1,
+     "2023-07": 1,
+     "2023-08": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 22.575806183219342
+   },
+   "supplied": {
+    "days": 1378,
+    "median_abs_relative_difference": 0.0023167177196944944,
+    "median_signed_relative_difference": 0.001857780828841249,
+    "share_of_days_within_1_percent": 0.9862119013062409
+   }
+  },
+  "MKR": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1482,
+    "median_abs_relative_difference": 1.673401737400937e-06,
+    "share_of_days_within_1_percent": 0.9757085020242915,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.673401737400937e-06,
+    "median_signed_relative_difference_either_way": -4.1031736014440767e-07,
+    "share_of_days_within_1_percent_either_way": 0.9757085020242915,
+    "share_of_days_within_0_1_percent_either_way": 0.9642375168690959,
+    "days_off_either_way": 36,
+    "days_off_with_the_panel_higher": 1,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 19,
+     "2024-03": 1,
+     "2024-07": 1,
+     "2024-08": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.1355125256945473
+   },
+   "supplied": {
+    "days": 1429,
+    "median_abs_relative_difference": 6.712591736079965e-05,
+    "median_signed_relative_difference": -6.335444389959921e-05,
+    "share_of_days_within_1_percent": 0.9699090272918125
+   }
+  },
+  "ONE_INCH": {
+   "days": 886,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 884,
+    "median_abs_relative_difference": 3.985283935858952e-06,
+    "share_of_days_within_1_percent": 0.9920814479638009,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.985283935858952e-06,
+    "median_signed_relative_difference_either_way": -1.0330127085400598e-06,
+    "share_of_days_within_1_percent_either_way": 0.9920814479638009,
+    "share_of_days_within_0_1_percent_either_way": 0.9852941176470589,
+    "days_off_either_way": 7,
+    "days_off_with_the_panel_higher": 3,
+    "days_off_by_month": {
+     "2022-08": 2,
+     "2022-09": 2,
+     "2022-11": 2,
+     "2022-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 871,
+    "median_abs_relative_difference": 0.0015564696710842485,
+    "median_signed_relative_difference": -0.0015564696710842485,
+    "share_of_days_within_1_percent": 0.9954075774971297
+   }
+  },
+  "RAI": {
+   "days": 1292,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1290,
+    "median_abs_relative_difference": 2.599149584781024e-06,
+    "share_of_days_within_1_percent": 0.9968992248062015,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 2.599149584781024e-06,
+    "median_signed_relative_difference_either_way": -5.437794615148484e-07,
+    "share_of_days_within_1_percent_either_way": 0.9968992248062015,
+    "share_of_days_within_0_1_percent_either_way": 0.9922480620155039,
+    "days_off_either_way": 4,
+    "days_off_with_the_panel_higher": 2,
+    "days_off_by_month": {
+     "2022-04": 1,
+     "2022-09": 1,
+     "2022-11": 1,
+     "2022-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1280,
+    "median_abs_relative_difference": 0.0001594057115402725,
+    "median_signed_relative_difference": -0.00015663661250658878,
+    "share_of_days_within_1_percent": 0.9953125
+   }
+  },
+  "REN": {
+   "days": 1490,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1490,
+    "median_abs_relative_difference": 2.131071733912915e-06,
+    "share_of_days_within_1_percent": 0.9557046979865772,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 2.131071733912915e-06,
+    "median_signed_relative_difference_either_way": -6.184023221278423e-07,
+    "share_of_days_within_1_percent_either_way": 0.9557046979865772,
+    "share_of_days_within_0_1_percent_either_way": 0.9335570469798657,
+    "days_off_either_way": 66,
+    "days_off_with_the_panel_higher": 4,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 18,
+     "2022-06": 1,
+     "2022-07": 1,
+     "2022-08": 1,
+     "2023-09": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.030844373160288
+   },
+   "supplied": {
+    "days": 1391,
+    "median_abs_relative_difference": 1.9333758676243207e-06,
+    "median_signed_relative_difference": -1.5396971977388318e-06,
+    "share_of_days_within_1_percent": 0.9978432782171099
+   }
+  },
+  "SNX": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.037726059183175e-05,
+    "share_of_days_within_1_percent": 0.9932930918846412,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.037726059183175e-05,
+    "median_signed_relative_difference_either_way": -1.4922933706529307e-06,
+    "share_of_days_within_1_percent_either_way": 0.9932930918846412,
+    "share_of_days_within_0_1_percent_either_way": 0.9295774647887324,
+    "days_off_either_way": 10,
+    "days_off_with_the_panel_higher": 2,
+    "days_off_by_month": {
+     "2022-03": 1,
+     "2022-04": 2,
+     "2022-06": 3,
+     "2022-08": 1,
+     "2022-11": 2,
+     "2022-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1386,
+    "median_abs_relative_difference": 4.80284493509231e-05,
+    "median_signed_relative_difference": -6.450533277635451e-06,
+    "share_of_days_within_1_percent": 0.9927849927849928
+   }
+  },
+  "TUSD": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 4.071770174807199e-06,
+    "share_of_days_within_1_percent": 0.9295774647887324,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 4.071770174807199e-06,
+    "median_signed_relative_difference_either_way": -1.1119930121150645e-06,
+    "share_of_days_within_1_percent_either_way": 0.9295774647887324,
+    "share_of_days_within_0_1_percent_either_way": 0.9114688128772636,
+    "days_off_either_way": 105,
+    "days_off_with_the_panel_higher": 6,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 30,
+     "2022-05": 31,
+     "2022-06": 18,
+     "2022-07": 2,
+     "2022-10": 1,
+     "2023-02": 1,
+     "2023-03": 1,
+     "2023-04": 1,
+     "2023-05": 3,
+     "2023-06": 3
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0909140232403096
+   },
+   "supplied": {
+    "days": 1359,
+    "median_abs_relative_difference": 1.3290746147642807e-05,
+    "median_signed_relative_difference": -3.7004593035350197e-06,
+    "share_of_days_within_1_percent": 0.6857983811626196
+   }
+  },
+  "UNI": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.39507362917346e-06,
+    "share_of_days_within_1_percent": 0.993963782696177,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.39507362917346e-06,
+    "median_signed_relative_difference_either_way": -2.0167980741003788e-07,
+    "share_of_days_within_1_percent_either_way": 0.993963782696177,
+    "share_of_days_within_0_1_percent_either_way": 0.98859825620389,
+    "days_off_either_way": 9,
+    "days_off_with_the_panel_higher": 7,
+    "days_off_by_month": {
+     "2022-04": 1,
+     "2022-05": 1,
+     "2022-06": 2,
+     "2022-07": 1,
+     "2022-09": 1,
+     "2022-10": 1,
+     "2023-02": 1,
+     "2023-06": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0
+   },
+   "supplied": {
+    "days": 1474,
+    "median_abs_relative_difference": 5.912503745597597e-05,
+    "median_signed_relative_difference": -5.7917756026204525e-05,
+    "share_of_days_within_1_percent": 0.8453188602442334
+   }
+  },
+  "USDC": {
+   "days": 1491,
+   "also_in_amm_market": true,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 0.00047276064310142196,
+    "share_of_days_within_1_percent": 0.9040912139503688,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 0.00047276064310142196,
+    "median_signed_relative_difference_either_way": -0.00036637713255771587,
+    "share_of_days_within_1_percent_either_way": 0.9054325955734407,
+    "share_of_days_within_0_1_percent_either_way": 0.6270959087860496,
+    "days_off_either_way": 141,
+    "days_off_with_the_panel_higher": 9,
+    "days_off_by_month": {
+     "2021-03": 13,
+     "2021-04": 25,
+     "2022-03": 14,
+     "2022-04": 29,
+     "2022-05": 31,
+     "2022-06": 18,
+     "2022-07": 1,
+     "2022-08": 1,
+     "2022-10": 1,
+     "2022-11": 1,
+     "2023-03": 1,
+     "2023-08": 2,
+     "2024-05": 1,
+     "2024-06": 1,
+     "2024-07": 1,
+     "2024-10": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.1243805298334746
+   },
+   "supplied": {
+    "days": 935,
+    "median_abs_relative_difference": 0.000571428867297441,
+    "median_signed_relative_difference": -0.0005044354353477276,
+    "share_of_days_within_1_percent": 0.9903743315508021
+   }
+  },
+  "USDP": {
+   "days": 1256,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1255,
+    "median_abs_relative_difference": 3.0555378203178662e-06,
+    "share_of_days_within_1_percent": 0.9920318725099602,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.0555378203178662e-06,
+    "median_signed_relative_difference_either_way": -1.1883117655431263e-06,
+    "share_of_days_within_1_percent_either_way": 0.9920318725099602,
+    "share_of_days_within_0_1_percent_either_way": 0.9816733067729083,
+    "days_off_either_way": 10,
+    "days_off_with_the_panel_higher": 1,
+    "days_off_by_month": {
+     "2023-06": 2,
+     "2024-04": 4,
+     "2024-05": 3,
+     "2024-06": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1232,
+    "median_abs_relative_difference": 2.8794311307922538e-05,
+    "median_signed_relative_difference": -2.2546191947803162e-05,
+    "share_of_days_within_1_percent": 0.9496753246753247
+   }
+  },
+  "USDT": {
+   "days": 1491,
+   "also_in_amm_market": true,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 0.00048454477868009604,
+    "share_of_days_within_1_percent": 0.9584171696847753,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 0.00048454477868009604,
+    "median_signed_relative_difference_either_way": -0.00043356996815668847,
+    "share_of_days_within_1_percent_either_way": 0.959758551307847,
+    "share_of_days_within_0_1_percent_either_way": 0.6733735747820255,
+    "days_off_either_way": 60,
+    "days_off_with_the_panel_higher": 4,
+    "days_off_by_month": {
+     "2021-03": 2,
+     "2021-04": 26,
+     "2021-05": 11,
+     "2021-06": 3,
+     "2022-08": 2,
+     "2022-09": 1,
+     "2022-11": 4,
+     "2022-12": 1,
+     "2023-01": 2,
+     "2023-02": 1,
+     "2023-03": 2,
+     "2023-04": 1,
+     "2023-08": 1,
+     "2024-03": 1,
+     "2024-07": 1,
+     "2024-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0594481382382837
+   },
+   "supplied": {
+    "days": 1004,
+    "median_abs_relative_difference": 0.0005988218638943721,
+    "median_signed_relative_difference": -0.000566119829971734,
+    "share_of_days_within_1_percent": 0.9900398406374502
+   }
+  },
+  "UST": {
+   "days": 1024,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1020,
+    "median_abs_relative_difference": 6.606391917629573e-06,
+    "share_of_days_within_1_percent": 0.9941176470588236,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 6.606391917629573e-06,
+    "median_signed_relative_difference_either_way": -5.562982268170202e-07,
+    "share_of_days_within_1_percent_either_way": 0.9941176470588236,
+    "share_of_days_within_0_1_percent_either_way": 0.9931372549019608,
+    "days_off_either_way": 6,
+    "days_off_with_the_panel_higher": 1,
+    "days_off_by_month": {
+     "2022-03": 1,
+     "2022-04": 2,
+     "2022-05": 3
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1013,
+    "median_abs_relative_difference": 0.0049520122691638635,
+    "median_signed_relative_difference": -0.004949945769682329,
+    "share_of_days_within_1_percent": 0.945705824284304
+   }
+  },
+  "WBTC": {
+   "days": 1491,
+   "also_in_amm_market": true,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 0.0002929946582050924,
+    "share_of_days_within_1_percent": 0.9195171026156942,
+    "days_matching_variable_debt_alone": 1,
+    "median_abs_relative_difference_either_way": 0.00029255796089178165,
+    "median_signed_relative_difference_either_way": -0.0002130211374861135,
+    "share_of_days_within_1_percent_either_way": 0.9208584842387659,
+    "share_of_days_within_0_1_percent_either_way": 0.6961770623742455,
+    "days_off_either_way": 118,
+    "days_off_with_the_panel_higher": 21,
+    "days_off_by_month": {
+     "2021-04": 12,
+     "2021-05": 31,
+     "2021-06": 27,
+     "2022-04": 1,
+     "2022-05": 3,
+     "2022-08": 1,
+     "2022-09": 2,
+     "2022-10": 1,
+     "2022-11": 2,
+     "2023-01": 1,
+     "2023-02": 1,
+     "2023-03": 3,
+     "2023-04": 2,
+     "2023-06": 2,
+     "2023-07": 1,
+     "2023-09": 1,
+     "2024-01": 2,
+     "2024-02": 1,
+     "2024-03": 1,
+     "2024-05": 3,
+     "2024-06": 2,
+     "2024-07": 6,
+     "2024-08": 5,
+     "2024-09": 1,
+     "2024-10": 1,
+     "2024-11": 1,
+     "2024-12": 4
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.0840392319362018
+   },
+   "supplied": {
+    "days": 1037,
+    "median_abs_relative_difference": 0.00015290221233854595,
+    "median_signed_relative_difference": -0.00010229204124312385,
+    "share_of_days_within_1_percent": 0.9893924783027965
+   }
+  },
+  "WETH": {
+   "days": 1491,
+   "also_in_amm_market": true,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 0.00040390362332942686,
+    "share_of_days_within_1_percent": 0.9141515761234071,
+    "days_matching_variable_debt_alone": 8,
+    "median_abs_relative_difference_either_way": 0.0003893205916610798,
+    "median_signed_relative_difference_either_way": -0.0002616373225018398,
+    "share_of_days_within_1_percent_either_way": 0.914822266934943,
+    "share_of_days_within_0_1_percent_either_way": 0.6331321260898726,
+    "days_off_either_way": 127,
+    "days_off_with_the_panel_higher": 5,
+    "days_off_by_month": {
+     "2021-03": 4,
+     "2021-04": 30,
+     "2021-05": 31,
+     "2021-06": 30,
+     "2021-07": 8,
+     "2021-10": 3,
+     "2022-03": 1,
+     "2022-04": 1,
+     "2022-05": 3,
+     "2022-06": 4,
+     "2022-08": 1,
+     "2022-09": 1,
+     "2023-01": 1,
+     "2023-07": 1,
+     "2023-08": 1,
+     "2023-10": 1,
+     "2023-11": 1,
+     "2024-04": 1,
+     "2024-05": 2,
+     "2024-07": 1,
+     "2024-12": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 21810.01572571146
+   },
+   "supplied": {
+    "days": 936,
+    "median_abs_relative_difference": 0.0011104928665940927,
+    "median_signed_relative_difference": -0.0010465332127326255,
+    "share_of_days_within_1_percent": 0.9829059829059829
+   }
+  },
+  "YFI": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.8936948569248102e-06,
+    "share_of_days_within_1_percent": 0.9751844399731724,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.8936948569248102e-06,
+    "median_signed_relative_difference_either_way": -4.3847286168574584e-07,
+    "share_of_days_within_1_percent_either_way": 0.9751844399731724,
+    "share_of_days_within_0_1_percent_either_way": 0.9349429912810194,
+    "days_off_either_way": 37,
+    "days_off_with_the_panel_higher": 2,
+    "days_off_by_month": {
+     "2022-03": 7,
+     "2022-04": 12,
+     "2022-05": 13,
+     "2022-07": 1,
+     "2022-09": 2,
+     "2022-11": 1,
+     "2024-09": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1394,
+    "median_abs_relative_difference": 0.0014439392015665464,
+    "median_signed_relative_difference": -0.0014390973212667912,
+    "share_of_days_within_1_percent": 0.8371592539454806
+   }
+  },
+  "ZRX": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 1.2349981132198096e-06,
+    "share_of_days_within_1_percent": 0.9953051643192489,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.2349981132198096e-06,
+    "median_signed_relative_difference_either_way": -4.598510607856099e-07,
+    "share_of_days_within_1_percent_either_way": 0.9953051643192489,
+    "share_of_days_within_0_1_percent_either_way": 0.9389671361502347,
+    "days_off_either_way": 7,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {
+     "2022-04": 1,
+     "2022-05": 2,
+     "2022-08": 1,
+     "2024-04": 1,
+     "2024-08": 2
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": 1.16890621216196
+   },
+   "supplied": {
+    "days": 1400,
+    "median_abs_relative_difference": 9.140013531583335e-07,
+    "median_signed_relative_difference": -6.690217838056789e-07,
+    "share_of_days_within_1_percent": 0.9985714285714286
+   }
+  },
+  "renFIL": {
+   "days": 665,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 661,
+    "median_abs_relative_difference": 1.2381434308927908e-06,
+    "share_of_days_within_1_percent": 0.9984871406959153,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 1.2381434308927908e-06,
+    "median_signed_relative_difference_either_way": -7.000778836641075e-07,
+    "share_of_days_within_1_percent_either_way": 0.9984871406959153,
+    "share_of_days_within_0_1_percent_either_way": 0.9954614220877458,
+    "days_off_either_way": 1,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {
+     "2022-11": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 658,
+    "median_abs_relative_difference": 1.9079471064553655e-05,
+    "median_signed_relative_difference": -1.8850867364084145e-05,
+    "share_of_days_within_1_percent": 0.9969604863221885
+   }
+  },
+  "sUSD": {
+   "days": 1491,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1491,
+    "median_abs_relative_difference": 3.3498885798621814e-06,
+    "share_of_days_within_1_percent": 0.9268947015425889,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 3.3498885798621814e-06,
+    "median_signed_relative_difference_either_way": -7.489592049880756e-07,
+    "share_of_days_within_1_percent_either_way": 0.9268947015425889,
+    "share_of_days_within_0_1_percent_either_way": 0.9188464118041583,
+    "days_off_either_way": 109,
+    "days_off_with_the_panel_higher": 13,
+    "days_off_by_month": {
+     "2022-03": 14,
+     "2022-04": 29,
+     "2022-05": 29,
+     "2022-06": 21,
+     "2022-07": 7,
+     "2022-09": 3,
+     "2023-03": 1,
+     "2023-05": 1,
+     "2023-08": 1,
+     "2024-01": 1,
+     "2024-03": 1,
+     "2024-04": 1
+    },
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1370,
+    "median_abs_relative_difference": 3.0958549822879267e-05,
+    "median_signed_relative_difference": -2.3656245022984912e-05,
+    "share_of_days_within_1_percent": 0.981021897810219
+   }
+  },
+  "stETH": {
+   "days": 1039,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "supplied": {
+    "days": 1039,
+    "median_abs_relative_difference": 1.5802046829938021e-06,
+    "median_signed_relative_difference": -9.640030540492006e-08,
+    "share_of_days_within_1_percent": 0.9903753609239654
+   }
+  },
+  "xSUSHI": {
+   "days": 1417,
+   "also_in_amm_market": false,
+   "not_comparable": false,
+   "borrowed": {
+    "days": 1416,
+    "median_abs_relative_difference": 7.087594353638593e-07,
+    "share_of_days_within_1_percent": 1.0,
+    "days_matching_variable_debt_alone": 0,
+    "median_abs_relative_difference_either_way": 7.087594353638593e-07,
+    "median_signed_relative_difference_either_way": 1.22150338510707e-07,
+    "share_of_days_within_1_percent_either_way": 1.0,
+    "share_of_days_within_0_1_percent_either_way": 1.0,
+    "days_off_either_way": 0,
+    "days_off_with_the_panel_higher": 0,
+    "days_off_by_month": {},
+    "largest_ratio_of_users_stable_debt_to_the_tokens_supply": null
+   },
+   "supplied": {
+    "days": 1416,
+    "median_abs_relative_difference": 7.832500534821207e-07,
+    "median_signed_relative_difference": -2.479160340906894e-07,
+    "share_of_days_within_1_percent": 0.9978813559322034
+   }
+  }
+ }
+}

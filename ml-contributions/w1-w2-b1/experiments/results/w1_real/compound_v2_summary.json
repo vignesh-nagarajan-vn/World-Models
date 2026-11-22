@@ -1,0 +1,846 @@
+{
+ "protocol": "Compound v2, Ethereum",
+ "extract": {
+  "source": "AWS Open Data, s3://aws-public-blockchain/v1.0/eth/logs",
+  "first_day": "2019-05-07",
+  "last_day": "2024-12-31",
+  "days": 2066,
+  "missing_days": 0,
+  "downloaded_bytes": 657957509101,
+  "logs_kept": 31636280,
+  "filters": {
+   "afd0c3f9f9cc": 391,
+   "not recorded": 1675
+  }
+ },
+ "first_block": 7710392,
+ "last_block": 21525829,
+ "logs_replayed": 13014379,
+ "result": {
+  "liquidations": 20080,
+  "checked": 20009,
+  "no_price": 71,
+  "eligible": 20009,
+  "close_factor_ok": 20009,
+  "seize_match": 20009,
+  "all_ok": 20009,
+  "match_rate": 1.0,
+  "eligible_by": {
+   "shortfall": 19946,
+   "deprecated market": 63
+  },
+  "close_factor_rule": {
+   "close factor": 19948,
+   "deprecated market": 61
+  }
+ },
+ "first_liquidation_allowed_by_the_deprecated_market_rule": {
+  "block": 12803494,
+  "date": "2021-07-11",
+  "borrowed": "cSAI",
+  "collateral": "cETH"
+ },
+ "state_checks": {
+  "accrual_checks": 2304837,
+  "accrual_mismatches": 0,
+  "model_checks": 1669006,
+  "model_mismatches": 0,
+  "accruals_without_known_model": 0,
+  "exchange_checks": 1480146,
+  "exchange_mismatches": 0,
+  "borrow_checks": 421846,
+  "borrow_mismatches": 0,
+  "balance_errors": 0,
+  "accruals_within_a_block": 635831,
+  "first_accruals_not_projected": 20
+ },
+ "logged_cash_differs_from_tracked": {
+  "cDAI": 130380,
+  "cUSDT": 9,
+  "cWBTC2": 1,
+  "cCOMP": 1,
+  "cLINK": 2
+ },
+ "events_by_kind": {
+  "accrue": 2304857,
+  "mint": 957329,
+  "transfer": 1772086,
+  "borrow": 224553,
+  "redeem": 522817,
+  "repay": 197293,
+  "accrual within the block": 635831,
+  "liquidation": 20080,
+  "reserves added": 2973,
+  "reserves reduced": 21
+ },
+ "direct_transfers_to_ctokens": {
+  "cUSDC": 29,
+  "cSAI": 12,
+  "cBAT": 11,
+  "cZRX": 7,
+  "cREP": 1
+ },
+ "initial_exchange_rate_corrections": {
+  "cCOMP": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cTUSD": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cLINK": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cAAVE": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cSUSHI": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cYFI": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cUSDP": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ],
+  "cFEI": [
+   "20000000000000000",
+   "200000000000000000000000000"
+  ]
+ },
+ "comptroller_arithmetic": {
+  "truncate/half-up": 20009
+ },
+ "oracle_generations": [
+  {
+   "from_block": 7710677,
+   "oracle": "0x02557a5e05defeffd4cae6d83ea3d173b272c904",
+   "kind": "v1 price oracle"
+  },
+  {
+   "from_block": 7710794,
+   "oracle": "0x28f829f473638ba82710c8404a778f9a66029aad",
+   "kind": "no price event seen"
+  },
+  {
+   "from_block": 7715908,
+   "oracle": "0xe7664229833ae4abf4e269b8f23a86b657e2338d",
+   "kind": "PriceOracleProxy in front of the v1 oracle",
+   "liquidations": 626,
+   "checked": 626,
+   "matched": 626,
+   "seize_match": 626,
+   "eligible": 626,
+   "close_factor_ok": 626
+  },
+  {
+   "from_block": 8498421,
+   "oracle": "0x2c9e6bdaa0ef0284eecef0e0cc102dcdeae4887e",
+   "kind": "PriceOracleProxy in front of the v1 oracle",
+   "liquidations": 843,
+   "checked": 843,
+   "matched": 843,
+   "seize_match": 843,
+   "eligible": 843,
+   "close_factor_ok": 843
+  },
+  {
+   "from_block": 9012401,
+   "oracle": "0x1d8aedc9e924730dd3f9641cdb4d1b92b848b4bd",
+   "kind": "PriceOracleProxy in front of the v1 oracle",
+   "liquidations": 2356,
+   "checked": 2356,
+   "matched": 2356,
+   "seize_match": 2356,
+   "eligible": 2356,
+   "close_factor_ok": 2356
+  },
+  {
+   "from_block": 9802211,
+   "oracle": "0xda17fbeda95222f331cb1d252401f4b44f49f7a0",
+   "kind": "PriceOracleProxy in front of the v1 oracle",
+   "liquidations": 125,
+   "checked": 125,
+   "matched": 125,
+   "seize_match": 125,
+   "eligible": 125,
+   "close_factor_ok": 125
+  },
+  {
+   "from_block": 9982249,
+   "oracle": "0xddc46a3b076aec7ab3fc37420a8edd2959764ec4",
+   "kind": "PriceOracleProxy in front of the v1 oracle",
+   "liquidations": 660,
+   "checked": 660,
+   "matched": 660,
+   "seize_match": 660,
+   "eligible": 660,
+   "close_factor_ok": 660
+  },
+  {
+   "from_block": 10678764,
+   "oracle": "0x9b8eb8b3d6e2e0db36f41455185fef7049a35cae",
+   "kind": "Open Price Feed view, string symbols",
+   "liquidations": 301,
+   "checked": 301,
+   "matched": 301,
+   "seize_match": 301,
+   "eligible": 301,
+   "close_factor_ok": 301
+  },
+  {
+   "from_block": 10984837,
+   "oracle": "0x922018674c12a7f0d394ebeef9b58f186cde13c1",
+   "kind": "Open Price Feed view, string symbols",
+   "liquidations": 2730,
+   "checked": 2730,
+   "matched": 2730,
+   "seize_match": 2730,
+   "eligible": 2730,
+   "close_factor_ok": 2730
+  },
+  {
+   "from_block": 12479085,
+   "oracle": "0x4007b71e01424b2314c020fb0344b03a7c499e1a",
+   "kind": "Open Price Feed view, string symbols",
+   "liquidations": 1207,
+   "checked": 1207,
+   "matched": 1207,
+   "seize_match": 1207,
+   "eligible": 1207,
+   "close_factor_ok": 1207
+  },
+  {
+   "from_block": 12680298,
+   "oracle": "0x841616a5cba946cf415efe8a326a621a794d0f97",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 437,
+   "checked": 437,
+   "matched": 437,
+   "seize_match": 437,
+   "eligible": 437,
+   "close_factor_ok": 437
+  },
+  {
+   "from_block": 12949662,
+   "oracle": "0x6d2299c48a8dd07a872fdd0f8233924872ad1071",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 422,
+   "checked": 422,
+   "matched": 422,
+   "seize_match": 422,
+   "eligible": 422,
+   "close_factor_ok": 422
+  },
+  {
+   "from_block": 13842667,
+   "oracle": "0x046728da7cb8272284238bd3e47909823d63a58d",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 1274,
+   "checked": 1274,
+   "matched": 1274,
+   "seize_match": 1274,
+   "eligible": 1274,
+   "close_factor_ok": 1274
+  },
+  {
+   "from_block": 14402750,
+   "oracle": "0x65c816077c29b557bee980ae3cc2dce80204a0c5",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 5841,
+   "checked": 5841,
+   "matched": 5841,
+   "seize_match": 5841,
+   "eligible": 5841,
+   "close_factor_ok": 5841
+  },
+  {
+   "from_block": 15441888,
+   "oracle": "0xad47d5a59b6d1ca4dc3ebd53693fda7d7449f165",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 1,
+   "checked": 1,
+   "matched": 1,
+   "seize_match": 1,
+   "eligible": 1,
+   "close_factor_ok": 1
+  },
+  {
+   "from_block": 15487430,
+   "oracle": "0x65c816077c29b557bee980ae3cc2dce80204a0c5",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 931,
+   "checked": 931,
+   "matched": 931,
+   "seize_match": 931,
+   "eligible": 931,
+   "close_factor_ok": 931
+  },
+  {
+   "from_block": 16426621,
+   "oracle": "0x50ce56a3239671ab62f185704caedf626352741e",
+   "kind": "Open Price Feed view, hashed symbols",
+   "liquidations": 2255,
+   "checked": 2255,
+   "matched": 2255,
+   "seize_match": 2255,
+   "eligible": 2255,
+   "close_factor_ok": 2255
+  },
+  {
+   "from_block": 20768392,
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "kind": "no price event seen",
+   "liquidations": 71,
+   "no_price": 71,
+   "matched": 0
+  }
+ ],
+ "by_year": {
+  "2019": {
+   "liquidations": 1800,
+   "checked": 1800,
+   "matched": 1800,
+   "seize_match": 1800,
+   "eligible": 1800,
+   "close_factor_ok": 1800
+  },
+  "2020": {
+   "liquidations": 3932,
+   "checked": 3932,
+   "matched": 3932,
+   "seize_match": 3932,
+   "eligible": 3932,
+   "close_factor_ok": 3932
+  },
+  "2021": {
+   "liquidations": 3999,
+   "checked": 3999,
+   "matched": 3999,
+   "seize_match": 3999,
+   "eligible": 3999,
+   "close_factor_ok": 3999
+  },
+  "2022": {
+   "liquidations": 8011,
+   "checked": 8011,
+   "matched": 8011,
+   "seize_match": 8011,
+   "eligible": 8011,
+   "close_factor_ok": 8011
+  },
+  "2023": {
+   "liquidations": 642,
+   "checked": 642,
+   "matched": 642,
+   "seize_match": 642,
+   "eligible": 642,
+   "close_factor_ok": 642
+  },
+  "2024": {
+   "liquidations": 1696,
+   "checked": 1625,
+   "matched": 1625,
+   "seize_match": 1625,
+   "eligible": 1625,
+   "close_factor_ok": 1625,
+   "no_price": 71
+  }
+ },
+ "by_market": {
+  "cAAVE": {
+   "as_borrowed": 20,
+   "as_borrowed_checked": 18,
+   "as_borrowed_matched": 18,
+   "as_collateral": 84,
+   "as_collateral_checked": 83,
+   "as_collateral_matched": 83
+  },
+  "cBAT": {
+   "as_borrowed": 336,
+   "as_borrowed_checked": 335,
+   "as_borrowed_matched": 335,
+   "as_collateral": 836,
+   "as_collateral_checked": 828,
+   "as_collateral_matched": 828
+  },
+  "cCOMP": {
+   "as_borrowed": 77,
+   "as_borrowed_checked": 73,
+   "as_borrowed_matched": 73,
+   "as_collateral": 688,
+   "as_collateral_checked": 688,
+   "as_collateral_matched": 688
+  },
+  "cDAI": {
+   "as_borrowed": 5867,
+   "as_borrowed_checked": 5854,
+   "as_borrowed_matched": 5854,
+   "as_collateral": 1144,
+   "as_collateral_checked": 1135,
+   "as_collateral_matched": 1135
+  },
+  "cETH": {
+   "as_collateral": 11732,
+   "as_collateral_checked": 11717,
+   "as_collateral_matched": 11717,
+   "as_borrowed": 1992,
+   "as_borrowed_checked": 1978,
+   "as_borrowed_matched": 1978
+  },
+  "cFEI": {
+   "as_borrowed": 32,
+   "as_borrowed_checked": 32,
+   "as_borrowed_matched": 32
+  },
+  "cLINK": {
+   "as_borrowed": 50,
+   "as_borrowed_checked": 48,
+   "as_borrowed_matched": 48,
+   "as_collateral": 201,
+   "as_collateral_checked": 201,
+   "as_collateral_matched": 201
+  },
+  "cMKR": {
+   "as_collateral": 25,
+   "as_collateral_checked": 25,
+   "as_collateral_matched": 25,
+   "as_borrowed": 27,
+   "as_borrowed_checked": 27,
+   "as_borrowed_matched": 27
+  },
+  "cREP": {
+   "as_borrowed": 179,
+   "as_borrowed_checked": 179,
+   "as_borrowed_matched": 179,
+   "as_collateral": 78,
+   "as_collateral_checked": 78,
+   "as_collateral_matched": 78
+  },
+  "cSAI": {
+   "as_collateral": 629,
+   "as_collateral_checked": 629,
+   "as_collateral_matched": 629,
+   "as_borrowed": 1087,
+   "as_borrowed_checked": 1087,
+   "as_borrowed_matched": 1087
+  },
+  "cSUSHI": {
+   "as_collateral": 31,
+   "as_collateral_checked": 31,
+   "as_collateral_matched": 31,
+   "as_borrowed": 12,
+   "as_borrowed_checked": 12,
+   "as_borrowed_matched": 12
+  },
+  "cTUSD": {
+   "as_borrowed": 196,
+   "as_borrowed_checked": 196,
+   "as_borrowed_matched": 196
+  },
+  "cUNI": {
+   "as_collateral": 1104,
+   "as_collateral_checked": 1098,
+   "as_collateral_matched": 1098,
+   "as_borrowed": 112,
+   "as_borrowed_checked": 110,
+   "as_borrowed_matched": 110
+  },
+  "cUSDC": {
+   "as_borrowed": 6123,
+   "as_borrowed_checked": 6116,
+   "as_borrowed_matched": 6116,
+   "as_collateral": 1082,
+   "as_collateral_checked": 1058,
+   "as_collateral_matched": 1058
+  },
+  "cUSDP": {
+   "as_borrowed": 27,
+   "as_borrowed_checked": 27,
+   "as_borrowed_matched": 27
+  },
+  "cUSDT": {
+   "as_borrowed": 3217,
+   "as_borrowed_checked": 3208,
+   "as_borrowed_matched": 3208,
+   "as_collateral": 10,
+   "as_collateral_checked": 10,
+   "as_collateral_matched": 10
+  },
+  "cWBTC": {
+   "as_borrowed": 244,
+   "as_borrowed_checked": 243,
+   "as_borrowed_matched": 243,
+   "as_collateral": 491,
+   "as_collateral_checked": 491,
+   "as_collateral_matched": 491
+  },
+  "cWBTC2": {
+   "as_collateral": 1261,
+   "as_collateral_checked": 1258,
+   "as_collateral_matched": 1258,
+   "as_borrowed": 172,
+   "as_borrowed_checked": 156,
+   "as_borrowed_matched": 156
+  },
+  "cYFI": {
+   "as_collateral": 21,
+   "as_collateral_checked": 21,
+   "as_collateral_matched": 21,
+   "as_borrowed": 3,
+   "as_borrowed_checked": 3,
+   "as_borrowed_matched": 3
+  },
+  "cZRX": {
+   "as_borrowed": 307,
+   "as_borrowed_checked": 307,
+   "as_borrowed_matched": 307,
+   "as_collateral": 663,
+   "as_collateral_checked": 658,
+   "as_collateral_matched": 658
+  }
+ },
+ "rate_models": [
+  {
+   "model": "0x000000007675b5e1da008f037a0800b309e0c493",
+   "address_book_name": "DSR_Kink_9000bps_Jump_12000bps_AssumedRF_20000bps",
+   "accruals_checked": 54801,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cDAI"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0x0c3f8df27e1a00b47653fde878d68d35f00714c0",
+   "address_book_name": "Base200bps_Slope1000bps",
+   "accruals_checked": 382734,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cETH",
+    "cUSDC"
+   ],
+   "parameter_layout": null
+  },
+  {
+   "model": "0x5562024784cc914069d67d89a28e3201bf7b57e7",
+   "address_book_name": "Base200bps_Slope222bps_Kink90_Jump40",
+   "accruals_checked": 4459,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cDAI"
+   ],
+   "parameter_layout": "jump as a multiple (2019)"
+  },
+  {
+   "model": "0x6bc8fe27d0c7207733656595e73c0d5cf7afae36",
+   "address_book_name": "Base200bps_Slope2000bps_Jump20000bps_Kink90",
+   "accruals_checked": 29093,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cUSDT"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xa1046abfc2598f48c44fb320d281d3f3c0733c9a",
+   "address_book_name": "Base500bps_Slope1200bps",
+   "accruals_checked": 59392,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cSAI"
+   ],
+   "parameter_layout": null
+  },
+  {
+   "model": "0xbae04cbf96391086dc643e842b517734e214d698",
+   "address_book_name": "Base200bps_Slope3000bps",
+   "accruals_checked": 172109,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cBAT",
+    "cETH",
+    "cREP",
+    "cWBTC",
+    "cZRX"
+   ],
+   "parameter_layout": null
+  },
+  {
+   "model": "0xc64c4cba055efa614ce01f4bad8a9f519c4f8fab",
+   "address_book_name": "Base0bps_Slope2000bps",
+   "accruals_checked": 35664,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cETH",
+    "cUSDC"
+   ],
+   "parameter_layout": null
+  },
+  {
+   "model": "0xd88b94128ff2b8cf2d7886cd1c1e46757418ca2a",
+   "address_book_name": "IRM_UNI_Updateable",
+   "accruals_checked": 32078,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cCOMP",
+    "cUNI"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xd8ec56013ea119e7181d231e5048f90fbbe753c0",
+   "address_book_name": "IRM_USDC_Updateable",
+   "accruals_checked": 315865,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cUSDC"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xd928c8ead620bb316d2cefe3caf81dc2dec6ff63",
+   "address_book_name": "Base500bps_Slope1500bps",
+   "accruals_checked": 30421,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cSAI"
+   ],
+   "parameter_layout": null
+  },
+  {
+   "model": "0xd956188795ca6f4a74092ddca33e0ea4ca3a1395",
+   "address_book_name": "IRM_COMP_Updateable",
+   "accruals_checked": 44990,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cAAVE",
+    "cCOMP",
+    "cLINK",
+    "cMKR",
+    "cSUSHI",
+    "cUNI",
+    "cYFI"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xec163986cc9a6593d6addcbff5509430d348030f",
+   "address_book_name": "DSR_Kink_9000bps_Jump_12000bps_AssumedRF_500bps",
+   "accruals_checked": 85120,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cDAI"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xf2e5db36b0682f2cd6bc805c3a4236194e01f4d5",
+   "address_book_name": "wbtc2_irm",
+   "accruals_checked": 35539,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cWBTC2"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xf9583618169920c544ec89795a346f487cb5a227",
+   "address_book_name": null,
+   "accruals_checked": 34743,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cETH"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xfb564da37b41b2f6b6edcc3e56fbf523bd9f2012",
+   "address_book_name": "IRM_USDT_Updateable",
+   "accruals_checked": 262061,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cDAI",
+    "cFEI",
+    "cTUSD",
+    "cUNI",
+    "cUSDP",
+    "cUSDT"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  },
+  {
+   "model": "0xfed941d39905b23d6faf02c8301d40bd4834e27f",
+   "address_book_name": "DSR_Updateable",
+   "accruals_checked": 89937,
+   "mismatches": 0,
+   "accruals_without_constants": 0,
+   "markets": [
+    "cDAI"
+   ],
+   "parameter_layout": "per-block jump multiplier"
+  }
+ ],
+ "not_checked": [
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cETH, cWBTC2",
+   "liquidations": 9
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cDAI, cUSDC",
+   "liquidations": 8
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cDAI, cETH",
+   "liquidations": 8
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUSDC, cWBTC2",
+   "liquidations": 6
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cBAT, cETH",
+   "liquidations": 5
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUSDC, cUSDT",
+   "liquidations": 4
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUNI, cUSDC",
+   "liquidations": 3
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cCOMP, cUSDC",
+   "liquidations": 3
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cETH, cUSDC",
+   "liquidations": 3
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUSDT, cZRX",
+   "liquidations": 2
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cETH, cZRX",
+   "liquidations": 2
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cBAT, cDAI",
+   "liquidations": 2
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cDAI, cWBTC2",
+   "liquidations": 2
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cLINK, cUSDC",
+   "liquidations": 2
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUNI",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUSDT, cWBTC2",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cETH, cWBTC",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUSDC, cZRX",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cBAT, cUSDC",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cDAI, cUNI",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cUNI, cUSDT",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cBAT, cUNI",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cDAI, cUSDT",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cCOMP, cWBTC2",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cAAVE",
+   "liquidations": 1
+  },
+  {
+   "oracle": "0x8cf42b08ad13761345531b839487aa4d113955d9",
+   "note": "no oracle price in the logs for cAAVE, cETH",
+   "liquidations": 1
+  }
+ ],
+ "failed": [],
+ "first_mismatches": {
+  "accrual": [],
+  "model": [],
+  "exchange": [],
+  "borrow": [],
+  "balance": []
+ },
+ "seconds": 80.2
+}

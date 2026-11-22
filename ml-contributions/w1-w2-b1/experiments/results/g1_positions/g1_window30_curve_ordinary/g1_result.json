@@ -1,0 +1,3717 @@
+{
+ "settings": {
+  "window_days": 30,
+  "curve_exploit_is_crisis": false,
+  "config": {
+   "pre_days": 30,
+   "post_days": 30,
+   "buffer_days": 5,
+   "alpha": 0.1,
+   "bh_q": 0.1,
+   "outcomes": [
+    "borrow_growth",
+    "liq_volume",
+    "hf_q05",
+    "utilization"
+   ],
+   "pass_min_bh": 3,
+   "pass_binomial_alpha": 0.05,
+   "max_placebos": 200,
+   "min_placebos": 19
+  },
+  "panel_first_day": "2020-11-30",
+  "panel_last_day": "2024-12-31",
+  "events": 33
+ },
+ "history": "The third outcome was fixed after an independent review had run the first specification and found that its pass came from the health factor's definitional shift alone. All three readings are reported; collateral_ratio is the primary one.",
+ "primary_reading": "collateral_ratio",
+ "readings": {
+  "collateral_ratio": {
+   "position_column": "cr_q05",
+   "note": "collateral value over debt, 5% quantile: no threshold in it, so it moves only when positions or prices do",
+   "per_asset": {
+    "summary": {
+     "n_events": 33,
+     "n_tested": 6,
+     "n_p_below_alpha": 0,
+     "binomial_p": 1.0,
+     "n_bh_reject": 0,
+     "passed": false,
+     "can_pass": true,
+     "needed_at_floor": 3,
+     "by_outcome": {
+      "borrow_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.24468337613413776,
+       "p_below_alpha": 1
+      },
+      "liq_volume": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.19194453373472647,
+       "p_below_alpha": 1
+      },
+      "position": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.6737246637000586,
+       "p_below_alpha": 0
+      },
+      "utilization": {
+       "events": 5,
+       "median_abs_effect_over_noise": 0.13637455006494922,
+       "p_below_alpha": 0
+      },
+      "supply_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.3065523011815605,
+       "p_below_alpha": 0
+      }
+     },
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "split": {
+     "wind_downs": {
+      "n_events": 2,
+      "n_tested": 2,
+      "n_p_below_alpha": 0,
+      "binomial_p": 1.0,
+      "n_bh_reject": 0,
+      "passed": false,
+      "can_pass": false,
+      "needed_at_floor": null,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.689573011854411,
+        "p_below_alpha": 1
+       },
+       "liq_volume": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.3199750310114657,
+        "p_below_alpha": 1
+       },
+       "position": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.892227944327969,
+        "p_below_alpha": 0
+       },
+       "utilization": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.7319642492121504,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.34228849176046344,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "cannot be assessed: 2 events are testable and the rule needs 3 rejections"
+     },
+     "ordinary_changes": {
+      "n_events": 4,
+      "n_tested": 4,
+      "n_p_below_alpha": 0,
+      "binomial_p": 1.0,
+      "n_bh_reject": 0,
+      "passed": false,
+      "can_pass": true,
+      "needed_at_floor": 3,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.24468337613413776,
+        "p_below_alpha": 0
+       },
+       "liq_volume": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.09336390670086316,
+        "p_below_alpha": 0
+       },
+       "position": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.36120017270795984,
+        "p_below_alpha": 0
+       },
+       "utilization": {
+        "events": 3,
+        "median_abs_effect_over_noise": 0.13637455006494922,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.3065523011815605,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+     }
+    },
+    "events": [
+     {
+      "date": "2021-09-13",
+      "tx": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "proposal": "Aave gov v2 on-chain proposal id 33",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 60.0,
+      "delta_pp": 15.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-09",
+      "tx": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "proposal": "Aave gov v2 on-chain proposal id 39",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-16",
+      "tx": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "proposal": "Aave gov v2 on-chain proposal id 40",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 55.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-23",
+      "tx": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "proposal": "Aave gov v2 on-chain proposal id 42",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 60.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-30",
+      "tx": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "proposal": "Aave gov v2 on-chain proposal id 43",
+      "asset": "DPI",
+      "parameter": "ltv",
+      "old_pct": 55.0,
+      "new_pct": 65.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-12-25",
+      "tx": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "proposal": "Aave gov v2 on-chain proposal id 53",
+      "asset": "REN",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.0032104726616216436,
+        "noise_sd": 0.016785174593116212,
+        "effect_over_noise": -0.23555470068347592,
+        "p": 0.7711442786069652,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00035324225205974843,
+        "noise_sd": 0.0019224378450265543,
+        "effect_over_noise": 0.1837470339931168,
+        "p": 0.39800995024875624,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.05747242333333347,
+        "noise_sd": 0.06495788959074035,
+        "effect_over_noise": -0.8337840664862599,
+        "p": 0.39800995024875624,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.008408713779163631,
+        "noise_sd": 0.0444434148306066,
+        "effect_over_noise": 0.18992475191087968,
+        "p": 0.4975124378109453,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.004108704307182739,
+        "noise_sd": 0.010314165599544558,
+        "effect_over_noise": 0.42565003057133766,
+        "p": 0.3880597014925373,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-01-23",
+      "tx": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "proposal": "Aave gov v2 on-chain proposal id 55",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 60.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-01-30",
+      "tx": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "proposal": "Aave gov v2 on-chain proposal id 57",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-02-20",
+      "tx": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "proposal": "Aave gov v2 on-chain proposal id 58",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-03-27",
+      "tx": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "proposal": "Aave gov v2 on-chain proposal id 67",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 75.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-14",
+      "tx": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "proposal": "Aave gov v2 on-chain proposal id 92",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 85.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-28",
+      "tx": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "proposal": "Aave gov v2 on-chain proposal id 94",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 85.0,
+      "new_pct": 90.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-10-01",
+      "tx": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "proposal": "Aave gov v2 on-chain proposal id 102",
+      "asset": "AAVE",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 73.0,
+      "delta_pp": 3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0057164512764421955,
+        "noise_sd": 0.02043237900651216,
+        "effect_over_noise": 0.2538120515847996,
+        "p": 0.7014925373134329,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 3.775851031613777e-08,
+        "noise_sd": 0.0010584150308475255,
+        "effect_over_noise": 0.0006034365956737568,
+        "p": 0.9104477611940298,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.029090366666666867,
+        "noise_sd": 0.048257748167733386,
+        "effect_over_noise": 0.6565579871210125,
+        "p": 0.38308457711442784,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0,
+        "noise_sd": 0.0,
+        "effect_over_noise": NaN,
+        "p": 1.0,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.01262992490364804,
+        "noise_sd": 0.018200064796086123,
+        "effect_over_noise": 0.713580279762696,
+        "p": 0.14427860696517414,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "proposal": "Aave gov v2 on-chain proposal id 137",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 90.0,
+      "new_pct": 87.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0007777506858686208,
+        "noise_sd": 0.04912355667520852,
+        "effect_over_noise": -0.010364192984006015,
+        "p": 0.9701492537313433,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00010780038655541373,
+        "noise_sd": 0.0005425936465993345,
+        "effect_over_noise": 0.2001420334763362,
+        "p": 0.22388059701492538,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.003909909999999961,
+        "noise_sd": 0.009288825125869787,
+        "effect_over_noise": 0.02192527012194027,
+        "p": 0.9502487562189055,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0028863042835464148,
+        "noise_sd": 0.09214393008780918,
+        "effect_over_noise": 0.07353326095128941,
+        "p": 0.7611940298507462,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.003228215942187281,
+        "noise_sd": 0.02118512026126962,
+        "effect_over_noise": -0.14784956691384593,
+        "p": 0.7960199004975125,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.8955223880597015,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "proposal": "Aave gov v2 on-chain proposal id 136",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 57.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0034171488695495947,
+        "noise_sd": 0.012221913454432218,
+        "effect_over_noise": 0.2807592553480319,
+        "p": 0.7661691542288557,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 2.3520111728281737e-06,
+        "noise_sd": 0.000789059118576421,
+        "effect_over_noise": 0.0029807794086095206,
+        "p": 0.7761194029850746,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.004135040000000201,
+        "noise_sd": 0.09841529325205604,
+        "effect_over_noise": -0.06584235829490719,
+        "p": 0.945273631840796,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0030536315591662283,
+        "noise_sd": 0.03012497605883429,
+        "effect_over_noise": 0.13637455006494922,
+        "p": 0.4577114427860697,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0012678853207760928,
+        "noise_sd": 0.0064289385061141275,
+        "effect_over_noise": -0.1874545717917834,
+        "p": 0.7810945273631841,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-18",
+      "tx": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "proposal": "Aave gov v2 on-chain proposal id 272",
+      "asset": "KNC",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 1.0,
+      "delta_pp": -69.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.001537071010004413,
+        "noise_sd": 0.021305510081516536,
+        "effect_over_noise": -0.10508453851128234,
+        "p": 0.8159203980099502,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.0015160710258738754,
+        "noise_sd": 0.0015490912467965416,
+        "effect_over_noise": 0.9786841343329835,
+        "p": 0.34328358208955223,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.09136315666666661,
+        "noise_sd": 0.08853994960216587,
+        "effect_over_noise": 1.0935645483768335,
+        "p": 0.19402985074626866,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.012706712398247999,
+        "noise_sd": 0.11294563863875028,
+        "effect_over_noise": 0.04639859563877476,
+        "p": 0.5522388059701493,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0008010096171186495,
+        "noise_sd": 0.01400149832602004,
+        "effect_over_noise": -0.06452606284912588,
+        "p": 0.5870646766169154,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.7761194029850746,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-30",
+      "tx": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "proposal": "Aave gov v2 on-chain proposal id 277",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 62.0,
+      "new_pct": 59.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-02",
+      "tx": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "proposal": "Aave gov v2 on-chain proposal id 283",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 1.0,
+      "delta_pp": -74.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.09517513820236904,
+        "noise_sd": 0.029035816782528753,
+        "effect_over_noise": -3.2740614851975396,
+        "p": 0.026455026455026454,
+        "placebos": 188
+       },
+       "liq_volume": {
+        "effect": 0.02824123916293731,
+        "noise_sd": 0.016999830486024478,
+        "effect_over_noise": 1.6612659276899477,
+        "p": 0.0945273631840796,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.03705975000000006,
+        "noise_sd": 0.05439123271032141,
+        "effect_over_noise": 0.6908913402791046,
+        "p": 0.4074074074074074,
+        "placebos": 188
+       },
+       "utilization": {
+        "effect": -0.12808483708287202,
+        "noise_sd": 0.09087036810805921,
+        "effect_over_noise": -1.4175299027855262,
+        "p": 0.13930348258706468,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.006782689215880566,
+        "noise_sd": 0.011053595863633735,
+        "effect_over_noise": -0.620050920671801,
+        "p": 0.15920398009950248,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.10582010582010581,
+      "smallest_attainable_p": 0.021164021164021163,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "proposal": "Aave gov v2 on-chain proposal id 285",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 77.5,
+      "new_pct": 75.0,
+      "delta_pp": -2.5,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "proposal": "Aave gov v2 on-chain proposal id 286",
+      "asset": "CRV",
+      "parameter": "ltv",
+      "old_pct": 49.0,
+      "new_pct": 0.0,
+      "delta_pp": -49.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-14",
+      "tx": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "proposal": "Aave gov v2 on-chain proposal id 292",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 49.0,
+      "delta_pp": -6.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-28",
+      "tx": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "proposal": "Aave gov v2 on-chain proposal id 305",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 49.0,
+      "new_pct": 47.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-11",
+      "tx": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "proposal": "Aave gov v2 on-chain proposal id 315",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 35.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-27",
+      "tx": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "proposal": "Aave gov v2 on-chain proposal id 326",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 47.0,
+      "new_pct": 45.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-10",
+      "tx": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "proposal": "Aave gov v2 on-chain proposal id 336",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 65.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-16",
+      "tx": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "proposal": "Aave gov v2 on-chain proposal id 341",
+      "asset": "BAT",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 1.0,
+      "delta_pp": -39.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-13",
+      "tx": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "proposal": "Aave gov v3 payload #2 (mainnet PayloadsController)",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 28.0,
+      "new_pct": 1.0,
+      "delta_pp": -27.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-28",
+      "tx": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "proposal": "Aave gov v3 payload #23 (mainnet PayloadsController)",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 21.0,
+      "new_pct": 1.0,
+      "delta_pp": -20.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-12-19",
+      "tx": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "proposal": "Aave gov v3 payload #36 (mainnet PayloadsController)",
+      "asset": "LINK",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 75.0,
+      "delta_pp": -5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-01-17",
+      "tx": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "proposal": "Aave gov v3 payload #45 (mainnet PayloadsController)",
+      "asset": "UNI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 20.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-02-10",
+      "tx": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "proposal": "Aave gov v3 payload #59 (mainnet PayloadsController)",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 24.0,
+      "new_pct": 0.05,
+      "delta_pp": -23.95,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-04-24",
+      "tx": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "proposal": "Aave gov v3 payload #108 (mainnet PayloadsController)",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 14.0,
+      "new_pct": 0.01,
+      "delta_pp": -13.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-05-20",
+      "tx": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "proposal": "Aave gov v3 payload #127 (mainnet PayloadsController)",
+      "asset": "ZRX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 5.0,
+      "new_pct": 0.01,
+      "delta_pp": -4.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     }
+    ]
+   },
+   "protocol_level": {
+    "proposals": [
+     {
+      "id": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "day": 285,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "day": 311,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "day": 318,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "day": 325,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "day": 332,
+      "protocol": "aave_v2",
+      "market": "DPI",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "day": 388,
+      "protocol": "aave_v2",
+      "market": "REN",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "day": 417,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "day": 424,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "day": 445,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "day": 480,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "day": 620,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "day": 634,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "day": 668,
+      "protocol": "aave_v2",
+      "market": "AAVE",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "day": 958,
+      "protocol": "aave_v2",
+      "market": "KNC",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "day": 970,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "day": 973,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "day": 985,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "day": 999,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "day": 1013,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "day": 1029,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "day": 1042,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "day": 1048,
+      "protocol": "aave_v2",
+      "market": "BAT",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "day": 1076,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "day": 1091,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "day": 1112,
+      "protocol": "aave_v2",
+      "market": "LINK",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "day": 1141,
+      "protocol": "aave_v2",
+      "market": "UNI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "day": 1165,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "day": 1239,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "day": 1265,
+      "protocol": "aave_v2",
+      "market": "ZRX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     }
+    ],
+    "summary": {
+     "n_proposals": 33,
+     "n_tested": 0,
+     "n_placebo_dates": 200,
+     "smallest_attainable_p": 0.01990049751243781,
+     "n_p_below_alpha": 0,
+     "binomial_p": NaN,
+     "n_bh_reject": 0,
+     "median_abs_effect_over_noise": {
+      "borrow_growth": NaN,
+      "liq_volume": NaN,
+      "hf_q05": NaN,
+      "utilization": NaN
+     },
+     "passed": false,
+     "can_pass": true,
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "config": {
+     "pre_days": 30,
+     "post_days": 30,
+     "buffer_days": 5,
+     "alpha": 0.1,
+     "bh_q": 0.1,
+     "outcomes": [
+      "borrow_growth",
+      "liq_volume",
+      "hf_q05",
+      "utilization"
+     ],
+     "pass_min_bh": 3,
+     "pass_binomial_alpha": 0.05,
+     "max_placebos": 200,
+     "min_placebos": 19
+    },
+    "first_day": "2020-12-02"
+   }
+  },
+  "health_factor": {
+   "position_column": "hf_q05",
+   "note": "health factor of solvent borrowers, 5% quantile: contains the threshold, so a threshold change moves it by definition",
+   "per_asset": {
+    "summary": {
+     "n_events": 33,
+     "n_tested": 6,
+     "n_p_below_alpha": 2,
+     "binomial_p": 0.11426500000000002,
+     "n_bh_reject": 0,
+     "passed": false,
+     "can_pass": true,
+     "needed_at_floor": 3,
+     "by_outcome": {
+      "borrow_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.24468337613413776,
+       "p_below_alpha": 1
+      },
+      "liq_volume": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.19194453373472647,
+       "p_below_alpha": 1
+      },
+      "position": {
+       "events": 6,
+       "median_abs_effect_over_noise": 1.2117163802161346,
+       "p_below_alpha": 2
+      },
+      "utilization": {
+       "events": 5,
+       "median_abs_effect_over_noise": 0.13637455006494922,
+       "p_below_alpha": 0
+      },
+      "supply_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.3065523011815605,
+       "p_below_alpha": 0
+      }
+     },
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "split": {
+     "wind_downs": {
+      "n_events": 2,
+      "n_tested": 2,
+      "n_p_below_alpha": 2,
+      "binomial_p": 0.010000000000000002,
+      "n_bh_reject": 2,
+      "passed": false,
+      "can_pass": false,
+      "needed_at_floor": null,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.689573011854411,
+        "p_below_alpha": 1
+       },
+       "liq_volume": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.3199750310114657,
+        "p_below_alpha": 1
+       },
+       "position": {
+        "events": 2,
+        "median_abs_effect_over_noise": 11.658214058539958,
+        "p_below_alpha": 2
+       },
+       "utilization": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.7319642492121504,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.34228849176046344,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "cannot be assessed: 2 events are testable and the rule needs 3 rejections"
+     },
+     "ordinary_changes": {
+      "n_events": 4,
+      "n_tested": 4,
+      "n_p_below_alpha": 0,
+      "binomial_p": 1.0,
+      "n_bh_reject": 0,
+      "passed": false,
+      "can_pass": true,
+      "needed_at_floor": 3,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.24468337613413776,
+        "p_below_alpha": 0
+       },
+       "liq_volume": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.09336390670086316,
+        "p_below_alpha": 0
+       },
+       "position": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.6077365462760378,
+        "p_below_alpha": 0
+       },
+       "utilization": {
+        "events": 3,
+        "median_abs_effect_over_noise": 0.13637455006494922,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.3065523011815605,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+     }
+    },
+    "events": [
+     {
+      "date": "2021-09-13",
+      "tx": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "proposal": "Aave gov v2 on-chain proposal id 33",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 60.0,
+      "delta_pp": 15.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-09",
+      "tx": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "proposal": "Aave gov v2 on-chain proposal id 39",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-16",
+      "tx": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "proposal": "Aave gov v2 on-chain proposal id 40",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 55.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-23",
+      "tx": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "proposal": "Aave gov v2 on-chain proposal id 42",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 60.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-30",
+      "tx": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "proposal": "Aave gov v2 on-chain proposal id 43",
+      "asset": "DPI",
+      "parameter": "ltv",
+      "old_pct": 55.0,
+      "new_pct": 65.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-12-25",
+      "tx": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "proposal": "Aave gov v2 on-chain proposal id 53",
+      "asset": "REN",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.0032104726616216436,
+        "noise_sd": 0.016785174593116212,
+        "effect_over_noise": -0.23555470068347592,
+        "p": 0.7711442786069652,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00035324225205974843,
+        "noise_sd": 0.0019224378450265543,
+        "effect_over_noise": 0.1837470339931168,
+        "p": 0.39800995024875624,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.04882768966666706,
+        "noise_sd": 0.0856067623371665,
+        "effect_over_noise": -0.5707093760215225,
+        "p": 0.373134328358209,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.008408713779163631,
+        "noise_sd": 0.0444434148306066,
+        "effect_over_noise": 0.18992475191087968,
+        "p": 0.4975124378109453,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.004108704307182739,
+        "noise_sd": 0.010314165599544558,
+        "effect_over_noise": 0.42565003057133766,
+        "p": 0.3880597014925373,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-01-23",
+      "tx": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "proposal": "Aave gov v2 on-chain proposal id 55",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 60.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-01-30",
+      "tx": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "proposal": "Aave gov v2 on-chain proposal id 57",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-02-20",
+      "tx": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "proposal": "Aave gov v2 on-chain proposal id 58",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-03-27",
+      "tx": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "proposal": "Aave gov v2 on-chain proposal id 67",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 75.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-14",
+      "tx": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "proposal": "Aave gov v2 on-chain proposal id 92",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 85.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-28",
+      "tx": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "proposal": "Aave gov v2 on-chain proposal id 94",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 85.0,
+      "new_pct": 90.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-10-01",
+      "tx": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "proposal": "Aave gov v2 on-chain proposal id 102",
+      "asset": "AAVE",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 73.0,
+      "delta_pp": 3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0057164512764421955,
+        "noise_sd": 0.02043237900651216,
+        "effect_over_noise": 0.2538120515847996,
+        "p": 0.7014925373134329,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 3.775851031613777e-08,
+        "noise_sd": 0.0010584150308475255,
+        "effect_over_noise": 0.0006034365956737568,
+        "p": 0.9104477611940298,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.018970656666666752,
+        "noise_sd": 0.047420467192523866,
+        "effect_over_noise": 0.6447637165305532,
+        "p": 0.472636815920398,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0,
+        "noise_sd": 0.0,
+        "effect_over_noise": NaN,
+        "p": 1.0,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.01262992490364804,
+        "noise_sd": 0.018200064796086123,
+        "effect_over_noise": 0.713580279762696,
+        "p": 0.14427860696517414,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "proposal": "Aave gov v2 on-chain proposal id 137",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 90.0,
+      "new_pct": 87.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0007777506858686208,
+        "noise_sd": 0.04912355667520852,
+        "effect_over_noise": -0.010364192984006015,
+        "p": 0.9701492537313433,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00010780038655541373,
+        "noise_sd": 0.0005425936465993345,
+        "effect_over_noise": 0.2001420334763362,
+        "p": 0.22388059701492538,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.016396920000000037,
+        "noise_sd": 0.007221003279972652,
+        "effect_over_noise": -1.778669043901716,
+        "p": 0.12935323383084577,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0028863042835464148,
+        "noise_sd": 0.09214393008780918,
+        "effect_over_noise": 0.07353326095128941,
+        "p": 0.7611940298507462,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.003228215942187281,
+        "noise_sd": 0.02118512026126962,
+        "effect_over_noise": -0.14784956691384593,
+        "p": 0.7960199004975125,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.5174129353233831,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "proposal": "Aave gov v2 on-chain proposal id 136",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 57.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0034171488695495947,
+        "noise_sd": 0.012221913454432218,
+        "effect_over_noise": 0.2807592553480319,
+        "p": 0.7661691542288557,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 2.3520111728281737e-06,
+        "noise_sd": 0.000789059118576421,
+        "effect_over_noise": 0.0029807794086095206,
+        "p": 0.7761194029850746,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.015386890000000042,
+        "noise_sd": 0.0872880321409344,
+        "effect_over_noise": 0.14344628802931073,
+        "p": 0.5323383084577115,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0030536315591662283,
+        "noise_sd": 0.03012497605883429,
+        "effect_over_noise": 0.13637455006494922,
+        "p": 0.4577114427860697,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0012678853207760928,
+        "noise_sd": 0.0064289385061141275,
+        "effect_over_noise": -0.1874545717917834,
+        "p": 0.7810945273631841,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-18",
+      "tx": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "proposal": "Aave gov v2 on-chain proposal id 272",
+      "asset": "KNC",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 1.0,
+      "delta_pp": -69.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.001537071010004413,
+        "noise_sd": 0.021305510081516536,
+        "effect_over_noise": -0.10508453851128234,
+        "p": 0.8159203980099502,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.0015160710258738754,
+        "noise_sd": 0.0015490912467965416,
+        "effect_over_noise": 0.9786841343329835,
+        "p": 0.34328358208955223,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.8270389401,
+        "noise_sd": 0.04660991698241297,
+        "effect_over_noise": -17.742440892297022,
+        "p": 0.004975124378109453,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.012706712398247999,
+        "noise_sd": 0.11294563863875028,
+        "effect_over_noise": 0.04639859563877476,
+        "p": 0.5522388059701493,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0008010096171186495,
+        "noise_sd": 0.01400149832602004,
+        "effect_over_noise": -0.06452606284912588,
+        "p": 0.5870646766169154,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.01990049751243781,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-30",
+      "tx": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "proposal": "Aave gov v2 on-chain proposal id 277",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 62.0,
+      "new_pct": 59.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-02",
+      "tx": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "proposal": "Aave gov v2 on-chain proposal id 283",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 1.0,
+      "delta_pp": -74.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.09517513820236904,
+        "noise_sd": 0.029035816782528753,
+        "effect_over_noise": -3.2740614851975396,
+        "p": 0.026455026455026454,
+        "placebos": 188
+       },
+       "liq_volume": {
+        "effect": 0.02824123916293731,
+        "noise_sd": 0.016999830486024478,
+        "effect_over_noise": 1.6612659276899477,
+        "p": 0.0945273631840796,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.9681867305666667,
+        "noise_sd": 0.17398384342447792,
+        "effect_over_noise": -5.573987224782892,
+        "p": 0.010582010582010581,
+        "placebos": 188
+       },
+       "utilization": {
+        "effect": -0.12808483708287202,
+        "noise_sd": 0.09087036810805921,
+        "effect_over_noise": -1.4175299027855262,
+        "p": 0.13930348258706468,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.006782689215880566,
+        "noise_sd": 0.011053595863633735,
+        "effect_over_noise": -0.620050920671801,
+        "p": 0.15920398009950248,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.042328042328042326,
+      "smallest_attainable_p": 0.021164021164021163,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "proposal": "Aave gov v2 on-chain proposal id 285",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 77.5,
+      "new_pct": 75.0,
+      "delta_pp": -2.5,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "proposal": "Aave gov v2 on-chain proposal id 286",
+      "asset": "CRV",
+      "parameter": "ltv",
+      "old_pct": 49.0,
+      "new_pct": 0.0,
+      "delta_pp": -49.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-14",
+      "tx": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "proposal": "Aave gov v2 on-chain proposal id 292",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 49.0,
+      "delta_pp": -6.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-28",
+      "tx": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "proposal": "Aave gov v2 on-chain proposal id 305",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 49.0,
+      "new_pct": 47.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-11",
+      "tx": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "proposal": "Aave gov v2 on-chain proposal id 315",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 35.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-27",
+      "tx": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "proposal": "Aave gov v2 on-chain proposal id 326",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 47.0,
+      "new_pct": 45.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-10",
+      "tx": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "proposal": "Aave gov v2 on-chain proposal id 336",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 65.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-16",
+      "tx": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "proposal": "Aave gov v2 on-chain proposal id 341",
+      "asset": "BAT",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 1.0,
+      "delta_pp": -39.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-13",
+      "tx": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "proposal": "Aave gov v3 payload #2 (mainnet PayloadsController)",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 28.0,
+      "new_pct": 1.0,
+      "delta_pp": -27.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-28",
+      "tx": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "proposal": "Aave gov v3 payload #23 (mainnet PayloadsController)",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 21.0,
+      "new_pct": 1.0,
+      "delta_pp": -20.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-12-19",
+      "tx": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "proposal": "Aave gov v3 payload #36 (mainnet PayloadsController)",
+      "asset": "LINK",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 75.0,
+      "delta_pp": -5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-01-17",
+      "tx": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "proposal": "Aave gov v3 payload #45 (mainnet PayloadsController)",
+      "asset": "UNI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 20.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-02-10",
+      "tx": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "proposal": "Aave gov v3 payload #59 (mainnet PayloadsController)",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 24.0,
+      "new_pct": 0.05,
+      "delta_pp": -23.95,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-04-24",
+      "tx": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "proposal": "Aave gov v3 payload #108 (mainnet PayloadsController)",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 14.0,
+      "new_pct": 0.01,
+      "delta_pp": -13.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-05-20",
+      "tx": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "proposal": "Aave gov v3 payload #127 (mainnet PayloadsController)",
+      "asset": "ZRX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 5.0,
+      "new_pct": 0.01,
+      "delta_pp": -4.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     }
+    ]
+   },
+   "protocol_level": {
+    "proposals": [
+     {
+      "id": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "day": 285,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "day": 311,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "day": 318,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "day": 325,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "day": 332,
+      "protocol": "aave_v2",
+      "market": "DPI",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "day": 388,
+      "protocol": "aave_v2",
+      "market": "REN",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "day": 417,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "day": 424,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "day": 445,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "day": 480,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "day": 620,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "day": 634,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "day": 668,
+      "protocol": "aave_v2",
+      "market": "AAVE",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "day": 958,
+      "protocol": "aave_v2",
+      "market": "KNC",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "day": 970,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "day": 973,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "day": 985,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "day": 999,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "day": 1013,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "day": 1029,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "day": 1042,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "day": 1048,
+      "protocol": "aave_v2",
+      "market": "BAT",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "day": 1076,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "day": 1091,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "day": 1112,
+      "protocol": "aave_v2",
+      "market": "LINK",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "day": 1141,
+      "protocol": "aave_v2",
+      "market": "UNI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "day": 1165,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "day": 1239,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "day": 1265,
+      "protocol": "aave_v2",
+      "market": "ZRX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     }
+    ],
+    "summary": {
+     "n_proposals": 33,
+     "n_tested": 0,
+     "n_placebo_dates": 200,
+     "smallest_attainable_p": 0.01990049751243781,
+     "n_p_below_alpha": 0,
+     "binomial_p": NaN,
+     "n_bh_reject": 0,
+     "median_abs_effect_over_noise": {
+      "borrow_growth": NaN,
+      "liq_volume": NaN,
+      "hf_q05": NaN,
+      "utilization": NaN
+     },
+     "passed": false,
+     "can_pass": true,
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "config": {
+     "pre_days": 30,
+     "post_days": 30,
+     "buffer_days": 5,
+     "alpha": 0.1,
+     "bh_q": 0.1,
+     "outcomes": [
+      "borrow_growth",
+      "liq_volume",
+      "hf_q05",
+      "utilization"
+     ],
+     "pass_min_bh": 3,
+     "pass_binomial_alpha": 0.05,
+     "max_placebos": 200,
+     "min_placebos": 19
+    },
+    "first_day": "2020-12-02"
+   }
+  },
+  "health_factor_all_borrowers": {
+   "position_column": "hf_q05_all",
+   "note": "health factor of every borrower, 5% quantile: the first specification; bad debt pins it near zero from 2023",
+   "per_asset": {
+    "summary": {
+     "n_events": 33,
+     "n_tested": 6,
+     "n_p_below_alpha": 1,
+     "binomial_p": 0.468559,
+     "n_bh_reject": 0,
+     "passed": false,
+     "can_pass": true,
+     "needed_at_floor": 3,
+     "by_outcome": {
+      "borrow_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.24468337613413776,
+       "p_below_alpha": 1
+      },
+      "liq_volume": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.19194453373472647,
+       "p_below_alpha": 1
+      },
+      "position": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.4257678656333709,
+       "p_below_alpha": 1
+      },
+      "utilization": {
+       "events": 5,
+       "median_abs_effect_over_noise": 0.13637455006494922,
+       "p_below_alpha": 0
+      },
+      "supply_growth": {
+       "events": 6,
+       "median_abs_effect_over_noise": 0.3065523011815605,
+       "p_below_alpha": 0
+      }
+     },
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "split": {
+     "wind_downs": {
+      "n_events": 2,
+      "n_tested": 2,
+      "n_p_below_alpha": 1,
+      "binomial_p": 0.19,
+      "n_bh_reject": 1,
+      "passed": false,
+      "can_pass": false,
+      "needed_at_floor": null,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.689573011854411,
+        "p_below_alpha": 1
+       },
+       "liq_volume": {
+        "events": 2,
+        "median_abs_effect_over_noise": 1.3199750310114657,
+        "p_below_alpha": 1
+       },
+       "position": {
+        "events": 2,
+        "median_abs_effect_over_noise": 2.836305368308286,
+        "p_below_alpha": 1
+       },
+       "utilization": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.7319642492121504,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 2,
+        "median_abs_effect_over_noise": 0.34228849176046344,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "cannot be assessed: 2 events are testable and the rule needs 3 rejections"
+     },
+     "ordinary_changes": {
+      "n_events": 4,
+      "n_tested": 4,
+      "n_p_below_alpha": 0,
+      "binomial_p": 1.0,
+      "n_bh_reject": 0,
+      "passed": false,
+      "can_pass": true,
+      "needed_at_floor": 3,
+      "by_outcome": {
+       "borrow_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.24468337613413776,
+        "p_below_alpha": 0
+       },
+       "liq_volume": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.09336390670086316,
+        "p_below_alpha": 0
+       },
+       "position": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.4257678656333709,
+        "p_below_alpha": 0
+       },
+       "utilization": {
+        "events": 3,
+        "median_abs_effect_over_noise": 0.13637455006494922,
+        "p_below_alpha": 0
+       },
+       "supply_growth": {
+        "events": 4,
+        "median_abs_effect_over_noise": 0.3065523011815605,
+        "p_below_alpha": 0
+       }
+      },
+      "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+     }
+    },
+    "events": [
+     {
+      "date": "2021-09-13",
+      "tx": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "proposal": "Aave gov v2 on-chain proposal id 33",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 60.0,
+      "delta_pp": 15.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-09",
+      "tx": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "proposal": "Aave gov v2 on-chain proposal id 39",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-16",
+      "tx": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "proposal": "Aave gov v2 on-chain proposal id 40",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 45.0,
+      "new_pct": 55.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-23",
+      "tx": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "proposal": "Aave gov v2 on-chain proposal id 42",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 60.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-10-30",
+      "tx": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "proposal": "Aave gov v2 on-chain proposal id 43",
+      "asset": "DPI",
+      "parameter": "ltv",
+      "old_pct": 55.0,
+      "new_pct": 65.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2021-12-25",
+      "tx": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "proposal": "Aave gov v2 on-chain proposal id 53",
+      "asset": "REN",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 65.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.0032104726616216436,
+        "noise_sd": 0.016785174593116212,
+        "effect_over_noise": -0.23555470068347592,
+        "p": 0.7711442786069652,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00035324225205974843,
+        "noise_sd": 0.0019224378450265543,
+        "effect_over_noise": 0.1837470339931168,
+        "p": 0.39800995024875624,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.06800683633333326,
+        "noise_sd": 0.09079247275627016,
+        "effect_over_noise": -0.746675546040625,
+        "p": 0.21393034825870647,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.008408713779163631,
+        "noise_sd": 0.0444434148306066,
+        "effect_over_noise": 0.18992475191087968,
+        "p": 0.4975124378109453,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.004108704307182739,
+        "noise_sd": 0.010314165599544558,
+        "effect_over_noise": 0.42565003057133766,
+        "p": 0.3880597014925373,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.8557213930348259,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-01-23",
+      "tx": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "proposal": "Aave gov v2 on-chain proposal id 55",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 60.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-01-30",
+      "tx": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "proposal": "Aave gov v2 on-chain proposal id 57",
+      "asset": "ENJ",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-02-20",
+      "tx": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "proposal": "Aave gov v2 on-chain proposal id 58",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 70.0,
+      "delta_pp": 10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-03-27",
+      "tx": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "proposal": "Aave gov v2 on-chain proposal id 67",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 75.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-14",
+      "tx": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "proposal": "Aave gov v2 on-chain proposal id 92",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 85.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-08-28",
+      "tx": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "proposal": "Aave gov v2 on-chain proposal id 94",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 85.0,
+      "new_pct": 90.0,
+      "delta_pp": 5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2022-10-01",
+      "tx": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "proposal": "Aave gov v2 on-chain proposal id 102",
+      "asset": "AAVE",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 73.0,
+      "delta_pp": 3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0057164512764421955,
+        "noise_sd": 0.02043237900651216,
+        "effect_over_noise": 0.2538120515847996,
+        "p": 0.7014925373134329,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 3.775851031613777e-08,
+        "noise_sd": 0.0010584150308475255,
+        "effect_over_noise": 0.0006034365956737568,
+        "p": 0.9104477611940298,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.025535520299999996,
+        "noise_sd": 0.06558605438666797,
+        "effect_over_noise": -0.3821332286674031,
+        "p": 0.29850746268656714,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0,
+        "noise_sd": 0.0,
+        "effect_over_noise": NaN,
+        "p": 1.0,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": 0.01262992490364804,
+        "noise_sd": 0.018200064796086123,
+        "effect_over_noise": 0.713580279762696,
+        "p": 0.14427860696517414,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "proposal": "Aave gov v2 on-chain proposal id 137",
+      "asset": "DAI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 90.0,
+      "new_pct": 87.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0007777506858686208,
+        "noise_sd": 0.04912355667520852,
+        "effect_over_noise": -0.010364192984006015,
+        "p": 0.9701492537313433,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.00010780038655541373,
+        "noise_sd": 0.0005425936465993345,
+        "effect_over_noise": 0.2001420334763362,
+        "p": 0.22388059701492538,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.006151842666666574,
+        "noise_sd": 0.050565521136401476,
+        "effect_over_noise": 0.4694025025993386,
+        "p": 0.4228855721393035,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0028863042835464148,
+        "noise_sd": 0.09214393008780918,
+        "effect_over_noise": 0.07353326095128941,
+        "p": 0.7611940298507462,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.003228215942187281,
+        "noise_sd": 0.02118512026126962,
+        "effect_over_noise": -0.14784956691384593,
+        "p": 0.7960199004975125,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.8955223880597015,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2022-12-25",
+      "tx": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "proposal": "Aave gov v2 on-chain proposal id 136",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 60.0,
+      "new_pct": 57.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": 0.0034171488695495947,
+        "noise_sd": 0.012221913454432218,
+        "effect_over_noise": 0.2807592553480319,
+        "p": 0.7661691542288557,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 2.3520111728281737e-06,
+        "noise_sd": 0.000789059118576421,
+        "effect_over_noise": 0.0029807794086095206,
+        "p": 0.7761194029850746,
+        "placebos": 200
+       },
+       "position": {
+        "effect": 0.015386890000000042,
+        "noise_sd": 0.0872880321409344,
+        "effect_over_noise": 0.14344628802931073,
+        "p": 0.5323383084577115,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.0030536315591662283,
+        "noise_sd": 0.03012497605883429,
+        "effect_over_noise": 0.13637455006494922,
+        "p": 0.4577114427860697,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0012678853207760928,
+        "noise_sd": 0.0064289385061141275,
+        "effect_over_noise": -0.1874545717917834,
+        "p": 0.7810945273631841,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-18",
+      "tx": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "proposal": "Aave gov v2 on-chain proposal id 272",
+      "asset": "KNC",
+      "parameter": "liquidation_threshold",
+      "old_pct": 70.0,
+      "new_pct": 1.0,
+      "delta_pp": -69.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.001537071010004413,
+        "noise_sd": 0.021305510081516536,
+        "effect_over_noise": -0.10508453851128234,
+        "p": 0.8159203980099502,
+        "placebos": 200
+       },
+       "liq_volume": {
+        "effect": 0.0015160710258738754,
+        "noise_sd": 0.0015490912467965416,
+        "effect_over_noise": 0.9786841343329835,
+        "p": 0.34328358208955223,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.009665952666666668,
+        "noise_sd": 0.08055389753372726,
+        "effect_over_noise": -0.09862351183368062,
+        "p": 0.4427860696517413,
+        "placebos": 200
+       },
+       "utilization": {
+        "effect": 0.012706712398247999,
+        "noise_sd": 0.11294563863875028,
+        "effect_over_noise": 0.04639859563877476,
+        "p": 0.5522388059701493,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.0008010096171186495,
+        "noise_sd": 0.01400149832602004,
+        "effect_over_noise": -0.06452606284912588,
+        "p": 0.5870646766169154,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 1.0,
+      "smallest_attainable_p": 0.01990049751243781,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-07-30",
+      "tx": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "proposal": "Aave gov v2 on-chain proposal id 277",
+      "asset": "SNX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 62.0,
+      "new_pct": 59.0,
+      "delta_pp": -3.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-02",
+      "tx": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "proposal": "Aave gov v2 on-chain proposal id 283",
+      "asset": "FEI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 1.0,
+      "delta_pp": -74.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": true,
+      "outcomes": {
+       "borrow_growth": {
+        "effect": -0.09517513820236904,
+        "noise_sd": 0.029035816782528753,
+        "effect_over_noise": -3.2740614851975396,
+        "p": 0.026455026455026454,
+        "placebos": 188
+       },
+       "liq_volume": {
+        "effect": 0.02824123916293731,
+        "noise_sd": 0.016999830486024478,
+        "effect_over_noise": 1.6612659276899477,
+        "p": 0.0945273631840796,
+        "placebos": 200
+       },
+       "position": {
+        "effect": -0.9681867305666667,
+        "noise_sd": 0.17398384342447792,
+        "effect_over_noise": -5.573987224782892,
+        "p": 0.010582010582010581,
+        "placebos": 188
+       },
+       "utilization": {
+        "effect": -0.12808483708287202,
+        "noise_sd": 0.09087036810805921,
+        "effect_over_noise": -1.4175299027855262,
+        "p": 0.13930348258706468,
+        "placebos": 200
+       },
+       "supply_growth": {
+        "effect": -0.006782689215880566,
+        "noise_sd": 0.011053595863633735,
+        "effect_over_noise": -0.620050920671801,
+        "p": 0.15920398009950248,
+        "placebos": 200
+       }
+      },
+      "n_outcomes": 4,
+      "p_bonferroni": 0.042328042328042326,
+      "smallest_attainable_p": 0.021164021164021163,
+      "bh_reject": false
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "proposal": "Aave gov v2 on-chain proposal id 285",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 77.5,
+      "new_pct": 75.0,
+      "delta_pp": -2.5,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-06",
+      "tx": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "proposal": "Aave gov v2 on-chain proposal id 286",
+      "asset": "CRV",
+      "parameter": "ltv",
+      "old_pct": 49.0,
+      "new_pct": 0.0,
+      "delta_pp": -49.0,
+      "wind_down": true,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-14",
+      "tx": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "proposal": "Aave gov v2 on-chain proposal id 292",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 49.0,
+      "delta_pp": -6.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-08-28",
+      "tx": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "proposal": "Aave gov v2 on-chain proposal id 305",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 49.0,
+      "new_pct": 47.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": true,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-11",
+      "tx": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "proposal": "Aave gov v2 on-chain proposal id 315",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 55.0,
+      "new_pct": 35.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-09-27",
+      "tx": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "proposal": "Aave gov v2 on-chain proposal id 326",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 47.0,
+      "new_pct": 45.0,
+      "delta_pp": -2.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-10",
+      "tx": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "proposal": "Aave gov v2 on-chain proposal id 336",
+      "asset": "TUSD",
+      "parameter": "liquidation_threshold",
+      "old_pct": 75.0,
+      "new_pct": 65.0,
+      "delta_pp": -10.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-10-16",
+      "tx": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "proposal": "Aave gov v2 on-chain proposal id 341",
+      "asset": "BAT",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 1.0,
+      "delta_pp": -39.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-13",
+      "tx": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "proposal": "Aave gov v3 payload #2 (mainnet PayloadsController)",
+      "asset": "xSUSHI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 28.0,
+      "new_pct": 1.0,
+      "delta_pp": -27.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-11-28",
+      "tx": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "proposal": "Aave gov v3 payload #23 (mainnet PayloadsController)",
+      "asset": "BAL",
+      "parameter": "liquidation_threshold",
+      "old_pct": 21.0,
+      "new_pct": 1.0,
+      "delta_pp": -20.0,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2023-12-19",
+      "tx": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "proposal": "Aave gov v3 payload #36 (mainnet PayloadsController)",
+      "asset": "LINK",
+      "parameter": "liquidation_threshold",
+      "old_pct": 80.0,
+      "new_pct": 75.0,
+      "delta_pp": -5.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-01-17",
+      "tx": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "proposal": "Aave gov v3 payload #45 (mainnet PayloadsController)",
+      "asset": "UNI",
+      "parameter": "liquidation_threshold",
+      "old_pct": 40.0,
+      "new_pct": 20.0,
+      "delta_pp": -20.0,
+      "wind_down": false,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-02-10",
+      "tx": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "proposal": "Aave gov v3 payload #59 (mainnet PayloadsController)",
+      "asset": "ENS",
+      "parameter": "liquidation_threshold",
+      "old_pct": 24.0,
+      "new_pct": 0.05,
+      "delta_pp": -23.95,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-04-24",
+      "tx": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "proposal": "Aave gov v3 payload #108 (mainnet PayloadsController)",
+      "asset": "CRV",
+      "parameter": "liquidation_threshold",
+      "old_pct": 14.0,
+      "new_pct": 0.01,
+      "delta_pp": -13.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     },
+     {
+      "date": "2024-05-20",
+      "tx": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "proposal": "Aave gov v3 payload #127 (mainnet PayloadsController)",
+      "asset": "ZRX",
+      "parameter": "liquidation_threshold",
+      "old_pct": 5.0,
+      "new_pct": 0.01,
+      "delta_pp": -4.99,
+      "wind_down": true,
+      "near_curve_exploit": false,
+      "tested": false,
+      "reason": "window overlaps another change to the asset"
+     }
+    ]
+   },
+   "protocol_level": {
+    "proposals": [
+     {
+      "id": "0x0069281c6b2b643f71db8885415fef7b212f6a1ebf74f960af66f89b4a92b689",
+      "day": 285,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x50110967aa7137c493ce8c258388f76458bfe9beecd6d3b5da1f32015297c5fd",
+      "day": 311,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc78cedcdc84fc0b9a19e09ab16471cffcc572eb58ee33082a6da1492d128cffc",
+      "day": 318,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x56b5694adad6994206dae5573ecb78530a11fd50fde37aa996375c7bb3a70b0f",
+      "day": 325,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x55390f9ad5c1b325bc32f10f24c5a75d34a9d79869512f56ad95987044686ca1",
+      "day": 332,
+      "protocol": "aave_v2",
+      "market": "DPI",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x908ec1062dab33df77b000231b2865d43d58969740185e7c167a94b01b669eb3",
+      "day": 388,
+      "protocol": "aave_v2",
+      "market": "REN",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xd9d9d03bf43d2acb71c966f337df6bcd73f828852399af76e96813c0eebbbe3b",
+      "day": 417,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x39d301c5be02a77a3b9dc26196063f77a107f34db3fbbc31250cb2629d024fa6",
+      "day": 424,
+      "protocol": "aave_v2",
+      "market": "ENJ",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xb6edc1d5bb85a9f1bbec21cdd6296ba540a83fd41b65cdd9ca8d4ec420741a41",
+      "day": 445,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x65775011f2b6fe2d1f2cd463eb65fea70a0f84d4da52a989338cee299662bfb0",
+      "day": 480,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x51ccc2e87b7e8aee83881175a69d6f060d05e23ebdd37d61719a31e7a95bcda8",
+      "day": 620,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x22bec7f2abeafd15c3711f9bd7570703a4ecb40af8ebe4d8c07ade10bcd7ec9e",
+      "day": 634,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xace22db0e3c41d553816a05051645f636d349ae46f3de9139de89594c082e8de",
+      "day": 668,
+      "protocol": "aave_v2",
+      "market": "AAVE",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1263fd0873d6df966e995b15023902495b962668209c999c41dfabbfae4826fc",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "DAI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x88fd6621d53a9647da76e4e9de0570373deb84656afb820f6f33308ec3e88916",
+      "day": 753,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x31042069895b547a3b9751a867cee06693116271650d928618ead082264f04f4",
+      "day": 958,
+      "protocol": "aave_v2",
+      "market": "KNC",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xc17bbe4eccdc4ea32f69649a89518d8b894360b471f75d86dd1e29373901a5d4",
+      "day": 970,
+      "protocol": "aave_v2",
+      "market": "SNX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x965f9031fca1b9848d6bb5949a37c45ee7b2a0ae30b05e704b3dabe8036357c9",
+      "day": 973,
+      "protocol": "aave_v2",
+      "market": "FEI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6a7568a25a3313e9ee0da4dacf24dac0db35a82ebc3b25db286ed630e2f6b087",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x07ca5c04de359c613e4d4324309a1e4868a5d0abed664126a8dcfbd3e26bcbe1",
+      "day": 977,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "ltv"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x2ce92e34f341f5ec35595a01be132b480fd5c8b49682526937be19bf8fe7b9d7",
+      "day": 985,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1514be8ac1a468a45df05209450b1d7a672da18a6ed5bd949f72bdb803eb96e3",
+      "day": 999,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x9146480255893c62495bafd93b552da8fc69a5416c33df5d703e7d2b25478ef8",
+      "day": 1013,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x1c8b6c381081ea273405f2e7c459944fc344ba22acaf607f208a75fdce39c664",
+      "day": 1029,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xa6458b5b5949ed72762a42b91e39d0dd560ae20698f71ab88a019236bb867672",
+      "day": 1042,
+      "protocol": "aave_v2",
+      "market": "TUSD",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x5607a4f042b4c783302c25590e8ee08a981687271e471fda4bbeec5647a9f658",
+      "day": 1048,
+      "protocol": "aave_v2",
+      "market": "BAT",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x475b1168c1d7c2e245ecbe8ed929a33fff22e6d13a111678f785743789bdba93",
+      "day": 1076,
+      "protocol": "aave_v2",
+      "market": "xSUSHI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x0c2c6c498477edad6b4d40376092851e64344a1b7a688d1cf928ea57f9ed49f6",
+      "day": 1091,
+      "protocol": "aave_v2",
+      "market": "BAL",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x6814cfe68d2b826ecc45dbc3df8ccd3dfbbab0d64c95caf1586a99878b5eb59e",
+      "day": 1112,
+      "protocol": "aave_v2",
+      "market": "LINK",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x3878277c7c5e9e538ad5e9b4c12ba30746e75ab3e8a76230077a91a2b1aa89c5",
+      "day": 1141,
+      "protocol": "aave_v2",
+      "market": "UNI",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xac53fedf56e1d4a0b33b1368dccfaddc1ac492657a30155870212f402c9d0525",
+      "day": 1165,
+      "protocol": "aave_v2",
+      "market": "ENS",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0x43184179def959a78d24fbb31255258e519921d363f275fe0e38647835cdc098",
+      "day": 1239,
+      "protocol": "aave_v2",
+      "market": "CRV",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     },
+     {
+      "id": "0xbeb38d24711a49ad6588bd24f5039fc23b9831f0b2dc2bdf91b2f9e1b4a8ccbd",
+      "day": 1265,
+      "protocol": "aave_v2",
+      "market": "ZRX",
+      "parameters": [
+       "liquidation_threshold"
+      ],
+      "tested": false,
+      "reason": "window overlaps another proposal"
+     }
+    ],
+    "summary": {
+     "n_proposals": 33,
+     "n_tested": 0,
+     "n_placebo_dates": 200,
+     "smallest_attainable_p": 0.01990049751243781,
+     "n_p_below_alpha": 0,
+     "binomial_p": NaN,
+     "n_bh_reject": 0,
+     "median_abs_effect_over_noise": {
+      "borrow_growth": NaN,
+      "liq_volume": NaN,
+      "hf_q05": NaN,
+      "utilization": NaN
+     },
+     "passed": false,
+     "can_pass": true,
+     "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+    },
+    "config": {
+     "pre_days": 30,
+     "post_days": 30,
+     "buffer_days": 5,
+     "alpha": 0.1,
+     "bh_q": 0.1,
+     "outcomes": [
+      "borrow_growth",
+      "liq_volume",
+      "hf_q05",
+      "utilization"
+     ],
+     "pass_min_bh": 3,
+     "pass_binomial_alpha": 0.05,
+     "max_placebos": 200,
+     "min_placebos": 19
+    },
+    "first_day": "2020-12-02"
+   }
+  }
+ }
+}

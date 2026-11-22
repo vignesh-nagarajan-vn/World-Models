@@ -1,0 +1,635 @@
+{
+ "what": "Which aggregator each Chainlink feed proxy was read from, learned in pass 1: at a liquidation where a feed had several live aggregators, the one whose answer reproduces the seized amount to the wei. run_w1_real_replay.timeline_from_runs turns this file back into the timeline AaveOracleFeed takes.",
+ "feeds": {
+  "0x029849bbc0b1d93b85a8b6190e979fd38f5760e2": [
+   {
+    "first_block": 13179284,
+    "last_block": 19493715,
+    "aggregator": "0x36e4f71440edf512eb410231e75b9281d4fcfc4c",
+    "liquidations": 56
+   }
+  ],
+  "0x0606be69451b1c9861ac6b3626b99093b713e801": [
+   {
+    "first_block": 16030298,
+    "last_block": 16622882,
+    "aggregator": "0x9965ad91b4877d29c246445011ce370b3890c5c2",
+    "liquidations": 74
+   },
+   {
+    "first_block": 20549429,
+    "last_block": 20549429,
+    "aggregator": "0x0260343eb7bef134b8892ee66712fd3d5a3f6274",
+    "liquidations": 2
+   }
+  ],
+  "0x09023c0da49aaf8fc3fa3adf34c6a7016d38d5e3": [
+   {
+    "first_block": 19814832,
+    "last_block": 20458937,
+    "aggregator": "0xf3d70857b489ecc6768d0982b773e1cba9e1f00b",
+    "liquidations": 19
+   },
+   {
+    "first_block": 20475062,
+    "last_block": 20689819,
+    "aggregator": "0xb611401574061947abac7d2406711f115be22a6e",
+    "liquidations": 19
+   }
+  ],
+  "0x0d16d4528239e9ee52fa531af613acdb23d88c94": [
+   {
+    "first_block": 12105406,
+    "last_block": 20249485,
+    "aggregator": "0x821f24daca9ad4910c1ede316d2713fc923da698",
+    "liquidations": 168
+   },
+   {
+    "first_block": 20502181,
+    "last_block": 20746250,
+    "aggregator": "0x0b83b36bdb49e5010c2aee53b3cbd131fd24261c",
+    "liquidations": 15
+   }
+  ],
+  "0x14d04fff8d21bd62987a5ce9ce543d2f1edf5d3e": [
+   {
+    "first_block": 13738268,
+    "last_block": 18112003,
+    "aggregator": "0x56f98706c14df5c290b02cec491bb4c20834bb51",
+    "liquidations": 97
+   }
+  ],
+  "0x24551a8fb2a7211a25a17b1481f043a8a8adc7f2": [
+   {
+    "first_block": 12132001,
+    "last_block": 20453075,
+    "aggregator": "0xffc14a3b26708545bccf8e915e2e8348123f5460",
+    "liquidations": 286
+   },
+   {
+    "first_block": 20465306,
+    "last_block": 21019008,
+    "aggregator": "0x6d68a0636246d1de3ebe972ad8bee886b10610ee",
+    "liquidations": 22
+   }
+  ],
+  "0x24d9ab51950f3d62e9144fdc2f3135daa6ce8d1b": [
+   {
+    "first_block": 12104276,
+    "last_block": 20458611,
+    "aggregator": "0xdbd66e8d31f506e0cc8cb2f346de4c7fa3f655de",
+    "liquidations": 425
+   },
+   {
+    "first_block": 20495885,
+    "last_block": 21302676,
+    "aggregator": "0x63f71cb5c29c33656dcd5dca144e12532a361bef",
+    "liquidations": 31
+   }
+  ],
+  "0x2da4983a622a8498bb1a21fae9d8f6c664939962": [
+   {
+    "first_block": 12143451,
+    "last_block": 20202017,
+    "aggregator": "0x6b39588d2fc7990cc81544dfd4674c909e9efeea",
+    "liquidations": 149
+   },
+   {
+    "first_block": 20444478,
+    "last_block": 20753514,
+    "aggregator": "0x3547473da7deb396acf07d57340a8ef931d7414e",
+    "liquidations": 24
+   }
+  ],
+  "0x3147d7203354dc06d9fd350c7a2437bca92387a4": [
+   {
+    "first_block": 12093410,
+    "last_block": 12093410,
+    "aggregator": "0x1a53bf1bfffb7a2b33e1931d33423c7c94f675ee",
+    "liquidations": 1
+   },
+   {
+    "first_block": 12097526,
+    "last_block": 20200799,
+    "aggregator": "0xee34b3ce92a6b635450b9cc6faa976f70a106be7",
+    "liquidations": 343
+   },
+   {
+    "first_block": 20545498,
+    "last_block": 20754019,
+    "aggregator": "0xfff8fdc3c2b041c783d90dfefddd842b15a98712",
+    "liquidations": 22
+   }
+  ],
+  "0x3886ba987236181d98f2401c507fb8bea7871df2": [
+   {
+    "first_block": 12104278,
+    "last_block": 19714891,
+    "aggregator": "0x9534df8f2c9289bbdb0c736e9fef402b20f1828e",
+    "liquidations": 725
+   }
+  ],
+  "0x3a08ebbab125224b7b6474384ee39fbb247d2200": [
+   {
+    "first_block": 13737898,
+    "last_block": 19707670,
+    "aggregator": "0x8034d486fc2620f87a9c32a1fb746d20ed9bfb96",
+    "liquidations": 239
+   }
+  ],
+  "0x3d7ae7e594f2f2091ad8798313450130d0aba3a0": [
+   {
+    "first_block": 17937284,
+    "last_block": 17937284,
+    "aggregator": "0x27b97a63091d185ce056e1747624b9b92baad056",
+    "liquidations": 1
+   }
+  ],
+  "0x3e7d1eab13ad0104d2750b8863b489d65364e32d": [
+   {
+    "first_block": 19727642,
+    "last_block": 20464378,
+    "aggregator": "0xa964273552c1dba201f5f000215f5bd5576e8f93",
+    "liquidations": 273
+   },
+   {
+    "first_block": 20464506,
+    "last_block": 21498413,
+    "aggregator": "0x0d5f4aadf3fde31bbb55db5f42c080f18ad54df5",
+    "liquidations": 380
+   }
+  ],
+  "0x4ad7b025127e89263242ab68f0f9c4e5c033b489": [
+   {
+    "first_block": 13951180,
+    "last_block": 20240455,
+    "aggregator": "0x8d6d808ec1f8803b54e2286bd6992f5601fcf3a8",
+    "liquidations": 36
+   },
+   {
+    "first_block": 21019008,
+    "last_block": 21019008,
+    "aggregator": "0x019699e5b12331cf77df9e39818c2e15c8b06215",
+    "liquidations": 1
+   }
+  ],
+  "0x5c00128d4d1c2f4f652c267d7bcdd7ac99c16e16": [
+   {
+    "first_block": 14741928,
+    "last_block": 20197149,
+    "aggregator": "0x780f1bd91a5a22ede36d4b2b2c0eccb9b1726a28",
+    "liquidations": 111
+   },
+   {
+    "first_block": 20448334,
+    "last_block": 20760759,
+    "aggregator": "0x6cc5173ffd8d674c64f2dc7237730ff021829865",
+    "liquidations": 17
+   }
+  ],
+  "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419": [
+   {
+    "first_block": 12261808,
+    "last_block": 12453239,
+    "aggregator": "0xd3fcd40153e56110e6eeae13e12530e26c9cb4fd",
+    "liquidations": 11
+   },
+   {
+    "first_block": 12455811,
+    "last_block": 17093859,
+    "aggregator": "0x37bc7498f4ff12c19678ee8fe19d713b87f6a9e6",
+    "liquidations": 754
+   },
+   {
+    "first_block": 17218282,
+    "last_block": 20764572,
+    "aggregator": "0xe62b71cf983019bff55bc83b48601ce8419650cc",
+    "liquidations": 2720
+   },
+   {
+    "first_block": 20823217,
+    "last_block": 21511932,
+    "aggregator": "0x7d4e742018fb52e48b08be73d041c18b21de6fb5",
+    "liquidations": 43
+   }
+  ],
+  "0x614715d2af89e6ec99a233818275142ce88d1cfd": [
+   {
+    "first_block": 12104246,
+    "last_block": 19705888,
+    "aggregator": "0x5952c7f1ab270d22d677762be3dad0ba9e5cd23d",
+    "liquidations": 881
+   }
+  ],
+  "0x656c0544ef4c98a6a98491833a89204abb045d6b": [
+   {
+    "first_block": 12093410,
+    "last_block": 12093410,
+    "aggregator": "0x075fe11b3dd9c605f7fd09ff9310e3e37baabc9e",
+    "liquidations": 1
+   },
+   {
+    "first_block": 12261744,
+    "last_block": 20149674,
+    "aggregator": "0xb3b1882c0a7eb5097f12547bcd20dc6fae7ac8a6",
+    "liquidations": 131
+   },
+   {
+    "first_block": 20503047,
+    "last_block": 20688228,
+    "aggregator": "0x714ff6b6fc99c2ee37bac73ab41c8e4ae30508a5",
+    "liquidations": 8
+   }
+  ],
+  "0x6df09e975c830ecae5bd4ed9d90f3a95a4f88012": [
+   {
+    "first_block": 12104267,
+    "last_block": 20464155,
+    "aggregator": "0xdf0da6b3d19e4427852f2112d0a963d8a158e9c7",
+    "liquidations": 924
+   },
+   {
+    "first_block": 20466894,
+    "last_block": 21497800,
+    "aggregator": "0x347b3886bdc7242ae7f5f00398e801c8bfa8f52c",
+    "liquidations": 64
+   }
+  ],
+  "0x72afaecf99c9d9c8215ff44c77b94b99c28741e8": [
+   {
+    "first_block": 15369829,
+    "last_block": 20457708,
+    "aggregator": "0xb2f68c82479928669b0487d1daed6ef47b63411e",
+    "liquidations": 28
+   },
+   {
+    "first_block": 20499831,
+    "last_block": 20746783,
+    "aggregator": "0x2b16c345e0558458e919e3351c62ecad57ca7f36",
+    "liquidations": 4
+   }
+  ],
+  "0x773616e4d11a78f511299002da57a0a94577f1f4": [
+   {
+    "first_block": 12191818,
+    "last_block": 19707670,
+    "aggregator": "0x158228e08c52f3e2211ccbc8ec275fa93f6033fc",
+    "liquidations": 5521
+   }
+  ],
+  "0x79291a9d692df95334b1a0b3b4ae6bc606782f8c": [
+   {
+    "first_block": 11931555,
+    "last_block": 20401488,
+    "aggregator": "0xbafe3cb0e563e914806a99d547bdbf2cfcf5fdf6",
+    "liquidations": 356
+   },
+   {
+    "first_block": 20545498,
+    "last_block": 20754019,
+    "aggregator": "0x84cf90cff80828dd32c69a2f25a09fc1ccbb7fc3",
+    "liquidations": 20
+   }
+  ],
+  "0x7c5d4f8345e66f68099581db340cd65b078c41f4": [
+   {
+    "first_block": 12261695,
+    "last_block": 20447383,
+    "aggregator": "0xaa5aa80e416f9d32ffe6c390e24410d02d203f70",
+    "liquidations": 286
+   },
+   {
+    "first_block": 20473249,
+    "last_block": 20696639,
+    "aggregator": "0x8fee58b0f1a9d47a4eaa2ecd6b020f6f1be31d35",
+    "liquidations": 20
+   }
+  ],
+  "0x7f0d2c2838c6ac24443d13e23d99490017bde370": [
+   {
+    "first_block": 13640293,
+    "last_block": 17637724,
+    "aggregator": "0x4be991b4d560bba8308110ed1e0d7f8da60acf6a",
+    "liquidations": 52
+   }
+  ],
+  "0x82a44d92d6c329826dc557c5e1be6ebec5d5feb9": [
+   {
+    "first_block": 12132058,
+    "last_block": 20250272,
+    "aggregator": "0x46b77070f9256523c2f31c333b72c3e102f8a8a7",
+    "liquidations": 586
+   },
+   {
+    "first_block": 20450950,
+    "last_block": 20760769,
+    "aggregator": "0x90902b68e5049d56954bdfe4c3b235a805c8f153",
+    "liquidations": 18
+   }
+  ],
+  "0x86392dc19c0b719886221c78ab11eb8cf5c52812": [
+   {
+    "first_block": 14566757,
+    "last_block": 17462466,
+    "aggregator": "0x716bb759a5f6facdff91f0afb613133d510e1573",
+    "liquidations": 440
+   }
+  ],
+  "0x8a12be339b0cd1829b91adc01977caa5e9ac121e": [
+   {
+    "first_block": 11912438,
+    "last_block": 11914879,
+    "aggregator": "0xabb243ac767d0b7fcaa0bd5e19a7ba0d339d0b33",
+    "liquidations": 4
+   },
+   {
+    "first_block": 11915227,
+    "last_block": 19740850,
+    "aggregator": "0x7f67ca2ce5299a67acd83d52a064c5b8e41ddb80",
+    "liquidations": 750
+   },
+   {
+    "first_block": 20295461,
+    "last_block": 20295461,
+    "aggregator": "0x9eb524da226328d8ff69440f0f4bae7dc0bff34c",
+    "liquidations": 1
+   },
+   {
+    "first_block": 20496138,
+    "last_block": 20709163,
+    "aggregator": "0xb3478ac41a7acd9a33eb15d7a764b7119e571a3c",
+    "liquidations": 19
+   }
+  ],
+  "0x8e0b7e6062272b5ef4524250bfff8e5bd3497757": [
+   {
+    "first_block": 12261830,
+    "last_block": 20249885,
+    "aggregator": "0x45bb69b89d60878d1e42522342ffca9f2077dd84",
+    "liquidations": 543
+   },
+   {
+    "first_block": 20434475,
+    "last_block": 21511932,
+    "aggregator": "0x9929624dab8665ddcaa1acf888d9e770859c5a63",
+    "liquidations": 49
+   }
+  ],
+  "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6": [
+   {
+    "first_block": 19735192,
+    "last_block": 20434475,
+    "aggregator": "0x789190466e21a8b78b8027866cbbdc151542a26c",
+    "liquidations": 335
+   },
+   {
+    "first_block": 20438554,
+    "last_block": 21511932,
+    "aggregator": "0xc9e1a09622afdb659913fefe800feae5dbbfe9d7",
+    "liquidations": 916
+   }
+  ],
+  "0x986b5e1e1755e3c2440e960477f25201b0a8bbd4": [
+   {
+    "first_block": 12046536,
+    "last_block": 12046536,
+    "aggregator": "0x00d02526ca08488342ab634de3b2d0050ecc7f60",
+    "liquidations": 1
+   },
+   {
+    "first_block": 12090899,
+    "last_block": 19713905,
+    "aggregator": "0xe5bbbdb2bb953371841318e1edfbf727447cef2e",
+    "liquidations": 11654
+   }
+  ],
+  "0xa20623070413d42a5c01db2c8111640dd7a5a03a": [
+   {
+    "first_block": 14497629,
+    "last_block": 14803314,
+    "aggregator": "0xf14278039b6fd72dd3ddbc994ff7e071c81c1890",
+    "liquidations": 16
+   },
+   {
+    "first_block": 15043313,
+    "last_block": 15435942,
+    "aggregator": "0x4a81f77c8bbca2cba8110279cdbc9f1a8d3eae6b",
+    "liquidations": 6
+   },
+   {
+    "first_block": 20608038,
+    "last_block": 21058767,
+    "aggregator": "0x961e0e0f63e4e1ef2f8e93579195371af39a4f2d",
+    "liquidations": 14
+   }
+  ],
+  "0xaed0c38402a5d19df6e4c03f4e2dced6e29c1ee9": [
+   {
+    "first_block": 19728585,
+    "last_block": 20760782,
+    "aggregator": "0x478238a1c8b862498c74d0647329aef9ea6819ed",
+    "liquidations": 520
+   },
+   {
+    "first_block": 20874546,
+    "last_block": 21511932,
+    "aggregator": "0x709783ab12b65fd6cd948214eee6448f3bdd72a3",
+    "liquidations": 14
+   }
+  ],
+  "0xb9e1e3a9feff48998e45fa90847ed4d467e8bcfd": [
+   {
+    "first_block": 20457831,
+    "last_block": 20709667,
+    "aggregator": "0x8f73090a7c58b8bdcc9a93cbb6816e5cc4f01e8c",
+    "liquidations": 13
+   }
+  ],
+  "0xc1438aa3823a6ba0c159cfa8d98df5a994ba120b": [
+   {
+    "first_block": 11908283,
+    "last_block": 11914317,
+    "aggregator": "0x2f6bfbbb5d9cd374574aa552dc6942c01d330c75",
+    "liquidations": 2
+   },
+   {
+    "first_block": 11935399,
+    "last_block": 11935399,
+    "aggregator": "0x4f5e9704b1d7cc032553f63471d96fcb63ff2bc3",
+    "liquidations": 1
+   },
+   {
+    "first_block": 12464497,
+    "last_block": 19706662,
+    "aggregator": "0x2f2c0c1727ce8c429a237ddfbbb87357893fbd5d",
+    "liquidations": 119
+   },
+   {
+    "first_block": 20601727,
+    "last_block": 20653011,
+    "aggregator": "0x84bb206a5b39dbb5ea378074c9cbede397f575dd",
+    "liquidations": 5
+   }
+  ],
+  "0xc9cbf687f43176b302f03f5e58470b77d07c61c6": [
+   {
+    "first_block": 15096584,
+    "last_block": 20109132,
+    "aggregator": "0xf1f7f7bfcc5e9d6bb8d9617756bec06a5cbe1a49",
+    "liquidations": 24
+   },
+   {
+    "first_block": 20746220,
+    "last_block": 20746220,
+    "aggregator": "0xa3c0d69cedff5b173bc496074003dce9c503e861",
+    "liquidations": 1
+   }
+  ],
+  "0xd2a593bf7594ace1fad597adb697b5645d5eddb2": [
+   {
+    "first_block": 19916043,
+    "last_block": 20460049,
+    "aggregator": "0xa122f84935477142295f7451513e502d49316285",
+    "liquidations": 8
+   },
+   {
+    "first_block": 20574840,
+    "last_block": 21519896,
+    "aggregator": "0x2878e76c12dad8dffdcceb52588e091aa3858d26",
+    "liquidations": 6
+   }
+  ],
+  "0xd6aa3d25116d8da79ea0246c4826eb951872e02e": [
+   {
+    "first_block": 12220928,
+    "last_block": 20462672,
+    "aggregator": "0xc1d1d0da0fcf78157ea25d0e64e3be679813a1f7",
+    "liquidations": 779
+   },
+   {
+    "first_block": 20472933,
+    "last_block": 21498112,
+    "aggregator": "0x08b383db68ee48cef76d3a48c4e0de9b558704f5",
+    "liquidations": 46
+   }
+  ],
+  "0xdc530d9457755926550b59e8eccdae7624181557": [
+   {
+    "first_block": 12049726,
+    "last_block": 12049726,
+    "aggregator": "0x7e6c635d6a53b5033d1b0cee84eccea9096859e4",
+    "liquidations": 1
+   },
+   {
+    "first_block": 12057175,
+    "last_block": 20464375,
+    "aggregator": "0xbba12740de905707251525477bad74985dec46d2",
+    "liquidations": 4055
+   },
+   {
+    "first_block": 20465143,
+    "last_block": 21406335,
+    "aggregator": "0x3357974b41466c9adb453dc9d8a5a07278887174",
+    "liquidations": 150
+   }
+  ],
+  "0xdeb288f737066589598e9214e782fa5a8ed689e8": [
+   {
+    "first_block": 12090899,
+    "last_block": 12093684,
+    "aggregator": "0xbd72da70007e47aaf1bbd84918675392cf6885f7",
+    "liquidations": 4
+   },
+   {
+    "first_block": 12103644,
+    "last_block": 20464272,
+    "aggregator": "0x81076d6ff2620ea9dd7ba9c1015f0d09a3a732e6",
+    "liquidations": 2803
+   },
+   {
+    "first_block": 20464408,
+    "last_block": 21511932,
+    "aggregator": "0xb0fd105dad6b9b07f36d5f8496712a36114279ad",
+    "liquidations": 163
+   }
+  ],
+  "0xe572cef69f43c2e488b33924af04bdace19079cf": [
+   {
+    "first_block": 12261681,
+    "last_block": 16200305,
+    "aggregator": "0xd01bbb3afed2cb5ca92ca3834d441dc737f0da70",
+    "liquidations": 260
+   }
+  ],
+  "0xec746ecf986e2927abd291a2a1716c940100f8ba": [
+   {
+    "first_block": 19744070,
+    "last_block": 20464299,
+    "aggregator": "0x98953e9c76573e06ec265bdde1dbb89fa02d56d3",
+    "liquidations": 62
+   },
+   {
+    "first_block": 20478729,
+    "last_block": 21349451,
+    "aggregator": "0xffb5820df5f3366949754b31ab1e48331b943c1f",
+    "liquidations": 48
+   }
+  ],
+  "0xee9f2375b4bdf6387aa8265dd4fb8f16512a1d46": [
+   {
+    "first_block": 12046528,
+    "last_block": 12049726,
+    "aggregator": "0x1058a82c25f55ab8ab0ce717f3e6e164e80f1a0b",
+    "liquidations": 3
+   },
+   {
+    "first_block": 12054298,
+    "last_block": 19723788,
+    "aggregator": "0x7de0d6fce0c128395c488cb4df667cdbfb35d7de",
+    "liquidations": 6566
+   }
+  ],
+  "0xf05d9b6c08757eacb1fbec18e36a1b7566a13deb": [
+   {
+    "first_block": 17241375,
+    "last_block": 20450950,
+    "aggregator": "0xdeaa4288c85e7e0be40bce49e76d4e321d20fc36",
+    "liquidations": 38
+   },
+   {
+    "first_block": 20574725,
+    "last_block": 20708473,
+    "aggregator": "0x2f28300feef2fe3f279e2a1cbb1f8be69e06be85",
+    "liquidations": 17
+   }
+  ],
+  "0xfaa9147190c2c2cc5b8387b4f49016bdb3380572": [
+   {
+    "first_block": 19743207,
+    "last_block": 20468575,
+    "aggregator": "0xd57a242fb40ed4526083b6fa05238b3d57f78d45",
+    "liquidations": 124
+   },
+   {
+    "first_block": 20472841,
+    "last_block": 20759577,
+    "aggregator": "0x072ec2295e72815f4d0c6b378d67de0be9781100",
+    "liquidations": 91
+   }
+  ],
+  "0xfdfd9c85ad200c506cf9e21f1fd8dd01932fbb23": [
+   {
+    "first_block": 17411508,
+    "last_block": 20464272,
+    "aggregator": "0xd7623f1d24b35c392862fb67c9716564a117c9de",
+    "liquidations": 431
+   },
+   {
+    "first_block": 20464408,
+    "last_block": 21511932,
+    "aggregator": "0xa5e3a55cea42b86560a5215094981c300899199d",
+    "liquidations": 158
+   }
+  ]
+ }
+}

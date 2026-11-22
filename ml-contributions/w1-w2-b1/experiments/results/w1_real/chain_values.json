@@ -1,0 +1,1212 @@
+{
+ "aave_market_borrow_rate": {
+  "source": "LendingRateOracle 0x8a32f49ffba88aba6eff96f45d8bd1d4b3f35c7d, event MarketBorrowRateSet(address indexed asset, uint256 rate)",
+  "events": 24,
+  "assets": 16,
+  "history": [
+   {
+    "block": 11360137,
+    "date": "2020-11-30",
+    "asset": "DAI",
+    "rate_ray": "40000000000000000000000000",
+    "rate_percent": 4.0
+   },
+   {
+    "block": 11360140,
+    "date": "2020-11-30",
+    "asset": "TUSD",
+    "rate_ray": "40000000000000000000000000",
+    "rate_percent": 4.0
+   },
+   {
+    "block": 11360145,
+    "date": "2020-11-30",
+    "asset": "USDC",
+    "rate_ray": "40000000000000000000000000",
+    "rate_percent": 4.0
+   },
+   {
+    "block": 11360150,
+    "date": "2020-11-30",
+    "asset": "USDT",
+    "rate_ray": "40000000000000000000000000",
+    "rate_percent": 4.0
+   },
+   {
+    "block": 11360150,
+    "date": "2020-11-30",
+    "asset": "BAT",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360155,
+    "date": "2020-11-30",
+    "asset": "WETH",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360155,
+    "date": "2020-11-30",
+    "asset": "KNC",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360158,
+    "date": "2020-11-30",
+    "asset": "LINK",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360159,
+    "date": "2020-11-30",
+    "asset": "MANA",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360162,
+    "date": "2020-11-30",
+    "asset": "MKR",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360166,
+    "date": "2020-11-30",
+    "asset": "WBTC",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11360173,
+    "date": "2020-11-30",
+    "asset": "ZRX",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11509697,
+    "date": "2020-12-23",
+    "asset": "CRV",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 11517791,
+    "date": "2020-12-24",
+    "asset": "GUSD",
+    "rate_ray": "40000000000000000000000000",
+    "rate_percent": 4.0
+   },
+   {
+    "block": 11549564,
+    "date": "2020-12-29",
+    "asset": "DAI",
+    "rate_ray": "70000000000000000000000000",
+    "rate_percent": 7.0
+   },
+   {
+    "block": 11549570,
+    "date": "2020-12-29",
+    "asset": "USDC",
+    "rate_ray": "70000000000000000000000000",
+    "rate_percent": 7.0
+   },
+   {
+    "block": 11549573,
+    "date": "2020-12-29",
+    "asset": "USDT",
+    "rate_ray": "70000000000000000000000000",
+    "rate_percent": 7.0
+   },
+   {
+    "block": 11600728,
+    "date": "2021-01-06",
+    "asset": "TUSD",
+    "rate_ray": "70000000000000000000000000",
+    "rate_percent": 7.0
+   },
+   {
+    "block": 11738590,
+    "date": "2021-01-27",
+    "asset": "BAL",
+    "rate_ray": "30000000000000000000000000",
+    "rate_percent": 3.0
+   },
+   {
+    "block": 12063991,
+    "date": "2021-03-18",
+    "asset": "DAI",
+    "rate_ray": "100000000000000000000000000",
+    "rate_percent": 10.0
+   },
+   {
+    "block": 12064021,
+    "date": "2021-03-18",
+    "asset": "USDC",
+    "rate_ray": "90000000000000000000000000",
+    "rate_percent": 9.0
+   },
+   {
+    "block": 12064025,
+    "date": "2021-03-18",
+    "asset": "TUSD",
+    "rate_ray": "100000000000000000000000000",
+    "rate_percent": 10.0
+   },
+   {
+    "block": 12064030,
+    "date": "2021-03-18",
+    "asset": "USDT",
+    "rate_ray": "100000000000000000000000000",
+    "rate_percent": 10.0
+   },
+   {
+    "block": 15452591,
+    "date": "2022-09-01",
+    "asset": "LUSD",
+    "rate_ray": "100000000000000000000000000",
+    "rate_percent": 10.0
+   }
+  ]
+ },
+ "compound_protocol_seize_share": {
+  "what": "A seizure with a share logs two Transfers from the borrower, one to the cToken itself. Per collateral market: the last seizure without a share, the first with one, and the NewImplementation events between them. The switch block is given when exactly one implementation change lies in the bracket.",
+  "markets": {
+   "cAAVE": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 84,
+    "with_share_exactly_2_8_percent": 84,
+    "last_block_without": null,
+    "first_block_with": 13737912,
+    "implementation_changes": [
+     {
+      "block": 12848198,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14541141,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12848198,
+    "implementation_changes_in_bracket": 1
+   },
+   "cBAT": {
+    "seizures_without_share": 826,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 21153176,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cCOMP": {
+    "seizures_without_share": 232,
+    "seizures_with_share": 456,
+    "with_share_exactly_2_8_percent": 456,
+    "last_block_without": 12720737,
+    "first_block_with": 12734041,
+    "implementation_changes": [
+     {
+      "block": 10960099,
+      "implementation": "0x338f7e5d19d9953b76dd81446b142c2d9fe03482"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14651607,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12724484,
+    "implementation_changes_in_bracket": 1
+   },
+   "cDAI": {
+    "seizures_without_share": 775,
+    "seizures_with_share": 367,
+    "with_share_exactly_2_8_percent": 367,
+    "last_block_without": 12721565,
+    "first_block_with": 12793055,
+    "implementation_changes": [
+     {
+      "block": 8983575,
+      "implementation": "0x99ee778b9a6205657dd03b2b91415c8646d521ec"
+     },
+     {
+      "block": 9133145,
+      "implementation": "0xbb8be4772faa655c255309afc3c5207aa7b896fd"
+     },
+     {
+      "block": 11531143,
+      "implementation": "0x976aa93ca5aaa569109f4267589c619a097f001d"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14738112,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12724484,
+    "implementation_changes_in_bracket": 1
+   },
+   "cETH": {
+    "seizures_without_share": 11712,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 21468635,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cFEI": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": null,
+    "first_block_with": null,
+    "implementation_changes": [
+     {
+      "block": 13227624,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14541141,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cLINK": {
+    "seizures_without_share": 1,
+    "seizures_with_share": 200,
+    "with_share_exactly_2_8_percent": 200,
+    "last_block_without": 12649914,
+    "first_block_with": 13133014,
+    "implementation_changes": [
+     {
+      "block": 12286030,
+      "implementation": "0x24aa720906378bb8364228bddb8cabbc1f6fe1ba"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14651607,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12724484,
+    "implementation_changes_in_bracket": 1
+   },
+   "cMKR": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 25,
+    "with_share_exactly_2_8_percent": 25,
+    "last_block_without": null,
+    "first_block_with": 13966069,
+    "implementation_changes": [
+     {
+      "block": 12836064,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14651607,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12836064,
+    "implementation_changes_in_bracket": 1
+   },
+   "cREP": {
+    "seizures_without_share": 77,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 15857708,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cSAI": {
+    "seizures_without_share": 624,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 20660324,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cSUSHI": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 31,
+    "with_share_exactly_2_8_percent": 31,
+    "last_block_without": null,
+    "first_block_with": 13198222,
+    "implementation_changes": [
+     {
+      "block": 12848166,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14541141,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12848166,
+    "implementation_changes_in_bracket": 1
+   },
+   "cTUSD": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": null,
+    "first_block_with": null,
+    "implementation_changes": [
+     {
+      "block": 11008385,
+      "implementation": "0xce526fa199d2f772abbc5b40b3284cdab1b8e6de"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14651607,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cUNI": {
+    "seizures_without_share": 410,
+    "seizures_with_share": 691,
+    "with_share_exactly_2_8_percent": 691,
+    "last_block_without": 12713808,
+    "first_block_with": 12758941,
+    "implementation_changes": [
+     {
+      "block": 10921410,
+      "implementation": "0x338f7e5d19d9953b76dd81446b142c2d9fe03482"
+     },
+     {
+      "block": 11852041,
+      "implementation": "0xa1849880593e96d2f7df77d0d38a7f2372ae10e0"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14651607,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12724484,
+    "implementation_changes_in_bracket": 1
+   },
+   "cUSDC": {
+    "seizures_without_share": 1081,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 21521092,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cUSDP": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": null,
+    "first_block_with": null,
+    "implementation_changes": [
+     {
+      "block": 13258119,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14541141,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cUSDT": {
+    "seizures_without_share": 4,
+    "seizures_with_share": 6,
+    "with_share_exactly_2_8_percent": 6,
+    "last_block_without": 12629783,
+    "first_block_with": 15074139,
+    "implementation_changes": [
+     {
+      "block": 9879363,
+      "implementation": "0x976aa93ca5aaa569109f4267589c619a097f001d"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14738112,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 2
+   },
+   "cWBTC": {
+    "seizures_without_share": 489,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 20654194,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   },
+   "cWBTC2": {
+    "seizures_without_share": 179,
+    "seizures_with_share": 1082,
+    "with_share_exactly_2_8_percent": 1082,
+    "last_block_without": 12718351,
+    "first_block_with": 12730939,
+    "implementation_changes": [
+     {
+      "block": 12038653,
+      "implementation": "0x24aa720906378bb8364228bddb8cabbc1f6fe1ba"
+     },
+     {
+      "block": 12724484,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14738112,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12724484,
+    "implementation_changes_in_bracket": 1
+   },
+   "cYFI": {
+    "seizures_without_share": 0,
+    "seizures_with_share": 21,
+    "with_share_exactly_2_8_percent": 21,
+    "last_block_without": null,
+    "first_block_with": 13978281,
+    "implementation_changes": [
+     {
+      "block": 12848198,
+      "implementation": "0xa035b9e130f2b1aedc733eefb1c67ba4c503491f"
+     },
+     {
+      "block": 14541141,
+      "implementation": "0x3363bae2fc44da742df13cd3ee94b6bb868ea376"
+     }
+    ],
+    "switch_block": 12848198,
+    "implementation_changes_in_bracket": 1
+   },
+   "cZRX": {
+    "seizures_without_share": 663,
+    "seizures_with_share": 0,
+    "with_share_exactly_2_8_percent": 0,
+    "last_block_without": 21510069,
+    "first_block_with": null,
+    "implementation_changes": [],
+    "switch_block": null,
+    "implementation_changes_in_bracket": 0
+   }
+  }
+ },
+ "compound_rate_models": {
+  "what": "Every rate model a market pointed at. The replay needs per-block constants only: the 2019 white-paper models take them from the address book's yearly values and blocks_per_year, all later models log them in NewInterestParams.",
+  "models": [
+   {
+    "model": "0x000000007675b5e1da008f037a0800b309e0c493",
+    "address_book_name": "DSR_Kink_9000bps_Jump_12000bps_AssumedRF_20000bps",
+    "contract": "DAIInterestRateModelV2",
+    "set_on": [
+     {
+      "market": "cDAI",
+      "block": 9987151
+     }
+    ],
+    "accruals_reproduced": 54801,
+    "accruals_checked": 54801,
+    "per_block_parameters_logged": [
+     {
+      "block": 9955628,
+      "words": [
+       "0",
+       "0",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9955628,
+      "words": [
+       "0",
+       "10569930661",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 13940495,
+      "words": [
+       "50065578",
+       "24851708907",
+       "570776255707",
+       "900000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 3,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "0",
+     "2628000": "0"
+    },
+    "whole_basis_point_base_rate_under": []
+   },
+   {
+    "model": "0x0c3f8df27e1a00b47653fde878d68d35f00714c0",
+    "address_book_name": "Base200bps_Slope1000bps",
+    "contract": "WhitePaperInterestRateModel",
+    "set_on": [
+     {
+      "market": "cETH",
+      "block": 9336182
+     },
+     {
+      "market": "cUSDC",
+      "block": 9336192
+     }
+    ],
+    "accruals_reproduced": 382734,
+    "accruals_checked": 382734,
+    "per_block_parameters_logged": [],
+    "times_parameters_logged": 0,
+    "parameter_layout": null,
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "the engine's 2019 model divides the yearly rate by this constant; every accrual checked reproduces"
+   },
+   {
+    "model": "0x5562024784cc914069d67d89a28e3201bf7b57e7",
+    "address_book_name": "Base200bps_Slope222bps_Kink90_Jump40",
+    "contract": "JumpRateModel",
+    "set_on": [
+     {
+      "market": "cDAI",
+      "block": 8983575
+     }
+    ],
+    "accruals_reproduced": 4459,
+    "accruals_checked": 4459,
+    "per_block_parameters_logged": [
+     {
+      "block": 8983555,
+      "words": [
+       "9512937595",
+       "10569930661",
+       "900000000000000000",
+       "40"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "jump as a multiple (2019)",
+    "first_base_rate_per_year_if": {
+     "2102400": "19999999999728000",
+     "2628000": "24999999999660000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ],
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "address-book yearly constants divided by this reproduce the first logged per-block constants"
+   },
+   {
+    "model": "0x6bc8fe27d0c7207733656595e73c0d5cf7afae36",
+    "address_book_name": "Base200bps_Slope2000bps_Jump20000bps_Kink90",
+    "contract": "JumpRateModel",
+    "set_on": [
+     {
+      "market": "cUSDT",
+      "block": 9879363
+     }
+    ],
+    "accruals_reproduced": 29093,
+    "accruals_checked": 29093,
+    "per_block_parameters_logged": [
+     {
+      "block": 9879332,
+      "words": [
+       "9512937595",
+       "95129375951",
+       "951293759512",
+       "900000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "19999999999728000",
+     "2628000": "24999999999660000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ],
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "address-book yearly constants divided by this reproduce the first logged per-block constants"
+   },
+   {
+    "model": "0xa1046abfc2598f48c44fb320d281d3f3c0733c9a",
+    "address_book_name": "Base500bps_Slope1200bps",
+    "contract": "WhitePaperInterestRateModel",
+    "set_on": [
+     {
+      "market": "cSAI",
+      "block": 7710752
+     },
+     {
+      "market": "cSAI",
+      "block": 8561704
+     }
+    ],
+    "accruals_reproduced": 59392,
+    "accruals_checked": 59392,
+    "per_block_parameters_logged": [],
+    "times_parameters_logged": 0,
+    "parameter_layout": null,
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "the engine's 2019 model divides the yearly rate by this constant; every accrual checked reproduces"
+   },
+   {
+    "model": "0xbae04cbf96391086dc643e842b517734e214d698",
+    "address_book_name": "Base200bps_Slope3000bps",
+    "contract": "WhitePaperInterestRateModel",
+    "set_on": [
+     {
+      "market": "cBAT",
+      "block": 7710735
+     },
+     {
+      "market": "cETH",
+      "block": 7862481
+     },
+     {
+      "market": "cREP",
+      "block": 7710755
+     },
+     {
+      "market": "cWBTC",
+      "block": 8163813
+     },
+     {
+      "market": "cZRX",
+      "block": 7710733
+     }
+    ],
+    "accruals_reproduced": 172109,
+    "accruals_checked": 172109,
+    "per_block_parameters_logged": [],
+    "times_parameters_logged": 0,
+    "parameter_layout": null,
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "the engine's 2019 model divides the yearly rate by this constant; every accrual checked reproduces"
+   },
+   {
+    "model": "0xc64c4cba055efa614ce01f4bad8a9f519c4f8fab",
+    "address_book_name": "Base0bps_Slope2000bps",
+    "contract": "WhitePaperInterestRateModel",
+    "set_on": [
+     {
+      "market": "cETH",
+      "block": 7710758
+     },
+     {
+      "market": "cUSDC",
+      "block": 7710760
+     }
+    ],
+    "accruals_reproduced": 35664,
+    "accruals_checked": 35664,
+    "per_block_parameters_logged": [],
+    "times_parameters_logged": 0,
+    "parameter_layout": null,
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "the engine's 2019 model divides the yearly rate by this constant; every accrual checked reproduces"
+   },
+   {
+    "model": "0xd88b94128ff2b8cf2d7886cd1c1e46757418ca2a",
+    "address_book_name": "IRM_UNI_Updateable",
+    "contract": "JumpRateModelV2",
+    "set_on": [
+     {
+      "market": "cCOMP",
+      "block": 15817508
+     },
+     {
+      "market": "cUNI",
+      "block": 11047964
+     }
+    ],
+    "accruals_reproduced": 32078,
+    "accruals_checked": 32078,
+    "per_block_parameters_logged": [
+     {
+      "block": 11015612,
+      "words": [
+       "9512937595",
+       "166476407914",
+       "2853881278538",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "19999999999728000",
+     "2628000": "24999999999660000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ]
+   },
+   {
+    "model": "0xd8ec56013ea119e7181d231e5048f90fbbe753c0",
+    "address_book_name": "IRM_USDC_Updateable",
+    "contract": "LegacyJumpRateModelV2",
+    "set_on": [
+     {
+      "market": "cUSDC",
+      "block": 10906967
+     }
+    ],
+    "accruals_reproduced": 315865,
+    "accruals_checked": 315865,
+    "per_block_parameters_logged": [
+     {
+      "block": 10810554,
+      "words": [
+       "0",
+       "23782343987",
+       "518455098934",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "0",
+     "2628000": "0"
+    },
+    "whole_basis_point_base_rate_under": [],
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "address-book yearly constants divided by this reproduce the first logged per-block constants"
+   },
+   {
+    "model": "0xd928c8ead620bb316d2cefe3caf81dc2dec6ff63",
+    "address_book_name": "Base500bps_Slope1500bps",
+    "contract": "WhitePaperInterestRateModel",
+    "set_on": [
+     {
+      "market": "cSAI",
+      "block": 8183077
+     }
+    ],
+    "accruals_reproduced": 30421,
+    "accruals_checked": 30421,
+    "per_block_parameters_logged": [],
+    "times_parameters_logged": 0,
+    "parameter_layout": null,
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "the engine's 2019 model divides the yearly rate by this constant; every accrual checked reproduces"
+   },
+   {
+    "model": "0xd956188795ca6f4a74092ddca33e0ea4ca3a1395",
+    "address_book_name": "IRM_COMP_Updateable",
+    "contract": "JumpRateModelV2",
+    "set_on": [
+     {
+      "market": "cAAVE",
+      "block": 12848198
+     },
+     {
+      "market": "cCOMP",
+      "block": 10960099
+     },
+     {
+      "market": "cLINK",
+      "block": 12286030
+     },
+     {
+      "market": "cMKR",
+      "block": 12836064
+     },
+     {
+      "market": "cSUSHI",
+      "block": 12848166
+     },
+     {
+      "market": "cUNI",
+      "block": 15817508
+     },
+     {
+      "market": "cYFI",
+      "block": 12848198
+     }
+    ],
+    "accruals_reproduced": 44990,
+    "accruals_checked": 44990,
+    "per_block_parameters_logged": [
+     {
+      "block": 10941481,
+      "words": [
+       "9512937595",
+       "107020547945",
+       "1902587519025",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "19999999999728000",
+     "2628000": "24999999999660000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ]
+   },
+   {
+    "model": "0xec163986cc9a6593d6addcbff5509430d348030f",
+    "address_book_name": "DSR_Kink_9000bps_Jump_12000bps_AssumedRF_500bps",
+    "contract": "DAIInterestRateModel",
+    "set_on": [
+     {
+      "market": "cDAI",
+      "block": 9133122
+     }
+    ],
+    "accruals_reproduced": 85120,
+    "accruals_checked": 85120,
+    "per_block_parameters_logged": [
+     {
+      "block": 9122577,
+      "words": [
+       "0",
+       "0",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9122577,
+      "words": [
+       "19637062989",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9132948,
+      "words": [
+       "19637062989",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9137825,
+      "words": [
+       "19637062989",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9239607,
+      "words": [
+       "29174130900",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9357415,
+      "words": [
+       "37372598273",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9416151,
+      "words": [
+       "41997859121",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9445559,
+      "words": [
+       "36209575847",
+       "705029680",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9518709,
+      "words": [
+       "36209575847",
+       "705029680",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9518728,
+      "words": [
+       "36209575847",
+       "705029680",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9529173,
+      "words": [
+       "38532925389",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     },
+     {
+      "block": 9668922,
+      "words": [
+       "19637062989",
+       "264248265",
+       "570776255707",
+       "900000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 15,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "0",
+     "2628000": "0"
+    },
+    "whole_basis_point_base_rate_under": []
+   },
+   {
+    "model": "0xf2e5db36b0682f2cd6bc805c3a4236194e01f4d5",
+    "address_book_name": "wbtc2_irm",
+    "contract": "JumpRateModelV2",
+    "set_on": [
+     {
+      "market": "cWBTC2",
+      "block": 12038653
+     }
+    ],
+    "accruals_reproduced": 35539,
+    "accruals_checked": 35539,
+    "per_block_parameters_logged": [
+     {
+      "block": 11998859,
+      "words": [
+       "9512937595",
+       "107020547945",
+       "475646879756",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "19999999999728000",
+     "2628000": "24999999999660000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ]
+   },
+   {
+    "model": "0xf9583618169920c544ec89795a346f487cb5a227",
+    "address_book_name": null,
+    "contract": null,
+    "set_on": [
+     {
+      "market": "cETH",
+      "block": 15506764
+     }
+    ],
+    "accruals_reproduced": 34743,
+    "accruals_checked": 34743,
+    "per_block_parameters_logged": [
+     {
+      "block": 15460993,
+      "words": [
+       "7610350076",
+       "85616438356",
+       "18645357686453",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "15999999999782400",
+     "2628000": "19999999999728000"
+    },
+    "whole_basis_point_base_rate_under": [
+     2102400,
+     2628000
+    ]
+   },
+   {
+    "model": "0xfb564da37b41b2f6b6edcc3e56fbf523bd9f2012",
+    "address_book_name": "IRM_USDT_Updateable",
+    "contract": "JumpRateModelV2",
+    "set_on": [
+     {
+      "market": "cDAI",
+      "block": 11531143
+     },
+     {
+      "market": "cFEI",
+      "block": 13227624
+     },
+     {
+      "market": "cTUSD",
+      "block": 11008385
+     },
+     {
+      "market": "cUNI",
+      "block": 10921410
+     },
+     {
+      "market": "cUSDP",
+      "block": 13258119
+     },
+     {
+      "market": "cUSDT",
+      "block": 10703563
+     }
+    ],
+    "accruals_reproduced": 262061,
+    "accruals_checked": 262061,
+    "per_block_parameters_logged": [
+     {
+      "block": 10609555,
+      "words": [
+       "0",
+       "23782343987",
+       "518455098934",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 1,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "0",
+     "2628000": "0"
+    },
+    "whole_basis_point_base_rate_under": [],
+    "blocks_per_year": 2102400,
+    "blocks_per_year_evidence": "address-book yearly constants divided by this reproduce the first logged per-block constants"
+   },
+   {
+    "model": "0xfed941d39905b23d6faf02c8301d40bd4834e27f",
+    "address_book_name": "DSR_Updateable",
+    "contract": "DAIInterestRateModelV3",
+    "set_on": [
+     {
+      "market": "cDAI",
+      "block": 10547935
+     }
+    ],
+    "accruals_reproduced": 89937,
+    "accruals_checked": 89937,
+    "per_block_parameters_logged": [
+     {
+      "block": 10504587,
+      "words": [
+       "0",
+       "0",
+       "518455098934",
+       "800000000000000000"
+      ]
+     },
+     {
+      "block": 10504587,
+      "words": [
+       "0",
+       "23782343987",
+       "518455098934",
+       "800000000000000000"
+      ]
+     },
+     {
+      "block": 10546509,
+      "words": [
+       "0",
+       "23782343987",
+       "518455098934",
+       "800000000000000000"
+      ]
+     }
+    ],
+    "times_parameters_logged": 3,
+    "parameter_layout": "per-block jump multiplier",
+    "first_base_rate_per_year_if": {
+     "2102400": "0",
+     "2628000": "0"
+    },
+    "whole_basis_point_base_rate_under": []
+   }
+  ]
+ }
+}
