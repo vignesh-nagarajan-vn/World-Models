@@ -1,0 +1,2057 @@
+{
+ "settings": {
+  "window_days": 7,
+  "curve_exploit_is_crisis": true,
+  "sims": 1000,
+  "seed": 0,
+  "deltas": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   5.0,
+   6.0,
+   8.0
+  ],
+  "pooled_deltas": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.2,
+   1.3,
+   1.4,
+   1.5,
+   1.6,
+   1.7,
+   1.8,
+   1.9,
+   2.0
+  ],
+  "reading": "collateral_ratio",
+  "config": {
+   "pre_days": 7,
+   "post_days": 7,
+   "buffer_days": 5,
+   "alpha": 0.1,
+   "bh_q": 0.1,
+   "outcomes": [
+    "borrow_growth",
+    "liq_volume",
+    "hf_q05",
+    "utilization"
+   ],
+   "pass_min_bh": 3,
+   "pass_binomial_alpha": 0.05,
+   "max_placebos": 200,
+   "min_placebos": 19
+  }
+ },
+ "subsets": {
+  "all_tested": {
+   "n_events": 23,
+   "scenarios": {
+    "borrow_growth": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08334782608695653
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.0892608695652174
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.09817391304347826
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.12478260869565218
+      },
+      {
+       "delta": 2.0,
+       "power": 0.0,
+       "per_event_rejection": 0.1703913043478261
+      },
+      {
+       "delta": 2.5,
+       "power": 0.0,
+       "per_event_rejection": 0.2956521739130435
+      },
+      {
+       "delta": 3.0,
+       "power": 0.0,
+       "per_event_rejection": 0.5313913043478261
+      },
+      {
+       "delta": 3.5,
+       "power": 0.011,
+       "per_event_rejection": 0.7623043478260869
+      },
+      {
+       "delta": 4.0,
+       "power": 0.209,
+       "per_event_rejection": 0.904
+      },
+      {
+       "delta": 5.0,
+       "power": 0.999,
+       "per_event_rejection": 0.9818260869565217
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9939130434782608
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9979565217391304
+      }
+     ],
+     "mde80_noise_units": 5.0,
+     "mde80_natural_units": 0.2496605641280458,
+     "natural_units": "daily log growth of the debt the asset backs (window mean difference)"
+    },
+    "liq_volume": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08704347826086957
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.08717391304347825
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.09
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.1381304347826087
+      },
+      {
+       "delta": 2.0,
+       "power": 0.0,
+       "per_event_rejection": 0.32821739130434785
+      },
+      {
+       "delta": 2.5,
+       "power": 0.0,
+       "per_event_rejection": 0.43534782608695655
+      },
+      {
+       "delta": 3.0,
+       "power": 0.002,
+       "per_event_rejection": 0.525
+      },
+      {
+       "delta": 3.5,
+       "power": 0.0,
+       "per_event_rejection": 0.5634782608695652
+      },
+      {
+       "delta": 4.0,
+       "power": 0.0,
+       "per_event_rejection": 0.6365217391304347
+      },
+      {
+       "delta": 5.0,
+       "power": 0.303,
+       "per_event_rejection": 0.9081739130434783
+      },
+      {
+       "delta": 6.0,
+       "power": 0.999,
+       "per_event_rejection": 0.9859565217391304
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9933913043478261
+      }
+     ],
+     "mde80_noise_units": 6.0,
+     "mde80_natural_units": 0.013308686439319713,
+     "natural_units": "share of the posted collateral liquidated per day (window mean difference)"
+    },
+    "position": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08582608695652173
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.08917391304347826
+      },
+      {
+       "delta": 1.0,
+       "power": 0.001,
+       "per_event_rejection": 0.10539130434782609
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.1353913043478261
+      },
+      {
+       "delta": 2.0,
+       "power": 0.002,
+       "per_event_rejection": 0.21743478260869564
+      },
+      {
+       "delta": 2.5,
+       "power": 0.025,
+       "per_event_rejection": 0.3705652173913043
+      },
+      {
+       "delta": 3.0,
+       "power": 0.294,
+       "per_event_rejection": 0.6235652173913043
+      },
+      {
+       "delta": 3.5,
+       "power": 0.969,
+       "per_event_rejection": 0.8234347826086956
+      },
+      {
+       "delta": 4.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9098260869565218
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9746521739130435
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9944347826086957
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      }
+     ],
+     "mde80_noise_units": 3.5,
+     "mde80_natural_units": 0.18090167753841918,
+     "natural_units": "collateral value over debt, 5% quantile (window mean difference)"
+    },
+    "utilization": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08304347826086957
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.08769565217391305
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.09056521739130435
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.10139130434782609
+      },
+      {
+       "delta": 2.0,
+       "power": 0.0,
+       "per_event_rejection": 0.11769565217391305
+      },
+      {
+       "delta": 2.5,
+       "power": 0.0,
+       "per_event_rejection": 0.171
+      },
+      {
+       "delta": 3.0,
+       "power": 0.0,
+       "per_event_rejection": 0.43126086956521736
+      },
+      {
+       "delta": 3.5,
+       "power": 0.001,
+       "per_event_rejection": 0.6604347826086957
+      },
+      {
+       "delta": 4.0,
+       "power": 0.151,
+       "per_event_rejection": 0.8370869565217391
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 0.925
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.947391304347826
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.955391304347826
+      }
+     ],
+     "mde80_noise_units": 5.0,
+     "mde80_natural_units": 0.21477840079343924,
+     "natural_units": "borrowed over supplied (window mean difference)"
+    },
+    "all_four": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08526086956521739
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.09843478260869565
+      },
+      {
+       "delta": 1.0,
+       "power": 0.001,
+       "per_event_rejection": 0.12347826086956522
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.2316521739130435
+      },
+      {
+       "delta": 2.0,
+       "power": 0.009,
+       "per_event_rejection": 0.5116086956521739
+      },
+      {
+       "delta": 2.5,
+       "power": 0.085,
+       "per_event_rejection": 0.7447826086956522
+      },
+      {
+       "delta": 3.0,
+       "power": 0.883,
+       "per_event_rejection": 0.9412173913043478
+      },
+      {
+       "delta": 3.5,
+       "power": 1.0,
+       "per_event_rejection": 0.984
+      },
+      {
+       "delta": 4.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9964782608695653
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      }
+     ],
+     "mde80_noise_units": 3.0
+    }
+   },
+   "noise_sd_median": {
+    "borrow_growth": 0.04993211282560916,
+    "liq_volume": 0.0022181144065532856,
+    "position": 0.051686193582405476,
+    "utilization": 0.04295568015868785
+   },
+   "observed_abs_effect_over_noise_median": {
+    "borrow_growth": 0.3156677323301987,
+    "liq_volume": 0.0004278947110406245,
+    "position": 0.3218116923633065,
+    "utilization": 0.07748051674194353
+   },
+   "pooled": {
+    "borrow_growth": {
+     "n_events": 23,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -1.3590543931580394
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": -0.6550465077266916
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 1.1655879192867662
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.04990385539203861
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -1.424752159631047
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 1.306870105297501
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": 2.072150949485604
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 0.12503288968730167
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": 0.43757893748896987
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.012471110697502329
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": -0.21361696174538047
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": -0.9476972877800928
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 2.808640010869368
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 0.3433392135315522
+      },
+      {
+       "date": "2023-10-16",
+       "asset": "BAT",
+       "score": 0.07489468245451739
+      },
+      {
+       "date": "2023-11-13",
+       "asset": "xSUSHI",
+       "score": -2.8086400108693743
+      },
+      {
+       "date": "2023-11-28",
+       "asset": "BAL",
+       "score": -0.3039131884116716
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.21361696174538033
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": -2.110377294056824
+      },
+      {
+       "date": "2024-02-10",
+       "asset": "ENS",
+       "score": -0.6093559074005301
+      },
+      {
+       "date": "2024-04-24",
+       "asset": "CRV",
+       "score": -0.8014251292613782
+      },
+      {
+       "date": "2024-05-20",
+       "asset": "ZRX",
+       "score": -0.6862788024244798
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.8937038452081999,
+      "p": 0.18445388652836792,
+      "power": [
+       0.05,
+       0.07075,
+       0.15675,
+       0.327,
+       0.565,
+       0.78625,
+       0.935,
+       0.9885,
+       0.9995,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.6
+     },
+     "directional_score": {
+      "observed": 0.2911605595987534,
+      "p": 0.07423144213946513,
+      "power": [
+       0.05,
+       0.2845,
+       0.578,
+       0.8205,
+       0.94125,
+       0.983,
+       0.996,
+       0.99925,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.3
+     }
+    },
+    "liq_volume": {
+     "n_events": 23,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": 0.043661624358233266
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": 0.06239439774777747
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 0.04990385539203861
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": -0.7181953966701712
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -0.3169997643067708
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.4791375246253275
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 1.9210423535670134
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": 1.008045049476544
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": 1.9210423535670134
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 0.04990385539203861
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 1.328298236839479
+      },
+      {
+       "date": "2023-10-16",
+       "asset": "BAT",
+       "score": 1.7247246062739456
+      },
+      {
+       "date": "2023-11-13",
+       "asset": "xSUSHI",
+       "score": 0.06239439774777747
+      },
+      {
+       "date": "2023-11-28",
+       "asset": "BAL",
+       "score": 1.8474868176556123
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.42389582232268797
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": 1.8474868176556123
+      },
+      {
+       "date": "2024-02-10",
+       "asset": "ENS",
+       "score": 1.4600417246568451
+      },
+      {
+       "date": "2024-04-24",
+       "asset": "CRV",
+       "score": 1.328298236839479
+      },
+      {
+       "date": "2024-05-20",
+       "asset": "ZRX",
+       "score": 0.06864319933953454
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.7271284142570866,
+      "p": 0.22169457635591103,
+      "power": [
+       0.05,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.1
+     },
+     "directional_score": {
+      "observed": 0.6719025532028801,
+      "p": 0.0004998750312421895,
+      "power": [
+       0.05,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.1
+     }
+    },
+    "position": {
+     "n_events": 23,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -1.008045049476544
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": 0.3433392135315522
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 0.27789296115186507
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": 1.028993802676074
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 0.7677714973334234
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": 0.3786900637245909
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 1.1905485856460705
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -1.1413330749641117
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.20087537914156986
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 1.0504041502920678
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": -0.4651960812492498
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": 0.1881663263148127
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 0.8906176476549811
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 0.7843482057490646
+      },
+      {
+       "date": "2023-10-16",
+       "asset": "BAT",
+       "score": 0.5215408593658406
+      },
+      {
+       "date": "2023-11-13",
+       "asset": "xSUSHI",
+       "score": 0.27789296115186507
+      },
+      {
+       "date": "2023-11-28",
+       "asset": "BAL",
+       "score": 0.012471110697502329
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.23920674382125973
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": -0.6705808862971819
+      },
+      {
+       "date": "2024-02-10",
+       "asset": "ENS",
+       "score": 1.2702935089233245
+      },
+      {
+       "date": "2024-04-24",
+       "asset": "CRV",
+       "score": 0.43757893748896987
+      },
+      {
+       "date": "2024-05-20",
+       "asset": "ZRX",
+       "score": -0.6862788024244798
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.6024786961070866,
+      "p": 0.9325168707823044,
+      "power": [
+       0.05,
+       0.05975,
+       0.083,
+       0.12525,
+       0.21025,
+       0.33375,
+       0.49025,
+       0.67325,
+       0.8245,
+       0.92525,
+       0.97525,
+       0.99275,
+       0.99875,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.8
+     },
+     "directional_score": {
+      "observed": 0.07985545496134232,
+      "p": 0.3586603349162709,
+      "power": [
+       0.05,
+       0.16975,
+       0.34925,
+       0.56425,
+       0.753,
+       0.88675,
+       0.953,
+       0.98275,
+       0.99475,
+       0.998,
+       0.99975,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.5
+     }
+    },
+    "utilization": {
+     "n_events": 23,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -0.06239439774777747
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": -0.9875295894557221
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": -1.298749673966261
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.1881663263148127
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.8014251292613782
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 0.6862788024244797
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": -0.702147688716759
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 1.7247246062739456
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -0.3565976529058046
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.0
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 0.42389582232268797
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": 1.0504041502920678
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": -0.6093559074005301
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 1.7247246062739456
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": -2.110377294056824
+      },
+      {
+       "date": "2023-10-16",
+       "asset": "BAT",
+       "score": 0.4791375246253275
+      },
+      {
+       "date": "2023-11-13",
+       "asset": "xSUSHI",
+       "score": 1.328298236839479
+      },
+      {
+       "date": "2023-11-28",
+       "asset": "BAL",
+       "score": 0.8541266379042203
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.7508609919340812
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": 0.5073057588270928
+      },
+      {
+       "date": "2024-02-10",
+       "asset": "ENS",
+       "score": 0.024944161386587085
+      },
+      {
+       "date": "2024-04-24",
+       "asset": "CRV",
+       "score": 0.5073057588270928
+      },
+      {
+       "date": "2024-05-20",
+       "asset": "ZRX",
+       "score": -0.5795930888559733
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.7721019046353412,
+      "p": 0.42939265183704073,
+      "power": [
+       0.05,
+       0.37725,
+       0.73425,
+       0.9235,
+       0.99325,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.3
+     },
+     "directional_score": {
+      "observed": -0.2755514960256237,
+      "p": 0.9172706823294177,
+      "power": [
+       0.05,
+       0.658,
+       0.881,
+       0.953,
+       0.98475,
+       0.9955,
+       0.9995,
+       0.99975,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.2
+     }
+    }
+   }
+  },
+  "ordinary_changes": {
+   "n_events": 17,
+   "scenarios": {
+    "borrow_growth": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08664705882352941
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.08723529411764706
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.09752941176470588
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.12
+      },
+      {
+       "delta": 2.0,
+       "power": 0.0,
+       "per_event_rejection": 0.16311764705882353
+      },
+      {
+       "delta": 2.5,
+       "power": 0.0,
+       "per_event_rejection": 0.29758823529411765
+      },
+      {
+       "delta": 3.0,
+       "power": 0.003,
+       "per_event_rejection": 0.5398235294117647
+      },
+      {
+       "delta": 3.5,
+       "power": 0.025,
+       "per_event_rejection": 0.7453529411764706
+      },
+      {
+       "delta": 4.0,
+       "power": 0.375,
+       "per_event_rejection": 0.8957058823529411
+      },
+      {
+       "delta": 5.0,
+       "power": 0.997,
+       "per_event_rejection": 0.9804117647058823
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9952352941176471
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9981764705882353
+      }
+     ],
+     "mde80_noise_units": 5.0,
+     "mde80_natural_units": 0.25963345434982743,
+     "natural_units": "daily log growth of the debt the asset backs (window mean difference)"
+    },
+    "liq_volume": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08405882352941177
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.0908235294117647
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08770588235294118
+      },
+      {
+       "delta": 1.5,
+       "power": 0.002,
+       "per_event_rejection": 0.15764705882352942
+      },
+      {
+       "delta": 2.0,
+       "power": 0.0,
+       "per_event_rejection": 0.41311764705882353
+      },
+      {
+       "delta": 2.5,
+       "power": 0.0,
+       "per_event_rejection": 0.5165882352941177
+      },
+      {
+       "delta": 3.0,
+       "power": 0.002,
+       "per_event_rejection": 0.6197058823529412
+      },
+      {
+       "delta": 3.5,
+       "power": 0.003,
+       "per_event_rejection": 0.6283529411764706
+      },
+      {
+       "delta": 4.0,
+       "power": 0.008,
+       "per_event_rejection": 0.7226470588235294
+      },
+      {
+       "delta": 5.0,
+       "power": 0.981,
+       "per_event_rejection": 0.9305882352941176
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9896470588235294
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9931176470588235
+      }
+     ],
+     "mde80_noise_units": 5.0,
+     "mde80_natural_units": 0.01219769682795401,
+     "natural_units": "share of the posted collateral liquidated per day (window mean difference)"
+    },
+    "position": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08211764705882353
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.09117647058823529
+      },
+      {
+       "delta": 1.0,
+       "power": 0.002,
+       "per_event_rejection": 0.102
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.1302941176470588
+      },
+      {
+       "delta": 2.0,
+       "power": 0.008,
+       "per_event_rejection": 0.20494117647058824
+      },
+      {
+       "delta": 2.5,
+       "power": 0.042,
+       "per_event_rejection": 0.3508235294117647
+      },
+      {
+       "delta": 3.0,
+       "power": 0.293,
+       "per_event_rejection": 0.5974705882352941
+      },
+      {
+       "delta": 3.5,
+       "power": 0.939,
+       "per_event_rejection": 0.8115294117647058
+      },
+      {
+       "delta": 4.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9119411764705883
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9713529411764706
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9940588235294118
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      }
+     ],
+     "mde80_noise_units": 3.5,
+     "mde80_natural_units": 0.16954069187051324,
+     "natural_units": "collateral value over debt, 5% quantile (window mean difference)"
+    },
+    "utilization": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.001,
+       "per_event_rejection": 0.087
+      },
+      {
+       "delta": 0.5,
+       "power": 0.001,
+       "per_event_rejection": 0.0871764705882353
+      },
+      {
+       "delta": 1.0,
+       "power": 0.0,
+       "per_event_rejection": 0.08923529411764707
+      },
+      {
+       "delta": 1.5,
+       "power": 0.0,
+       "per_event_rejection": 0.09505882352941177
+      },
+      {
+       "delta": 2.0,
+       "power": 0.001,
+       "per_event_rejection": 0.11576470588235294
+      },
+      {
+       "delta": 2.5,
+       "power": 0.001,
+       "per_event_rejection": 0.16594117647058823
+      },
+      {
+       "delta": 3.0,
+       "power": 0.001,
+       "per_event_rejection": 0.3956470588235294
+      },
+      {
+       "delta": 3.5,
+       "power": 0.004,
+       "per_event_rejection": 0.6132941176470589
+      },
+      {
+       "delta": 4.0,
+       "power": 0.073,
+       "per_event_rejection": 0.8061764705882353
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9056470588235294
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 0.931235294117647
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9408235294117647
+      }
+     ],
+     "mde80_noise_units": 5.0,
+     "mde80_natural_units": 0.21477840079343924,
+     "natural_units": "borrowed over supplied (window mean difference)"
+    },
+    "all_four": {
+     "curve": [
+      {
+       "delta": 0.0,
+       "power": 0.001,
+       "per_event_rejection": 0.08241176470588235
+      },
+      {
+       "delta": 0.5,
+       "power": 0.0,
+       "per_event_rejection": 0.09288235294117647
+      },
+      {
+       "delta": 1.0,
+       "power": 0.002,
+       "per_event_rejection": 0.12164705882352941
+      },
+      {
+       "delta": 1.5,
+       "power": 0.002,
+       "per_event_rejection": 0.24570588235294116
+      },
+      {
+       "delta": 2.0,
+       "power": 0.015,
+       "per_event_rejection": 0.5729411764705883
+      },
+      {
+       "delta": 2.5,
+       "power": 0.157,
+       "per_event_rejection": 0.7829411764705883
+      },
+      {
+       "delta": 3.0,
+       "power": 0.891,
+       "per_event_rejection": 0.9492941176470588
+      },
+      {
+       "delta": 3.5,
+       "power": 1.0,
+       "per_event_rejection": 0.982
+      },
+      {
+       "delta": 4.0,
+       "power": 1.0,
+       "per_event_rejection": 0.9950588235294118
+      },
+      {
+       "delta": 5.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      },
+      {
+       "delta": 6.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      },
+      {
+       "delta": 8.0,
+       "power": 1.0,
+       "per_event_rejection": 1.0
+      }
+     ],
+     "mde80_noise_units": 3.0
+    }
+   },
+   "noise_sd_median": {
+    "borrow_growth": 0.051926690869965486,
+    "liq_volume": 0.002439539365590802,
+    "position": 0.04844019767728949,
+    "utilization": 0.04295568015868785
+   },
+   "observed_abs_effect_over_noise_median": {
+    "borrow_growth": 0.3235231790415876,
+    "liq_volume": 0.00015745962118190887,
+    "position": 0.4533611659097659,
+    "utilization": 0.1316564743450453
+   },
+   "pooled": {
+    "borrow_growth": {
+     "n_events": 17,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -1.3590543931580394
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": -0.6550465077266916
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 1.1655879192867662
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.04990385539203861
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -1.424752159631047
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 1.306870105297501
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": 2.072150949485604
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 0.12503288968730167
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": 0.43757893748896987
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.012471110697502329
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": -0.21361696174538047
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": -0.9476972877800928
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 2.808640010869368
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 0.3433392135315522
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.21361696174538033
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": -2.110377294056824
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.8982753364098028,
+      "p": 0.20819795051237192,
+      "power": [
+       0.05,
+       0.07175,
+       0.14575,
+       0.2775,
+       0.48625,
+       0.6955,
+       0.871,
+       0.9625,
+       0.995,
+       0.99925,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.6
+     },
+     "directional_score": {
+      "observed": 0.0918808538152007,
+      "p": 0.34716320919770055,
+      "power": [
+       0.05,
+       0.233,
+       0.49575,
+       0.7425,
+       0.8905,
+       0.95875,
+       0.9845,
+       0.993,
+       0.99675,
+       0.99775,
+       0.99925,
+       0.9995,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.4
+     }
+    },
+    "liq_volume": {
+     "n_events": 17,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": 0.043661624358233266
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": 0.06239439774777747
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 0.04990385539203861
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": -0.012471110697502329
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": -0.7181953966701712
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -0.3169997643067708
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.4791375246253275
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 1.9210423535670134
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": 1.008045049476544
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": 1.9210423535670134
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 0.04990385539203861
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 1.328298236839479
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.42389582232268797
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": 1.8474868176556123
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.6019037967882237,
+      "p": 0.5163709072731817,
+      "power": [
+       0.05,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.1
+     },
+     "directional_score": {
+      "observed": 0.5271864553619441,
+      "p": 0.0069982504373906525,
+      "power": [
+       0.05,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.1
+     }
+    },
+    "position": {
+     "n_events": 17,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -1.008045049476544
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": 0.3433392135315522
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": 0.27789296115186507
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": 1.028993802676074
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.024944161386587223
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 0.7677714973334234
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": 0.3786900637245909
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 1.1905485856460705
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -1.1413330749641117
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.20087537914156986
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 1.0504041502920678
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": -0.4651960812492498
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": 0.1881663263148127
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 0.8906176476549811
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": 0.7843482057490646
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.23920674382125973
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": -0.6705808862971819
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.6265266959065299,
+      "p": 0.8752811797050737,
+      "power": [
+       0.05,
+       0.05925,
+       0.078,
+       0.1125,
+       0.168,
+       0.263,
+       0.38625,
+       0.541,
+       0.71,
+       0.844,
+       0.92525,
+       0.97225,
+       0.98875,
+       0.99725,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.9
+     },
+     "directional_score": {
+      "observed": 0.00018687581810887289,
+      "p": 0.5031242189452637,
+      "power": [
+       0.05,
+       0.13175,
+       0.272,
+       0.4525,
+       0.63875,
+       0.792,
+       0.892,
+       0.944,
+       0.97525,
+       0.99325,
+       0.99725,
+       0.99925,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.6
+     }
+    },
+    "utilization": {
+     "n_events": 17,
+     "event_scores": [
+      {
+       "date": "2021-10-09",
+       "asset": "ENJ",
+       "score": -0.06239439774777747
+      },
+      {
+       "date": "2021-10-16",
+       "asset": "SNX",
+       "score": -0.9875295894557221
+      },
+      {
+       "date": "2021-10-23",
+       "asset": "CRV",
+       "score": -1.298749673966261
+      },
+      {
+       "date": "2021-10-30",
+       "asset": "DPI",
+       "score": -0.1881663263148127
+      },
+      {
+       "date": "2021-12-25",
+       "asset": "REN",
+       "score": -0.8014251292613782
+      },
+      {
+       "date": "2022-02-20",
+       "asset": "FEI",
+       "score": 0.6862788024244797
+      },
+      {
+       "date": "2022-03-27",
+       "asset": "FEI",
+       "score": -0.702147688716759
+      },
+      {
+       "date": "2022-08-14",
+       "asset": "DAI",
+       "score": 1.7247246062739456
+      },
+      {
+       "date": "2022-08-28",
+       "asset": "DAI",
+       "score": -0.3565976529058046
+      },
+      {
+       "date": "2022-10-01",
+       "asset": "AAVE",
+       "score": 0.0
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "DAI",
+       "score": 0.42389582232268797
+      },
+      {
+       "date": "2022-12-25",
+       "asset": "ENS",
+       "score": 1.0504041502920678
+      },
+      {
+       "date": "2023-09-11",
+       "asset": "BAL",
+       "score": -0.6093559074005301
+      },
+      {
+       "date": "2023-09-27",
+       "asset": "CRV",
+       "score": 1.7247246062739456
+      },
+      {
+       "date": "2023-10-10",
+       "asset": "TUSD",
+       "score": -2.110377294056824
+      },
+      {
+       "date": "2023-12-19",
+       "asset": "LINK",
+       "score": 0.7508609919340812
+      },
+      {
+       "date": "2024-01-17",
+       "asset": "UNI",
+       "score": 0.5073057588270928
+      }
+     ],
+     "mean_abs_score": {
+      "observed": 0.8226434351867159,
+      "p": 0.26193451637090726,
+      "power": [
+       0.05,
+       0.1865,
+       0.446,
+       0.6735,
+       0.887,
+       0.9785,
+       0.9965,
+       0.99975,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.4
+     },
+     "directional_score": {
+      "observed": -0.219027363403683,
+      "p": 0.8395401149712571,
+      "power": [
+       0.05,
+       0.4505,
+       0.73475,
+       0.88125,
+       0.9495,
+       0.9795,
+       0.99275,
+       0.997,
+       0.999,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      "mde80": 0.3
+     }
+    }
+   }
+  }
+ }
+}

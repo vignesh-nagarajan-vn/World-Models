@@ -1,0 +1,25 @@
+{
+ "extract": {
+  "source": "AWS Open Data, s3://aws-public-blockchain/v1.0/eth/logs",
+  "first_day": "2019-05-07",
+  "last_day": "2024-12-31",
+  "days": 2066,
+  "missing_days": 0,
+  "downloaded_bytes": 657957509101,
+  "logs_kept": 31653115,
+  "filters": {
+   "afd0c3f9f9cc": 2066
+  }
+ },
+ "panel_start": "2019-06-01",
+ "replay": {
+  "liquidations": 20080,
+  "checked": 20009,
+  "no_price": 71,
+  "all_ok": 20009,
+  "match_rate": 1.0
+ },
+ "days": 2041,
+ "asset_days": 32691,
+ "seconds": 221.0
+}

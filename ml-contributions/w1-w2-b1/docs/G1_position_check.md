@@ -2,6 +2,8 @@
 
 Work item G1 in `ml-contributions/README.md`, in the per-position form that waited on D1. Run on 2026-11-22 on the daily position panel that the W1 replay writes (`docs/W1_real_replay.md`). Every number here is measured on real chain data. The tables are generated in `experiments/results/g1_positions/g1_window7_curve_crisis/g1_result.md`.
 
+**Follow-up, 2026-11-23.** The rule below detects only very large responses (about 3.5 placebo SDs on every event), so its null is weak. A pooled test is about seven times more sensitive, and a confirmatory test on Compound v2 was frozen before its data existed. See [`G1_power_and_confirmatory.md`](G1_power_and_confirmatory.md). Since the same date the Curve exploit is a crisis window in the event file itself, so the clean Aave v2 set is 26 transactions; the tested events and results below are unchanged.
+
 ## Settings the authors chose
 
 | Question | Choice, 2026-11-22 |

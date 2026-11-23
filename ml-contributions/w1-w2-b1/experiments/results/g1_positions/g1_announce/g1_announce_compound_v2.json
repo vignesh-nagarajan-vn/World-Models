@@ -1,0 +1,2104 @@
+{
+ "protocol": "compound_v2",
+ "window_days": 7,
+ "anchor": "on-chain ProposalCreated day",
+ "days_announced_to_executed": {
+  "median": 7.0,
+  "min": 4,
+  "max": 9
+ },
+ "per_event_rule": {
+  "summary": {
+   "n_events": 30,
+   "n_tested": 25,
+   "n_p_below_alpha": 3,
+   "binomial_p": 0.46290594994905876,
+   "n_bh_reject": 0,
+   "passed": false,
+   "can_pass": true,
+   "needed_at_floor": 6,
+   "by_outcome": {
+    "borrow_growth": {
+     "events": 24,
+     "median_abs_effect_over_noise": 0.3857079733367358,
+     "p_below_alpha": 5
+    },
+    "liq_volume": {
+     "events": 25,
+     "median_abs_effect_over_noise": 0.01121218847866126,
+     "p_below_alpha": 4
+    },
+    "position": {
+     "events": 24,
+     "median_abs_effect_over_noise": 0.7870818884579982,
+     "p_below_alpha": 8
+    },
+    "utilization": {
+     "events": 25,
+     "median_abs_effect_over_noise": 0.08986692236657089,
+     "p_below_alpha": 4
+    },
+    "supply_growth": {
+     "events": 25,
+     "median_abs_effect_over_noise": 0.034588964220921586,
+     "p_below_alpha": 2
+    }
+   },
+   "decision": "not shown: effects are not distinguishable from day-to-day noise under the fixed rule"
+  },
+  "events": [
+   {
+    "date": "2020-01-21",
+    "announced": null,
+    "asset": "cREP",
+    "old_pct": 50.0,
+    "new_pct": 40.0,
+    "wind_down": false,
+    "days_announced_to_executed": null,
+    "tested": false,
+    "reason": "no on-chain announcement date"
+   },
+   {
+    "date": "2020-05-27",
+    "announced": "2020-05-22",
+    "asset": "cSAI",
+    "old_pct": 65.0,
+    "new_pct": 55.0,
+    "wind_down": false,
+    "days_announced_to_executed": 5,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.0008829672796049387,
+      "noise_sd": 0.03367845346055125,
+      "effect_over_noise": -0.05196822092434259,
+      "p": 0.9157894736842105,
+      "placebos": 189
+     },
+     "liq_volume": {
+      "effect": 0.002060812197904821,
+      "noise_sd": 0.002127314521103045,
+      "effect_over_noise": 0.9687388383153884,
+      "p": 0.03482587064676617,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.11910984285714243,
+      "noise_sd": 0.06119051212510245,
+      "effect_over_noise": 1.9819603924971676,
+      "p": 0.07368421052631578,
+      "placebos": 189
+     },
+     "utilization": {
+      "effect": 0.0038547195525591993,
+      "noise_sd": 0.02890400620271978,
+      "effect_over_noise": 0.13330081989183215,
+      "p": 0.208955223880597,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -6.262708454737474e-05,
+      "noise_sd": 0.013394544906784961,
+      "effect_over_noise": -0.0046755664326938945,
+      "p": 0.5472636815920398,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.13930348258706468,
+    "smallest_attainable_p": 0.021052631578947368,
+    "bh_reject": false
+   },
+   {
+    "date": "2020-07-13",
+    "announced": "2020-07-08",
+    "asset": "cSAI",
+    "old_pct": 35.0,
+    "new_pct": 0.0,
+    "wind_down": true,
+    "days_announced_to_executed": 5,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.09303411291836815,
+      "noise_sd": 0.03367334560929054,
+      "effect_over_noise": -2.7885959428600335,
+      "p": 0.031578947368421054,
+      "placebos": 189
+     },
+     "liq_volume": {
+      "effect": 0.024518003139078263,
+      "noise_sd": 0.002126640031903229,
+      "effect_over_noise": 11.528985992582845,
+      "p": 0.004975124378109453,
+      "placebos": 200
+     },
+     "position": {
+      "effect": -0.037732542857143336,
+      "noise_sd": 0.06119447547604224,
+      "effect_over_noise": -0.5791580228912531,
+      "p": 0.35789473684210527,
+      "placebos": 189
+     },
+     "utilization": {
+      "effect": -0.04868381965782251,
+      "noise_sd": 0.028915530415795893,
+      "effect_over_noise": -1.683717950202547,
+      "p": 0.05970149253731343,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.00035448939413080475,
+      "noise_sd": 0.013388049525457113,
+      "effect_over_noise": 0.02647804622000764,
+      "p": 0.38308457711442784,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.01990049751243781,
+    "smallest_attainable_p": 0.021052631578947368,
+    "bh_reject": false
+   },
+   {
+    "date": "2020-10-01",
+    "announced": "2020-09-27",
+    "asset": "cWBTC",
+    "old_pct": 40.0,
+    "new_pct": 60.0,
+    "wind_down": false,
+    "days_announced_to_executed": 4,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.03075756846718214,
+      "noise_sd": 0.058461993525346825,
+      "effect_over_noise": 0.5229254282539606,
+      "p": 0.25396825396825395,
+      "placebos": 188
+     },
+     "liq_volume": {
+      "effect": 0.00043430662720364826,
+      "noise_sd": 0.002193370172172324,
+      "effect_over_noise": 0.19800881434140635,
+      "p": 0.0945273631840796,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.01101727142857123,
+      "noise_sd": 0.05097088471264851,
+      "effect_over_noise": 0.12731694141550773,
+      "p": 0.7883597883597884,
+      "placebos": 188
+     },
+     "utilization": {
+      "effect": -0.055659992836248076,
+      "noise_sd": 0.03288699389362848,
+      "effect_over_noise": -1.6925022164484822,
+      "p": 0.04477611940298507,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.0009531787182313067,
+      "noise_sd": 0.04397095568277203,
+      "effect_over_noise": 0.021677461938921772,
+      "p": 0.582089552238806,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.1791044776119403,
+    "smallest_attainable_p": 0.021164021164021163,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-02-06",
+    "announced": "2021-02-02",
+    "asset": "cWBTC",
+    "old_pct": 60.0,
+    "new_pct": 75.0,
+    "wind_down": false,
+    "days_announced_to_executed": 4,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.029686151605992906,
+      "noise_sd": 0.058501867835267646,
+      "effect_over_noise": 0.5048106260664948,
+      "p": 0.25925925925925924,
+      "placebos": 188
+     },
+     "liq_volume": {
+      "effect": -0.00020675105688792625,
+      "noise_sd": 0.0021933822409636377,
+      "effect_over_noise": -0.09426129792912544,
+      "p": 0.13432835820895522,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.02715449999999997,
+      "noise_sd": 0.0509862316742496,
+      "effect_over_noise": 0.4437803103168562,
+      "p": 0.5396825396825397,
+      "placebos": 188
+     },
+     "utilization": {
+      "effect": 0.0117238332455126,
+      "noise_sd": 0.03288189944402731,
+      "effect_over_noise": 0.35650529565926586,
+      "p": 0.13432835820895522,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.0039525945469977486,
+      "noise_sd": 0.04397640153628071,
+      "effect_over_noise": 0.08987989942143951,
+      "p": 0.4079601990049751,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.5373134328358209,
+    "smallest_attainable_p": 0.021164021164021163,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-03-07",
+    "announced": "2021-03-03",
+    "asset": "cWBTC",
+    "old_pct": 75.0,
+    "new_pct": 65.0,
+    "wind_down": false,
+    "days_announced_to_executed": 4,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.02244722526006474,
+      "noise_sd": 0.058461993525346825,
+      "effect_over_noise": -0.38714948570153707,
+      "p": 0.2804232804232804,
+      "placebos": 188
+     },
+     "liq_volume": {
+      "effect": 0.00026626885180078356,
+      "noise_sd": 0.002193370172172324,
+      "effect_over_noise": 0.12139713358875015,
+      "p": 0.12437810945273632,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.08845261428571449,
+      "noise_sd": 0.05097088471264851,
+      "effect_over_noise": 1.6465242946660892,
+      "p": 0.09523809523809523,
+      "placebos": 188
+     },
+     "utilization": {
+      "effect": 0.005450876851664732,
+      "noise_sd": 0.03288699389362848,
+      "effect_over_noise": 0.16570561749259496,
+      "p": 0.1890547263681592,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.021720625496004127,
+      "noise_sd": 0.04397095568277203,
+      "effect_over_noise": -0.49397665251370326,
+      "p": 0.21393034825870647,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.38095238095238093,
+    "smallest_attainable_p": 0.021164021164021163,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-05-05",
+    "announced": "2021-04-26",
+    "asset": "cREP",
+    "old_pct": 40.0,
+    "new_pct": 0.0,
+    "wind_down": true,
+    "days_announced_to_executed": 9,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.016418853116173842,
+      "noise_sd": 0.06496603075359507,
+      "effect_over_noise": 0.23585735705415276,
+      "p": 0.4052631578947368,
+      "placebos": 189
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.001435386248000445,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.008117114285714155,
+      "noise_sd": 0.07558356143971078,
+      "effect_over_noise": 0.13722390465610113,
+      "p": 0.7789473684210526,
+      "placebos": 189
+     },
+     "utilization": {
+      "effect": 0.0005110778224882151,
+      "noise_sd": 0.07316513947173375,
+      "effect_over_noise": 0.006985264104986259,
+      "p": 0.3383084577114428,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.0005386787717599008,
+      "noise_sd": 0.05083897691694166,
+      "effect_over_noise": -0.010595783086665353,
+      "p": 0.3880597014925373,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.021052631578947368,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-11-09",
+    "announced": "2021-11-01",
+    "asset": "cYFI",
+    "old_pct": 35.0,
+    "new_pct": 55.0,
+    "wind_down": false,
+    "days_announced_to_executed": 8,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.4479345932953083,
+      "noise_sd": 0.07900788949035191,
+      "effect_over_noise": -5.677101577620926,
+      "p": 0.016574585635359115,
+      "placebos": 180
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.0009292204529204726,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.10336187142857112,
+      "noise_sd": 0.06251863765449603,
+      "effect_over_noise": 1.7095994503607315,
+      "p": 0.08839779005524862,
+      "placebos": 180
+     },
+     "utilization": {
+      "effect": -0.10847053375944175,
+      "noise_sd": 0.07707430069103723,
+      "effect_over_noise": -1.4073502164393366,
+      "p": 0.0945273631840796,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.3070332962415563,
+      "noise_sd": 0.056601255419965545,
+      "effect_over_noise": -5.424496222980476,
+      "p": 0.014925373134328358,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.06629834254143646,
+    "smallest_attainable_p": 0.022099447513812154,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-11-17",
+    "announced": "2021-11-09",
+    "asset": "cMKR",
+    "old_pct": 45.0,
+    "new_pct": 55.0,
+    "wind_down": false,
+    "days_announced_to_executed": 8,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.05992316751016955,
+      "noise_sd": 0.08463198094822912,
+      "effect_over_noise": -0.7224304825688667,
+      "p": 0.19337016574585636,
+      "placebos": 180
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.0005560311560481568,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 200
+     },
+     "position": {
+      "effect": -0.041363542857143054,
+      "noise_sd": 0.05494410600944814,
+      "effect_over_noise": -0.7395738029040675,
+      "p": 0.292817679558011,
+      "placebos": 180
+     },
+     "utilization": {
+      "effect": -0.018474783348470546,
+      "noise_sd": 0.07724939668706729,
+      "effect_over_noise": -0.23935550001405428,
+      "p": 0.2736318407960199,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.010028194061724172,
+      "noise_sd": 0.07552878057239641,
+      "effect_over_noise": -0.13277032122190435,
+      "p": 0.3333333333333333,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.7734806629834254,
+    "smallest_attainable_p": 0.022099447513812154,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-11-28",
+    "announced": "2021-11-19",
+    "asset": "cZRX",
+    "old_pct": 65.0,
+    "new_pct": 60.0,
+    "wind_down": false,
+    "days_announced_to_executed": 9,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.09367417615298024,
+      "noise_sd": 0.056140286192741834,
+      "effect_over_noise": 1.6552708222782404,
+      "p": 0.06806282722513089,
+      "placebos": 190
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.0013832783680166414,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 199
+     },
+     "position": {
+      "effect": -0.009041657142857096,
+      "noise_sd": 0.03827422130507272,
+      "effect_over_noise": -0.17465261549963182,
+      "p": 0.8167539267015707,
+      "placebos": 190
+     },
+     "utilization": {
+      "effect": -0.03702959396601367,
+      "noise_sd": 0.044517036050309475,
+      "effect_over_noise": -0.833408314737497,
+      "p": 0.05472636815920398,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.012725624769530493,
+      "noise_sd": 0.03263899750797957,
+      "effect_over_noise": 0.38938872526537616,
+      "p": 0.15422885572139303,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.21890547263681592,
+    "smallest_attainable_p": 0.020942408376963352,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-12-08",
+    "announced": "2021-11-30",
+    "asset": "cUNI",
+    "old_pct": 60.0,
+    "new_pct": 70.0,
+    "wind_down": false,
+    "days_announced_to_executed": 8,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.018700550416372353,
+      "noise_sd": 0.04747344097747943,
+      "effect_over_noise": -0.38426646097193456,
+      "p": 0.44680851063829785,
+      "placebos": 187
+     },
+     "liq_volume": {
+      "effect": 0.0004906031043703135,
+      "noise_sd": 0.0014674723880391555,
+      "effect_over_noise": 0.3343184569393228,
+      "p": 0.1377551020408163,
+      "placebos": 195
+     },
+     "position": {
+      "effect": -0.03711145714285746,
+      "noise_sd": 0.042702066894655055,
+      "effect_over_noise": -0.9242306055166001,
+      "p": 0.2978723404255319,
+      "placebos": 187
+     },
+     "utilization": {
+      "effect": -0.0012956435561514157,
+      "noise_sd": 0.030921012633783034,
+      "effect_over_noise": -0.05002889647476419,
+      "p": 0.5522388059701493,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.001103836008375682,
+      "noise_sd": 0.021566942489912387,
+      "effect_over_noise": -0.051652132134577915,
+      "p": 0.6368159203980099,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.5510204081632653,
+    "smallest_attainable_p": 0.02127659574468085,
+    "bh_reject": false
+   },
+   {
+    "date": "2021-12-20",
+    "announced": "2021-12-12",
+    "asset": "cBAT",
+    "old_pct": 60.0,
+    "new_pct": 65.0,
+    "wind_down": false,
+    "days_announced_to_executed": 8,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.0035287988400248037,
+      "noise_sd": 0.10375418214509094,
+      "effect_over_noise": 0.03065333436107447,
+      "p": 0.7539267015706806,
+      "placebos": 190
+     },
+     "liq_volume": {
+      "effect": -5.166560741655739e-05,
+      "noise_sd": 0.00460798598907662,
+      "effect_over_noise": -0.01121218847866126,
+      "p": 0.26,
+      "placebos": 199
+     },
+     "position": {
+      "effect": -0.022129214285714793,
+      "noise_sd": 0.027980544514079005,
+      "effect_over_noise": -0.798585245142651,
+      "p": 0.3036649214659686,
+      "placebos": 190
+     },
+     "utilization": {
+      "effect": 0.009120076003127392,
+      "noise_sd": 0.07209907202145388,
+      "effect_over_noise": 0.1265147379697508,
+      "p": 0.22388059701492538,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.0007722747242842688,
+      "noise_sd": 0.06572708769614823,
+      "effect_over_noise": -0.011745505790237597,
+      "p": 0.6069651741293532,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.8955223880597015,
+    "smallest_attainable_p": 0.020942408376963352,
+    "bh_reject": false
+   },
+   {
+    "date": "2022-01-18",
+    "announced": "2022-01-11",
+    "asset": "cETH",
+    "old_pct": 80.0,
+    "new_pct": 82.5,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.01561597428393213,
+      "noise_sd": 0.033979333386480244,
+      "effect_over_noise": 0.500733288196741,
+      "p": 0.3333333333333333,
+      "placebos": 188
+     },
+     "liq_volume": {
+      "effect": -0.00021812135026977713,
+      "noise_sd": 0.003234995050254173,
+      "effect_over_noise": -0.0674255591991213,
+      "p": 0.28125,
+      "placebos": 191
+     },
+     "position": {
+      "effect": 0.03625868571428548,
+      "noise_sd": 0.03921613687975114,
+      "effect_over_noise": 0.9301817725223337,
+      "p": 0.26455026455026454,
+      "placebos": 188
+     },
+     "utilization": {
+      "effect": 0.004603351290710482,
+      "noise_sd": 0.009675094494380712,
+      "effect_over_noise": 0.5200475572615152,
+      "p": 0.3283582089552239,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.009782332213347393,
+      "noise_sd": 0.021989610469694568,
+      "effect_over_noise": -0.4390122637211828,
+      "p": 0.43283582089552236,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.021164021164021163,
+    "bh_reject": false
+   },
+   {
+    "date": "2022-02-28",
+    "announced": "2022-02-19",
+    "asset": "cAAVE",
+    "old_pct": 60.0,
+    "new_pct": 65.0,
+    "wind_down": false,
+    "days_announced_to_executed": 9,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.016550957337344383,
+      "noise_sd": 0.06545589226476513,
+      "effect_over_noise": -0.27997316501081154,
+      "p": 0.6428571428571429,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": 0.0003682680856677752,
+      "noise_sd": 0.008540439347224014,
+      "effect_over_noise": 0.043120508289480115,
+      "p": 0.20603015075376885,
+      "placebos": 198
+     },
+     "position": {
+      "effect": 0.1637586571428571,
+      "noise_sd": 0.06581288087810898,
+      "effect_over_noise": 2.4819307726133317,
+      "p": 0.04395604395604396,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": 0.00024380276234559073,
+      "noise_sd": 0.08016844414823214,
+      "effect_over_noise": -0.0006319083507350388,
+      "p": 0.9850746268656716,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.05306678168920165,
+      "noise_sd": 0.06322682516750548,
+      "effect_over_noise": -0.841158065299991,
+      "p": 0.1791044776119403,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.17582417582417584,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2022-03-21",
+    "announced": "2022-03-14",
+    "asset": "cZRX",
+    "old_pct": 60.0,
+    "new_pct": 65.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.021304092890831426,
+      "noise_sd": 0.05649426953197472,
+      "effect_over_noise": 0.37126473953762695,
+      "p": 0.45549738219895286,
+      "placebos": 190
+     },
+     "liq_volume": {
+      "effect": -8.853036745084813e-08,
+      "noise_sd": 0.0013832630545743971,
+      "effect_over_noise": -6.40011074958459e-05,
+      "p": 0.72,
+      "placebos": 199
+     },
+     "position": {
+      "effect": 0.07202701428571445,
+      "noise_sd": 0.03815504337700511,
+      "effect_over_noise": 1.9404910825810544,
+      "p": 0.08376963350785341,
+      "placebos": 190
+     },
+     "utilization": {
+      "effect": 0.01350265094276698,
+      "noise_sd": 0.045010141367645445,
+      "effect_over_noise": 0.29860655903441435,
+      "p": 0.13432835820895522,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.003498664931820526,
+      "noise_sd": 0.032654147850361366,
+      "effect_over_noise": 0.10664182118056557,
+      "p": 0.31343283582089554,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.33507853403141363,
+    "smallest_attainable_p": 0.020942408376963352,
+    "bh_reject": false
+   },
+   {
+    "date": "2022-06-14",
+    "announced": "2022-06-05",
+    "asset": "cSUSHI",
+    "old_pct": 70.0,
+    "new_pct": 73.0,
+    "wind_down": false,
+    "days_announced_to_executed": 9,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.001042365335946879,
+      "noise_sd": 0.10689477636958149,
+      "effect_over_noise": 0.0016410007806955543,
+      "p": 0.9777777777777777,
+      "placebos": 179
+     },
+     "liq_volume": {
+      "effect": 1.7663902341457786e-05,
+      "noise_sd": 0.0007955448371231867,
+      "effect_over_noise": 0.0222035283458481,
+      "p": 0.15920398009950248,
+      "placebos": 200
+     },
+     "position": {
+      "effect": -0.0475251428571426,
+      "noise_sd": 0.06370523632042956,
+      "effect_over_noise": -0.7298379644357335,
+      "p": 0.45555555555555555,
+      "placebos": 179
+     },
+     "utilization": {
+      "effect": 0.007067516028741373,
+      "noise_sd": 0.1033215436060927,
+      "effect_over_noise": 0.06837153421371536,
+      "p": 0.4527363184079602,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.000546269905254653,
+      "noise_sd": 0.08210026567303572,
+      "effect_over_noise": 0.006663887016073315,
+      "p": 0.5522388059701493,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.6368159203980099,
+    "smallest_attainable_p": 0.022222222222222223,
+    "bh_reject": false
+   },
+   {
+    "date": "2023-01-02",
+    "announced": "2022-12-26",
+    "asset": "cBAT",
+    "old_pct": 65.0,
+    "new_pct": 62.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.004440974119815064,
+      "noise_sd": 0.07823648687256228,
+      "effect_over_noise": -0.05849352922695415,
+      "p": 0.7696335078534031,
+      "placebos": 190
+     },
+     "liq_volume": {
+      "effect": 4.5292085005889066e-05,
+      "noise_sd": 0.00511652368907541,
+      "effect_over_noise": 0.008852120650314755,
+      "p": 0.3,
+      "placebos": 199
+     },
+     "position": {
+      "effect": -0.05657725714285733,
+      "noise_sd": 0.02979190514095671,
+      "effect_over_noise": -1.8990364670547968,
+      "p": 0.07329842931937172,
+      "placebos": 190
+     },
+     "utilization": {
+      "effect": 0.00022112607327338463,
+      "noise_sd": 0.07768370619211408,
+      "effect_over_noise": 0.0029391497364941294,
+      "p": 0.6666666666666666,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -9.08781027000316e-05,
+      "noise_sd": 0.04822019688103201,
+      "effect_over_noise": -0.0019002634723854872,
+      "p": 0.7213930348258707,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.2931937172774869,
+    "smallest_attainable_p": 0.020942408376963352,
+    "bh_reject": false
+   },
+   {
+    "date": "2023-02-06",
+    "announced": "2023-01-30",
+    "asset": "cBAT",
+    "old_pct": 62.0,
+    "new_pct": 60.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.0016592424773023131,
+      "noise_sd": 0.07823619073600967,
+      "effect_over_noise": -0.01980034524256485,
+      "p": 0.9109947643979057,
+      "placebos": 190
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.005116523788305943,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 199
+     },
+     "position": {
+      "effect": -0.01806744285714279,
+      "noise_sd": 0.029789495509603844,
+      "effect_over_noise": -0.5947978731535032,
+      "p": 0.33507853403141363,
+      "placebos": 190
+     },
+     "utilization": {
+      "effect": -0.00016625110249925482,
+      "noise_sd": 0.07768370656880197,
+      "effect_over_noise": -0.002047445187844271,
+      "p": 0.7014925373134329,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 9.747979918779086e-05,
+      "noise_sd": 0.04822020506148468,
+      "effect_over_noise": 0.002005939688564704,
+      "p": 0.7164179104477612,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.020942408376963352,
+    "bh_reject": false
+   },
+   {
+    "date": "2023-10-19",
+    "announced": "2023-10-10",
+    "asset": "cAAVE",
+    "old_pct": 73.0,
+    "new_pct": 68.0,
+    "wind_down": false,
+    "days_announced_to_executed": 9,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.00914256247600014,
+      "noise_sd": 0.06124803078727505,
+      "effect_over_noise": 0.12009958970753508,
+      "p": 0.8296703296703297,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": -6.489444392324448e-05,
+      "noise_sd": 0.008700314583177564,
+      "effect_over_noise": -0.007458861780552247,
+      "p": 0.3165829145728643,
+      "placebos": 198
+     },
+     "position": {
+      "effect": -0.036259371428571274,
+      "noise_sd": 0.06649768492516789,
+      "effect_over_noise": -0.46643192002919237,
+      "p": 0.4945054945054945,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": -0.003808840777328834,
+      "noise_sd": 0.08047021315513232,
+      "effect_over_noise": -0.050341912088311284,
+      "p": 0.7611940298507462,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.0004666250465591913,
+      "noise_sd": 0.0663861666764551,
+      "effect_over_noise": 0.005264024497896953,
+      "p": 0.8955223880597015,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2023-11-07",
+    "announced": "2023-10-31",
+    "asset": "cAAVE",
+    "old_pct": 68.0,
+    "new_pct": 63.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": false,
+    "reason": "window overlaps another change to the asset"
+   },
+   {
+    "date": "2023-11-20",
+    "announced": "2023-11-13",
+    "asset": "cAAVE",
+    "old_pct": 63.0,
+    "new_pct": 58.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": false,
+    "reason": "window overlaps another change to the asset"
+   },
+   {
+    "date": "2023-12-11",
+    "announced": "2023-12-04",
+    "asset": "cAAVE",
+    "old_pct": 58.0,
+    "new_pct": 53.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.10292187799001061,
+      "noise_sd": 0.05930389393541504,
+      "effect_over_noise": -1.7556560690346446,
+      "p": 0.09340659340659341,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.008098995344721666,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 198
+     },
+     "position": {
+      "effect": -0.05262179999999983,
+      "noise_sd": 0.06510516905762934,
+      "effect_over_noise": -0.7755785317733455,
+      "p": 0.36813186813186816,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": -0.0013488852195238654,
+      "noise_sd": 0.08011280141198689,
+      "effect_over_noise": -0.026121885030878512,
+      "p": 0.8208955223880597,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.04530700611934207,
+      "noise_sd": 0.06425531556700081,
+      "effect_over_noise": -0.7066415533781721,
+      "p": 0.19900497512437812,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.37362637362637363,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-01-22",
+    "announced": "2024-01-15",
+    "asset": "cAAVE",
+    "old_pct": 53.0,
+    "new_pct": 48.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.001595033090406111,
+      "noise_sd": 0.06202887773354487,
+      "effect_over_noise": -0.0482325796399356,
+      "p": 0.9120879120879121,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.008563485311860325,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 198
+     },
+     "position": {
+      "effect": -0.0053571714285711725,
+      "noise_sd": 0.06584179447498717,
+      "effect_over_noise": -0.059653598923280926,
+      "p": 0.9010989010989011,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": -0.01786152607521771,
+      "noise_sd": 0.08206456517264048,
+      "effect_over_noise": -0.22049677543165444,
+      "p": 0.5223880597014925,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.000725407566905391,
+      "noise_sd": 0.06438431797434424,
+      "effect_over_noise": 0.01040615176829019,
+      "p": 0.8805970149253731,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-02-05",
+    "announced": "2024-01-29",
+    "asset": "cAAVE",
+    "old_pct": 48.0,
+    "new_pct": 43.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": false,
+    "reason": "window overlaps another change to the asset"
+   },
+   {
+    "date": "2024-02-19",
+    "announced": "2024-02-13",
+    "asset": "cAAVE",
+    "old_pct": 43.0,
+    "new_pct": 38.0,
+    "wind_down": false,
+    "days_announced_to_executed": 6,
+    "tested": false,
+    "reason": "window overlaps another change to the asset"
+   },
+   {
+    "date": "2024-04-29",
+    "announced": "2024-04-22",
+    "asset": "cAAVE",
+    "old_pct": 38.0,
+    "new_pct": 33.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.004594137451806749,
+      "noise_sd": 0.06581614207935323,
+      "effect_over_noise": -0.09677068936608729,
+      "p": 0.8681318681318682,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": -0.0003659715936097948,
+      "noise_sd": 0.008540434590763363,
+      "effect_over_noise": -0.042851635911549495,
+      "p": 0.20603015075376885,
+      "placebos": 198
+     },
+     "position": {
+      "effect": -0.01409541428571437,
+      "noise_sd": 0.06597919847834495,
+      "effect_over_noise": -0.22586967322574888,
+      "p": 0.7582417582417582,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": 9.59431049807509e-05,
+      "noise_sd": 0.08086357410901872,
+      "effect_over_noise": -0.00297457234941749,
+      "p": 0.9502487562189055,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.0023046439566438387,
+      "noise_sd": 0.06324767919944103,
+      "effect_over_noise": 0.034588964220921586,
+      "p": 0.736318407960199,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.8241206030150754,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-05-27",
+    "announced": "2024-05-20",
+    "asset": "cUNI",
+    "old_pct": 70.0,
+    "new_pct": 60.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.030083822075755964,
+      "noise_sd": 0.04719645229999248,
+      "effect_over_noise": 0.6122266653436004,
+      "p": 0.3404255319148936,
+      "placebos": 187
+     },
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.001508182925335514,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 195
+     },
+     "position": {
+      "effect": 0.1425583142857143,
+      "noise_sd": 0.043599625652203086,
+      "effect_over_noise": 3.2572717413745216,
+      "p": 0.010638297872340425,
+      "placebos": 187
+     },
+     "utilization": {
+      "effect": 0.0002916066921925531,
+      "noise_sd": 0.031125671901836183,
+      "effect_over_noise": 0.0015869932799273698,
+      "p": 0.9154228855721394,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -7.445188452364398e-05,
+      "noise_sd": 0.020838831505984548,
+      "effect_over_noise": -0.004788012852879899,
+      "p": 0.8855721393034826,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.0425531914893617,
+    "smallest_attainable_p": 0.02127659574468085,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-08-06",
+    "announced": "2024-07-31",
+    "asset": "cCOMP",
+    "old_pct": 15.0,
+    "new_pct": 0.0,
+    "wind_down": true,
+    "days_announced_to_executed": 6,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": -0.07021102005273556,
+      "noise_sd": 0.04049461391463247,
+      "effect_over_noise": -1.6969789551588588,
+      "p": 0.07692307692307693,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": 0.001868606812336461,
+      "noise_sd": 0.000647618562594601,
+      "effect_over_noise": 2.8853509152827965,
+      "p": 0.04477611940298507,
+      "placebos": 200
+     },
+     "position": {
+      "effect": 0.02740202857142826,
+      "noise_sd": 0.02878763811152566,
+      "effect_over_noise": 0.9902444893034389,
+      "p": 0.2802197802197802,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": 0.0007254625029404493,
+      "noise_sd": 0.025536675552919868,
+      "effect_over_noise": 0.018447479198491733,
+      "p": 0.7761194029850746,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": -0.0017759472357332026,
+      "noise_sd": 0.026392471557701806,
+      "effect_over_noise": -0.06330094877513004,
+      "p": 0.6218905472636815,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.1791044776119403,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-08-13",
+    "announced": "2024-08-06",
+    "asset": "cAAVE",
+    "old_pct": 28.0,
+    "new_pct": 18.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "borrow_growth": {
+      "effect": 0.02828374209611236,
+      "noise_sd": 0.0653995560577392,
+      "effect_over_noise": 0.41419820582741007,
+      "p": 0.5274725274725275,
+      "placebos": 181
+     },
+     "liq_volume": {
+      "effect": -0.0007301215741335185,
+      "noise_sd": 0.008539751157316679,
+      "effect_over_noise": -0.08549682077187527,
+      "p": 0.15577889447236182,
+      "placebos": 198
+     },
+     "position": {
+      "effect": -0.1320028285714283,
+      "noise_sd": 0.06563254006635534,
+      "effect_over_noise": -2.0286481132197034,
+      "p": 0.07692307692307693,
+      "placebos": 181
+     },
+     "utilization": {
+      "effect": 0.007527468295830432,
+      "noise_sd": 0.08048574752185689,
+      "effect_over_noise": 0.08986692236657089,
+      "p": 0.6417910447761194,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.07851945514527284,
+      "noise_sd": 0.06305568271854875,
+      "effect_over_noise": 1.2430085985603552,
+      "p": 0.0845771144278607,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 4,
+    "p_bonferroni": 0.3076923076923077,
+    "smallest_attainable_p": 0.02197802197802198,
+    "bh_reject": false
+   },
+   {
+    "date": "2024-10-28",
+    "announced": "2024-10-21",
+    "asset": "cAAVE",
+    "old_pct": 18.0,
+    "new_pct": 8.0,
+    "wind_down": false,
+    "days_announced_to_executed": 7,
+    "tested": true,
+    "outcomes": {
+     "liq_volume": {
+      "effect": 0.0,
+      "noise_sd": 0.008540439347224014,
+      "effect_over_noise": 0.0,
+      "p": 1.0,
+      "placebos": 198
+     },
+     "utilization": {
+      "effect": 0.0004128098792466339,
+      "noise_sd": 0.0804863457944889,
+      "effect_over_noise": 0.0014704109922014043,
+      "p": 0.9651741293532339,
+      "placebos": 200
+     },
+     "supply_growth": {
+      "effect": 0.00026496350092664045,
+      "noise_sd": 0.06330948675744077,
+      "effect_over_noise": 0.0028299874193116067,
+      "p": 0.9154228855721394,
+      "placebos": 200
+     }
+    },
+    "n_outcomes": 2,
+    "p_bonferroni": 1.0,
+    "smallest_attainable_p": 0.010050251256281407,
+    "bh_reject": false
+   }
+  ]
+ },
+ "pooled": {
+  "borrow_growth": {
+   "n_events": 24,
+   "event_scores": [
+    {
+     "date": "2020-05-27",
+     "asset": "cSAI",
+     "score": -0.09910785982289917
+    },
+    {
+     "date": "2020-07-13",
+     "asset": "cSAI",
+     "score": -1.8964941195457026
+    },
+    {
+     "date": "2020-10-01",
+     "asset": "cWBTC",
+     "score": 1.2636680250691246
+    },
+    {
+     "date": "2021-02-06",
+     "asset": "cWBTC",
+     "score": 1.2636680250691246
+    },
+    {
+     "date": "2021-03-07",
+     "asset": "cWBTC",
+     "score": -1.0330354662092913
+    },
+    {
+     "date": "2021-05-05",
+     "asset": "cREP",
+     "score": 0.909364233651889
+    },
+    {
+     "date": "2021-11-09",
+     "asset": "cYFI",
+     "score": -2.2025807859851128
+    },
+    {
+     "date": "2021-11-17",
+     "asset": "cMKR",
+     "score": -1.4043286909109962
+    },
+    {
+     "date": "2021-11-28",
+     "asset": "cZRX",
+     "score": 1.9852162345392743
+    },
+    {
+     "date": "2021-12-08",
+     "asset": "cUNI",
+     "score": -0.7169511238066621
+    },
+    {
+     "date": "2021-12-20",
+     "asset": "cBAT",
+     "score": 0.251992164271583
+    },
+    {
+     "date": "2022-01-18",
+     "asset": "cETH",
+     "score": 0.7383242062666205
+    },
+    {
+     "date": "2022-02-28",
+     "asset": "cAAVE",
+     "score": -0.41816815670821883
+    },
+    {
+     "date": "2022-03-21",
+     "asset": "cZRX",
+     "score": 0.8547850482105644
+    },
+    {
+     "date": "2022-06-14",
+     "asset": "cSUSHI",
+     "score": -0.05604336321956671
+    },
+    {
+     "date": "2023-01-02",
+     "asset": "cBAT",
+     "score": -0.41875845487561464
+    },
+    {
+     "date": "2023-02-06",
+     "asset": "cBAT",
+     "score": -0.22498681839564857
+    },
+    {
+     "date": "2023-10-19",
+     "asset": "cAAVE",
+     "score": 0.17301789364803657
+    },
+    {
+     "date": "2023-12-11",
+     "asset": "cAAVE",
+     "score": -1.5744449652170427
+    },
+    {
+     "date": "2024-01-22",
+     "asset": "cAAVE",
+     "score": -0.10347950149910672
+    },
+    {
+     "date": "2024-04-29",
+     "asset": "cAAVE",
+     "score": -0.17301789364803657
+    },
+    {
+     "date": "2024-05-27",
+     "asset": "cUNI",
+     "score": 1.0072184947462088
+    },
+    {
+     "date": "2024-08-06",
+     "asset": "cCOMP",
+     "score": -1.7368277324772272
+    },
+    {
+     "date": "2024-08-13",
+     "asset": "cAAVE",
+     "score": 0.6918827107668245
+    }
+   ],
+   "mean_abs_score": {
+    "observed": 0.8832234153566824,
+    "p": 0.19595101224693826,
+    "power": [
+     0.05,
+     0.09825,
+     0.229,
+     0.46725,
+     0.72375,
+     0.91425,
+     0.98425,
+     0.998,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.5
+   },
+   "directional_score": {
+    "observed": 0.08615910802478317,
+    "p": 0.33891527118220444,
+    "power": [
+     0.05,
+     0.3185,
+     0.6545,
+     0.8745,
+     0.96375,
+     0.9925,
+     0.9975,
+     0.99925,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.3
+   }
+  },
+  "liq_volume": {
+   "n_events": 25,
+   "event_scores": [
+    {
+     "date": "2020-05-27",
+     "asset": "cSAI",
+     "score": 2.1103772940568253
+    },
+    {
+     "date": "2020-07-13",
+     "asset": "cSAI",
+     "score": 2.808640010869368
+    },
+    {
+     "date": "2020-10-01",
+     "asset": "cWBTC",
+     "score": 1.623523181650527
+    },
+    {
+     "date": "2021-02-06",
+     "asset": "cWBTC",
+     "score": -1.6719845780263731
+    },
+    {
+     "date": "2021-03-07",
+     "asset": "cWBTC",
+     "score": 1.5785998866089352
+    },
+    {
+     "date": "2021-05-05",
+     "asset": "cREP",
+     "score": -0.012471110697502329
+    },
+    {
+     "date": "2021-11-09",
+     "asset": "cYFI",
+     "score": 0.0
+    },
+    {
+     "date": "2021-11-17",
+     "asset": "cMKR",
+     "score": 0.04990385539203861
+    },
+    {
+     "date": "2021-11-28",
+     "asset": "cZRX",
+     "score": -0.037608287661255936
+    },
+    {
+     "date": "2021-12-08",
+     "asset": "cUNI",
+     "score": 1.446777738216747
+    },
+    {
+     "date": "2021-12-20",
+     "asset": "cBAT",
+     "score": -1.1382885824147984
+    },
+    {
+     "date": "2022-01-18",
+     "asset": "cETH",
+     "score": -1.020921426721837
+    },
+    {
+     "date": "2022-02-28",
+     "asset": "cAAVE",
+     "score": 1.2645570692814105
+    },
+    {
+     "date": "2022-03-21",
+     "asset": "cZRX",
+     "score": -0.32523925640239537
+    },
+    {
+     "date": "2022-06-14",
+     "asset": "cSUSHI",
+     "score": 1.4247521596310466
+    },
+    {
+     "date": "2023-01-02",
+     "asset": "cBAT",
+     "score": 1.0472159295232384
+    },
+    {
+     "date": "2023-02-06",
+     "asset": "cBAT",
+     "score": 0.08784483789587182
+    },
+    {
+     "date": "2023-10-19",
+     "asset": "cAAVE",
+     "score": -1.0659811550259182
+    },
+    {
+     "date": "2023-12-11",
+     "asset": "cAAVE",
+     "score": 0.0
+    },
+    {
+     "date": "2024-01-22",
+     "asset": "cAAVE",
+     "score": 0.08196648249506752
+    },
+    {
+     "date": "2024-04-29",
+     "asset": "cAAVE",
+     "score": -1.2370179950623243
+    },
+    {
+     "date": "2024-05-27",
+     "asset": "cUNI",
+     "score": 0.05117801111205153
+    },
+    {
+     "date": "2024-08-06",
+     "asset": "cCOMP",
+     "score": 2.1103772940568253
+    },
+    {
+     "date": "2024-08-13",
+     "asset": "cAAVE",
+     "score": -1.3535518511907771
+    },
+    {
+     "date": "2024-10-28",
+     "asset": "cAAVE",
+     "score": 0.06302230384989785
+    }
+   ],
+   "mean_abs_score": {
+    "observed": 0.9444720119137213,
+    "p": 0.006748312921769558,
+    "power": [
+     0.05,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.1
+   },
+   "directional_score": {
+    "observed": 0.1831804596089575,
+    "p": 0.15746063484128967,
+    "power": [
+     0.05,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.1
+   }
+  },
+  "position": {
+   "n_events": 24,
+   "event_scores": [
+    {
+     "date": "2020-05-27",
+     "asset": "cSAI",
+     "score": 1.8222236820625262
+    },
+    {
+     "date": "2020-07-13",
+     "asset": "cSAI",
+     "score": -0.9294970005518174
+    },
+    {
+     "date": "2020-10-01",
+     "asset": "cWBTC",
+     "score": 0.227408874619091
+    },
+    {
+     "date": "2021-02-06",
+     "asset": "cWBTC",
+     "score": 0.6538204134857853
+    },
+    {
+     "date": "2021-03-07",
+     "asset": "cWBTC",
+     "score": 1.8198420055337672
+    },
+    {
+     "date": "2021-05-05",
+     "asset": "cREP",
+     "score": 0.32906671350786804
+    },
+    {
+     "date": "2021-11-09",
+     "asset": "cYFI",
+     "score": 1.6750590219405577
+    },
+    {
+     "date": "2021-11-17",
+     "asset": "cMKR",
+     "score": -0.9822699982242968
+    },
+    {
+     "date": "2021-11-28",
+     "asset": "cZRX",
+     "score": -0.2655628287594711
+    },
+    {
+     "date": "2021-12-08",
+     "asset": "cUNI",
+     "score": -0.9428753182810988
+    },
+    {
+     "date": "2021-12-20",
+     "asset": "cBAT",
+     "score": -1.1099612918760786
+    },
+    {
+     "date": "2022-01-18",
+     "asset": "cETH",
+     "score": 1.010680627136214
+    },
+    {
+     "date": "2022-02-28",
+     "asset": "cAAVE",
+     "score": 2.2047373943177586
+    },
+    {
+     "date": "2022-03-21",
+     "asset": "cZRX",
+     "score": 1.8987935694250515
+    },
+    {
+     "date": "2022-06-14",
+     "asset": "cSUSHI",
+     "score": -0.7327889681161653
+    },
+    {
+     "date": "2023-01-02",
+     "asset": "cBAT",
+     "score": -1.7592560294655126
+    },
+    {
+     "date": "2023-02-06",
+     "asset": "cBAT",
+     "score": -0.8547850482105644
+    },
+    {
+     "date": "2023-10-19",
+     "asset": "cAAVE",
+     "score": -0.6402993211914577
+    },
+    {
+     "date": "2023-12-11",
+     "asset": "cAAVE",
+     "score": -0.9208229763683788
+    },
+    {
+     "date": "2024-01-22",
+     "asset": "cAAVE",
+     "score": -0.11733649417028882
+    },
+    {
+     "date": "2024-04-29",
+     "asset": "cAAVE",
+     "score": -0.18701566383961696
+    },
+    {
+     "date": "2024-05-27",
+     "asset": "cUNI",
+     "score": 2.787042579732426
+    },
+    {
+     "date": "2024-08-06",
+     "asset": "cCOMP",
+     "score": 1.00855767761832
+    },
+    {
+     "date": "2024-08-13",
+     "asset": "cAAVE",
+     "score": -1.7368277324772272
+    }
+   ],
+   "mean_abs_score": {
+    "observed": 1.1090221346213058,
+    "p": 0.005998500374906273,
+    "power": [
+     0.05,
+     0.065,
+     0.0905,
+     0.14375,
+     0.2315,
+     0.3685,
+     0.549,
+     0.7125,
+     0.853,
+     0.9475,
+     0.98575,
+     0.99525,
+     0.99825,
+     0.999,
+     0.99975,
+     0.99975,
+     0.99975,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.8
+   },
+   "directional_score": {
+    "observed": -0.14780311504192692,
+    "p": 0.7713071732066983,
+    "power": [
+     0.05,
+     0.1555,
+     0.32625,
+     0.5475,
+     0.73775,
+     0.882,
+     0.9535,
+     0.98475,
+     0.9955,
+     0.9995,
+     0.99975,
+     0.99975,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.5
+   }
+  },
+  "utilization": {
+   "n_events": 25,
+   "event_scores": [
+    {
+     "date": "2020-05-27",
+     "asset": "cSAI",
+     "score": 1.4247521596310466
+    },
+    {
+     "date": "2020-07-13",
+     "asset": "cSAI",
+     "score": -1.8474868176556127
+    },
+    {
+     "date": "2020-10-01",
+     "asset": "cWBTC",
+     "score": -2.0067515937676426
+    },
+    {
+     "date": "2021-02-06",
+     "asset": "cWBTC",
+     "score": 1.5785998866089352
+    },
+    {
+     "date": "2021-03-07",
+     "asset": "cWBTC",
+     "score": 1.3590543931580394
+    },
+    {
+     "date": "2021-05-05",
+     "asset": "cREP",
+     "score": 0.7508609919340812
+    },
+    {
+     "date": "2021-11-09",
+     "asset": "cYFI",
+     "score": -1.7247246062739456
+    },
+    {
+     "date": "2021-11-17",
+     "asset": "cMKR",
+     "score": -1.1655879192867658
+    },
+    {
+     "date": "2021-11-28",
+     "asset": "cZRX",
+     "score": -1.921042353567014
+    },
+    {
+     "date": "2021-12-08",
+     "asset": "cUNI",
+     "score": -0.5358824404051765
+    },
+    {
+     "date": "2021-12-20",
+     "asset": "cBAT",
+     "score": 1.328298236839479
+    },
+    {
+     "date": "2022-01-18",
+     "asset": "cETH",
+     "score": 1.0947370754505048
+    },
+    {
+     "date": "2022-02-28",
+     "asset": "cAAVE",
+     "score": 0.012471110697502329
+    },
+    {
+     "date": "2022-03-21",
+     "asset": "cZRX",
+     "score": 1.623523181650527
+    },
+    {
+     "date": "2022-06-14",
+     "asset": "cSUSHI",
+     "score": 0.8363019176369785
+    },
+    {
+     "date": "2023-01-02",
+     "asset": "cBAT",
+     "score": 0.5649036462189493
+    },
+    {
+     "date": "2023-02-06",
+     "asset": "cBAT",
+     "score": -0.21361696174538047
+    },
+    {
+     "date": "2023-10-19",
+     "asset": "cAAVE",
+     "score": -0.36991907792221473
+    },
+    {
+     "date": "2023-12-11",
+     "asset": "cAAVE",
+     "score": -0.2778929611518652
+    },
+    {
+     "date": "2024-01-22",
+     "asset": "cAAVE",
+     "score": -0.5795930888559733
+    },
+    {
+     "date": "2024-04-29",
+     "asset": "cAAVE",
+     "score": -0.08740668141430125
+    },
+    {
+     "date": "2024-05-27",
+     "asset": "cUNI",
+     "score": 0.1502124357255337
+    },
+    {
+     "date": "2024-08-06",
+     "asset": "cCOMP",
+     "score": 0.1881663263148127
+    },
+    {
+     "date": "2024-08-13",
+     "asset": "cAAVE",
+     "score": 0.4651960812492497
+    },
+    {
+     "date": "2024-10-28",
+     "asset": "cAAVE",
+     "score": 0.04990385539203861
+    }
+   ],
+   "mean_abs_score": {
+    "observed": 0.8862754320221429,
+    "p": 0.17620594851287177,
+    "power": [
+     0.05,
+     0.906,
+     0.99975,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.1
+   },
+   "directional_score": {
+    "observed": 0.05539571607356031,
+    "p": 0.3936515871032242,
+    "power": [
+     0.05,
+     0.94375,
+     0.99375,
+     0.999,
+     0.99975,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mde80": 0.1
+   }
+  }
+ }
+}
