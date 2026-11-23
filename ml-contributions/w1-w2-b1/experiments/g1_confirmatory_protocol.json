@@ -1,0 +1,52 @@
+{
+ "name": "G1 confirmatory check on Compound v2",
+ "frozen_on": "2026-11-23",
+ "frozen_before": "Any per-position Compound v2 outcome was computed. When this file was written the Compound v2 position panel did not exist, and no outcome around a Compound v2 event had been computed in the repository. The W1 replay's list of Compound v2 liquidations (results/w1_real/compound_v2_liquidations.csv.gz) existed but had not been read around any event.",
+ "repository_state": "main at 94475f6 plus uncommitted work of 2026-11-23 (this file, run_g1_power.py, the side extract)",
+ "why": "The Aave v2 G1 changed its primary outcome after seeing data, and its rule can only detect very large responses (run_g1_power.py: about 3.5 placebo standard deviations on every event). This check fixes the outcome, rule and pooled tests in advance and runs them on a sample nobody has looked at.",
+ "sample": {
+  "events": "rq1-governance-events/out/risk_parameter_changes.csv, protocol compound_v2, clean_candidate == 1 and large_collateral_change == 1: 30 transactions",
+  "one_asset_per_transaction": "the largest absolute collateral-factor move in the transaction; ties broken by the lowest log_index",
+  "excluded": [
+   "events within 30 days either side of 2023-07-30 (the Curve exploit), in addition to the four crises the clean flag already excludes",
+   "events whose window, 7 days either side, overlaps another parameter change to the same asset (closer than 14 days)",
+   "events within 30 days of the asset's listing",
+   "events with fewer than 19 placebo days"
+  ]
+ },
+ "window_days": 7,
+ "treatment_day": "the UTC day of the executing transaction",
+ "outcomes": {
+  "borrow_growth": "change in the log of the debt the asset backs (each borrower's debt split over their collateral assets by value), valued in US dollars",
+  "liq_volume": "underlying tokens of the asset seized that day over the tokens posted as collateral by borrowers the day before",
+  "position": "collateral value over debt, 5% quantile, among solvent borrowers who post the asset, with no collateral-factor weight",
+  "utilization": "borrows over (cash plus borrows minus reserves) of the asset's market"
+ },
+ "panel_conventions": [
+  "a borrower is an account in the market's collateral set with debt worth at least 0.01 ETH at the day's oracle ETH price",
+  "a snapshot per UTC day at the day's last log, interest accrued to that second",
+  "accounts whose collateral is worth less than their debt are insolvent and left out of the position, collateral and debt-backed statistics, and counted",
+  "prices are the Compound oracle in force at the snapshot block, as the W1 replay rebuilds it"
+ ],
+ "per_event_test": "identical to run_g1_positions.py: window statistic = mean over the 7 days from execution minus the mean over the 7 days before; two-sided placebo rank p against at most 200 placebo days of the same asset whose windows, widened by 5 days, hold no change to it; Bonferroni over the outcomes with a value",
+ "pass_rule": "identical to outcome_check.G1_DEFAULTS: Benjamini-Hochberg at q 0.10 over events, at least 3 rejections, and a binomial p (events with Bonferroni p at most 0.10) of at most 0.05",
+ "co_primary_pooled_tests": {
+  "statistic": "per outcome, the mean over tested events of the rank-based normal score of the event's window statistic among its own placebo days, times the expected direction (run_g1_power.pooled_tests, directional_score)",
+  "expected_direction_for_a_raise": {"borrow_growth": 1, "liq_volume": -1, "position": -1, "utilization": 1},
+  "a_cut_flips_the_direction": true,
+  "p_value": "one-sided randomization p from 4000 draws of one placebo day per event, seed 0",
+  "multiplicity": "Holm over the four outcomes at 0.05",
+  "power": "the minimum detectable effect at 80% power is reported next to each p-value, on the grid 0 to 2 placebo standard deviations in steps of 0.1"
+ },
+ "predictions_from_aave_v2": {
+  "liq_volume": "a directional response (on Aave v2 the pooled directional score was +0.67, p below 0.001, exploratory). The rules predict it: a cut makes positions liquidatable with nobody acting",
+  "position": "no directional response above the MDE (on Aave v2 +0.08, p 0.36, MDE about 0.5 placebo standard deviations, exploratory)",
+  "borrow_growth_and_utilization": "no prediction"
+ },
+ "secondary_outside_the_rule": [
+  "the split into wind-downs (collateral factor set to 1% or less) and ordinary changes",
+  "the mean absolute score (a response in either direction)",
+  "supply growth",
+  "the same tests with the window anchored on the on-chain announcement (ProposalCreated) instead of execution"
+ ]
+}
