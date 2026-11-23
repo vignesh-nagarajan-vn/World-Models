@@ -53,7 +53,7 @@ Here $d_t^{\theta'}$ is the distribution of z at step t under the new parameters
 
 **Question.** Does a sparse, learned interface for external factors generalize to held-out crises better than no external inputs or all inputs fed in densely?
 
-**Design.** Leave one crisis out at a time: Black Thursday (March 2020), Terra/LUNA (May 2022), FTX (November 2022), and the USDC depeg (March 2023) (#11, #12). Compare three arms that share everything except the exogenous interface: none, dense, and sparse with the invariance penalty. Merchant et al. (#3) found that the evaluation month explains 97.2% to 99.9% of performance variation, so splits must hold out whole regimes, never random windows.
+**Design.** Leave one crisis out at a time: Black Thursday (March 2020), Terra/LUNA (May 2022), FTX (November 2022), the USDC depeg (March 2023) (#11, #12), and the Curve exploit (July 2023), which forced the unwinding of large CRV positions on Aave v2. Compare three arms that share everything except the exogenous interface: none, dense, and sparse with the invariance penalty. Merchant et al. (#3) found that the evaluation month explains 97.2% to 99.9% of performance variation, so splits must hold out whole regimes, never random windows.
 
 **Metrics.** Rollout negative log-likelihood, CRPS, and error on liquidations and utilization during each crisis window. Also report which inputs the gate selects, and whether the selection is stable across folds.
 

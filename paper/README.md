@@ -20,7 +20,8 @@ Last updated: 2026-11-23.
 
 ## Conventions
 
-- **Placeholders.** Any sentence that needs a real result says `[TBD: ...]`. Never fill one from `ml-contributions/w1-w2-b1/experiments/`, whose numbers are synthetic pipeline checks, except the real-data folders `results/w1_real/`, `results/g1_positions/` and `results/d1_aws/`. Even those enter the paper only after an author has checked them.
+- **Placeholders.** Any sentence that needs a real result says `[TBD: ...]`. Never fill one from `ml-contributions/w1-w2-b1/experiments/`, whose numbers are synthetic pipeline checks.
+- **Real-data exceptions.** The real-data result folders listed in `CLAUDE.md` may fill a placeholder, but only after an author has checked the number.
 - **Dependencies.** The introduction leads with RQ1. If the G1 outcome check finds governance effects inside the noise, RQ1 becomes a case study, RQ3 leads, and the introduction's order and contributions change.
 - **G1 so far.** The per-position check on Aave v2 (2026-11-22) finds no effect above noise, so the condition above is met ([G1](../ml-contributions/w1-w2-b1/docs/G1_position_check.md)). Its outcome was changed after data was seen. The draft still leads with RQ1 until the authors decide.
 - **FinFM version.** A 4-page theory-only version (M1 to M3, no experiments) is in the private repo `vignesh-nagarajan-vn/AAAI-FinFM`, for a non-archival AAAI 2027 workshop. ICML allows prior presentation at such workshops. Keep the two from contradicting each other.

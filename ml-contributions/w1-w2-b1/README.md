@@ -130,6 +130,21 @@ The extract itself (about 1.1 GB) is not in the repository. The tests need no da
 `tests/chain_fixtures.py` builds histories, writes the logs mainnet would, and checks the
 rebuild.
 
+## Added 2026-11-23: G1 power, a frozen Compound check, cascades, maps and the rest of D1
+
+Overnight work on real data. Numbers are measured on mainnet logs; the analyses marked exploratory were defined after the result they follow.
+
+| Piece | Where | Result |
+|---|---|---|
+| Power of G1's rule | `experiments/run_g1_power.py` | The rule passes only at about 3.5 placebo SDs on every event, so G1's null is weak ([note](docs/G1_power_and_confirmatory.md)) |
+| Pooled directional tests (exploratory) | `run_g1_power.pooled_tests` | Aave v2: liquidations move as the rules predict (p below 0.001); the collateral ratio does not (p 0.36, MDE about 0.5 SD) |
+| Confirmatory G1 on Compound v2, frozen before its data | `experiments/g1_confirmatory_protocol.json`, `run_g1_compound.py`, `wmcredit/eval/compound_panel.py`, `run_compound_panel.py` | Per-event rule does not pass (26 tested). Pooled: liquidations +0.95, p 0.0002, rejected under Holm; collateral ratio +0.39, p 0.0225, not rejected ([result](experiments/results/g1_positions/g1_compound_confirmatory/g1_compound.md)) |
+| G1 anchored on the on-chain announcement | `experiments/run_g1_announce.py` | No collateral-ratio response to the announcement on either protocol; the liquidation response follows execution (exploratory) |
+| Real cascade tails | `experiments/run_real_cascades.py` | Hill index 0.57 on 1,363 Aave v2 cascades and 0.55 on 1,613 Compound v2 cascades: tails heavier than finite-mean. Each protocol's two largest cascades fall outside the five crisis windows ([tables](experiments/results/real_cascades/real_cascades.md)) |
+| Position snapshots and liquidation maps | `wmcredit/eval/position_snapshots.py`, `run_position_snapshots.py`, `run_real_maps.py` | 240 snapshots: before the 10 largest cascades per protocol, monthly, at every clean event and its announcement. The DEX-only lambda is near or above 1 at most pre-cascade states, so L_phi needs exchange depth (M3) first ([maps](experiments/results/real_maps/real_maps.md)) |
+| What the rules alone do at each event (exploratory) | `experiments/run_composition.py` | The rules alone made $0.38M (Aave, 25 events) and $14.6M (Compound, 30 events; $14.0M is one cWBTC cut) liquidatable; 89% and 73% of it by value was liquidated within 7 days ([tables](experiments/results/composition/composition.md)) |
+| D1: governance, DEX pools and gas | `d1_spec.side_filter`, `aws_logs.extract_days(side=...)`, `build_dex_panel.py`, `../d1-data-pipeline/scripts/aws_blocks.py`, `../rq1-governance-events/scripts/announcements.py` | The second extract agrees with the first to the log (31,653,115 = 31,636,280 plus 16,835 Maker logs the first did not filter for). 229 of 231 proposals dated on chain; 416 DEX pools with state; base fee for 13,815,518 blocks, none missing |
+
 ## Layout
 
 ```
@@ -140,18 +155,21 @@ wmcredit/
   sim/        amm.py exogenous.py simulator.py
   baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py harness.py
   eval/       metrics.py cascades.py stats.py tails.py estimators.py outcome_check.py intervention.py m1_predictions.py
-              m3_predictions.py position_panel.py (daily per-position panel for G1)
+              m3_predictions.py position_panel.py compound_panel.py (daily per-position panels for G1)
+              position_snapshots.py (every position at chosen blocks, for the liquidation map)
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
               rpc_logs.py (keyless JSON-RPC log source) aws_logs.py d1_spec.py (AWS Open Data extract and its filter)
   world_model.py
-tests/        pytest suite, 914 tests (W1 exactness and replay, chain rebuilds, W2 recovery, B1 recovery,
+tests/        pytest suite, 959 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
               metrics, decoders, RPC and AWS sources, position panel, tail statistics, RQ1 analysis,
               M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
               run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_p2_dead_zone.py run_s1_scaling.py
               d1_confirm_topics.py d1_confirm_topics_aws.py run_w1_real_replay.py w1_probe_price_sources.py
-              run_g1_positions.py run_fairness.py scan_gate.py and results/
+              run_g1_positions.py run_g1_power.py run_g1_compound.py run_g1_announce.py run_compound_panel.py
+              g1_confirmatory_protocol.json run_real_cascades.py run_position_snapshots.py run_real_maps.py
+              run_composition.py build_dex_panel.py run_fairness.py scan_gate.py and results/
 docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
@@ -160,7 +178,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 914 tests; about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 959 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -174,6 +192,15 @@ python experiments/run_s1_scaling.py          # S1 slope against positions withi
 python experiments/run_fairness.py --quick    # every baseline under one tuning budget
 python experiments/run_w1_real_replay.py --logs DIR   # real replay, about 15 minutes; DIR from aws_extract.py
 python experiments/run_g1_positions.py --window 7 --curve crisis   # G1 per position, seconds, reads the saved panel
+python experiments/run_g1_power.py --sims 1000          # G1 power and pooled tests, about 5 minutes
+python experiments/run_compound_panel.py --logs DIR     # Compound v2 position panel, about 4 minutes
+python experiments/run_g1_compound.py                   # the frozen confirmatory test, seconds
+python experiments/run_g1_announce.py                   # announcement-anchored G1, both protocols
+python experiments/run_real_cascades.py                 # real cascade tails, seconds
+python experiments/run_position_snapshots.py --logs DIR --blocks BLOCKS_DIR --out SNAP_DIR   # about 3 minutes per protocol
+python experiments/run_real_maps.py --snapshots SNAP_DIR
+python experiments/run_composition.py --snapshots SNAP_DIR
+python experiments/build_dex_panel.py --side DIR2       # DIR2 from aws_extract.py --side-out
 ```
 
 Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git Bash,
@@ -194,10 +221,10 @@ repo's CLAUDE.md notes.
 
 Steps 1 and 2 of the earlier list (the real replay and G1) ran on 2026-11-22. What is left:
 
-1. The authors decide the RQ1 framing after G1 (see `ml-contributions/README.md`,
-   Decisions needed).
-2. Finish D1: DEX swaps and liquidity and gas from the same AWS bucket, exchange prices,
-   and announcement dates. Extend the position panel to Compound v2.
+1. The authors review the overnight results of 2026-11-23 and the RQ3-first proposal
+   (`paper/proposal-rq3-lead.md`).
+2. Finish D1: exchange prices, gas prices before London (transactions table), and an
+   L_phi that includes exchange depth (M3 P2 on real swaps and exchange returns).
 3. Build the per-address datasets from the replayed state, fit W2 per protocol with
    hyperparameters chosen on pre-crisis held-out likelihood, and run E1 to E3 with the
    runner's protocol. Merge the replay statistics into Appendix A.
