@@ -41,7 +41,7 @@ rows since 2020 (all): 4594 | non-initial changes (requested classes): 3303 | in
 
 Unique (protocol,tx): 1138 | unique tx: 1078
 Unique (protocol,asset,tx) asset-interventions: 2455
-By protocol unique tx: {'aave_v3_core': 589, 'compound_v3': 77, 'aave_v2_main': 97, 'aave_v3_prime': 314, 'compound_v2': 59, 'aave_v2_amm': 2}
+By protocol unique tx: {'aave_v3_core': 589, 'compound_v2': 59, 'aave_v2_main': 97, 'aave_v3_prime': 314, 'compound_v3': 77, 'aave_v2_amm': 2}
 Governance-vote-linked rows: 1730 of 3303 | unique linked tx: 336
 By protocol linked share: {'aave_v2_amm': '10/90', 'aave_v2_main': '682/735', 'aave_v3_core': '602/1509', 'aave_v3_prime': '65/418', 'compound_v2': '202/218', 'compound_v3': '169/333'}
 
@@ -82,11 +82,12 @@ CRISIS (within 30d, either side), all core changes / large changes / large asset
   Terra/UST: all=23 large=18 (after-only large=7) large asset-interventions=17 protocols={'aave_v2_main': 13, 'compound_v2': 10}
   FTX: all=28 large=13 (after-only large=2) large asset-interventions=7 protocols={'aave_v2_main': 14, 'compound_v2': 13, 'compound_v3': 1}
   USDC depeg: all=45 large=3 (after-only large=3) large asset-interventions=2 protocols={'aave_v2_main': 6, 'aave_v3_core': 33, 'compound_v2': 1, 'compound_v3': 5}
-  any crisis: all 96 large 34 ; after-only all 47 large 12
+  Curve exploit: all=125 large=37 (after-only large=11) large asset-interventions=21 protocols={'aave_v2_main': 80, 'aave_v3_core': 34, 'compound_v2': 1, 'compound_v3': 10}
+  any crisis: all 221 large 71 ; after-only all 93 large 23
 
-CLEAN candidates (large ltv/lt, outside crisis+-30d, no other tx on same asset +-7d): 455 rows; 364 asset-interventions; 93 tx
- by protocol: {'aave_v2_main': 206, 'aave_v3_core': 67, 'compound_v2': 133, 'compound_v3': 49} by year: {2020: 4, 2021: 77, 2022: 51, 2023: 150, 2024: 117, 2025: 38, 2026: 18}
- governance-linked clean: 423
+CLEAN candidates (large ltv/lt, outside crisis+-30d, no other tx on same asset +-7d): 422 rows; 345 asset-interventions; 85 tx
+ by protocol: {'aave_v2_main': 176, 'aave_v3_core': 64, 'compound_v2': 133, 'compound_v3': 49} by year: {2020: 4, 2021: 77, 2022: 51, 2023: 117, 2024: 117, 2025: 38, 2026: 18}
+ governance-linked clean: 390
 
 Median rows per tx: 1 max 80
 Date range: 2020-01-21 2026-10-16

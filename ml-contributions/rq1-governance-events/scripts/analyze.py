@@ -35,7 +35,7 @@ def link(tx):
     if kind in ("compound_bravo","compound_alpha"): return f"https://compound.finance/governance/proposals/{i}",f"Compound proposal #{i}"
     return "",f"Aave gov v3 payload #{i} (mainnet PayloadsController)"
 
-CRISES=[("Black Thursday",dt.date(2020,3,12)),("Terra/UST",dt.date(2022,5,9)),("FTX",dt.date(2022,11,8)),("USDC depeg",dt.date(2023,3,11))]
+CRISES=[("Black Thursday",dt.date(2020,3,12)),("Terra/UST",dt.date(2022,5,9)),("FTX",dt.date(2022,11,8)),("USDC depeg",dt.date(2023,3,11)),("Curve exploit",dt.date(2023,7,30))]
 START=int(dt.datetime(2020,1,1,tzinfo=dt.timezone.utc).timestamp())
 PCT_CLASSES={"ltv","liquidation_threshold","liquidation_bonus","reserve_factor","close_factor"}
 def pct(r,v):

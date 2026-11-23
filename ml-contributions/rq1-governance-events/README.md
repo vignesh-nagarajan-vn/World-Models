@@ -2,7 +2,7 @@
 
 The count of real, timestamped risk-parameter changes that RQ1 can use as held-out interventions. It answers the methodology's largest risk: whether there are enough clean events to test interventional validity.
 
-**Verdict: RQ1 is viable on volume.** There are 85 clean governance proposals with large collateral-parameter changes, across 98 assets. A first outcome check on the 33 Aave v2 proposals (2026-11-19, [below](#outcome-check-g1-pilot)) finds that aggregate supply moves above noise only when a threshold is cut to about zero. Ordinary moves of 2 to 10 points sit inside the noise of that outcome.
+**Verdict: RQ1 is viable on volume.** There are 77 clean governance proposals with large collateral-parameter changes, across 98 assets. The count was 85 until 2026-11-23, when the 2023-07-30 Curve exploit joined the crisis windows. A first outcome check on the 33 Aave v2 proposals of the earlier clean tier (2026-11-19, [below](#outcome-check-g1-pilot)) finds that aggregate supply moves above noise only when a threshold is cut to about zero. Ordinary moves of 2 to 10 points sit inside the noise of that outcome.
 
 Data run: Ethereum mainnet, 2020-01-01 to 2026-10-16 (block 26,221,339). Pulled from Blockscout's keyless logs API on 2026-10-18. The analysis was re-run from the saved raw logs on 2026-10-22 and reproduced the CSV byte for byte.
 
@@ -12,15 +12,15 @@ Data run: Ethereum mainnet, 2020-01-01 to 2026-10-16 (block 26,221,339). Pulled 
 |---|---|---|---|---|
 | All non-initial parameter changes | 3,303 | 1,138 | n/a | n/a |
 | Large: LTV or liquidation threshold moved at least 2 pp | 525 | 114 | 101 (+13 unlinked tx) | 105 |
-| **Clean**: large, outside every crisis window, isolated | **455** | **93** | **85 (+8 unlinked tx)** | **98** |
+| **Clean**: large, outside every crisis window, isolated | **422** | **85** | **77 (+8 unlinked tx)** | **98** |
 
 A transaction often changes many assets at once (median 1 row, maximum 80), so the unit of intervention is the proposal, not the row.
 
-**Clean transactions by protocol.** Aave v2: 33. Compound v2: 30. Aave v3 Core: 21. Compound v3: 11. Aave v3 Prime: 0. These sum to 95 because two transactions changed two protocols at once (Aave proposal 277, Compound #295).
+**Clean transactions by protocol.** Aave v2: 26. Compound v2: 30. Aave v3 Core: 19. Compound v3: 11. Aave v3 Prime: 0. These sum to 86 because one transaction changed two protocols at once. Before the Curve window was added the counts were 33, 30, 21 and 11.
 
-**Clean rows by year.** 2020: 4. 2021: 77. 2022: 51. 2023: 150. 2024: 117. 2025: 38. 2026: 18.
+**Clean rows by year.** 2020: 4. 2021: 77. 2022: 51. 2023: 117. 2024: 117. 2025: 38. 2026: 18.
 
-**Changes near crises (within 30 days).** Black Thursday: 0. Terra: 18 large. FTX: 13 large. USDC depeg: 3 large. These 34 large rows are excluded from the clean tier.
+**Changes near crises (within 30 days).** Black Thursday: 0. Terra: 18 large. FTX: 13 large. USDC depeg: 3 large. Curve exploit (2023-07-30, added 2026-11-23): 37 large. These 71 large rows are excluded from the clean tier.
 
 Full tables by protocol, parameter class and year are in [`out/summary.txt`](out/summary.txt). Every row is in [`out/risk_parameter_changes.csv`](out/risk_parameter_changes.csv).
 
@@ -28,7 +28,7 @@ Full tables by protocol, parameter class and year are in [`out/summary.txt`](out
 
 - **Usable levers.** Collateral parameters, reserve factors, caps and rate models vary. Close factor never changed on any covered protocol, and Compound v2's liquidation incentive never changed, so neither can be a held-out intervention.
 - **Black Thursday.** No parameter changes fall in its window, so it cannot test RQ1. It remains a valid RQ2 crisis holdout.
-- **Scope.** Aave v2 and Compound v2 hold 63 of the 93 clean transactions, run 2020 to 2024, and are almost entirely voted governance. They are the natural first targets for the exact protocol layer, with Aave v3 and Compound v3 as an out-of-sample test.
+- **Scope.** Aave v2 and Compound v2 hold 56 of the 85 clean transactions, run 2020 to 2024, and are almost entirely voted governance. They are the natural first targets for the exact protocol layer, with Aave v3 and Compound v3 as an out-of-sample test.
 - **Shift after 2025.** Most Aave v3 changes since 2025 are not tied to a governance vote (about 19% linked in 2025), so voted-governance events thin out in recent years.
 - **Timing and confounding.** Most large changes follow risk-vendor recommendations (Gauntlet, Chaos Labs) posted on the forum days or weeks earlier. The treatment time for anticipation is the announcement, not the on-chain execution. Announcement dates are not collected yet.
 - **Splits.** Split train and test by proposal or by time, so that assets changed by one proposal never straddle the split.
@@ -114,7 +114,7 @@ This pilot is per market: its placebo days exclude only changes to the same asse
 - **Large cuts can be.** UNI's cut from 40 to 20 lost 48% of supply (p 0.003), and TUSD's from 75 to 65 lost 47% (p 0.01). Neither has been checked for other news in its window.
 - **Small moves are not.** None of the 12 raises reaches p of 0.10, and none of the six other cuts does either. Most of those moves were 2 to 6 points.
 - **Anticipation is real.** ZRX supply fell from 40.5 million to 0.5 million tokens about two weeks before its wind-down executed. Measured from execution, it looks like a reversal. The treatment time should be the announcement, as the timing note above says.
-- **A missing crisis.** The Curve exploit of 2023-07-30, and the CRV unwinding that followed, sit inside the clean tier because the crisis list does not include them. Seven clean events fall within 30 days of it.
+- **A missing crisis.** The Curve exploit of 2023-07-30, and the CRV unwinding that followed, sat inside the clean tier because the crisis list did not include them. Seven clean events fell within 30 days of it. It joined the crisis list on 2026-11-23.
 
 **Aave v3 Core.** The same check on the 22 clean v3 Core proposals (`--protocol aave_v3_core`; [results](out/outcome_check_aave_v3.md)) finds nothing. Of 21 events with a series, none reaches rank p of 0.10 on post-change growth at either window. Its nine wind-downs are mostly LTV set to zero, which stops new borrowing but forces no sale. DefiLlama's v3 series also sums every v3 market on Ethereum, which mixes USDS and rsETH with Prime.
 
@@ -122,6 +122,6 @@ This pilot is per market: its placebo days exclude only changes to the same asse
 
 ## Next step
 
-- Add the Curve exploit (2023-07-30) to the crisis windows and rerun `analyze.py`, if the authors agree.
+- Done 2026-11-23: the Curve exploit (2023-07-30) is a crisis window in `analyze.py`, and the CSV and summary are rebuilt.
 - Collect announcement dates (forum and Snapshot) for the clean sample, and rerun the check from them.
 - Once D1 delivers per-address logs, measure liquidations and the health-factor distribution near the threshold for the same 33 events.
