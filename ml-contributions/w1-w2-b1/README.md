@@ -20,10 +20,9 @@ experiment that runs the RQ1, RQ2 and RQ3 protocols on the synthetic world
 
 ## Status, honestly
 
-- W1 is complete as code and validated against hand-computed contract arithmetic and
-  engine-generated histories. **The replay of real mainnet history has not been run**:
-  no chain-data host was reachable from the session that built this, and data access is
-  the open D1 decision in the tracker. The harness and the exact field list are ready.
+- W1 is complete as code and validated against contract arithmetic and synthetic
+  histories. **The replay of real mainnet history ran on 2026-11-22**: every priceable
+  Compound v2 liquidation and 99.63% of checked Aave v2 ones match to the smallest unit.
 - W2 and B1 are complete as code and validated on the synthetic world: the learned layers
   recover the true types, costs, impact and causal inputs; the baselines recover their own
   parameters and run through the same evaluation. **Nothing here is a paper result**; the
@@ -116,25 +115,43 @@ Both findings above were followed up on the synthetic world. Nothing below is a 
 The first reading of the P2 miss, that sales sit inside the dead zone, was wrong. A sale's own
 impact is within tau, but the gap at that step is not, because the price fall opened it.
 
+## Added 2026-11-22: real chain data, the W1 replay and G1 per position
+
+The first work on real data. Every number below is measured on mainnet logs.
+
+| Piece | Where | Result |
+|---|---|---|
+| Keyless log extract from AWS Open Data, 2019-05-07 to 2024-12-31 | `wmcredit/data/aws_logs.py`, `wmcredit/data/d1_spec.py`, `../d1-data-pipeline/scripts/aws_extract.py` | 2,066 days, none missing, 31.6 million logs. All 43 decoder hashes confirmed ([AWS source](../d1-data-pipeline/AWS_SOURCE.md), `experiments/d1_confirm_topics_aws.py`) |
+| W1 replay from the contracts' own bookkeeping events | `wmcredit/protocol/aave_chain.py`, `compound_chain.py`, `experiments/run_w1_real_replay.py` | Compound v2 20,009 of 20,009 priceable liquidations. Aave v2 32,706 of 32,827 with held-out oracle choice, all under some live aggregator ([replay](docs/W1_real_replay.md)) |
+| Price-source evidence for Aave's adapter assets | `experiments/w1_probe_price_sources.py` | Each adapter formula reproduces its source's liquidations |
+| Daily position panel and G1 per position, Aave v2 | `wmcredit/eval/position_panel.py`, `experiments/run_g1_positions.py` | No effect above noise on the primary outcome, 0 of 23 after Benjamini-Hochberg. Not a clean pre-registration ([G1](docs/G1_position_check.md)) |
+
+The extract itself (about 1.1 GB) is not in the repository. The tests need no data:
+`tests/chain_fixtures.py` builds histories, writes the logs mainnet would, and checks the
+rebuild.
+
 ## Layout
 
 ```
 wmcredit/
   protocol/   fixedpoint.py aave_v2.py compound_v2.py fast.py smooth.py params.py replay.py learned.py
+              aave_chain.py compound_chain.py (state rebuilt from mainnet logs)
   agents/     features.py borrower.py liquidator.py arbitrageur.py price_process.py exogate.py train.py
   sim/        amm.py exogenous.py simulator.py
   baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py harness.py
   eval/       metrics.py cascades.py stats.py tails.py estimators.py outcome_check.py intervention.py m1_predictions.py
-              m3_predictions.py
+              m3_predictions.py position_panel.py (daily per-position panel for G1)
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
-              rpc_logs.py (keyless JSON-RPC log source)
+              rpc_logs.py (keyless JSON-RPC log source) aws_logs.py d1_spec.py (AWS Open Data extract and its filter)
   world_model.py
-tests/        pytest suite, 820 tests (W1 exactness and replay, W2 recovery, B1 recovery, metrics,
-              decoders, RPC source, tail statistics, RQ1 analysis, M1 and M3 measurements, harness)
+tests/        pytest suite, 914 tests (W1 exactness and replay, chain rebuilds, W2 recovery, B1 recovery,
+              metrics, decoders, RPC and AWS sources, position panel, tail statistics, RQ1 analysis,
+              M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
               run_rq1_checks.py run_m1_learned.py run_m3_learned.py run_p2_dead_zone.py run_s1_scaling.py
-              d1_confirm_topics.py run_fairness.py scan_gate.py and results/
+              d1_confirm_topics.py d1_confirm_topics_aws.py run_w1_real_replay.py w1_probe_price_sources.py
+              run_g1_positions.py run_fairness.py scan_gate.py and results/
 docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
@@ -143,7 +160,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 820 tests; about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 914 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -155,6 +172,8 @@ python experiments/run_m3_learned.py --quick  # M3 predictions on learned models
 python experiments/run_p2_dead_zone.py        # P2 with the dead zone, seconds
 python experiments/run_s1_scaling.py          # S1 slope against positions within h, seconds
 python experiments/run_fairness.py --quick    # every baseline under one tuning budget
+python experiments/run_w1_real_replay.py --logs DIR   # real replay, about 15 minutes; DIR from aws_extract.py
+python experiments/run_g1_positions.py --window 7 --curve crisis   # G1 per position, seconds, reads the saved panel
 ```
 
 Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git Bash,
@@ -164,7 +183,8 @@ repo's CLAUDE.md notes.
 ## How this maps onto the paper
 
 - Model section (1.25 pages): `docs/paper_text.md`, from the implemented W2.
-- W1 sentence and Appendix A: `docs/paper_text.md`; appendix statistics wait for D1.
+- W1 sentence and Appendix A: `docs/paper_text.md`; the replay statistics and a candidate
+  sentence are in `docs/W1_real_replay.md`, not yet merged.
 - Appendix B (M3): `math-derivations/model-layer-guarantees.md`.
 - Baseline rows: every table produced by `experiments/run_smoke.py` already carries them.
 - Novelty: nothing here claims new mathematics or a new result; the two M3 statements are
@@ -172,14 +192,12 @@ repo's CLAUDE.md notes.
 
 ## What to do next, in order
 
-1. Decide D1 data access (archive node, Dune, The Graph or BigQuery), decode the logs
-   with `wmcredit/data/abi.py` into the event streams in `docs/data_schema.md`, run
-   `Replayer` on Aave v2 and Compound v2, and record the match rate and every mismatch in
-   Appendix A.
-2. G1 outcome check on 10 to 15 clean proposals with the replayed state, before E1. The
-   code is ready (`wmcredit/eval/outcome_check.py`); the window length needs a decision
-   first, because 30 days leaves no clean Aave v2 window. A per-market supply pilot ran on
-   2026-11-19 (see `rq1-governance-events/README.md`).
+Steps 1 and 2 of the earlier list (the real replay and G1) ran on 2026-11-22. What is left:
+
+1. The authors decide the RQ1 framing after G1 (see `ml-contributions/README.md`,
+   Decisions needed).
+2. Finish D1: DEX swaps and liquidity and gas from the same AWS bucket, exchange prices,
+   and announcement dates. Extend the position panel to Compound v2.
 3. Build the per-address datasets from the replayed state, fit W2 per protocol with
    hyperparameters chosen on pre-crisis held-out likelihood, and run E1 to E3 with the
-   runner's protocol.
+   runner's protocol. Merge the replay statistics into Appendix A.

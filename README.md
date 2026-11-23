@@ -30,8 +30,9 @@ World-Models/
 │   ├── vignesh-literature/        15 selected papers (PDFs), writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
+│   ├── d1-data-pipeline/          chain-data extraction: keyless AWS Open Data source (used), BigQuery route (drafted)
 │   ├── rq1-governance-events/     on-chain count of the 85 clean governance proposals for RQ1, and the G1 outcome pilot
-│   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests
+│   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, real W1 replay and G1
 ├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees
 └── paper/                         ICML draft by section: introduction, related work, theory, with a section tracker
 ```

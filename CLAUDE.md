@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-11-19.**
+**Last verified: 2026-11-23.**
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). The model code runs only on a synthetic world so far: no per-position chain data has been loaded, because data access (D1) is undecided. The one real outcome data in the repo is DefiLlama's daily supply per Aave v2 asset, used by the G1 pilot.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). Real chain data arrived on 2026-11-22: every Aave v2 and Compound v2 log from 2019 to 2024, extracted keylessly from AWS Open Data. The exact protocol layer replays it (W1 done), and G1 has run per position on Aave v2. The learned layers, baselines and E1 to E3 still run only on a synthetic world.
 
 A 4-page theory version of the paper (M1 to M3 only, no experiments) is in a separate private repo, `vignesh-nagarajan-vn/AAAI-FinFM`, for the non-archival FinFM workshop at AAAI 2027. Edit that repo through the GitHub API only; keep no local clone of it.
 
@@ -45,22 +45,26 @@ literature-review/
   shriraghav-literature/  Shriraghav's review, empty (.gitkeep)
 ml-contributions/
   README.md                tracker: ICML bar, page budget, work items, status, links
+  d1-data-pipeline/        AWS_SOURCE.md and scripts/aws_extract.py (the keyless log extract in use);
+                           README.md and scripts/bq_logs.py (BigQuery route, drafted, not run)
   rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
                            CSV, raw Blockscout logs, fetch and analysis scripts, and the G1 pilot
                            (outcomes_llama.py, raw/defillama/, out/outcome_check.*)
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
-    wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay),
-                           agents/, sim/, baselines/, eval/, data/ (synthetic worlds, log decoders,
-                           keyless RPC log source rpc_logs.py), world_model.py
-    tests/                 pytest suite (820 tests, about 2 to 4 minutes here), including a cross-check
+    wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
+                           aave_chain.py, compound_chain.py rebuilding state from mainnet logs),
+                           agents/, sim/, baselines/, eval/ (incl. position_panel.py), data/ (synthetic
+                           worlds, log decoders, rpc_logs.py, aws_logs.py and d1_spec.py), world_model.py
+    tests/                 pytest suite (914 tests, about 2 to 4 minutes here), including a cross-check
                            against the M1 solver in math-derivations/cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; run_multiseed, run_ablations, run_rq1_checks,
                            run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks;
                            run_p2_dead_zone and run_s1_scaling revise two M3 predictions; d1_confirm_topics
-                           checks decoder topic hashes against real logs
-                           (protocol_config.py and m3_config.py fix seeds, splits and thresholds); results/ holds their output
-    docs/                  W1, W2, B1 notes, M3 prediction methods, data schema D1 must deliver, experiment methods,
-                           draft model text and appendices
+                           checks decoder topic hashes against real logs; run_w1_real_replay and run_g1_positions
+                           run W1 and G1 on real data (protocol_config.py and m3_config.py fix seeds, splits and
+                           thresholds); results/ holds their output, real data only in w1_real/, g1_positions/, d1_aws/
+    docs/                  W1, W2, B1 notes, W1 real replay, G1 per position, M3 prediction methods, data schema
+                           D1 must deliver, experiment methods, draft model text and appendices
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
 math-derivations/
   README.md                 tracker: the 3 derivations the paper needs, page budget, status, links
@@ -87,7 +91,7 @@ paper/
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The exceptions are `results/w1_real/`, `results/g1_positions/` and `results/d1_aws/`, which are real data but still need an author's check before entering the paper |
 
 ## Conventions
 
@@ -156,6 +160,13 @@ cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" pyt
 # G1 pilot: supply around the clean Aave v2 events from the saved DefiLlama copy (seconds; --protocol aave_v3_core for v3, --refresh re-downloads)
 cd ml-contributions/rq1-governance-events/scripts && SP="$(cd .. && pwd -W)" python outcomes_llama.py
 
+# D1 log extract from AWS Open Data (dry run prints sizes; the full 2019 to 2024 pass reads about 660 GB, about 100 minutes)
+python ml-contributions/d1-data-pipeline/scripts/aws_extract.py --dry-run --start 2021-05-01 --end 2021-05-31
+
+# W1 replay on the extract (about 15 minutes, no network), and G1 per position from the saved panel (seconds)
+cd ml-contributions/w1-w2-b1 && python experiments/run_w1_real_replay.py --logs DIR
+cd ml-contributions/w1-w2-b1 && python experiments/run_g1_positions.py --window 7 --curve crisis
+
 # Model package tests (numpy, scipy, pandas, torch; about 4 minutes on this machine, longer on Shriraghav's)
 cd ml-contributions/w1-w2-b1 && python -m pytest -q
 
@@ -176,12 +187,14 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Blocked sources.** `gauntlet.xyz` fails TLS verification; do not bypass it. The Kao et al. PDF comes from https://scfab.github.io/2020/FAB2020_p5.pdf. The BIS link https://www.bis.org/publ/work1062.pdf returns an HTML landing page; the real PDF is at https://www.bis.org/publications/working-paper-1062-systemic-fragility-decentralised-markets.pdf.
 - **Blockscout and public nodes.** Blockscout's keyless API rate-limits hard (penalties up to an hour), and on 2026-11-19 its topic-filtered `getLogs` returned no logs for queries that have them. Public Ethereum RPC nodes (publicnode, llamarpc, drpc and others) failed the TLS handshake from this machine; do not bypass it.
 - **Flashbots RPC.** `https://rpc.flashbots.net` serves keyless `eth_getLogs` over at most 2,000 blocks, with timestamps. Only recent blocks are reliable; many backends answer "pruned history" even for 2024. Two processes at once trigger HTTP 429, so run one, through `ml-contributions/w1-w2-b1/wmcredit/data/rpc_logs.py`.
+- **AWS Open Data.** `https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.0/eth/logs/date=YYYY-MM-DD/` serves ethereum-etl tables keylessly, one Snappy Parquet file per day (150 to 530 MB). There is no index on address, so each day is read whole. The 1.1 GB extract is not in the repo; tests need no data. Needs `pyarrow`.
 - **DefiLlama.** `https://api.llama.fi/protocol/aave-v2` is keyless and gives daily tokens held and borrowed per asset since 2020-11-29. Aave v2 is no longer in its yields API.
 - **Heredocs and stdin.** `python - <<'EOF' ... < /dev/null` runs nothing, because the redirect replaces the heredoc. A bare `cat > file` with no input blocks until the tool times out.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
-  - Data access (D1) blocks the real W1 replay, per-position G1, and E1 to E3. Only the user can create the accounts. Three chain values must be confirmed before the replay (see `w1-w2-b1/docs/W1_protocol_layer.md`).
-  - The G1 pilot (2026-11-19) found aggregate supply moves above noise only for wind-downs and large cuts. Whether to reframe RQ1, and whether to add the 2023-07-30 Curve exploit to the crisis windows, are the authors' decisions.
+  - D1 still lacks DEX swaps, gas, exchange prices and announcement dates, and the position panel covers Aave v2 only. E1 to E3 need W2 fit to real data.
+  - G1 per position (2026-11-22) found no effect above noise, which meets the paper's rule for making RQ1 a case study and RQ3 the lead. The authors decide whether to apply it.
+  - G1 counted the 2023-07-30 Curve exploit as a crisis; `rq1-governance-events/scripts/analyze.py` does not yet.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

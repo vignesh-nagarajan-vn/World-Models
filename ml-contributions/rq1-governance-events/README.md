@@ -108,7 +108,7 @@ Run on 2026-11-19 by [`scripts/outcomes_llama.py`](scripts/outcomes_llama.py). F
 
 With Benjamini-Hochberg at q = 0.10 over the same 26 events, four survive: xSUSHI, ENS, UNI and TUSD. All four are cuts and all are outflows.
 
-This pilot is per market: its placebo days exclude only changes to the same asset. That answers the window problem in the tracker, where no clean Aave v2 proposal has a 30-day window clear of every other one. The pre-registered G1 check in `w1-w2-b1/wmcredit/eval/outcome_check.py` uses protocol-level outcomes (borrow growth, liquidated volume, health-factor quantiles) that need D1, so it has not run on real data.
+This pilot is per market: its placebo days exclude only changes to the same asset. That answers the window problem in the tracker, where no clean Aave v2 proposal has a 30-day window clear of every other one. The pre-registered G1 check in `w1-w2-b1/wmcredit/eval/outcome_check.py` uses protocol-level outcomes (borrow growth, liquidated volume, health-factor quantiles) that need D1. It ran on real Aave v2 positions on 2026-11-22 and found no effect above noise on its primary outcome ([result](../w1-w2-b1/docs/G1_position_check.md)).
 
 - **Wind-downs are visible.** xSUSHI, BAL and ENS lost 26% to 71% of supply within 30 days, each at rank p of 0.04 or lower. CRV's wind-down reached p 0.09; BAT's and ZRX's did not.
 - **Large cuts can be.** UNI's cut from 40 to 20 lost 48% of supply (p 0.003), and TUSD's from 75 to 65 lost 47% (p 0.01). Neither has been checked for other news in its window.
