@@ -87,7 +87,24 @@ The pass needs `pyarrow`, bandwidth for about 660 GB and a few GB of scratch spa
 
 ## What this does not cover
 
-- **Traces and transactions.** Gas prices and internal calls are in other tables of the same bucket. D1's gas series and any call-level data still need a pass over those.
-- **DEX swaps, centralized-exchange prices, announcement dates.** They are other D1 fields and other sources.
+- **Traces and transactions.** Internal calls and the price each transaction paid are in other tables of the same bucket. The base fee per block is now extracted (below).
+- **Gas before London.** Prices before the London upgrade (2021-08-05) still need the transactions table, about 400 MB a day.
+- **Centralized-exchange prices.** Another source, not yet chosen.
 - **Other chains and Aave v3, Compound v3.** The spec lists Aave v2 main market and Compound v2 on Ethereum only.
 - **BigQuery itself.** Creating the account, the dry run of `bq_logs.py` and a row-level comparison of the two sources remain for an author.
+
+## Added 2026-11-23: a second pass with governance, DEX pools and gas
+
+A fresh pass of the same range ran on 2026-11-23 with two additions. The main filter and its fingerprint (`afd0c3f9f9cc`) are unchanged, so the main output is the extract described above.
+
+- **Side output.** `aws_extract.py --side-out DIR2` filters each downloaded day a second time with `d1_spec.side_filter`, into its own folder and manifest. One download serves both.
+  - Governance: every log of Aave governance v2, Compound GovernorAlpha, GovernorBravo and the Timelock. `rq1-governance-events/scripts/announcements.py` turns them into on-chain announcement dates.
+  - DEX pools: Uniswap v2 pairs and v3 pools (four fee tiers) of every Aave v2 and Compound v2 underlying against WETH, USDC, USDT and DAI. `w1-w2-b1/experiments/build_dex_panel.py` turns them into a daily pool panel.
+  - Pool addresses: 774 candidates computed with CREATE2. The computed WETH/USDC pools emit logs on a real day, so the constants are right.
+  - Not covered: SushiSwap (the init code hash tried for it gave a pair with no logs) and Curve pools.
+- **Gas.** `scripts/aws_blocks.py` reads the bucket's `blocks` table (11.7 GB for the range) and writes the daily base fee to `w1-w2-b1/experiments/results/d1_gas/gas_daily.csv`.
+
+```bash
+python ml-contributions/d1-data-pipeline/scripts/aws_extract.py --out DIR --side-out DIR2 --start 2019-05-07 --end 2024-12-31
+python ml-contributions/d1-data-pipeline/scripts/aws_blocks.py --out BLOCKS_DIR
+```

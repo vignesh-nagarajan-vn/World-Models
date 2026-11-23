@@ -186,3 +186,80 @@ def build(rq1_dir: str = RQ1_DIR) -> D1Spec:
     for name, r in m["InterestRateModel"].items():
         spec.rate_models[r["address"].lower()] = {k: v for k, v in r.items() if k != "address"} | {"name": name, "block": m["Blocks"].get(name)}
     return spec
+
+
+# ---- the side extract: governance contracts and DEX pools (added 2026-11-23) ------------------------------------
+# These logs go to a second output folder in the same pass (`aws_logs.extract_days(side=...)`), so the main filter
+# above and its fingerprint stay as the W1 replay used them.
+#
+# Governance. Every log of the contracts that create, queue and execute the risk-parameter proposals of
+# `rq1-governance-events`. ProposalCreated gives the on-chain announcement date, the latest date the change was public.
+# Aave's address is the emitter of the saved executions in raw/gov_aave_v2_exec.json; Compound's are in mainnet.json.
+#
+# DEX pools. Uniswap v2 pairs and Uniswap v3 pools of every Aave v2 and Compound v2 underlying against WETH, USDC, USDT
+# and DAI, at the four v3 fee tiers. Pool addresses are computed with CREATE2 from the factory and its init code hash.
+# A wrong constant gives addresses that emit nothing, so `dex_pools` is checked against real logs: on 2022-06-13 the
+# computed WETH/USDC pools emitted 11,681 (v2), 18,556 (v3 0.05%) and 3,082 (v3 0.3%) logs. SushiSwap is left out,
+# because the init code hash tried for it gave a WETH/USDC pair with no logs. Curve pools (stETH, stablecoins) are not
+# covered either.
+UNISWAP_V2_FACTORY = "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f"
+UNISWAP_V2_INIT_CODE_HASH = "0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f"
+UNISWAP_V3_FACTORY = "0x1f98431c8ad98523631ae4a59f267346ea31f984"
+UNISWAP_V3_INIT_CODE_HASH = "0xe34f199b19b2b4f47f68442619d555527d244f78a3297ea89325f843f87b8b54"
+UNISWAP_V3_FEES = (100, 500, 3000, 10000)
+DEX_QUOTES = ("WETH", "USDC", "USDT", "DAI")
+
+
+def _create2(factory: str, salt: bytes, init_code_hash: str) -> str:
+    return "0x" + keccak256(b"\xff" + bytes.fromhex(factory[2:]) + salt + bytes.fromhex(init_code_hash[2:]))[12:].hex()
+
+
+def uniswap_v2_pair(token_a: str, token_b: str) -> str:
+    t0, t1 = sorted([token_a.lower(), token_b.lower()])
+    return _create2(UNISWAP_V2_FACTORY, keccak256(bytes.fromhex(t0[2:]) + bytes.fromhex(t1[2:])), UNISWAP_V2_INIT_CODE_HASH)
+
+
+def uniswap_v3_pool(token_a: str, token_b: str, fee: int) -> str:
+    t0, t1 = sorted([token_a.lower(), token_b.lower()])
+    salt = keccak256(bytes(12) + bytes.fromhex(t0[2:]) + bytes(12) + bytes.fromhex(t1[2:]) + fee.to_bytes(32, "big"))
+    return _create2(UNISWAP_V3_FACTORY, salt, UNISWAP_V3_INIT_CODE_HASH)
+
+
+def governance_contracts(rq1_dir: str = RQ1_DIR) -> Dict[str, str]:
+    with open(os.path.join(rq1_dir, "raw", "gov_aave_v2_exec.json")) as fh:
+        aave = {g["address"].lower() for g in json.load(fh)}
+    if len(aave) != 1:
+        raise ValueError(f"expected one Aave governance emitter in gov_aave_v2_exec.json, found {sorted(aave)}")
+    with open(os.path.join(rq1_dir, "ext", "mainnet.json")) as fh:
+        C = json.load(fh)["Contracts"]
+    return {"AaveGovernanceV2": aave.pop(), "CompoundGovernorAlpha": C["GovernorAlpha"].lower(),
+            "CompoundGovernorBravo": C["GovernorBravo"].lower(), "CompoundTimelock": C["Timelock"].lower()}
+
+
+def dex_pools(spec: D1Spec) -> Dict[str, dict]:
+    """address -> {dex, token0, token1, symbol0, symbol1, fee}: every candidate pool. Many never existed; they emit nothing."""
+    tokens: Dict[str, str] = {}
+    for r in spec.aave_reserves:
+        tokens[r.underlying.lower()] = r.symbol
+    for sym, c in spec.ctokens.items():
+        if c["underlying"]:
+            tokens.setdefault(c["underlying"].lower(), sym[1:])
+    by_sym = {s: a for a, s in tokens.items()}
+    pools: Dict[str, dict] = {}
+    for q in DEX_QUOTES:
+        qa = by_sym[q]
+        for a, s in tokens.items():
+            if a == qa:
+                continue
+            t0, t1 = sorted([a, qa])
+            s0, s1 = (tokens[t0], tokens[t1])
+            pools[uniswap_v2_pair(a, qa)] = {"dex": "uniswap_v2", "token0": t0, "token1": t1, "symbol0": s0, "symbol1": s1, "fee": 3000}
+            for fee in UNISWAP_V3_FEES:
+                pools[uniswap_v3_pool(a, qa, fee)] = {"dex": "uniswap_v3", "token0": t0, "token1": t1, "symbol0": s0, "symbol1": s1,
+                                                     "fee": fee}
+    return pools
+
+
+def side_filter(spec: D1Spec, rq1_dir: str = RQ1_DIR) -> LogFilter:
+    """Every log of the governance contracts and the candidate DEX pools."""
+    return LogFilter(frozenset(governance_contracts(rq1_dir).values()) | frozenset(dex_pools(spec)))

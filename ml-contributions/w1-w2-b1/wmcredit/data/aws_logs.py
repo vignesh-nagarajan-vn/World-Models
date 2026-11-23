@@ -327,22 +327,36 @@ def read_manifest(out_dir: str) -> Dict[str, dict]:
 
 
 def _job(args) -> dict:
-    src, dst, flt = args
+    src, dst, flt = args[:3]
     t = time.time()
     tot = filter_file(src, dst, flt)
     tot["filter_seconds"] = round(time.time() - t, 2)
+    if len(args) > 3 and args[3] is not None:      # a side filter: the same download, a second output folder
+        side_dst, side_flt = args[3]
+        t = time.time()
+        side = filter_file(src, side_dst, side_flt)
+        side["filter_seconds"] = round(time.time() - t, 2)
+        tot["side"] = side
     return tot
 
 
 def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir: Optional[str] = None, connections: int = 12,
                  workers: int = 3, max_buffered: int = 8, log: Callable[[str], None] = print,
-                 fetch: Callable = download, stop_after: Optional[int] = None) -> dict:
+                 fetch: Callable = download, stop_after: Optional[int] = None,
+                 side: Optional[Tuple[str, LogFilter]] = None) -> dict:
     """Run the pass over `days`. A day is done when its output file exists and
     the manifest has its line for this filter, so a second call resumes, and
     a call with a changed filter extracts the asked days again. `connections`
     downloads run at once, `workers` processes filter, and at most
-    `max_buffered` downloaded files sit on disk. Returns a summary."""
+    `max_buffered` downloaded files sit on disk. Returns a summary.
+
+    `side`, an (output folder, filter) pair, filters each download a second
+    time into that folder with its own manifest, so other logs (DEX pools,
+    governance) come from the same download without changing the main
+    filter or its fingerprint. A day counts as done only when both outputs are."""
     os.makedirs(out_dir, exist_ok=True)
+    if side is not None:
+        os.makedirs(side[0], exist_ok=True)
     tmp_dir = tmp_dir or os.path.join(out_dir, "_tmp")
     os.makedirs(tmp_dir, exist_ok=True)
     for f in os.listdir(tmp_dir):                      # leftovers of an interrupted run: only files this pass names
@@ -350,7 +364,16 @@ def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir:
             os.remove(os.path.join(tmp_dir, f))
     done = read_manifest(out_dir)
     mark = flt.fingerprint()
-    todo = [d for d in days if not (d.date in done and done[d.date].get("filter") == mark and os.path.exists(out_path(out_dir, d.date)))]
+    side_done = read_manifest(side[0]) if side is not None else {}
+    side_mark = side[1].fingerprint() if side is not None else None
+
+    def is_done(d: DayFile) -> bool:
+        main_ok = d.date in done and done[d.date].get("filter") == mark and os.path.exists(out_path(out_dir, d.date))
+        side_ok = side is None or (d.date in side_done and side_done[d.date].get("filter") == side_mark
+                                   and os.path.exists(out_path(side[0], d.date)))
+        return main_ok and side_ok
+
+    todo = [d for d in days if not is_done(d)]
     if stop_after is not None:
         todo = todo[:stop_after]
     log(f"aws_logs: {len(days)} days asked, {len(days) - len(todo)} already done, {len(todo)} to do, {sum(d.size for d in todo) / 1e9:.1f} GB")
@@ -361,6 +384,7 @@ def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir:
     t0 = time.time()
     stats = {"days": 0, "bytes": 0, "kept": 0, "failed": []}
     manifest = open(os.path.join(out_dir, "manifest.jsonl"), "a")
+    side_manifest = open(os.path.join(side[0], "manifest.jsonl"), "a") if side is not None else None
 
     def fetch_one(d: DayFile):
         slots.acquire()
@@ -396,7 +420,8 @@ def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir:
                         stats["failed"].append((d.date, repr(e)[:200]))
                         log(f"aws_logs: {d.date} download FAILED: {e!r}")
                         continue
-                    filters[cpu.submit(_job, (path, out_path(out_dir, d.date), flt))] = (d, path, secs)
+                    side_arg = (out_path(side[0], d.date), side[1]) if side is not None else None
+                    filters[cpu.submit(_job, (path, out_path(out_dir, d.date), flt, side_arg))] = (d, path, secs)
                 else:
                     d, path, secs = filters.pop(fut)
                     try:
@@ -405,8 +430,14 @@ def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir:
                         stats["failed"].append((d.date, repr(e)[:200]))
                         log(f"aws_logs: {d.date} filter FAILED: {e!r}")
                     else:
+                        side_tot = tot.pop("side", None)
                         row = {"date": d.date, "key": d.key, "bytes": d.size, "download_seconds": secs, "filter": mark, **tot}
                         with lock:
+                            if side_manifest is not None and side_tot is not None:
+                                side_manifest.write(json.dumps({"date": d.date, "key": d.key, "bytes": d.size, "filter": side_mark,
+                                                                **side_tot}) + "\n")
+                                side_manifest.flush()
+                                os.fsync(side_manifest.fileno())
                             manifest.write(json.dumps(row) + "\n")
                             manifest.flush()
                             os.fsync(manifest.fileno())
@@ -424,6 +455,8 @@ def extract_days(days: Sequence[DayFile], out_dir: str, flt: LogFilter, tmp_dir:
                             pass
                         slots.release()
     manifest.close()
+    if side_manifest is not None:
+        side_manifest.close()
     stats["seconds"] = round(time.time() - t0, 1)
     return stats
 

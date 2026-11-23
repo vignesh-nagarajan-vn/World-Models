@@ -7,6 +7,7 @@ Parquet file per day. The contract and event list is
 
     python aws_extract.py --dry-run --start 2021-05-01 --end 2021-05-31     # sizes only, nothing downloaded
     python aws_extract.py --out DIR --start 2020-11-30 --end 2024-12-31     # the pass; rerun to resume
+    python aws_extract.py --out DIR --side-out DIR2 ...                     # also governance and DEX pool logs, into DIR2
 
 A day is downloaded whole (150 to 530 MB), filtered and deleted, so the pass
 needs bandwidth and a few GB of scratch space, not storage for the chain.
@@ -39,6 +40,7 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--max-buffered", type=int, default=15, help="downloaded files allowed on disk at once")
     ap.add_argument("--days", type=int, default=None, help="stop after this many days (for a trial)")
+    ap.add_argument("--side-out", default=None, help="second output folder for governance and DEX pool logs (d1_spec.side_filter)")
     a = ap.parse_args(argv)
     spec = d1_spec.build()
     days = aws_logs.list_days(a.start, a.end)
@@ -59,9 +61,18 @@ def main(argv=None) -> int:
     with open(os.path.join(a.out, "filter_spec.json"), "w") as fh:
         f = spec.log_filter()
         json.dump({"summary": spec.summary(), "addresses": sorted(f.addresses), "topic0": spec.topic0, "transfer_parties": sorted(f.transfer_parties)}, fh, indent=1)
+    side = None
+    if a.side_out:
+        os.makedirs(a.side_out, exist_ok=True)
+        sf = d1_spec.side_filter(spec)
+        with open(os.path.join(a.side_out, "filter_spec.json"), "w") as fh:
+            json.dump({"governance": d1_spec.governance_contracts(), "dex_pools": d1_spec.dex_pools(spec),
+                       "fingerprint": sf.fingerprint()}, fh, indent=1)
+        side = (a.side_out, sf)
+        print(f"side filter: {len(sf.addresses)} addresses into {a.side_out}")
     t = time.time()
     stats = aws_logs.extract_days(days, a.out, spec.log_filter(), connections=a.connections, workers=a.workers,
-                                  max_buffered=a.max_buffered, stop_after=a.days)
+                                  max_buffered=a.max_buffered, stop_after=a.days, side=side)
     print(f"done: {stats['days']} days, {stats['bytes'] / 1e9:.1f} GB, {stats['kept']} logs kept, {len(stats['failed'])} failed, {(time.time() - t) / 60:.1f} min")
     for d, why in stats["failed"]:
         print(f"  FAILED {d}: {why}")

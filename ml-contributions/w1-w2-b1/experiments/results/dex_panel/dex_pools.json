@@ -1,0 +1,3330 @@
+{
+ "0x000ea4a83acefdd62b1b43e9ccc281f442651520": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x004375dff511095cc5a197a54140a24efef3a416": {
+  "dex": "uniswap_v2",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "WBTC",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x00cef0386ed94d738c8f8a74e8bfd0376926d24c": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "BUSD",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x020c349a0541d76c16f501abc6b2e9c98adae892": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "USDC",
+  "symbol1": "SNX",
+  "fee": 10000
+ },
+ "0x026babd2ae9379525030fc2574e39bc156c10583": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "WBTC",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x02dd9ff64eec5d866a512ef08463c7c85a14e4aa": {
+  "dex": "uniswap_v2",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "BAT",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x0357079bbecadd7bd4b7a9f418014679fc4e3926": {
+  "dex": "uniswap_v2",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x03b0250a420b4a1c2a058be85d38a5afcffeda35": {
+  "dex": "uniswap_v2",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "GUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x04916039b1f59d9745bf6e0a21f191d1e0a84287": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "YFI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x04a959e3b14bcb1e5c35c611ba5d4a1bf29ad26d": {
+  "dex": "uniswap_v3",
+  "token0": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AMPL",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x05556053d0966c7701201a2103dcb56cf75bdd92": {
+  "dex": "uniswap_v2",
+  "token0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "USDT",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0x05edee33f3d0584ace9f8859fbd70cecdc2a0244": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "USDP",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x063332bbf9f8385e4106919b5c6ae2e6a4f72228": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "ONE_INCH",
+  "symbol1": "DAI",
+  "fee": 100
+ },
+ "0x065ec679e2afe17bf04355c269323225cc826cfa": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LUSD",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x065ff88d5cf1963dae5c1644f3f07550a2cb82dc": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MANA",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x074f315aa41e0871e2d4509476bc712e331cfb27": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "symbol0": "DAI",
+  "symbol1": "FRAX",
+  "fee": 100
+ },
+ "0x07b1c12be0d62fe548a2b4b025ab7a5ca8def21e": {
+  "dex": "uniswap_v3",
+  "token0": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CRV",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x07f068ca326a469fc1d87d85d448990c8cba7df9": {
+  "dex": "uniswap_v2",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "REN",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x081059e252b905ece18d9adc48aba9a39bcb8503": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "ONE_INCH",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x0865b9c7cd9aa9f0e9f61e96c11e524145b70550": {
+  "dex": "uniswap_v2",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "sUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x08a564924c26d8289503bbaa18714b9c366df9a5": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "DAI",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0x08aa3763a810087fece6a9769724de8ece26afe0": {
+  "dex": "uniswap_v2",
+  "token0": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BAL",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x08eac73f000d724678281155c879c50fc6094824": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "REN",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x091c0158ab410bd73ca1541409d5a22e90146a04": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LINK",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x09622b458f27c6f394455b9c0fb404ffac05e37a": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "USDC",
+  "symbol1": "CRV",
+  "fee": 500
+ },
+ "0x099bde3538bd8c597ea627fbebec9653b1dd0af0": {
+  "dex": "uniswap_v3",
+  "token0": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BAL",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x09aa63b7a22eefc372196aacd5b53441ed390bfb": {
+  "dex": "uniswap_v3",
+  "token0": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "ENS",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x0bddd19cec6b6e614b7b8bff380ce830d9b85ba6": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDP",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0x0bed31d1070a3713a2fcf0be500b53774f73acbb": {
+  "dex": "uniswap_v3",
+  "token0": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AMPL",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x0c11f54ec778cdf062ad0d8464cc7b7c9108c934": {
+  "dex": "uniswap_v2",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BAT",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x0c1887e602da2aa96aa0642a37a32dbc2a142213": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "DAI",
+  "symbol1": "SNX",
+  "fee": 10000
+ },
+ "0x0cbe2f86e2fd90040ebb557b99f83400bf8f3717": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MKR",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x0d0db217afb6436915e3140b2b6547ce9622e8d7": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDP",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x0d47fedc9f84ceb8c95719bb6b684b50645cf2f0": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WETH",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x0dc9877f6024ccf16a470a74176c9260beb83ab6": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "RAI",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x0de0fa91b6dbab8c8503aaa2d1dfa91a192cb149": {
+  "dex": "uniswap_v2",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WBTC",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x0eff06710d737c7548c8177ba42e3abdcf3477a7": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "CVX",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x0f5353bf7acc77b38bcbb437a19a9e509787515b": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "GUSD",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x0f9d9d1cce530c91f075455efef2d9386375df3d": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MKR",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x10581399a549dbfffdbd9b070a0ba2f9f61620d2": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FRAX",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x11b1f53204d03e5529f09eb3091939e4fd8c9cf3": {
+  "dex": "uniswap_v2",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MANA",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x11b815efb8f581194ae79006d24e0d814b7697f6": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WETH",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x12014971036f0279d08705d1824c30f631c4b7fb": {
+  "dex": "uniswap_v3",
+  "token0": "0x8798249c2e607446efb7ad49ec89dd1865ff4272",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "xSUSHI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x12d6867fa648d269835cf69b49f125147754b54d": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "symbol0": "USDC",
+  "symbol1": "UST",
+  "fee": 100
+ },
+ "0x1353fe67fff8f376762b7034dc9066f0be15a723": {
+  "dex": "uniswap_v3",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "AAVE",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x138080a0036e8c2c4c79d21e2a2c535fe0887d68": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FEI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x14424eeecbff345b38187d0b8b749e56faa68539": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "WETH",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0x14b42ca2537921ea4ce0bd8c9d110123713f51a1": {
+  "dex": "uniswap_v3",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "sUSD",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x14de8287adc90f0f95bf567c0707670de52e3813": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "RAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x16980c16811bde2b3358c1ce4341541a4c772ec9": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LUSD",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x184c33b7b1089747440057e46b4e2bb61f09bc8d": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "SUSHI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x19e286157200418d6a1f7d1df834b82e65c920aa": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SUSHI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x19fa87f7c7d9edee00e60f8a1a00e0903b5ded85": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "USDC",
+  "symbol1": "SNX",
+  "fee": 3000
+ },
+ "0x1d1284e43da1de5ee8dd6acbb03f3624cfbd872c": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "ONE_INCH",
+  "symbol1": "WETH",
+  "fee": 100
+ },
+ "0x1d42064fc4beb5f8aaf85f4617ae8b3b5b8bd801": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UNI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x1d84f218038e78fce2e447623dfc46360d8ab5a4": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "symbol0": "DAI",
+  "symbol1": "COMP",
+  "fee": 3000
+ },
+ "0x1dee9d7b7cfd8febf38982bc8ab715ec8c3050d1": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x1df4139144595e0245b084e7ea1a75101fb95548": {
+  "dex": "uniswap_v2",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "ONE_INCH",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x1e2faa511ae6305a16ff40f1f8a9adbca155ead9": {
+  "dex": "uniswap_v2",
+  "token0": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UST",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x1e8f1568b598908785064809ebf5745004ce3962": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "TUSD",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x1f0a97a0b7c4783a471d883cff5e85d13fe2ef3e": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "RAI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x1f447690a6ddf18400533b705516159e1312f892": {
+  "dex": "uniswap_v2",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AAVE",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x2028d7ef0223c45cadbf05e13f1823c1228012bf": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FEI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x206c9f6ad08a8f2a3cc05bd3939cd49287560096": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "SUSHI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x209b4654b88437f79165bb33d1d1f67bd1759784": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "RAI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x210a97ba874a8e279c95b350ae8ba143a143c159": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "USDC",
+  "symbol1": "CRV",
+  "fee": 3000
+ },
+ "0x22228474041f3d98ec314eb71362b6f79971d5fb": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+  "symbol0": "DAI",
+  "symbol1": "KNC",
+  "fee": 3000
+ },
+ "0x224e94d1fa04195df9ad941c0d1529908401b23b": {
+  "dex": "uniswap_v3",
+  "token0": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CRV",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x22fe40544ac2b387f9a68c6c53b9a8e34e4dd40e": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LINK",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x231b7589426ffe1b75405526fc32ac09d44364c4": {
+  "dex": "uniswap_v2",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "WBTC",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x239650663a422273c0b2c7a1f1a8bdab69e78d1b": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "SUSHI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x248aba53cafb77ebe6eefac3b4de8a9d0d2134ec": {
+  "dex": "uniswap_v2",
+  "token0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "token1": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+  "symbol0": "USDT",
+  "symbol1": "KNC",
+  "fee": 3000
+ },
+ "0x26a2db3ea75fce4cc7864c69ecd3397e864764be": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "symbol0": "USDC",
+  "symbol1": "BAL",
+  "fee": 3000
+ },
+ "0x26aad2da94c59524ac0d93f6d6cbf9071d7086f2": {
+  "dex": "uniswap_v2",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "ONE_INCH",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x2746f8ee2390b33e87c39d9f786b6a004f212064": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LUSD",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x285110d71393ce119277f0462006074b8b4cbfe9": {
+  "dex": "uniswap_v2",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "REN",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x2906fdf9c18bf42e950f78b9ac210934c1e93de8": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "TUSD",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x2a84e2bd2e961b1557d6e516ca647268b432cba4": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "symbol0": "DAI",
+  "symbol1": "MKR",
+  "fee": 3000
+ },
+ "0x2b797191b77b7579a5c32027174d79ab7b725114": {
+  "dex": "uniswap_v2",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "sUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x2d0a1c45cd6f7cdb718703d0897c877efc9db9f7": {
+  "dex": "uniswap_v2",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "REN",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x2db094c50181f39863858f1878545feb26b975d0": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "YFI",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x2dd56b633faa1a5b46107d248714c9ccb6e20920": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "REN",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x2e4784446a0a06df3d1a040b03e1680ee266c35a": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "CVX",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x2e571c1479e9b5415057655e454680a61820ce65": {
+  "dex": "uniswap_v3",
+  "token0": "0x8798249c2e607446efb7ad49ec89dd1865ff4272",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "xSUSHI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x2e8daf55f212be91d3fa882cceab193a08fddeb2": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "YFI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x2ee7e6e459fffbbc655f09f2e1b3131abf98c397": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28": {
+  "dex": "uniswap_v2",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "YFI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x3041cbd36888becc7bbcbc0045e3b1f144466f5f": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDC",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x3139ffc91b99aa94da8a2dc13f1fc36f9bdc98ee": {
+  "dex": "uniswap_v2",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "USDP",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x3209c64bf470fafecb8b87db3d8ac1baa3ecf629": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LINK",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x340a5a2f73ebaa181ec2826802fdf8ed21fc759a": {
+  "dex": "uniswap_v2",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MKR",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x3416cf6c708da44db2624d63ea0aaef7113527c6": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDC",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0x343784ce525944077613015d81f59722bac141ef": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "symbol0": "DAI",
+  "symbol1": "FRAX",
+  "fee": 3000
+ },
+ "0x3470447f3cecffac709d3e783a307790b0208d60": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "UNI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x360b9726186c0f62cc719450685ce70280774dc8": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UNI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x36f7273afb18a3f2fdd07e3ac1c28e65d7ea8f07": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "UNI",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x3775a98cecb653a09079101ffea6d69771c0e80d": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MANA",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x38e12fdd8dc51e48830863151e1afa7799e6fe97": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "symbol0": "DAI",
+  "symbol1": "AAVE",
+  "fee": 3000
+ },
+ "0x391e8501b626c623d39474afca6f9e46c2686649": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "WBTC",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x39529e96c28807655b5856b3d342c6225111770e": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "TUSD",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x398695ceb1e044207e93cc430273b138ca727a8f": {
+  "dex": "uniswap_v3",
+  "token0": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "SNX",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x39d1fa498a4622c1039db214096b043451334771": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "WETH",
+  "symbol1": "CRV",
+  "fee": 500
+ },
+ "0x3a0f221ea8b150f3d3d27de8928851ab5264bb65": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LINK",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x3a1b4f6dce585ef469a5daa73a6eb87ce13e859d": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "USDC",
+  "symbol1": "SNX",
+  "fee": 3000
+ },
+ "0x3af31a22ab166567e7f3f126142d1cbca48622fb": {
+  "dex": "uniswap_v2",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "DPI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x3afdc5e6dfc0b0a507a8e023c9dce2cafc310316": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MKR",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x3c1b69b1a15d15b95a4b6525db43f0b3afcfffaf": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDP",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x3cd132ac73a4043bb4f1674369e70be6f88edd73": {
+  "dex": "uniswap_v2",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "YFI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x3da1313ae46132a397d90d95b1424a9a7e3e0fce": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "WETH",
+  "symbol1": "CRV",
+  "fee": 3000
+ },
+ "0x3df6bb62348d786a50b635b638ff99d850f98211": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "CVX",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x3eed0af1c5f350c6571525d9e3eeea7d2608af81": {
+  "dex": "uniswap_v2",
+  "token0": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CRV",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x4028daac072e492d34a3afdbef0ba7e35d8b55c4": {
+  "dex": "uniswap_v2",
+  "token0": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "stETH",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x40c6bc1db179a5c3d464cac557ab890825c638f3": {
+  "dex": "uniswap_v2",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FEI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x425493ab40625ce677141edebb63a2b61f96c454": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "RAI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x42e49c21e55a1f393a1b920bef2bc3cf8d022a23": {
+  "dex": "uniswap_v3",
+  "token0": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AMPL",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x43ae24960e5534731fc831386c07755a2dc33d47": {
+  "dex": "uniswap_v2",
+  "token0": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SNX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x43af620239f6a7e0d02ef7149b6b418dfa2c8112": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "symbol0": "DAI",
+  "symbol1": "FEI",
+  "fee": 100
+ },
+ "0x4423be2173401e96065953a3e962ba7b8fdba68a": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd5147bc8e386d91cc5dbe72099dac6c9b99276f5",
+  "symbol0": "WETH",
+  "symbol1": "renFIL",
+  "fee": 3000
+ },
+ "0x4585fe77225b41b697c938b018e2ac67ac5a20c0": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "WBTC",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x4674abc5796e1334b5075326b39b748bee9eaa34": {
+  "dex": "uniswap_v3",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "AAVE",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x468358dbbe8d10512f216e215a01d00d5eb844eb": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "WETH",
+  "symbol1": "ENS",
+  "fee": 500
+ },
+ "0x4773e2c1c0b400a16dfec4ca6e305141859a5542": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "DAI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x4786bb29a1589854204a4e62dcbe26a571224c0f": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "symbol0": "USDC",
+  "symbol1": "COMP",
+  "fee": 10000
+ },
+ "0x47bde1364cb8cfe45b59e261cc66aa551f1f7954": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "USDC",
+  "symbol1": "CRV",
+  "fee": 3000
+ },
+ "0x48da0965ab2d2cbf1c17c09cfb5cbe67ad5b1406": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "DAI",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0x4a0ea6ad985f6526de7d1ade562e1007e9c5d757": {
+  "dex": "uniswap_v2",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "RAI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x4ba950bed410a12c1294df28ed672f50c24297de": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "GUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x4c83a7f819a5c37d64b4c5a2f8238ea082fa1f4e": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "WETH",
+  "symbol1": "CRV",
+  "fee": 10000
+ },
+ "0x4d1ad4a9e61bc0e5529d64f38199ccfca56f5a42": {
+  "dex": "uniswap_v3",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AAVE",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x4d5ef58aac27d99935e5b6b4a6778ff292059991": {
+  "dex": "uniswap_v2",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DPI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x4e0924d3a751be199c426d52fb1f2337fa96f736": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LUSD",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x4e68ccd3e89f51c3074ca5072bbac773960dfa36": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WETH",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x4f37c19212aa5b45392af720d73fa87cdb40edc1": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "USDC",
+  "symbol1": "ZRX",
+  "fee": 10000
+ },
+ "0x4ff7e1e713e30b0d1fb9cd00477cef399ff9d493": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BUSD",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x509e47fa60138b8aff8b943491907f411751f831": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "REN",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x517f9dd285e75b599234f7221227339478d0fcc8": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "symbol0": "DAI",
+  "symbol1": "MKR",
+  "fee": 3000
+ },
+ "0x5180545835bd68810fb7e11c7160bb7ea4ae8744": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FEI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x524847c615639e76fe7d0fe0b16be8c4eac9cf3c": {
+  "dex": "uniswap_v2",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "BUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x53a509d1cf1de11b418e82dac58c0648a0fdafca": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LUSD",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x544176512a92e703df13313977ad43b4cf64ebc7": {
+  "dex": "uniswap_v3",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DPI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x5598931bfbb43eec686fa4b5b92b5152ebadc2f6": {
+  "dex": "uniswap_v3",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "COMP",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x55ec9256077a311256b2daf81f70c0992d9fbd66": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "LINK",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x56534741cd8b152df6d48adf7ac51f75169a83b2": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WBTC",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x5720eb958685deeeb5aa0b34f677861ce3a8c7f5": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "USDP",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x575e96f61656b275ca1e0a67d9b68387abc1d09c": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "CVX",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x5777d92f208679db4b9778590fa3cab3ac9e2168": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DAI",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x57d7d040438730d4029794799deed8601e23ff80": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "UNI",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x58b8a1cae4c8eede897c0c9987ff4b5714ef3975": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "BUSD",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x58c2ae94565cc87000a62783c7915179951eb28e": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FEI",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x58d1e10796d95f60e27aa0c6af98fee7cdc8e3a6": {
+  "dex": "uniswap_v2",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x598e7a017dace2534bc3f7496124c89425b1e165": {
+  "dex": "uniswap_v2",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDP",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x5a332599613c9460efd8a71a4b5de1aa5a005cfd": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "REN",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x5a59e4e647a3acc42b01715f3a1d271c1f7e7aeb": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WBTC",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x5aa1356999821b533ec5d9f79c23b8cb7c295c61": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "GUSD",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x5ab53ee1d50eef2c1dd3d5402789cd27bb52c1bb": {
+  "dex": "uniswap_v3",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "AAVE",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x5ac13261c181a9c3938bfe1b649e65d10f98566b": {
+  "dex": "uniswap_v2",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "UNI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x5c09448abfdcb638ea992ce3e45bbc1d7ec7c4cf": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "LUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x5cccad2332292cd5882365bb3584424241ab2210": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MKR",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x5d4f3c6fa16908609bac31ff148bd002aa6b8c83": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LINK",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x5e35c4eba72470ee1177dcb14dddf4d9e6d915f4": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "BUSD",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x5e72d187505367976ee83010bad667d39acba569": {
+  "dex": "uniswap_v3",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "BAT",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x5eb837c4b76239dcbe770be1de9a198b98078faf": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "YFI",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x5f7e8408e573e934b0df49ba5b569c30f1ebbad4": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "USDC",
+  "symbol1": "ENS",
+  "fee": 10000
+ },
+ "0x60594a405d53811d3bc4766596efd80fd545a270": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DAI",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x61247d8aca1c485a50728e1336d9b26c8339e701": {
+  "dex": "uniswap_v2",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "GUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x615cc08df9084e3fac80fe19045a55612185b6a4": {
+  "dex": "uniswap_v2",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "TUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x619154dbd96b4c1a8112651db9a451e475daf77f": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "USDC",
+  "symbol1": "ENS",
+  "fee": 3000
+ },
+ "0x61d8d4324e06408386251dcf6bf77f0ebccbf591": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "DAI",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0x62773f00cd3e0df3d70beca5aee342b0151fe78a": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x633397c54dacbfde12cc8b09222fc658f1c569b0": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "REN",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0x63818bbdd21e69be108a23ac1e84cbf66399bd7d": {
+  "dex": "uniswap_v3",
+  "token0": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "stETH",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x63be38b14908c616dc42aa8c0d688c9f7b376d69": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "USDC",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0x642a101709e48d986844656f6ec7586bed71bedd": {
+  "dex": "uniswap_v2",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FRAX",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x6433d6a8b6dd94adef434c57e293eb00fa1ff76b": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "RAI",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x649caaf37f36e67d1129c0fd6c6539d390ca2b82": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "WBTC",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0x64f701f93cfbe2cc5d4886f1a514eb1ac02543eb": {
+  "dex": "uniswap_v3",
+  "token0": "0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SAI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x66ddd3b7d017a769cc0c702b937c230ebd3c72d6": {
+  "dex": "uniswap_v2",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "BUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x674e114dad81838d151d9beda2271228eeae0e8b": {
+  "dex": "uniswap_v2",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "AAVE",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x67e887913b13e280538c169f13d169a659a203de": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "LUSD",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x68c5ea31aefe12713642aec96999df9319942641": {
+  "dex": "uniswap_v3",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "COMP",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x6929abd7931d0243777d3cd147fe863646a752ba": {
+  "dex": "uniswap_v2",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "BAT",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x6958686b6348c3d6d5f2dca3106a5c09c156873a": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DAI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x69db5c8f66d25622ad1944a469186111e6820193": {
+  "dex": "uniswap_v3",
+  "token0": "0x1985365e9f78359a9b6ad760e32412f4a445e862",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "REP",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x69ef438a28e6d123f809c9be785c79745ab5a0b8": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "TUSD",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x6a9850e46518231b23e50467c975fa94026be5d5": {
+  "dex": "uniswap_v3",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "sUSD",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x6ab3bba2f41e7eaa262fa5a1a9b3932fa161526f": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "WBTC",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x6c6bc977e13df9b0de53b251522280bb72383700": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DAI",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x6c83b0feef04139eb5520b1ce0e78069c6e7e2c5": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+  "symbol0": "USDC",
+  "symbol1": "stETH",
+  "fee": 3000
+ },
+ "0x6d029c2f493964850404741271a133a4a709ff52": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "WETH",
+  "symbol1": "AMPL",
+  "fee": 10000
+ },
+ "0x6d4fd456edeca58cf53a8b586cd50754547dbdb2": {
+  "dex": "uniswap_v2",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LINK",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x6e2a6e92d1c0df4fbf7b35e9aebf2e681c9e6f5f": {
+  "dex": "uniswap_v3",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "sUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x6f4795e8a5669ab8d69f79fb27b46e069f6619aa": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "symbol0": "DAI",
+  "symbol1": "BAL",
+  "fee": 3000
+ },
+ "0x6f48eca74b38d2936b02ab603ff4e36a6c0e3a77": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "DAI",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x6f81d90e771b551451382b4c8b41c86b978d3420": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "symbol0": "USDC",
+  "symbol1": "COMP",
+  "fee": 3000
+ },
+ "0x714b8443d0ada18ece1fce5702567e313bfa8f29": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "TUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x71fe5ddd5bb85801327780b78b24255f3c27f7fa": {
+  "dex": "uniswap_v3",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "DPI",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0x7335118ece5464167ec940c4dba3291d1484e00f": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "symbol0": "DAI",
+  "symbol1": "USDP",
+  "fee": 500
+ },
+ "0x73a6a761fe483ba19debb8f56ac5bbf14c0cdad1": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SUSHI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x765be0ee8e1857a8d7e906afa07cf0d2cf36ff59": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "symbol0": "DAI",
+  "symbol1": "FEI",
+  "fee": 3000
+ },
+ "0x76838fd2f22bdc1d3e96069971e65653173edb2a": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+  "symbol0": "WETH",
+  "symbol1": "KNC",
+  "fee": 3000
+ },
+ "0x7808e5c594b25fa35cf0e5567a76f01483912513": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "DAI",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0x7858e59e0c01ea06df3af3d20ac7b0003275d4bf": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDC",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0x7a5ae802895d5f90b6edbafc870fd348fba2a3d2": {
+  "dex": "uniswap_v3",
+  "token0": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UST",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x7bea39867e4169dbe237d55c8242a8f2fcdcc387": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDC",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x7cc97cf8dec003de52b100d66cd89e5cdcaa124a": {
+  "dex": "uniswap_v3",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "BAT",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x7cd0378010711cb72a6ca35f09d5da2094061d9c": {
+  "dex": "uniswap_v2",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDP",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x7cf12cef5ce9e5e068ebdef470ff8295e26c47b9": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "GUSD",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0x7cf70ed6213f08b70316bd80f7c2dddc94e41ac5": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "UNI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x7ffb95d27152d79aba7a74c7737822525feaafd1": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "DAI",
+  "symbol1": "SNX",
+  "fee": 3000
+ },
+ "0x8147aeb1cb347a781d97644af6c284003f11db74": {
+  "dex": "uniswap_v3",
+  "token0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "USDT",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0x829e48efcff5e879a8e1a789ac173449decb591f": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "symbol0": "DAI",
+  "symbol1": "FEI",
+  "fee": 3000
+ },
+ "0x83503be303ff0e05a5d6dcd1c2a3bd589fb0ded4": {
+  "dex": "uniswap_v2",
+  "token0": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "AMPL",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x862d12ebd188aab3f7646efa9c520cd436d6ef6e": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "symbol0": "DAI",
+  "symbol1": "FRAX",
+  "fee": 3000
+ },
+ "0x8661ae7918c0115af9e3691662f605e9c550ddc9": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MANA",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x86d257cdb7bc9c0df10e84c8709697f92770b335": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "WETH",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0x886072a44bdd944495eff38ace8ce75c1eacdaf6": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MKR",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDC",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x890e60d2596def2e3192f4a8e463005898212adf": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "CVX",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDC",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x8ae720a71622e824f576b4a8c03031066548a3b1": {
+  "dex": "uniswap_v2",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "RAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x8bd1661da98ebdd3bd080f0be4e6d9be8ce9858c": {
+  "dex": "uniswap_v2",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "REN",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x8c54aa2a32a779e6f6fbea568ad85a19e0109c26": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FEI",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x8d24ca880eaf45aac6e2504e5dead5e635cf9e02": {
+  "dex": "uniswap_v2",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "RAI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x8dd240195b2cd7c0a118166cba02512f52e9e360": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "REN",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0x8dd279ff704fd14858871b57b89e118062548c94": {
+  "dex": "uniswap_v2",
+  "token0": "0x8798249c2e607446efb7ad49ec89dd1865ff4272",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "xSUSHI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x8e26e2fc8140280fba3e34bfdca7fc1102c1ae04": {
+  "dex": "uniswap_v3",
+  "token0": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CRV",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0x8f05bdd707e90eed020f8068a9f63fba0ecc275d": {
+  "dex": "uniswap_v2",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "GUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x8f4e5d6b4ec386c5e7df984178ef12b87e3d3f95": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "DAI",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0x8f9a0935b26097a1fc15d4919e0b9e466edc1c57": {
+  "dex": "uniswap_v3",
+  "token0": "0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x919fa96e88d67499339577fa202345436bcdaf79": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "WETH",
+  "symbol1": "CRV",
+  "fee": 3000
+ },
+ "0x92560c178ce069cc014138ed3c2f5221ba71f58a": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "WETH",
+  "symbol1": "ENS",
+  "fee": 3000
+ },
+ "0x92c7b5ce4cb0e5483f3365c1449f21578ee9f21a": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FRAX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x9359c87b38dd25192c5f2b07b351ac91c90e6ca7": {
+  "dex": "uniswap_v3",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DPI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x936198fcac6d8cdec3815f24ba250041f593f6c3": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MKR",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x93f267fd92b432bebf4da4e13b8615bb8eb2095c": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "GUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x942be9e8a12cfaaf997cd266487eaf8553b119d2": {
+  "dex": "uniswap_v2",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "COMP",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x9445bd19767f73dcae6f2de90e6cd31192f62589": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "USDC",
+  "symbol1": "CRV",
+  "fee": 10000
+ },
+ "0x94adb2a83f62eabb7b83e54cf90a607a0e86a904": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "GUSD",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0x94b0a3d511b6ecdb17ebf877278ab030acb0a878": {
+  "dex": "uniswap_v2",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FEI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x951c82acc7374c5718c149e746d00c0605d7a69d": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "GUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x96036d3cd78d364cda5bbde9479222b05b3e8cbd": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "USDC",
+  "symbol1": "SNX",
+  "fee": 500
+ },
+ "0x9663f2ca0454accad3e094448ea6f77443880454": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0x97740f5e77d33c51f24bea12d13719b0c8701d44": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "CVX",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0x97c4adc5d28a86f9470c70dd91dc6cc2f20d2d4d": {
+  "dex": "uniswap_v2",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FRAX",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x97e7d56a0408570ba1a7852de36350f7713906ec": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "symbol0": "DAI",
+  "symbol1": "FRAX",
+  "fee": 500
+ },
+ "0x9902affdd3b8ef60304958c60377110c6d6ab1df": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x99ac8ca7087fa4a2a1fb6357269965a2014abc35": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "WBTC",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0x9a7719edc6c333ec0072a159fcaebdaf416343fb": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FRAX",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0x9a772018fbd77fcd2d25657e5c547baff3fd7d16": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "WBTC",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0x9a834b70c07c81a9fcd6f22e842bf002fbffbe4d": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FRAX",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0x9d090ffd76ddfd94f49040df91edd6977e30e6c6": {
+  "dex": "uniswap_v2",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "MANA",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0x9d96880952b4c80a55099b9c258250f2cc5813ec": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "symbol0": "USDC",
+  "symbol1": "UST",
+  "fee": 10000
+ },
+ "0x9db10c305c671153662119d453c4d2c123725566": {
+  "dex": "uniswap_v2",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "LINK",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x9db3311d68144996706e90892bf15958402d7670": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "DAI",
+  "symbol1": "AMPL",
+  "fee": 500
+ },
+ "0x9db9e0e53058c89e5b94e29621a205198648425b": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WBTC",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0x9f65df828d21c8860ee1499da6397d50d85e14a0": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "USDC",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0x9febc984504356225405e26833608b17719c82ae": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xa090fb79f31a6e6aad75e31ea396022253355fc2": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "YFI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xa0abda1f980e03d7eadb78aed8fc1f2dd0fe83dd": {
+  "dex": "uniswap_v2",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xa14c9aa1337f25135ce6917464fc5f01cc3c9ca9": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+  "symbol0": "USDC",
+  "symbol1": "KNC",
+  "fee": 3000
+ },
+ "0xa14dfbaa23ee8e8b69878381f8fd1d0bc502c043": {
+  "dex": "uniswap_v2",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MKR",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xa19206e65271f91a459ed25ec8981b9d039724ee": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "TUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xa2107fa5b38d9bbd2c461d6edf11b11a50f6b974": {
+  "dex": "uniswap_v2",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LINK",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xa21ed0af81d7cdaebd06d1150c166821cfcd64ff": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "ONE_INCH",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xa27c56b3969cfb8fbce427337d98e3bd794ec688": {
+  "dex": "uniswap_v2",
+  "token0": "0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xa2e85cf795a7286e57cb019690df6ada8063ac0a": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "USDC",
+  "symbol1": "AMPL",
+  "fee": 10000
+ },
+ "0xa3b9fe842d176a86528a00fe12be2df042e14350": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "symbol0": "DAI",
+  "symbol1": "USDP",
+  "fee": 3000
+ },
+ "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xa63b490aa077f541c9d64bfc1cc0db2a752157b5": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DAI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xa6cc3c2531fdaa6ae1a3ca84c2855806728693e8": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LINK",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xa6de8dbae7b2504a7bec7b0dc7783e46565e9f75": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "USDP",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0xa6e9c0181a011608ac23b4c8c89c515c49f42c1b": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LUSD",
+  "symbol1": "DAI",
+  "fee": 100
+ },
+ "0xa70d458a4d9bc0e6571565faee18a48da5c0d593": {
+  "dex": "uniswap_v2",
+  "token0": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BAL",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xa74ec2ada6169ef93b8ef1a16a0942dfad973d38": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "RAI",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0xa80964c5bbd1a0e95777094420555fead1a26c1e": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DAI",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xa87b2ff0759f5b82c7ec86444a70f25c6bffccbf": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "symbol0": "USDC",
+  "symbol1": "UST",
+  "fee": 500
+ },
+ "0xa93eb5b410b651514a18724872306f5ce9928dde": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "WBTC",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0xaa23828e06e1e78ae531472ab529091d23c79f25": {
+  "dex": "uniswap_v3",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "DPI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xab2044f105c43c25b1de3ee27504f0b889ce5953": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "UNI",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0xab4bce8ed77c0c1e85a25652e307e6df9bee7796": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "USDC",
+  "symbol1": "ZRX",
+  "fee": 500
+ },
+ "0xab7d9eb0e23c465cf6b6e95ad2627736e82bae32": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDP",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xab957e5ac4571a98a7bb5400b797ca80ff428298": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MANA",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0xac5a2c404ebba22a869998089ac7893ff4e1f0a7": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "LINK",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xacd2556f64d4be9aaa205278895653d3e6d639ae": {
+  "dex": "uniswap_v2",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "YFI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xae461ca67b15dc8dc81ce7615e0320da1a9ab8d5": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DAI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xae614a7a56cb79c04df2aeba6f5dab80a39ca78e": {
+  "dex": "uniswap_v3",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BAT",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xaeac4a9ba7df813b5e6b24c0a76b7390a80a28b1": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "ONE_INCH",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0xaf245b402269419801c1dc00a0017a62656a7120": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "USDC",
+  "symbol1": "CRV",
+  "fee": 100
+ },
+ "0xb0a539bea1787813359fb9af8e2efd35dd35a744": {
+  "dex": "uniswap_v2",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "sUSD",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xb169c3e8dda6456a18aefa49c58f7f53e120a9b4": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "USDC",
+  "symbol1": "ENS",
+  "fee": 3000
+ },
+ "0xb20bd5d04be54f870d5c0d3ca85d82b34b836405": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "DAI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xb20ed18ee19747c0811d57d38b7ab3d71e44c191": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "symbol0": "DAI",
+  "symbol1": "AAVE",
+  "fee": 100
+ },
+ "0xb26db7e6a4daebd4d76477f321fb978e9159da46": {
+  "dex": "uniswap_v3",
+  "token0": "0x408e41876cccdc0f92210600ef50372656052a38",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "REN",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0xb41d3fdf9efb7c47567d41f3bee6e0e600f5abc1": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "RAI",
+  "symbol1": "DAI",
+  "fee": 100
+ },
+ "0xb4d0d9df2738abe81b87b66c80851292492d1404": {
+  "dex": "uniswap_v2",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "TUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDC",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xb5f8d230523c4bdcd00603ee354921441fde39b4": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MKR",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xb65fc555b0e970b16329a48e45cfa14fce9a36a4": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "symbol0": "DAI",
+  "symbol1": "USDP",
+  "fee": 100
+ },
+ "0xb66776014d002479ace38ec16e604e465851a33b": {
+  "dex": "uniswap_v3",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BAT",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xb6909b960dbbe7392d405429eb2b3649752b4838": {
+  "dex": "uniswap_v2",
+  "token0": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BAT",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xb7c90598ccdaebcd14f43fa6635c422c3c5cecca": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FEI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xb87b65dacc6171b3ca8c4a934601d0fcb6c61049": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "WETH",
+  "symbol1": "ENS",
+  "fee": 3000
+ },
+ "0xb92d2e8fbf960b10b0dd3be039d1e9f9e16eb3c4": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd5147bc8e386d91cc5dbe72099dac6c9b99276f5",
+  "symbol0": "WETH",
+  "symbol1": "renFIL",
+  "fee": 10000
+ },
+ "0xb9c4a5522a2f8ba9e2ff7063df8c02ed443337a3": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "WETH",
+  "symbol1": "ENS",
+  "fee": 10000
+ },
+ "0xba6f08adb52badc392d803e70d48c8071734131e": {
+  "dex": "uniswap_v3",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "sUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xbb256c2f1b677e27118b0345fd2b3894d2e6d487": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDC",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xbb2b8038a1640196fbe3e38816f3e67cba72d940": {
+  "dex": "uniswap_v2",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "WBTC",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xbb2e5c2ff298fd96e166f90c8abacaf714df14f8": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "symbol0": "DAI",
+  "symbol1": "FEI",
+  "fee": 500
+ },
+ "0xbcc2adccd4de0b2656179f729c98c39dcd68c84d": {
+  "dex": "uniswap_v3",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "LUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xbdfa9ebff5369bc10ff75b4a2fbfce8d5caf1024": {
+  "dex": "uniswap_v2",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "TUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xbed966ba1d08c9c3fe77bd7f0ad7af22d0cccf9a": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "symbol0": "USDC",
+  "symbol1": "UST",
+  "fee": 3000
+ },
+ "0xbf2dda68de34bc1a145996707c553b3a6a7169bb": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FRAX",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xbfacdf75f59988f18700d46f85095cda600e2192": {
+  "dex": "uniswap_v3",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "YFI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xc1bb3b83233b555db0e7e17e38bcb94538c204af": {
+  "dex": "uniswap_v3",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "COMP",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xc2923b8a9683556a3640ccc2961b2f52b5c4459a": {
+  "dex": "uniswap_v2",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xc2a856c3aff2110c1171b8f942256d40e980c726": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FRAX",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0xc2adda861f89bbb333c90c492cb837741916a225": {
+  "dex": "uniswap_v2",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MKR",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xc2e9f25be6257c210d7adf0d4cd6e3e881ba25f8": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DAI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xc31508fa519e5b3f1287759b15eb7150cf76b7ef": {
+  "dex": "uniswap_v2",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "MANA",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xc486ad2764d55c7dc033487d634195d6e4a6917e": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MKR",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xc5af84701f98fa483ece78af83f11b6c38aca71d": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WETH",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xc5be99a02c6857f9eac67bbce58df5572498f40c": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "WETH",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0xc63b0708e2f7e69cb8a1df0e1389a98c35a76d52": {
+  "dex": "uniswap_v3",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FRAX",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0xc66e3c356be06b344508392fefb9bc658825035d": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BUSD",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0xc6f348dd3b91a56d117ec0071c1e9b83c0996de4": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "WETH",
+  "symbol1": "ZRX",
+  "fee": 3000
+ },
+ "0xc7bbec68d12a0d1830360f8ec58fa599ba1b0e9b": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WETH",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0xc7fd12d227d96898d7dea5a5b594e39d54ad98f8": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "CVX",
+  "symbol1": "WETH",
+  "fee": 100
+ },
+ "0xc837fe2e91cc7210eeb6e054ec9dfb9fdc4a26dc": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "USDC",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0xc9eff1827c6fda83564199f8e62eeb1ccad72a8d": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "CVX",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0xca9b553d9f8ccd9d6ad546707f1ec3b9150292b1": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "symbol0": "DAI",
+  "symbol1": "SNX",
+  "fee": 3000
+ },
+ "0xcabeddad7c8893c09e1d460c10b4bd90dbc463a7": {
+  "dex": "uniswap_v3",
+  "token0": "0xa693b19d2931d498c5b318df961919bb4aee87a5",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UST",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xcb0c5d9d92f4f2f80cce7aa271a1e148c226e19d": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "RAI",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0xcbcdf9626bc03e24f779434178a73a0b4bad62ed": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "WBTC",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xcbfb0745b8489973bf7b334d54fdbd573df7ef3c": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "WBTC",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xcc6c15c979e4e1c6baf6b4ed9ca143f84fe15615": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MANA",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xce84867c3c02b05dc570d0135103d3fb9cc19433": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SUSHI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xcf6ee29bf91865d09f42497ed140e1cb805f23e7": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "RAI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xcffdded873554f362ac02f8fb1f02e5ada10516f": {
+  "dex": "uniswap_v2",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "COMP",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xd0fc8ba7e267f2bc56044a7715a489d851dc6d78": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "UNI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xd1000344c3a00846462b4624bb452621cf2ce001": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "BUSD",
+  "symbol1": "DAI",
+  "fee": 100
+ },
+ "0xd2278f9e6efebc122895f60c805ad424dffec405": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd5147bc8e386d91cc5dbe72099dac6c9b99276f5",
+  "symbol0": "USDC",
+  "symbol1": "renFIL",
+  "fee": 10000
+ },
+ "0xd24b1542323096ccbf9cba3b13c5b9eb4a92c506": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LINK",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xd358e854f10363f37fd4de0134971869b72f096c": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc18360217d8f7ab5e7c516566761ea12ce7f9d72",
+  "symbol0": "DAI",
+  "symbol1": "ENS",
+  "fee": 3000
+ },
+ "0xd35efae4097d005720608eaf37e42a5936c94b44": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "ONE_INCH",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xd3d2e2692501a5c9ca623199d38826e513033a17": {
+  "dex": "uniswap_v2",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UNI",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xd4bda8d3f3fa647caefad00032d0908547e00e9c": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "TUSD",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0xd5ad5ec825cac700d7deafe3102dc2b6da6d195d": {
+  "dex": "uniswap_v3",
+  "token0": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "BUSD",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0xd677b2d0dd5c8f71ce22ccdb700dffc6558fd1d1": {
+  "dex": "uniswap_v2",
+  "token0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "USDT",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0xd6993e525fadb23971a20bbb057af9841eae076f": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "UNI",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0xd70a79741a9f399d1fa9c09cb1e0a482659d8257": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "USDP",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xd83d78108dd0d1dffff11ea3f99871671a52488b": {
+  "dex": "uniswap_v3",
+  "token0": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDP",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xd8c8a2b125527bf97c8e4845b25de7e964468f77": {
+  "dex": "uniswap_v2",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LINK",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xd8dec118e1215f02e10db846dcbbfe27d477ac19": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "DAI",
+  "symbol1": "WETH",
+  "fee": 100
+ },
+ "0xd921a81445ff6a9114deb7db011f5ef8353f0bbc": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "ONE_INCH",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0xd9ed2b5f292a0e319a04e6c1aca15df97705821c": {
+  "dex": "uniswap_v3",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MANA",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xda14993eee56d3fb77f23c19b98281deb385e87a": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "FEI",
+  "symbol1": "USDT",
+  "fee": 500
+ },
+ "0xdc2c21f1b54ddaf39e944689a8f90cb844135cc9": {
+  "dex": "uniswap_v3",
+  "token0": "0xba100000625a3754423978a60c9317c58a424e3d",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "BAL",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xdc7b403e2e967eaf6c97d79316d285b8a112fda7": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FEI",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0xdceaf5d0e5e0db9596a47c0c4120654e80b1d706": {
+  "dex": "uniswap_v3",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "AAVE",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xdcebd5d749e1e2b476f4fcefc20fb1caba793b0c": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "GUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xdd960b52ea78a2602bf56e2a0f1563740210c57c": {
+  "dex": "uniswap_v3",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "sUSD",
+  "symbol1": "DAI",
+  "fee": 500
+ },
+ "0xde37cd310c70e7fa9d7ed3261515b107d5fe1f2d": {
+  "dex": "uniswap_v2",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "YFI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xdf4a9e4d3374373902fb197fe0652a0508f5499d": {
+  "dex": "uniswap_v2",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "CVX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xdf50fbde8180c8785842c8e316ebe06f542d3443": {
+  "dex": "uniswap_v3",
+  "token0": "0x956f47f50a910163d8bf957cf5846d573e7f87ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "FEI",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0xdfc14d2af169b0d36c4eff567ada9b2e0cae044f": {
+  "dex": "uniswap_v2",
+  "token0": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "AAVE",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xdfdd6dcc53ae970d3a1a19c43197084cdca97dff": {
+  "dex": "uniswap_v3",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "symbol0": "DAI",
+  "symbol1": "MKR",
+  "fee": 10000
+ },
+ "0xe0554a476a092703abdb3ef35c80e0d76d32939f": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "USDC",
+  "symbol1": "WETH",
+  "fee": 100
+ },
+ "0xe16be1798f860bc1eb0feb64cd67ca00ae9b6e58": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "WETH",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0xe357aedbad59402db30125beb4681744069bfa74": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CVX",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xe3ffab89e53422f468be955e7011932efe80aa26": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "SUSHI",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xe55e68925809784c8234dfcf6f8fa42c3a48b2c3": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "TUSD",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0xe56c60b5f9f7b5fc70de0eb79c6ee7d00efa2625": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "WETH",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0xe5edeef795a4ac7ef477cb3068f5e5d12788b6cb": {
+  "dex": "uniswap_v2",
+  "token0": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "SNX",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xe6868579ca50ef3f0d02d003e6d3e45240efcb35": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "WETH",
+  "symbol1": "AMPL",
+  "fee": 500
+ },
+ "0xe6ff8b9a37b0fab776134636d9981aa778c4e718": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "WBTC",
+  "symbol1": "WETH",
+  "fee": 100
+ },
+ "0xe82c5c1ec82124ddf833800a3b61a3ec7106b18b": {
+  "dex": "uniswap_v3",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "GUSD",
+  "symbol1": "DAI",
+  "fee": 100
+ },
+ "0xe83fef29097345fbb6a5d832b08f76a4bf80ed2a": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "RAI",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xe845469aae04f8823202b011a848cf199420b4c1": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "UNI",
+  "symbol1": "USDC",
+  "fee": 10000
+ },
+ "0xe8bf7d7358a96fa870d3945bb37bfcc91a9041cc": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "UNI",
+  "symbol1": "USDC",
+  "fee": 100
+ },
+ "0xe8c6c9227491c0a8156a0106a0204d881bb7e531": {
+  "dex": "uniswap_v3",
+  "token0": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "MKR",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xe931b03260b2854e77e8da8378a1bc017b13cb97": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "ONE_INCH",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xea4ba4ce14fdd287f380b55419b1c5b6c3f22ab6": {
+  "dex": "uniswap_v3",
+  "token0": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "COMP",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xeb241d5d5aa97fc85119e6f9395eda18acd96fa5": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "CVX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xeb656e61866a94b05af97c20370ce45d5db139c3": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "USDC",
+  "symbol1": "AMPL",
+  "fee": 500
+ },
+ "0xebfb684dd2b01e698ca6c14f10e4f289934a54d6": {
+  "dex": "uniswap_v2",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "UNI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xec2d2240d02a8cf63c3fa0b7d2c5a3169a319496": {
+  "dex": "uniswap_v2",
+  "token0": "0x1985365e9f78359a9b6ad760e32412f4a445e862",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "REP",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xecdab4099b32be79a7551244dab4bb31f422c7ad": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "CVX",
+  "symbol1": "DAI",
+  "fee": 10000
+ },
+ "0xede8dd046586d22625ae7ff2708f879ef7bdb8cf": {
+  "dex": "uniswap_v3",
+  "token0": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SNX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xee4cf3b78a74affa38c6a926282bcd8b5952818d": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "USDC",
+  "symbol1": "USDT",
+  "fee": 3000
+ },
+ "0xf00e80f0de9aea0b33aa229a4014572777e422ee": {
+  "dex": "uniswap_v2",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "UNI",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xf00f7a64b170d41789c6f16a7eb680a75a050e6d": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "symbol0": "DAI",
+  "symbol1": "CRV",
+  "fee": 3000
+ },
+ "0xf15054bc50c39ad15fdc67f2aedd7c2c945ca5f6": {
+  "dex": "uniswap_v3",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "symbol0": "USDC",
+  "symbol1": "COMP",
+  "fee": 3000
+ },
+ "0xf1f27db872b7f6e8b873c97f785fe4f9a6c92161": {
+  "dex": "uniswap_v2",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "TUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xf20ef17b889b437c151eb5ba15a47bfc62bff469": {
+  "dex": "uniswap_v2",
+  "token0": "0x5f98805a4e8be255a32880fdec7f6728c6568ba0",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "LUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xf25b9f70f7e1d9a2968b42de00efda666efb2de3": {
+  "dex": "uniswap_v3",
+  "token0": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "stETH",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xf2983d86b2bb69cfc7e963fce7801d84527036aa": {
+  "dex": "uniswap_v2",
+  "token0": "0x1494ca1f11d487c2bbe4543e90080aeba4ba3c2b",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "DPI",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xf3194e22d3212a6f930a7c6a88003d43f68befab": {
+  "dex": "uniswap_v2",
+  "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "token1": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "symbol0": "DAI",
+  "symbol1": "COMP",
+  "fee": 3000
+ },
+ "0xf4410c58d13820d5eba1a563e592ed015c4e3c80": {
+  "dex": "uniswap_v3",
+  "token0": "0x111111111117dc0aa78b770fa6a738034120c302",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "ONE_INCH",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xf49c43ae0faf37217bdcb00df478cf793edd6687": {
+  "dex": "uniswap_v2",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xdd974d5c2e2928dea5f71b9825b8b646686bd200",
+  "symbol0": "WETH",
+  "symbol1": "KNC",
+  "fee": 3000
+ },
+ "0xf50d8e1c582ed5a6a2981337caa0be789a63ad50": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "WETH",
+  "symbol1": "ZRX",
+  "fee": 10000
+ },
+ "0xf5148fbdae394c553d019b4caeffc5f845dcd12c": {
+  "dex": "uniswap_v3",
+  "token0": "0x0000000000085d4780b73119b644ae5ecd22b376",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "TUSD",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xf5ce0293c24fd0990e0a5758e53f66a36ca0118f": {
+  "dex": "uniswap_v3",
+  "token0": "0xc011a73ee8576fb46f5e1c5751ca3b9fe0af2a6f",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "SNX",
+  "symbol1": "WETH",
+  "fee": 10000
+ },
+ "0xf660129233c46d586f540922c1f85969c41c5d39": {
+  "dex": "uniswap_v2",
+  "token0": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "symbol0": "GUSD",
+  "symbol1": "DAI",
+  "fee": 3000
+ },
+ "0xf80758ab42c3b07da84053fd88804bcb6baa4b5c": {
+  "dex": "uniswap_v2",
+  "token0": "0x57ab1ec28d129707052df4df418d58a2d46d5f51",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "sUSD",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xf98cf0d979cfbb780774f318e3da4f7317af50d7": {
+  "dex": "uniswap_v3",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "WBTC",
+  "symbol1": "USDT",
+  "fee": 100
+ },
+ "0xfa545ce38d18ea4350adb899f380058afad7619e": {
+  "dex": "uniswap_v2",
+  "token0": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "token1": "0xd46ba6d942050d489dbd938a2c909a5d5039a161",
+  "symbol0": "USDC",
+  "symbol1": "AMPL",
+  "fee": 3000
+ },
+ "0xfa7d7a0858a45c1b3b7238522a0c0d123900c118": {
+  "dex": "uniswap_v3",
+  "token0": "0x03ab458634910aad20ef5f1c8ee96f1d6ac54919",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "RAI",
+  "symbol1": "USDC",
+  "fee": 500
+ },
+ "0xfaa318479b7755b2dbfdd34dc306cb28b420ad12": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "UNI",
+  "symbol1": "WETH",
+  "fee": 500
+ },
+ "0xfad57d2039c21811c8f2b5d5b65308aa99d31559": {
+  "dex": "uniswap_v3",
+  "token0": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "LINK",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xfb3ace45cb56e804b765393aa085486295175649": {
+  "dex": "uniswap_v2",
+  "token0": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+  "symbol0": "MANA",
+  "symbol1": "USDC",
+  "fee": 3000
+ },
+ "0xfb59318b2115e752352571dbfff8feedcc4d4b0b": {
+  "dex": "uniswap_v3",
+  "token0": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "token1": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "symbol0": "USDT",
+  "symbol1": "ENJ",
+  "fee": 3000
+ },
+ "0xfc8c16201033f16b7d6b3ed3a1b1056478043349": {
+  "dex": "uniswap_v3",
+  "token0": "0x4e3fbd56cd56c3e72c1403e103b45db9da5b9d2b",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "CVX",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xfd0a40bc83c5fae4203dec7e5929b446b07d1c76": {
+  "dex": "uniswap_v2",
+  "token0": "0x853d955acef822db058eb8505911ed77f175b99e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "symbol0": "FRAX",
+  "symbol1": "WETH",
+  "fee": 3000
+ },
+ "0xfe47dad3d8072a7c5e38202bc4b82d322163e2b6": {
+  "dex": "uniswap_v3",
+  "token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+  "token1": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "symbol0": "UNI",
+  "symbol1": "USDT",
+  "fee": 10000
+ },
+ "0xff8f33a31501260f1aa17400502e4a37b3221309": {
+  "dex": "uniswap_v3",
+  "token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "token1": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "symbol0": "WETH",
+  "symbol1": "ZRX",
+  "fee": 500
+ }
+}
