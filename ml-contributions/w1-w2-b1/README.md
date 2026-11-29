@@ -145,6 +145,16 @@ Overnight work on real data. Numbers are measured on mainnet logs; the analyses 
 | What the rules alone do at each event (exploratory) | `experiments/run_composition.py` | The rules alone made $0.38M (Aave, 25 events) and $14.6M (Compound, 30 events; $14.0M is one cWBTC cut) liquidatable; 89% and 73% of it by value was liquidated within 7 days ([tables](experiments/results/composition/composition.md)) |
 | D1: governance, DEX pools and gas | `d1_spec.side_filter`, `aws_logs.extract_days(side=...)`, `build_dex_panel.py`, `../d1-data-pipeline/scripts/aws_blocks.py`, `../rq1-governance-events/scripts/announcements.py` | The second extract agrees with the first to the log (31,653,115 = 31,636,280 plus 16,835 Maker logs the first did not filter for). 229 of 231 proposals dated on chain; 416 DEX pools with state; base fee for 13,815,518 blocks, none missing |
 
+## Added 2026-11-29: W2 fitted on real data (borrower and liquidator)
+
+First fit of the learned layers to mainnet data. Real numbers, not yet checked by an author ([note](docs/W2_real_fit.md)).
+
+| Piece | Where | Result |
+|---|---|---|
+| Per-address daily action panel | `wmcredit/eval/action_panel.py`, `experiments/run_action_panel.py` | 9,335,951 Aave v2 and 5,793,878 Compound v2 borrower-days, within 0.15% of the G1 panels' counts |
+| Borrower policy with latent types | `wmcredit/agents/borrower_em.py`, `experiments/run_w2_borrower_real.py` | K = 6 chosen on held-out addresses; beats K = 1 by about 8% and the no-state baseline in every split. The gate keeps only block congestion. Activity falls from 18% of borrower-days (2020) to 1% (2024), and the policy over-predicts 2022 to 2024 activity 4 to 6 times ([tables](experiments/results/w2_real/w2_borrower_real.md)) |
+| Liquidator costs | `experiments/run_w2_liquidator_real.py` | Aave v2: 325k gas units and a $268 margin, better than the base rate out of sample. Compound v2: not identified from daily eligibility ([tables](experiments/results/w2_real/w2_liquidator_real.md)) |
+
 ## Layout
 
 ```
@@ -152,16 +162,18 @@ wmcredit/
   protocol/   fixedpoint.py aave_v2.py compound_v2.py fast.py smooth.py params.py replay.py learned.py
               aave_chain.py compound_chain.py (state rebuilt from mainnet logs)
   agents/     features.py borrower.py liquidator.py arbitrageur.py price_process.py exogate.py train.py
+              borrower_em.py (the borrower layer fitted alone, for real data)
   sim/        amm.py exogenous.py simulator.py
   baselines/  common.py rssm.py transformer_wm.py abm.py hawkes.py garch.py aggregate_borrower.py harness.py
   eval/       metrics.py cascades.py stats.py tails.py estimators.py outcome_check.py intervention.py m1_predictions.py
               m3_predictions.py position_panel.py compound_panel.py (daily per-position panels for G1)
               position_snapshots.py (every position at chosen blocks, for the liquidation map)
+              action_panel.py (per-address daily observations and actions, W2's real training data)
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
               rpc_logs.py (keyless JSON-RPC log source) aws_logs.py d1_spec.py (AWS Open Data extract and its filter)
   world_model.py
-tests/        pytest suite, 959 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
+tests/        pytest suite, 963 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
               metrics, decoders, RPC and AWS sources, position panel, tail statistics, RQ1 analysis,
               M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
@@ -169,7 +181,8 @@ experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multi
               d1_confirm_topics.py d1_confirm_topics_aws.py run_w1_real_replay.py w1_probe_price_sources.py
               run_g1_positions.py run_g1_power.py run_g1_compound.py run_g1_announce.py run_compound_panel.py
               g1_confirmatory_protocol.json run_real_cascades.py run_position_snapshots.py run_real_maps.py
-              run_composition.py build_dex_panel.py run_fairness.py scan_gate.py and results/
+              run_composition.py build_dex_panel.py run_fairness.py scan_gate.py
+              run_action_panel.py run_w2_borrower_real.py run_w2_liquidator_real.py and results/
 docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
@@ -178,7 +191,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 959 tests; about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 963 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -201,6 +214,9 @@ python experiments/run_position_snapshots.py --logs DIR --blocks BLOCKS_DIR --ou
 python experiments/run_real_maps.py --snapshots SNAP_DIR
 python experiments/run_composition.py --snapshots SNAP_DIR
 python experiments/build_dex_panel.py --side DIR2       # DIR2 from aws_extract.py --side-out
+python experiments/run_action_panel.py --logs DIR --out ACT_DIR     # W2 training data, about 16 minutes for both
+python experiments/run_w2_borrower_real.py --actions ACT_DIR       # borrower K sweep, about 25 minutes for both
+python experiments/run_w2_liquidator_real.py --actions ACT_DIR     # liquidator costs, about a minute
 ```
 
 Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git Bash,
@@ -225,6 +241,7 @@ Steps 1 and 2 of the earlier list (the real replay and G1) ran on 2026-11-22. Wh
    (`paper/proposal-rq3-lead.md`).
 2. Finish D1: exchange prices, gas prices before London (transactions table), and an
    L_phi that includes exchange depth (M3 P2 on real swaps and exchange returns).
-3. Build the per-address datasets from the replayed state, fit W2 per protocol with
-   hyperparameters chosen on pre-crisis held-out likelihood, and run E1 to E3 with the
-   runner's protocol. Merge the replay statistics into Appendix A.
+3. W2 on real data: the borrower and Aave liquidator are fitted (2026-11-29). Left: the
+   activity drift, K past 6, Compound liquidator eligibility, and the arbitrageur and
+   price process once exchange prices exist.
+4. Run E1 to E3 with the runner's protocol, and merge the replay statistics into Appendix A.

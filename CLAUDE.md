@@ -5,7 +5,7 @@ Orientation for agents working in World-Models. Read this before making changes.
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). Real chain data arrived on 2026-11-22: every Aave v2 and Compound v2 log from 2019 to 2024, extracted keylessly from AWS Open Data. The exact protocol layer replays it (W1 done). G1 has run per position on both protocols, the Compound run under a protocol frozen in advance, and real cascade tails, position snapshots and the composition effect at each event are measured. The learned layers and baselines are not yet fit to real data. The authors agreed on 2026-11-23 to lead with RQ3; the proposed text is in `paper/proposal-rq3-lead.md`.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). Real chain data arrived on 2026-11-22: every Aave v2 and Compound v2 log from 2019 to 2024, extracted keylessly from AWS Open Data. The exact protocol layer replays it (W1 done). G1 has run per position on both protocols, the Compound run under a protocol frozen in advance, and real cascade tails, position snapshots and the composition effect at each event are measured. The borrower policy and the Aave v2 liquidator's costs were fitted to real data on 2026-11-29 (`w1-w2-b1/docs/W2_real_fit.md`); the arbitrageur, the price process and the baselines are not yet. The authors agreed on 2026-11-23 to lead with RQ3; the proposed text is in `paper/proposal-rq3-lead.md`.
 
 A 4-page theory version of the paper (M1 to M3 only, no experiments) is in a separate private repo, `vignesh-nagarajan-vn/AAAI-FinFM`, for the non-archival FinFM workshop at AAAI 2027. Edit that repo through the GitHub API only; keep no local clone of it.
 
@@ -54,9 +54,9 @@ ml-contributions/
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
                            aave_chain.py, compound_chain.py rebuilding state from mainnet logs),
-                           agents/, sim/, baselines/, eval/ (incl. both position panels and position_snapshots.py),
+                           agents/, sim/, baselines/, eval/ (incl. both position panels, position_snapshots.py and action_panel.py),
                            data/ (synthetic worlds, log decoders, rpc_logs.py, aws_logs.py, d1_spec.py), world_model.py
-    tests/                 pytest suite (959 tests, 2 to 4 minutes here), cross-checked against cascade_checks.py
+    tests/                 pytest suite (963 tests, 2 to 4 minutes here), cross-checked against cascade_checks.py
     experiments/           run_smoke.py runs RQ1 to RQ3 on the synthetic world; run_multiseed, run_ablations, run_rq1_checks,
                            run_m1_learned, run_m3_learned and run_fairness add seeds, ablations and checks;
                            run_p2_dead_zone and run_s1_scaling revise two M3 predictions; d1_confirm_topics
@@ -90,7 +90,7 @@ paper/
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, dex_panel, real_cascades, real_maps, composition, position_snapshots) are the exception, and still need an author's check before entering the paper |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real) are the exception, and still need an author's check before entering the paper |
 
 ## Conventions
 
@@ -166,6 +166,10 @@ python ml-contributions/d1-data-pipeline/scripts/aws_extract.py --out DIR --side
 cd ml-contributions/w1-w2-b1 && python experiments/run_w1_real_replay.py --logs DIR
 cd ml-contributions/w1-w2-b1 && python experiments/run_g1_positions.py --window 7 --curve crisis
 
+# W2 on real data: per-address action panel (about 16 minutes, both protocols), then the borrower K sweep (about 25) and liquidator costs (a minute)
+cd ml-contributions/w1-w2-b1 && python experiments/run_action_panel.py --logs DIR --out ACT_DIR
+cd ml-contributions/w1-w2-b1 && python experiments/run_w2_borrower_real.py --actions ACT_DIR && python experiments/run_w2_liquidator_real.py --actions ACT_DIR
+
 
 # Model package tests (numpy, scipy, pandas, torch; about 4 minutes on this machine, longer on Shriraghav's)
 cd ml-contributions/w1-w2-b1 && python -m pytest -q
@@ -193,7 +197,7 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Heredocs and stdin.** `python - <<'EOF' ... < /dev/null` runs nothing, because the redirect replaces the heredoc. A bare `cat > file` with no input blocks until the tool times out.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
-  - The decisions list in `ml-contributions/README.md` is current. D1 lacks exchange prices, pre-London gas prices and an L_phi with exchange depth; E1 to E3 need W2 fit to real data.
+  - The decisions list in `ml-contributions/README.md` is current. D1 lacks exchange prices, pre-London gas prices and an L_phi with exchange depth; W2's borrower over-predicts 2022 to 2024 activity, since activity drifts down by year; E1 to E3 need that fixed and the arbitrageur fitted.
   - Commit `ml-contributions/w1-w2-b1/experiments/g1_confirmatory_protocol.json` before its result, so the history shows the order.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
