@@ -1,0 +1,40 @@
+[
+ {
+  "protocol": "aave_v2",
+  "file": "aave_v2_actions.npz",
+  "rows": 9335951,
+  "addresses": 36160,
+  "days": 1492,
+  "first_day": "2020-12-01",
+  "last_day": "2024-12-31",
+  "action_counts": {
+   "nothing": 9057081,
+   "top_up": 93723,
+   "repay": 67778,
+   "borrow": 71404,
+   "withdraw": 45965
+  },
+  "multi_kind_days": 115422,
+  "liquidated_rows": 22181,
+  "seconds": 665
+ },
+ {
+  "protocol": "compound_v2",
+  "file": "compound_v2_actions.npz",
+  "rows": 5793878,
+  "addresses": 25213,
+  "days": 2065,
+  "first_day": "2019-05-08",
+  "last_day": "2024-12-31",
+  "action_counts": {
+   "nothing": 5565985,
+   "top_up": 63750,
+   "repay": 50089,
+   "borrow": 55510,
+   "withdraw": 58544
+  },
+  "multi_kind_days": 110915,
+  "liquidated_rows": 14112,
+  "seconds": 272
+ }
+]
