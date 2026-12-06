@@ -10,16 +10,24 @@ Reads the `.npz` files of `run_action_panel.py`. Protocol, fixed before any fit:
               price) to 2024-12-31, outside the crisis windows of
               `run_w2_borrower_real.py`. The label is whether the position is
               liquidated on day t + 1
-  profit      net = close factor x debt x bonus, in US dollars at the day's oracle
-              price. No DEX slippage term: the pool depth that sets it (M3, P4)
-              waits on exchange prices, so net is an upper bound on the bonus
-              captured and the fitted margin absorbs the slippage
+  profit      net = proceeds of selling the seized collateral on its deepest DEX pool
+              minus the debt that sale repays, in US dollars at the day's pool price:
+              the simulator's objective (`agents/liquidator.profit_inputs_for`). The sale
+              is the optimal size c* of M3 P4 on a constant-product pool with that day's
+              reserves from `results/dex_panel/dex_daily.csv.gz`, capped by the close
+              factor x debt x (1 + bonus) of the borrower's largest collateral asset
+              (`coll_asset`, `coll_amount` in the panel) and by that asset's balance;
+              the bonus is earned on the debt the sale repays. Added 2026-12-06. The
+              earlier fit had no slippage term (net = close factor x debt x bonus, an
+              upper bound), and is kept as `--no-slippage` for comparison
   gas         gas_unit = the day's median base fee x ETH/USD, US dollars per gas
               unit; the model's gas units g are fitted
   model       `agents/liquidator.LiquidatorPolicy`: P = sigmoid(alpha (net - g gas_unit
               - margin)), no exogenous inputs, fitted by logistic likelihood as the
               equivalent convex regression on (net, gas_unit, 1), then mapped back
-  split       train: days before 2023-01-01; test: 2023-01-01 on
+  split       train: days before 2022-01-01 (CONFIG["real"]["train_end"], the frozen split of
+              E1 to E3); test: 2022-01-01 on. The 2026-11-29 fit split at 2023-01-01, kept
+              as a comparison row
   baseline    the training base rate
   sensitivity added after the primary run: rows with a health factor under 0.98 only. On
               Compound v2 the primary run found a few addresses at a health factor of
@@ -49,15 +57,67 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
+from protocol_config import CONFIG  # noqa: E402
 from run_w2_borrower_real import GAS_CSV, OUT, crisis_mask  # noqa: E402
-from wmcredit.agents.liquidator import LiquidatorPolicy  # noqa: E402
+from wmcredit.agents.liquidator import LiquidatorPolicy, optimal_sale  # noqa: E402
+from wmcredit.sim.amm import ConstantProductPool  # noqa: E402
 
 LONDON = "2021-08-05"
-TEST_START = "2023-01-01"
+TEST_START = CONFIG["real"]["train_end"]      # 2022-01-01, the frozen split of E1 to E3 (the 2026-11-29 fit used 2023-01-01)
 CLOSE_FACTOR = {"aave_v2": 0.5, "compound_v2": 0.5}
+DEX_CSV = os.path.join(HERE, "results", "dex_panel", "dex_daily.csv.gz")
+FEE = 0.003
+STABLES = {"USDC", "USDT", "DAI"}
 
 
-def load_rows(protocol: str, path: str, hf_max: float = 1.0):
+def pool_depth_by_asset_day(dex_csv: str = DEX_CSV) -> dict:
+    """(asset symbol, date) -> (reserve of the asset, reserve of the quote in USD, quote symbol) of the deepest
+    pool of that asset against a stablecoin or WETH on that day. WETH-quoted reserves are converted to USD
+    with the day's WETH/stable price from the WETH pools. Compound cTokens map to their underlying."""
+    d = pd.read_csv(dex_csv)
+    d["symbol0"] = d.symbol0.replace({"ONE_INCH": "1INCH"}); d["symbol1"] = d.symbol1.replace({"ONE_INCH": "1INCH"})
+    # ETH price per day from the deepest WETH/stable pool
+    m = ((d.symbol0 == "WETH") & d.symbol1.isin(STABLES)) | ((d.symbol1 == "WETH") & d.symbol0.isin(STABLES))
+    e = d[m].copy()
+    e["weth"] = np.where(e.symbol0 == "WETH", e.reserve0, e.reserve1)
+    e["usd"] = np.where(e.symbol0 == "WETH", e.reserve1, e.reserve0)
+    eth_px = e.sort_values("weth").groupby("date").last()
+    eth_usd = (eth_px.usd / eth_px.weth).to_dict()
+    out = {}
+    for r in d.itertuples(index=False):
+        for asset, quote, ra, rq in ((r.symbol0, r.symbol1, r.reserve0, r.reserve1), (r.symbol1, r.symbol0, r.reserve1, r.reserve0)):
+            if quote in STABLES:
+                usd = rq
+            elif quote == "WETH":
+                px = eth_usd.get(r.date)
+                if px is None:
+                    continue
+                usd = rq * px
+            else:
+                continue
+            if not (np.isfinite(ra) and np.isfinite(usd)) or ra <= 0 or usd <= 0:
+                continue
+            key = (asset, r.date)
+            if key not in out or usd > out[key][1]:
+                out[key] = (float(ra), float(usd), quote)
+    return out
+
+
+def slippage_proceeds_usd(amount: float, X: float, Y: float, f: float = FEE) -> float:
+    """USD received for selling `amount` of collateral into a constant-product pool with reserves (X collateral, Y USD)."""
+    vin = amount * (1.0 - f)
+    return Y * vin / (X + vin)
+
+
+def _underlying(symbol: str, protocol: str) -> str:
+    s = symbol
+    if protocol == "compound_v2" and s.startswith("c"):
+        s = s[1:]
+        s = {"WBTC2": "WBTC", "ETH": "WETH"}.get(s, s)
+    return {"ONE_INCH": "1INCH"}.get(s, s)
+
+
+def load_rows(protocol: str, path: str, hf_max: float = 1.0, slippage: bool = True, dex_csv: str = DEX_CSV, test_start: str = TEST_START):
     a = np.load(path, allow_pickle=False)
     days = a["days"]
     eth = a["eth_usd"]
@@ -68,9 +128,43 @@ def load_rows(protocol: str, path: str, hf_max: float = 1.0):
     elig = (z[:, 0] < np.log(hf_max)) & (days[day] >= LONDON) & ~crisis[day] & np.isfinite(gas_unit_day[day]) & np.isfinite(eth[day])
     i = np.where(elig)[0]
     d = day[i]
-    net = CLOSE_FACTOR[protocol] * a["debt_eth"][i].astype(float) * z[i, 6].astype(float) * eth[d]
-    return {"net": net, "gas_unit": gas_unit_day[d], "y": a["liquidated"][i].astype(float), "test": days[d] >= TEST_START,
-            "debt_usd": a["debt_eth"][i] * eth[d], "hf": np.exp(z[i, 0])}
+    debt_usd = a["debt_eth"][i].astype(float) * eth[d]
+    bonus = z[i, 6].astype(float)
+    gross = CLOSE_FACTOR[protocol] * debt_usd * bonus              # the bonus value with no slippage (the earlier net)
+    out = {"gross": gross, "gas_unit": gas_unit_day[d], "y": a["liquidated"][i].astype(float), "test": days[d] >= test_start,
+           "debt_usd": debt_usd, "hf": np.exp(z[i, 0])}
+    if not slippage or "coll_asset" not in a.files:
+        out["net"] = gross
+        out["slippage_usd"] = np.zeros_like(gross)
+        out["pool_found"] = np.zeros(len(i), bool)
+        return out
+    depth = pool_depth_by_asset_day(dex_csv)
+    assets = [str(s) for s in a["assets"]]
+    coll_asset = a["coll_asset"][i]; coll_amount = a["coll_amount"][i].astype(float)
+    slip = np.zeros(len(i)); found = np.zeros(len(i), bool)
+    for n, (j, amt, dd) in enumerate(zip(coll_asset, coll_amount, d)):
+        sym = _underlying(assets[j], protocol) if 0 <= j < len(assets) else None
+        pool = depth.get((sym, str(days[dd]))) if sym else None
+        if pool is None or amt <= 0:
+            continue
+        X, Y, _ = pool
+        px = Y / X                                                      # pool price, USD per unit (oracle proxy)
+        repay = CLOSE_FACTOR[protocol] * debt_usd[n]
+        c_max = min(repay * (1.0 + bonus[n]) / px, amt)               # the close factor and the asset balance
+        c = optimal_sale(ConstantProductPool(X, Y, FEE), px, bonus[n], c_max)   # P4: the size the simulator's liquidator sells
+        found[n] = True
+        if c <= 0:
+            gross[n] = 0.0; slip[n] = 0.0
+            continue
+        gross[n] = c * px * bonus[n] / (1.0 + bonus[n])               # bonus on the debt actually repaid for that sale
+        proceeds = slippage_proceeds_usd(c, X, Y)
+        slip[n] = c * px - proceeds                                   # USD lost to the pool's curve and fee
+        # net = proceeds - c px / (1 + bonus): the same objective agents/liquidator.profit_inputs_for applies in rollouts
+    out["gross"] = gross
+    out["net"] = gross - slip
+    out["slippage_usd"] = slip
+    out["pool_found"] = found
+    return out
 
 
 def fit(net, gas_unit, y):
@@ -115,11 +209,14 @@ def base_nll(p, y) -> float:
     return float(-(y * math.log(p) + (1 - y) * math.log(1 - p)).mean())
 
 
-def run(protocol: str, path: str, hf_max: float = 1.0) -> dict:
-    r = load_rows(protocol, path, hf_max)
+def run(protocol: str, path: str, hf_max: float = 1.0, slippage: bool = True, test_start: str = TEST_START) -> dict:
+    r = load_rows(protocol, path, hf_max, slippage, test_start=test_start)
     tr, te = ~r["test"], r["test"]
-    res = {"protocol": protocol, "hf_max": hf_max, "rows": {"train": int(tr.sum()), "test": int(te.sum())},
-           "liquidated_share": {"train": float(r["y"][tr].mean()) if tr.any() else None, "test": float(r["y"][te].mean()) if te.any() else None}}
+    res = {"protocol": protocol, "hf_max": hf_max, "slippage": bool(slippage), "test_start": test_start, "rows": {"train": int(tr.sum()), "test": int(te.sum())},
+           "liquidated_share": {"train": float(r["y"][tr].mean()) if tr.any() else None, "test": float(r["y"][te].mean()) if te.any() else None},
+           "slippage_summary": {"rows_with_pool": int(r["pool_found"].sum()), "share_with_pool": float(r["pool_found"].mean()) if len(r["y"]) else None,
+                                "median_slippage_usd": float(np.median(r["slippage_usd"][r["pool_found"]])) if r["pool_found"].any() else None,
+                                "median_slippage_share_of_gross": float(np.median((r["slippage_usd"] / np.maximum(r["gross"], 1e-9))[r["pool_found"]])) if r["pool_found"].any() else None}}
     if tr.sum() < 50 or r["y"][tr].sum() < 5:
         res["note"] = "too few eligible rows or liquidations to fit"
         return res
@@ -150,10 +247,18 @@ def render(results: list) -> str:
     L = ["# W2 liquidator costs on real data", "",
          "Generated by `experiments/run_w2_liquidator_real.py`. Real chain data, not yet checked by an author: not a paper result.", "",
          "Rows are liquidatable, solvent positions at a day's close after London; the label is a liquidation the next day. "
-         "Net profit has no slippage term, so the margin absorbs it.", ""]
+         "Net profit is DEX proceeds of the seized collateral minus the debt repaid (slippage from that day's deepest pool); "
+         "the no-slippage definition is kept for comparison.", ""]
     for r in results:
         tag = "primary, health factor under 1" if r["hf_max"] == 1.0 else f"sensitivity, health factor under {r['hf_max']} (chosen after the primary run)"
+        tag += ", with DEX slippage" if r.get("slippage") else ", no slippage term (earlier definition)"
+        if r.get("test_start", TEST_START) != TEST_START:
+            tag += f", split {r['test_start']} (sensitivity: the 2026-11-29 split, five more training months)"
         L += [f"## {r['protocol']}, {tag}", "", f"Rows: {r['rows']}. Share liquidated next day: {r['liquidated_share']}.", ""]
+        if r.get("slippage"):
+            ss = r["slippage_summary"]
+            L += [f"Slippage: a pool was found for {ss['share_with_pool']:.1%} of rows; median slippage {ss['median_slippage_usd']} USD, "
+                  f"median share of the gross bonus {ss['median_slippage_share_of_gross']}.", ""]
         if "fitted" not in r:
             L += [r.get("note", ""), ""]
             continue
@@ -173,9 +278,14 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--actions", required=True)
     ap.add_argument("--protocol", choices=("aave_v2", "compound_v2", "both"), default="both")
+    ap.add_argument("--no-slippage", action="store_true", help="the earlier profit definition, close factor x debt x bonus")
     a = ap.parse_args(argv)
     protos = ("aave_v2", "compound_v2") if a.protocol == "both" else (a.protocol,)
-    results = [run(p, os.path.join(a.actions, f"{p}_actions.npz"), h) for p in protos for h in (1.0, 0.98)]
+    results = [run(p, os.path.join(a.actions, f"{p}_actions.npz"), h, not a.no_slippage) for p in protos for h in (1.0, 0.98)]
+    if not a.no_slippage:   # keep the no-slippage fit beside the new one, for the comparison
+        results += [run(p, os.path.join(a.actions, f"{p}_actions.npz"), 1.0, False) for p in protos]
+        # sensitivity: the 2026-11-29 split (train through 2022), which the frozen protocol replaced with train_end
+        results += [run(p, os.path.join(a.actions, f"{p}_actions.npz"), 1.0, True, test_start="2023-01-01") for p in protos]
     os.makedirs(OUT, exist_ok=True)
     json.dump(results, open(os.path.join(OUT, "w2_liquidator_real.json"), "w"), indent=1)
     open(os.path.join(OUT, "w2_liquidator_real.md"), "w", encoding="utf-8").write(render(results))
