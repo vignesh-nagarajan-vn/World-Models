@@ -1,12 +1,12 @@
-# W2 fitted on real data: borrower and liquidator
+# W2 fitted on real data: all four learned layers
 
-First fit of the learned layers to mainnet data, 2026-11-29. Two of W2's four consumers are fitted: the borrower policy and the liquidator's costs. The arbitrageur and the price process wait on exchange prices. Every number here is measured on real chain data and none is a paper result until an author has checked it.
+The learned layers fitted to mainnet data. The borrower policy and the liquidator's costs were first fitted on 2026-11-29; on 2026-12-06 the borrower gained per-address history and rolling yearly fits, the liquidator's profit gained the DEX slippage term, and the arbitrageur and the price process were fitted on the exchange prices that D1 now holds (`ml-contributions/d1-data-pipeline/EXCHANGE_PRICES.md`). Every number here is measured on real chain and exchange data and none is a paper result until an author has checked it.
 
-Results: [borrower tables](../experiments/results/w2_real/w2_borrower_real.md), [liquidator tables](../experiments/results/w2_real/w2_liquidator_real.md).
+Results: [borrower tables](../experiments/results/w2_real/w2_borrower_real_history.md), [liquidator tables](../experiments/results/w2_real/w2_liquidator_real.md), [arbitrageur and price process](../experiments/results/w2_real/w2_arb_price_real.md). The splits and thresholds every fit shares are frozen in `experiments/protocol_config.py` (`CONFIG["real"]`, revision 2026-12-06 v2) and summarised in `docs/experiment_methods.md`.
 
 ## Data
 
-`wmcredit/eval/action_panel.py` hooks into the W1 replay and writes one row per borrower-day: the protocol quantities z at the end of day t, the borrower's largest action on day t + 1 and its size, and a liquidation flag. `experiments/run_action_panel.py` runs it, about 11 minutes for Aave v2 and 5 for Compound v2. The `.npz` files stay outside the repository in `wm-d1-extract/actions/`.
+`wmcredit/eval/action_panel.py` hooks into the W1 replay and writes one row per borrower-day: the protocol quantities z at the end of day t, the borrower's largest action on day t + 1 and its size, a liquidation flag, and since 2026-12-06 the largest collateral asset and its amount, the days since the address last acted (−1 before its first action) and the position's age. The `ret_1` field is the price-driven log health-factor move over day t, which is what the simulator carries when the policy acts. `experiments/run_action_panel.py` runs it, about 10 minutes for Aave v2 and 4 for Compound v2. The `.npz` files stay outside the repository in `wm-d1-extract/actions/`.
 
 | | Aave v2 | Compound v2 |
 |---|---|---|
@@ -18,61 +18,101 @@ Results: [borrower tables](../experiments/results/w2_real/w2_borrower_real.md), 
 
 The borrower-day counts agree with the G1 panels, built separately, to within 0.15% (9,322,264 and 5,793,198). The gap is the solvency and dust conventions.
 
-Conventions, fixed before any fit (module docstring): solvent borrowers with at least 0.01 ETH of debt and no unpriced or unsupported asset; the day's action is the largest by ETH value; sizes are fractions in (0, 1). Exogenous inputs are log 7-day ETH volatility, the USDC peg, the ETH daily return and block congestion. Gas prices before London are not in the extract, so congestion stands in for gas. Compound's oracle pins USDC at $1, so its peg input is flat.
+Conventions, fixed before any fit (module docstring): solvent borrowers with at least 0.01 ETH of debt and no unpriced or unsupported asset; the day's action is the largest by ETH value; sizes are fractions in (0, 1). Exogenous inputs are log 7-day ETH volatility, the USDC peg, the ETH daily return and block congestion, all lagged one day. Gas prices before London are not in the extract, so congestion stands in for gas. Compound's oracle pins USDC at $1, so its peg input is flat.
 
 ## Borrower policy
 
 `wmcredit/agents/borrower_em.py` runs `JointTrainer`'s EM for the borrower alone, reusing its E-step, initialisation and loss. On the synthetic world it recovers the true types (`tests/test_borrower_em.py`). The split was fixed before fitting (`experiments/run_w2_borrower_real.py`):
 - **Train:** before 2022-01-01, outside the five crisis windows (30 days either side).
-- **Validation:** one address in five held out, same period; it chooses K.
-- **Test:** 2022 to 2024 outside crisis windows, with crisis rows reported apart.
+- **Validation:** one address in five held out, same period; it chooses K from the grid 1, 2, 3, 4, 6.
+- **Test:** 2022 to 2024 outside crisis windows, with crisis rows reported apart and known and new addresses apart.
+
+Two additions on 2026-12-06, both aimed at the activity drift the first fit found:
+- **History as agent state.** Three per-address features join z: log(1 + days since the last action) with a flag for addresses that have not acted yet, and log(1 + age in days). They are state the borrower carries, not exogenous inputs, so the gate does not see them.
+- **Rolling yearly fits.** For each year from 2021 to 2024 the chosen-K policy is refitted on every non-crisis row before January 1 of that year (`borrower_<protocol>_K<K>_history_before<year>.pt`), and that year's rows are scored with it. The dense and none arms get the same rolling fits at the chosen K (`_history_dense_before<year>.pt`, `_history_none_before<year>.pt`), so E1 can use whichever arm E3 selects. E1 uses these fits, so an event is always predicted from a model that saw nothing after the start of its year.
 
 NLL per borrower-day (action and size), lower is better:
 
 | | Aave v2 val | Aave v2 test, known / new | Compound v2 val | Compound v2 test, known / new |
 |---|---|---|---|---|
 | Frequencies, no state | 0.2875 | 0.1307 (all) | 0.2821 | 0.1243 (all) |
-| K = 1, no types | 0.2700 | 0.1271 / 0.1468 | 0.2550 | 0.0765 / 0.1181 |
-| K = 6, chosen | 0.2494 | 0.1024 / 0.1214 | 0.2329 | 0.0663 / 0.1012 |
+| K = 1, no history (2026-11-29) | 0.2700 | 0.1271 / 0.1468 | 0.2550 | 0.0765 / 0.1181 |
+| K = 6, no history (2026-11-29) | 0.2494 | 0.1024 / 0.1214 | 0.2329 | 0.0663 / 0.1012 |
+| K = 1, history | 0.2452 | 0.0784 / 0.1031 | 0.2364 | 0.0653 / 0.1024 |
+| K = 6, history (chosen) | 0.2360 | 0.0727 / 0.0949 | 0.2247 | 0.0598 / 0.0943 |
+
+Rolling yearly fits at K = 6 with history (NLL on that year's rows; the fixed pre-2022 fit in brackets):
+
+| Year | Aave v2 NLL | Aave v2 action rate, observed / predicted | Compound v2 NLL | Compound v2 action rate, observed / predicted |
+|---|---|---|---|---|
+| 2021 | 0.5382 (one month of training data) | 6.3% / 38.2% | 0.2036 | 5.2% / 8.5% |
+| 2022 | 0.1315 (0.1315) | 3.0% / 4.2% | 0.1078 (0.1078) | 2.5% / 3.1% |
+| 2023 | 0.0657 (0.0707) | 1.4% / 1.9% | 0.0435 (0.0453) | 1.0% / 1.9% |
+| 2024 | 0.0479 (0.0536) | 1.0% / 1.3% | 0.0454 (0.0486) | 1.0% / 1.6% |
 
 What holds:
-- **Types help on both protocols.** K = 6 improves held-out NLL over K = 1 by about 8% and beats the no-state baseline in every split, crisis rows included.
-- **The gate is sparse.** It keeps block congestion, or nothing on Aave below K = 6, and drops volatility, the peg and the ETH return.
-- **Some types respond to risk.** On Aave, two types repay and top up more as the health factor falls: one type's repay rate goes from 4% at a health factor of 3 to 13% at 1.02.
+- **History is the largest single gain.** Adding days since the last action and age lowers held-out NLL more than going from K = 1 to K = 6 did: at K = 1, validation NLL falls from 0.2700 to 0.2452 on Aave and from 0.2550 to 0.2364 on Compound, and test NLL on known addresses from 0.1271 to 0.0784.
+- **Types still help on top of it.** K = 6 beats K = 1 by 4% (Aave) and 5% (Compound) on validation, and NLL still falls at the edge of the grid.
+- **Rolling fits beat the fixed fit in every year they differ.** 2023 and 2024 NLL falls by 7% to 11% on Aave and 4% to 7% on Compound, and the predicted activity rate moves with the observed one.
+- **Some types respond to risk.** On Aave, type 0 tops up on 5.8% of days at a health factor of 1.02 against 0.9% for the most passive type, and type 1 repays on 6.5% of days there.
 
 What does not hold yet:
-- **Activity drifts down over time, and the policy does not follow.** z does not carry what changed; dormant positions accumulating is a likely cause, untested. Numbers below the list.
-- **K is at the edge of the grid.** NLL still falls from K = 4 to K = 6 on both protocols, so a larger K may fit better.
-- **Near-liquidation positions are mostly passive.** At a health factor under 1.05, 99.6% of Aave borrower-days and 98% of Compound's show no action. The fitted types predict more response there than the data shows.
+- **The gate closes.** With history in z the sparse gate keeps no exogenous input on either protocol, where the 2026-11-29 fit kept block congestion. The dense arm opens all four and does no better held out, so E2's three arms differ little for the borrower.
+- **Drift is reduced, not gone.** The fixed pre-2022 fit still over-predicts 2023 and 2024 activity 2 to 2.5 times (it was 4 to 6 times); the rolling fits bring it to 1.3 to 1.9 times. Something still moves year to year that neither z nor history carries.
+- **K is at the edge of the grid**, as before.
+- **Near-liquidation positions are mostly passive.** At a health factor under 1.05, 99.6% of Aave borrower-days show no action; the chosen model predicts an action on 2.8% of them, six times the observed 0.4% (it was 29 times without history).
+- **The 2021 Aave fit is weak.** The fit before 2021 sees one month of data (12,760 rows) and predicts 38% activity against 6%; E1 events in 2021 are predicted from it.
 
-The drift in numbers. The share of borrower-days with an action falls every year: 18% (2020), 6.3%, 3.1%, 1.5%, 1.0% (2024) on Aave, and from 10% (2019) to 1.0% on Compound. In 2022 to 2024 the chosen model predicts an action on 10.4% of Aave borrower-days against 1.8% observed (5.7 times), and on 7.1% of Compound's against 1.6% (4.3 times). On Aave the gap reaches 29 times at a health factor under 1.05.
+The drift in numbers. The share of borrower-days with an action falls every year: 18% (2020), 6.3%, 3.1%, 1.5%, 1.0% (2024) on Aave, and from 10% (2019) to 1.0% on Compound. The 2026-11-29 fit, with no history, predicted an action on 10.4% of Aave borrower-days in 2022 to 2024 against 1.8% observed (5.7 times), and 7.1% against 1.6% on Compound. With history, the fixed fit predicts 4.2%, 3.1% and 2.6% of Aave borrower-days with an action in 2022, 2023 and 2024 against 3.0%, 1.4% and 1.0% observed; the rolling fits predict 4.2%, 1.9% and 1.3%. On Compound the fixed fit gives 3.1%, 1.9% and 2.1% against 2.5%, 1.0% and 1.0%, and the rolling fits 3.1%, 1.9% and 1.6%.
 
 ## Liquidator costs
 
 `experiments/run_w2_liquidator_real.py` fits `LiquidatorPolicy` on positions liquidatable at a day's close after London (2021-08-05), labelled by a liquidation the next day.
 - **Fit:** the logit is linear in (net, gas, 1), so the fit is the convex logistic regression, mapped back to α, gas units and margin.
-- **Profit:** the close-factor bonus on the debt, with no slippage term until exchange depth exists.
-- **Split:** train before 2023, test from 2023.
+- **Profit, since 2026-12-06:** the simulator's own objective. The sale is the optimal size c* of M3 Proposition P4 on the day's deepest pool for the seized asset (reserves from the DEX panel), capped by the close factor and the balance; net is the pool proceeds minus the debt that sale repays, and the bonus is earned on that debt. A test checks the fit's net against `agents/liquidator.profit_inputs_for` on the same pool. Slippage is small for the median row (about 0.1 USD, 4 to 5% of the gross bonus) and matters only for the largest positions.
+- **Split:** train before 2022-01-01 (the frozen split), test from 2022. The 2026-11-29 split (train through 2022) and the no-slippage profit stay as comparison rows.
 
 | | Rows (train / test) | Gas units | Margin, USD | NLL test (base rate) |
 |---|---|---|---|---|
-| Aave v2, health factor under 1 | 79,826 / 231,337 | 325,170 | 268 | 0.0439 (0.0463) |
-| Aave v2, under 0.98 (sensitivity) | 69,331 / 208,390 | 359,723 | 266 | 0.0396 (0.0418) |
-| Compound v2, under 1 | 64,146 / 93,827 | not identified | | 0.0399 (0.0371) |
-| Compound v2, under 0.98 (sensitivity) | 56,149 / 82,651 | 9.2 million, implausible | 6,710 | 0.0389 (0.0361) |
+| Aave v2, under 1, slippage, frozen split (primary) | 9,947 / 301,216 | 365,542 | 166 | 0.0625 (0.0593) |
+| Aave v2, under 0.98, slippage (sensitivity) | 8,102 / 269,619 | 394,002 | 163 | 0.0567 (0.0535) |
+| Aave v2, under 1, no slippage, frozen split | 9,947 / 301,216 | 436,775 | 205 | 0.0631 (0.0593) |
+| Aave v2, under 1, slippage, 2026-11-29 split (train through 2022) | 79,826 / 231,337 | 296,842 | 238 | 0.0438 (0.0463) |
+| Compound v2, under 1, slippage, frozen split | 18,262 / 139,711 | not identified | | 0.0582 (0.0619) |
+| Compound v2, under 0.98, slippage (sensitivity) | 15,630 / 123,170 | 2.6 million, implausible | 3,561 | 0.0544 (0.0598) |
 
-- **Aave v2:** the fitted gas units match a real liquidation's gas, and nothing anchored them there. The model beats the base rate out of sample.
-- **Aave v2 calibration is rough:** it under-predicts at $10 to $100 of profit in training and over-predicts above $100 in the test period.
-- **Compound v2:** profit does not predict the next day's liquidation, and the fit is no better than the base rate.
+- **Aave v2, frozen split:** the fitted gas units stay near a real liquidation's gas and the slippage term lowers them (365k against 437k without it) and the margin ($166 against $205), as it should: part of what looked like a fixed cost was the pool's curve. But the primary split trains on five months (August to December 2021, 9,947 rows) and the fit is worse than the base rate out of sample (0.0625 against 0.0593): it under-predicts liquidations of small profits in 2022 to 2024, when gas was cheaper, and over-predicts above $100. The 2026-11-29 split, with 2022 in training, beat the base rate; it stays as a sensitivity row. The frozen split is kept for E1 to E3, and the rollouts use its costs.
+- **Compound v2:** profit does not predict the next day's liquidation on either split; the primary fit's signs contradict the profit gate and its costs are not meaningful. The rollouts for Compound therefore use the Aave v2 costs, which are the liquidator's (gas units and margin), and every E1 to E3 output records that substitution (`liquidator_costs`).
 - **Why, probably:** a few Compound addresses sit at a health factor of 0.99 to 1.0 for months, with up to 364 ETH of debt, and are never liquidated. Our float health factor is likely about 1% off the contract's there.
-- **Unverified:** W1 checked only liquidations that happened, not positions left open.
 - **What the rows measure:** a position still liquidatable at a day's close is one liquidators passed over, so the fit describes which positions are left. Block-level eligibility would measure how fast a profitable one is taken.
-- **Sensitivity run:** the under-0.98 rows were added after the primary run, and are labelled so.
-- **First optimiser:** a first fit with Adam stopped short of the optimum (453k gas units on Aave), and its numbers are superseded.
+
+## Arbitrageur
+
+`experiments/run_w2_arb_price_real.py` builds an hourly series where both venues trade (2020-11-30 to 2024-12-31): the Binance ETH price in dollars, the WETH/stable Uniswap pools' price and net ETH flow (`build_dex_hourly.py`), and the log gap between them. The reference reserve X_0 is the training-period median of the pools' summed WETH depth.
+- **Closed fraction.** c_t = −(gap_{t+1} − gap_t) / gap_t on hours with |gap_t| above the dead zone, modelled as sigmoid(b_0 + b_1 log gas) with Gaussian noise, as `agents/arbitrageur.py`. The same fit at the daily step gives the rollouts' arbitrageur.
+- **Dead zone.** The DEX panel has a row only for hours with a swap, so an arbitrage step is one whose net flow runs against the gap by at least 0.5% of X_0 (the 75th percentile of |flow| in training). `fit_dead_zone` is accepted only if it classifies at least twice as well as the trivial rule; otherwise τ is the pool fee (30 bp) and the output says so. On this series it falls back: the fitted 466 bp misclassifies 11.1% of steps against 11.2% for the trivial rule.
+- **P2's split in the rollouts.** The fitted closed fraction is the resolved one, measured on the gap left at the next close after both venues moved. The simulator lands the exchange leg through the price process one step later, so the DEX leg carries 1 / (1 + k) of the fraction, k = |ψ| (1 − f) X / ((2 − f) X_0) on the current reserve (`RealArbitrageur.dex_share`). Sizing the DEX leg at the whole fraction, as the synthetic world does at k = 0.25, needs a(1 + k) < 2; in late 2022 the pools held about 3.5 X_0 and k was near 2, and a first rollout leapfrogged the two venues until the exchange price reached zero.
+
+Numbers (hourly, 35,813 hours with both venues from 2020-11-30; X_0 = 558,565 ETH; the gap's median is 6.7 bp and its 99th percentile 69 bp):
+- **Closed fraction.** Mean 0.845 and median 0.957 per hour on the 3,111 active training hours; 0.90 and 0.99 in the test period. The fit is c = sigmoid(−0.468 + 0.683 log gas), so closing rises with gas, the opposite of the synthetic world's cost story: hours with high gas are the hours the exchange moves, and arbitrage follows. Predicted and observed means agree in each gas bin (0.83, 0.91 and 0.94).
+- **Daily step.** Mean 0.876 and median 0.972 of the closing gap gone by the next close, b_0 −0.480 and b_1 0.766 (112 active days of 393).
+- **P2 check.** On active hours the next-hour exchange return does not depend on the gap (slope −0.0007, se 0.0017); on inactive hours it does (0.18, se 0.10). The hourly step is too coarse to see the k/(1 + k) resolution P2 predicts, and the P2 regression stays a prediction to test at the block level.
+
+## Price process
+
+ret_t = μ + ψ flow_{t−1} / X_0 + exp(s_0 + w · x_t) ε_t, fitted by Gaussian likelihood as `agents/price_process.py`, with three arms for the gate over the exogenous inputs (none, dense, sparse with the invariance penalty across calendar half-years), at the hourly step for the record and at the daily step for the rollouts. Standardised inputs are clipped to ±5 training standard deviations at fit and rollout: the USDC peg of March 2023 sits 200 standard deviations out and would otherwise overflow the heteroskedastic head.
+
+- **Timing.** The regressor is the previous step's DEX flow, because the simulator applies last step's arbitrage flow to this step's exchange return. The same-step regression is dominated by reverse causality (the exchange moves first, the DEX lags, arbitrage flows toward it) and gives a large positive slope that would be momentum, not impact. It is recorded, not used.
+- **ψ.** Pinned before the fit: the lagged daily slope if it is negative and more than two standard errors from zero, otherwise the Kyle bound −λ_K X_0 over the training days (`psi_rule`). On this series the lagged slope is negative but within two standard errors of zero, so the rollouts run under the bound. The bound is a one-venue, one-minute total impact and so overstates the permanent impact; the λ̂ built on it is conservative in M1's direction, and the two numbers stand side by side in the output.
+
+Numbers:
+- **ψ.** Lagged hourly slope +0.055 (se 0.023); lagged daily slope −0.113 (se 0.082); same-hour slope +1.474 (se 0.026) and same-day +1.46, the reverse-causality values. Kyle's lambda gives |ψ| = 1.011 (median over 975 training days; 10th to 90th percentile 0.565 to 1.69). The rollouts use ψ = −1.011. The daily regression's 95% interval (−0.27 to +0.05) excludes the bound, so the rollouts overstate the permanent impact by a factor the data cannot pin down, and E3's λ̂ with exchange depth is an upper bound on that account too.
+- **Hourly process.** σ_0 1.2% per hour; held-out NLL per hour −3.21 (none), −3.40 (dense), −3.39 (sparse), and on crisis hours −3.16, −3.31 and −3.32. The sparse gate keeps 7-day volatility, the hour of the week and the DEX share of volume.
+- **Daily process.** σ_0 5.8% per day; held-out NLL −1.63 (none), −1.73 (dense), −1.74 (sparse); on crisis days −1.52, −1.64 and −1.62. The sparse gate keeps the USDC peg and 7-day volatility. Inputs help the price process where they did not help the borrower: the gate arms differ by 0.1 nats per day, one tenth of the entropy of the return.
 
 ## Next
 
-1. **Activity drift.** Fit on rolling windows before each event, which E1's design already asks for, or add per-address history (days since the last action) as agent state. Then check calibration by year.
-2. **K.** Extend the grid past 6.
-3. **Liquidator eligibility.** Check Compound eligibility against the contract's `getAccountLiquidity` on the addresses above, and build block-level eligibility around oracle updates.
-4. **Exchange prices.** Add the slippage term and fit the arbitrageur and price process once exchange prices are in D1.
+1. **K.** NLL still falls to the edge of the grid on both protocols; extend it past 6 once the chain's cost is known.
+2. **Liquidator eligibility.** Check Compound eligibility against the contract's `getAccountLiquidity` on the addresses that sit at 0.99 to 1.0, and build block-level eligibility around oracle updates.
+3. **ψ.** A lagged regression on arbitrage-labelled hours only, or a longer horizon, could identify the permanent impact that the daily slope cannot; until then the Kyle bound stands.
+4. **2021 rolling fit.** On Aave the fit before 2021 sees one month of data and over-predicts 2021 activity six times; E1 events in 2021 are predicted from it and should be read with that in mind.

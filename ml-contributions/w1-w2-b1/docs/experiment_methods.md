@@ -135,6 +135,116 @@ Hawkes and GARCH have no hyperparameters, so their candidates are specifications
 agent-based simulator's candidates are its fixed rule sizes; its internal calibration to
 training moments is its fitting step.
 
+## Real-data drivers added 2026-12-06 (`experiments/real_common.py`, `run_real_e1.py`, `run_real_e2.py`, `run_real_e3.py`)
+
+The same protocols run on the chain data, with the frozen section `CONFIG["real"]` of
+`protocol_config.py` (hash written to each result folder before anything is computed; a
+REVISIONS line dates the section). What differs from the synthetic drivers:
+
+- **State.** The simulator's two-asset `WorldState` is built from a position snapshot
+  (`wmcredit/data/real_world.world_state_from_snapshot`): each position's collateral
+  becomes ETH-equivalent collateral weighted by its own liquidation thresholds over the
+  market's debt-weighted threshold, and its debt becomes USD. The pool is the day's
+  WETH/stable depth from the DEX panel, the rate curve the protocol's stablecoin curve.
+  The collapse error against the full multi-asset map is measured in E3 (Corollary 1).
+- **Step and inputs.** One UTC day. The six exogenous inputs are log base fee (imputed by
+  regression on congestion before London), the USDC peg, 7-day volatility, congestion, the
+  ETH return and the DEX share of volume, built from the exchange prices, the gas table and
+  the DEX panel (`real_world.daily_exogenous`).
+- **Fitted layers.** The borrower checkpoint of the arm (`run_w2_borrower_real.py`, with
+  history features; types for known addresses from their training posterior, history from
+  the panel at the window start), the liquidator's slippage fit, the daily-step arbitrageur
+  and the daily price process of the arm (`run_w2_arb_price_real.py`). Standardised inputs
+  are clipped to ±5 training standard deviations at fit and rollout (`real_world.Z_CLIP`):
+  the USDC peg of March 2023 sits 200 standard deviations out and would otherwise overflow
+  a heteroskedastic head, so what the gate arms do under such shifts is E2's measurement.
+- **Liquidator profit.** The fit's net is the simulator's objective (`agents/liquidator`):
+  the sale size is the optimal c* of M3 P4 on that day's deepest pool, capped by the close
+  factor and the balance, and the bonus is earned on the debt that sale repays. The
+  no-slippage definition and the 2026-11-29 split (train through 2022) stay as comparison
+  rows; the primary split is train_end.
+- **Arbitrageur.** The DEX panel has a row only for hours with a swap, so an arbitrage step
+  is one whose net flow runs against the gap by at least 0.5% of the reference reserve (the
+  75th percentile of |flow| in training). The dead zone is fitted on that label and kept
+  only if it classifies at least twice as well as the trivial rule; otherwise tau is the
+  pool fee (30 bp) and the output says so. On this series the fit does not identify tau.
+- **Exchange impact.** Kyle's lambda from one-minute data is a contemporaneous total impact
+  and a single venue, so it bounds P2's permanent ψ from above twice over; negative daily
+  slopes are noise and are dropped before the 30-day median behind L_φ.
+- **Price process timing and ψ.** The simulator applies last step's arbitrage flow to this
+  step's exchange return, so the price process is fitted on the previous step's DEX flow.
+  The same-step pair is dominated by reverse causality (the exchange moves first, the DEX
+  lags, arbitrage flows toward it) and gives a large positive slope that would be momentum,
+  not impact; it is recorded, not used. ψ is pinned before the fit: the lagged daily slope
+  when it is negative and more than two standard errors from zero, otherwise the Kyle bound
+  −λ_K X_0 over the training days. On this series the lagged slope is negative but within
+  two standard errors of zero, so the rollouts run under the bound, which overstates impact
+  and makes λ̂ conservative in M1's direction; the fit reports both numbers.
+- **Arbitrage split (P2).** The fitted closed fraction is the resolved one, measured on the
+  gap left at the next close after both venues moved. In the rollouts the DEX leg carries
+  1 / (1 + k) of it and the exchange leg lands through the impact term a step later, with
+  k = |ψ| (1 − f) X / ((2 − f) X_0) on the current reserve (`RealArbitrageur.dex_share`).
+  Sizing the DEX leg at the whole fraction, as the synthetic world does at k = 0.25, needs
+  a(1 + k) < 2; late 2022 has X near 3.5 X_0 and k near 2, and the two venues leapfrogged
+  each other until the price hit zero. With the split the rollouts stay bounded.
+- **Splits.** Training ends 2022-01-01 for every fitted layer and baseline; the five crisis
+  windows (30 days either side) are excluded from every fit, including the sequence
+  baselines' series and the ABM calibration. Validation windows for the harness are the
+  last four monthly snapshots before 2022 whose window ends before it, outside crises; the
+  sequence baselines train on the days before the first of them and stop early on the days
+  from it. Test windows are monthly snapshots inside held-out crises from 2022 on and the
+  saved pre-cascade snapshots dated from 2022 on (5 on Aave v2, 6 on Compound v2).
+- **E3.** Every B1 baseline and the world model (the four gate-and-history arms as its
+  candidates) through the fairness harness on 7-day windows, then 30-day rollouts from each
+  test state scored against the realised days with the daily cascade definition (realised
+  cascades counted once over the union of the covered days), and the three frozen M1
+  measurements with λ̂ from exchange depth: the collapse error against η̂ / (1 − λ̂)
+  (Theorem 1), Corollary 1 with the smoothed map, and the breach shock of the true map's
+  two heaviest walls against L η (Proposition 5). The true map is computed on the full
+  multi-asset snapshot under the shock the model simulates, every volatile asset falling
+  with ETH, as the ETH-equivalent collateral force-sold at each position's first liquidation
+  (the volatile share of the seizure against its stable debt; ETH debt is repaid in kind).
+  `run_real_maps.py` keeps its WETH-only shock, a different measurement.
+- **Collapse by asset class.** The simulator's two assets are ETH and USD. Volatile
+  collateral and debt go to the ETH column and stable ones to the USD column, each scaled by
+  the position's threshold-weighted threshold over the market's, so the health factor is
+  exact at the snapshot and moves with ETH only through the volatile legs. The first collapse
+  put every asset in the ETH column: a stETH-collateral, WETH-debt loop or a USDC-collateral,
+  USDT-debt position became liquidatable by an ETH fall, the collapsed book had λ̂ 5.8 against
+  0.27 for the true map on 2022-05-01, and the rollouts over-predicted calm-month
+  liquidations tenfold. With the split the two maps agree in mass to within 10%.
+- **E2.** Leave-one-crisis-out for the three gate arms: held-out NLL of the borrower and of
+  the price process on the crisis days, and rollout CRPS on the crisis windows. All four
+  held-out crises fall after the training period, so one set of fits serves every fold.
+- **E1.** Each clean, large collateral-parameter change with a snapshot at its block, the
+  model refitted before the event's year (`borrower_*_before<year>.pt` of the arm E3
+  selected for that protocol, fitted for all three arms; an event without such a fit is
+  skipped and listed), the 19 nearest monthly placebos dated on or after that
+  fit's cutoff, the M2 split and verdict of `eval/intervention.py` with the overlap
+  diagnostic against pre-2022 panel rows, and G1's wind-down stratum (a threshold or LTV set
+  to 1% or less).
+- **Panel timing.** A panel row pairs the end-of-day-t state with the day t+1 action; its
+  `ret_1` is the price-driven log health-factor move over day t, which is what the simulator
+  carries as `last_ret` when the policy acts. Exogenous inputs are the end-of-day t−1 values.
+- **Depth.** `eth_depth` sums the WETH/stable pools' v2 reserves and v3 virtual reserves
+  (L / √P), each pool's last state carried forward; it is the constant-product pool the
+  simulator sells into and X in P2's k, so it overstates the WETH that a large trade meets
+  in concentrated ranges, and λ̂ from it is a lower bound in that respect.
+- **λ̂ with exchange depth** (`wmcredit/eval/exchange_depth.py`). Kyle's lambda per day from
+  Binance one-minute data gives P2's ψ up to the reference reserve, which cancels in
+  L_φ = λ_K (1 − f) / (1 + k); the DEX-only slope (2 − f) / X stays as the upper bound.
+  `run_real_maps.py` reports λ̂ for two shocks: WETH alone falling, and every volatile
+  asset falling with ETH. The second is the shock the collapsed world simulates and the one
+  E3's true map uses, and it is about 1.45 times the first at the median, so the two must
+  not be compared across tables.
+
+```bash
+bash experiments/run_real_pipeline.sh            # the whole chain from the extract; STAGE=a or b for halves
+python experiments/run_real_e3.py --snapshots SNAP --prices PRICES --actions ACT [--quick]
+python experiments/run_real_e2.py --snapshots SNAP --prices PRICES --actions ACT
+python experiments/run_real_e1.py --snapshots SNAP --prices PRICES --actions ACT
+```
+
 ## Reproduce
 
 ```bash

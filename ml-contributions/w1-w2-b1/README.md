@@ -32,8 +32,12 @@ experiment that runs the RQ1, RQ2 and RQ3 protocols on the synthetic world
   `VERIFICATION.md`, section 4.
 - The experiment follows the paper's protocols (held-out governance change with
   composition and behavioural split and placebo p-values; held-out crisis with the three
-  exogenous-interface arms; cascade tails with the M1 error check), so the real-data
-  experiments E1 to E3 are a matter of swapping the data in.
+  exogenous-interface arms; cascade tails with the M1 error check). **E1 to E3 ran on real
+  data on 2026-12-06** with all four learned layers fitted (`docs/W2_real_fit.md`) and the
+  baselines through the fairness harness; the section "Added 2026-12-06" below has the
+  numbers. Three fit fallbacks are recorded there and in the tracker (the Kyle bound for the
+  price impact, Aave costs for the Compound liquidator, the pool fee for the dead zone), and
+  nothing from the real data is a paper result until an author has checked it.
 
 ## What the full synthetic run shows (`experiments/results/results.md`)
 
@@ -141,7 +145,7 @@ Overnight work on real data. Numbers are measured on mainnet logs; the analyses 
 | Confirmatory G1 on Compound v2, frozen before its data | `experiments/g1_confirmatory_protocol.json`, `run_g1_compound.py`, `wmcredit/eval/compound_panel.py`, `run_compound_panel.py` | Per-event rule does not pass (26 tested). Pooled: liquidations +0.95, p 0.0002, rejected under Holm; collateral ratio +0.39, p 0.0225, not rejected ([result](experiments/results/g1_positions/g1_compound_confirmatory/g1_compound.md)) |
 | G1 anchored on the on-chain announcement | `experiments/run_g1_announce.py` | No collateral-ratio response to the announcement on either protocol; the liquidation response follows execution (exploratory) |
 | Real cascade tails | `experiments/run_real_cascades.py` | Hill index 0.57 on 1,363 Aave v2 cascades and 0.55 on 1,613 Compound v2 cascades: tails heavier than finite-mean. Each protocol's two largest cascades fall outside the five crisis windows ([tables](experiments/results/real_cascades/real_cascades.md)) |
-| Position snapshots and liquidation maps | `wmcredit/eval/position_snapshots.py`, `run_position_snapshots.py`, `run_real_maps.py` | 240 snapshots: before the 10 largest cascades per protocol, monthly, at every clean event and its announcement. The DEX-only lambda is near or above 1 at most pre-cascade states, so L_phi needs exchange depth (M3) first ([maps](experiments/results/real_maps/real_maps.md)) |
+| Position snapshots and liquidation maps | `wmcredit/eval/position_snapshots.py`, `run_position_snapshots.py`, `run_real_maps.py` | 240 snapshots: before the 10 largest cascades per protocol, monthly, at every clean event and its announcement. Lambda at h 0.01 over the 221 snapshots with borrowers, for the ETH shock and for the crypto shock the model simulates (every volatile asset falls with ETH): DEX only, medians 0.69 and 1.09 with 13 and 19 of 20 pre-cascade states at or above 1; with exchange depth (M3 P2, added 2026-12-06), medians 0.29 and 0.46 with 1 and 7 of 20 pre-cascade states at or above 1 ([maps](experiments/results/real_maps/real_maps.md)) |
 | What the rules alone do at each event (exploratory) | `experiments/run_composition.py` | The rules alone made $0.38M (Aave, 25 events) and $14.6M (Compound, 30 events; $14.0M is one cWBTC cut) liquidatable; 89% and 73% of it by value was liquidated within 7 days ([tables](experiments/results/composition/composition.md)) |
 | D1: governance, DEX pools and gas | `d1_spec.side_filter`, `aws_logs.extract_days(side=...)`, `build_dex_panel.py`, `../d1-data-pipeline/scripts/aws_blocks.py`, `../rq1-governance-events/scripts/announcements.py` | The second extract agrees with the first to the log (31,653,115 = 31,636,280 plus 16,835 Maker logs the first did not filter for). 229 of 231 proposals dated on chain; 416 DEX pools with state; base fee for 13,815,518 blocks, none missing |
 
@@ -154,6 +158,23 @@ First fit of the learned layers to mainnet data. Real numbers, not yet checked b
 | Per-address daily action panel | `wmcredit/eval/action_panel.py`, `experiments/run_action_panel.py` | 9,335,951 Aave v2 and 5,793,878 Compound v2 borrower-days, within 0.15% of the G1 panels' counts |
 | Borrower policy with latent types | `wmcredit/agents/borrower_em.py`, `experiments/run_w2_borrower_real.py` | K = 6 chosen on held-out addresses; beats K = 1 by about 8% and the no-state baseline in every split. The gate keeps only block congestion. Activity falls from 18% of borrower-days (2020) to 1% (2024), and the policy over-predicts 2022 to 2024 activity 4 to 6 times ([tables](experiments/results/w2_real/w2_borrower_real.md)) |
 | Liquidator costs | `experiments/run_w2_liquidator_real.py` | Aave v2: 325k gas units and a $268 margin, better than the base rate out of sample. Compound v2: not identified from daily eligibility ([tables](experiments/results/w2_real/w2_liquidator_real.md)) |
+
+## Added 2026-12-06: exchange prices, the rest of W2, and E1 to E3 on real data
+
+Overnight work on real data. Every number is measured on mainnet logs and exchange data and none is a paper result until an author has checked it. The fitted-layer note is [`docs/W2_real_fit.md`](docs/W2_real_fit.md); the splits and thresholds are frozen in `experiments/protocol_config.py` (`CONFIG["real"]`, revision 2026-12-06 v3) and summarised in [`docs/experiment_methods.md`](docs/experiment_methods.md).
+
+| Piece | Where | Result |
+|---|---|---|
+| Exchange prices and depth into D1 | `../d1-data-pipeline/scripts/exchange_prices.py`, `wmcredit/eval/exchange_depth.py` | Binance's public dump (30 pairs hourly, 23 at one minute) with Coinbase for the dollar leg and the cross-check (1.4 bp median difference on ETH); Kyle's lambda per asset-day; L_phi with exchange depth (M3 P2) about half the DEX-only slope from 2021 on. With it, λ̂ at the 221 snapshots with borrowers has median 0.46 for the shock the model simulates (every volatile asset falls with ETH) and 0.29 for ETH alone, against 1.09 and 0.69 DEX-only; 7 of 20 pre-cascade states are at or above 1 under the first shock and 1 of 20 under the second ([note](../d1-data-pipeline/EXCHANGE_PRICES.md), [maps](experiments/results/real_maps/real_maps.md)) |
+| Borrower: history features and rolling yearly fits | `experiments/run_w2_borrower_real.py --history --rolling` | Days since the last action and age as agent state cut held-out NLL more than types did (K = 1: 0.2700 to 0.2452 on Aave v2, 0.2550 to 0.2364 on Compound v2); K = 6 is chosen again and the sparse gate now keeps no exogenous input. Rolling yearly fits beat the fixed pre-2022 fit by 4 to 11% in 2023 and 2024 and bring the over-prediction of activity from 2 to 2.5 times down to 1.3 to 1.9 times |
+| Liquidator with the slippage term | `experiments/run_w2_liquidator_real.py` | Net profit is the simulator's objective (M3 P4's optimal sale on the day's deepest pool). On the frozen split (train August to December 2021) Aave v2 gives 366k gas units and a $166 margin but is worse than the base rate out of sample; the 2026-11-29 split beats it (297k, $238) and stays as a sensitivity row. Compound v2 is still not identified; its rollouts use the Aave costs |
+| Arbitrageur and price process | `experiments/run_w2_arb_price_real.py`, `experiments/build_dex_hourly.py` | Arbitrage closes 85% of the DEX-to-exchange gap per hour (median 96%), rising with gas; the dead zone is not identified and falls back to the pool fee. The permanent impact ψ cannot be told from zero by the lagged regression (daily −0.11, se 0.08), so the rollouts use the Kyle bound −1.01; the same-step slope (+1.47) is reverse causality and is recorded, not used. The daily price process has σ_0 5.8% and its sparse gate keeps the peg and 7-day volatility |
+| The real-data world | `wmcredit/data/real_world.py`, `experiments/real_common.py` | Snapshots collapse to a two-asset state by asset class (volatile to ETH, stable to USD); the fitted layers wrap as simulator agents; the DEX leg of arbitrage carries 1 / (1 + k) of the closed fraction (P2) |
+| E3: cascade tails, the B1 baselines through the fairness harness, M1 | `experiments/run_real_e3.py` | Fairness harness on 13 Aave v2 and 14 Compound v2 test windows (crisis months and pre-cascade states from 2022 on, scaled CRPS): on Aave v2 the world model (dense+history arm) is best on validation and second on test (3.63 against the hand-coded ABM's 3.56; Hawkes, GARCH, RSSM and the aggregate borrower 4.2 to 4.5, the transformer 11.4); on Compound v2 it is best on test (4.62 against 5.7 to 8.9) after a poor validation score. Tails: Aave v2 realised Hill 0.77 over 40 cascades, world model 0.98 [0.78, 1.34] with KS 0.44 (ABM 0.94, KS 0.38); Compound v2 realised 0.49 over 53, world model 1.77 [1.36, 2.33], too light, KS 0.46 (ABM 0.83, KS 0.58). The aggregate borrower produces 0 and 8 cascades, as M1 Proposition 4 predicts; Hawkes gives near-identical cascade sizes, so its Hill index is degenerate. M1: Corollary 1 holds in all 87 subcritical cases (max error over bound 0.054 and 0.009), Proposition 5 in all 53 wall cases, and the collapse error tracks η / (1 − λ̂) with Spearman 0.25 and 0.55. λ̂ with exchange depth at the test states: median 0.54 and 0.47, above 1 before the Aave v2 cascades of 2022-06-10 (1.35) and 2022-11-22 (1.38) and the Compound v2 one of 2022-06-16 (3.16) ([report](experiments/results/real_e3/e3.md)) |
+| E2: leave one crisis out | `experiments/run_real_e2.py` | Price process on the held-out crisis days: the sparse gate (peg, 7-day volatility) beats no inputs on all four crises and dense inputs on Terra and Curve; dense wins FTX and the USDC depeg. Borrower NLL on crisis days: the none and dense arms agree to 0.001 and the sparse arm is worse by about 0.005 on every crisis (its gate keeps nothing, so the penalty only shrinks the fit). Rollout CRPS over the crisis windows: Aave v2 sparse wins FTX and the USDC depeg, none wins Terra, dense wins Curve; Compound v2 sparse wins all four. Black Thursday has borrower rows only, since it predates the DEX and exchange series ([report](experiments/results/real_e2/e2.md)) |
+| E1: held-out governance changes | `experiments/run_real_e1.py` | All 26 Aave v2 and 29 of 30 Compound v2 clean events with a snapshot were evaluated against the model refitted before the event's year (the arm E3 selected per protocol), with 19 monthly placebos each. 9 and 7 events are assessable; the rest fail the overlap diagnostic (off support 14 and 12, poor overlap 2 and 4) or have too few placebos (1 and 6), mostly from 2022 on, when activity has drifted away from the pre-2022 training rows. Five single-event detections (Aave v2 2021-10-23, 2021-10-30, 2021-12-25, 2022-01-30; Compound v2 2021-05-05), each through the borrow-volume outcome at the placebo floor p = 0.05 (Bonferroni 0.10); none survives Benjamini-Hochberg across events. The composition estimates are large and noisy (tens of millions of dollars of liquidation volume with standard errors of the same size at the 2021 events), and the 2021 Aave v2 events use the before-2021 fit, which trained on 12,760 rows ([report](experiments/results/real_e1/e1.md)) |
+
+Four things the first runs taught, each now in the code and the methods note: the price process must read last step's flow (the same-step slope is reverse causality); with the Kyle bound for ψ and late-2022 pool depth the DEX leg of arbitrage must carry only 1 / (1 + k) of the closed fraction or the two venues leapfrog each other; and the collapse must split assets by class, since putting stETH/WETH loops and stablecoin positions into the ETH column made the collapsed book several times more fragile than the true map. The first E1 run evaluated nothing: it carried Aave's selected arm over to Compound and had no pre-event fits for the dense arm, so the arm is now resolved per protocol and the rolling yearly fits exist for all three arms.
 
 ## Layout
 
@@ -169,11 +190,13 @@ wmcredit/
               m3_predictions.py position_panel.py compound_panel.py (daily per-position panels for G1)
               position_snapshots.py (every position at chosen blocks, for the liquidation map)
               action_panel.py (per-address daily observations and actions, W2's real training data)
+              exchange_depth.py (L_phi from Kyle's lambda and the pool reserve, M3 P2)
   data/       synthetic_history.py (replay validation) synthetic_world.py (W2/B1 validation)
               synthetic_events.py (governance events with known effects) abi.py (log decoders)
               rpc_logs.py (keyless JSON-RPC log source) aws_logs.py d1_spec.py (AWS Open Data extract and its filter)
+              real_world.py (the collapsed real-data world: snapshots to simulator state, the fitted-layer adapters)
   world_model.py
-tests/        pytest suite, 963 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
+tests/        pytest suite, 981 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
               metrics, decoders, RPC and AWS sources, position panel, tail statistics, RQ1 analysis,
               M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
@@ -182,7 +205,9 @@ experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multi
               run_g1_positions.py run_g1_power.py run_g1_compound.py run_g1_announce.py run_compound_panel.py
               g1_confirmatory_protocol.json run_real_cascades.py run_position_snapshots.py run_real_maps.py
               run_composition.py build_dex_panel.py run_fairness.py scan_gate.py
-              run_action_panel.py run_w2_borrower_real.py run_w2_liquidator_real.py and results/
+              run_action_panel.py run_w2_borrower_real.py run_w2_liquidator_real.py run_w2_arb_price_real.py
+              build_dex_hourly.py real_common.py run_real_e3.py run_real_e2.py run_real_e1.py run_real_pipeline.sh
+              and results/
 docs/         W1, W2, B1, M3 statements and predictions, data schema, experiment methods, paper text
 VERIFICATION.md
 ```
@@ -191,7 +216,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 963 tests; about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 981 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -214,9 +239,17 @@ python experiments/run_position_snapshots.py --logs DIR --blocks BLOCKS_DIR --ou
 python experiments/run_real_maps.py --snapshots SNAP_DIR
 python experiments/run_composition.py --snapshots SNAP_DIR
 python experiments/build_dex_panel.py --side DIR2       # DIR2 from aws_extract.py --side-out
-python experiments/run_action_panel.py --logs DIR --out ACT_DIR     # W2 training data, about 16 minutes for both
-python experiments/run_w2_borrower_real.py --actions ACT_DIR       # borrower K sweep, about 25 minutes for both
-python experiments/run_w2_liquidator_real.py --actions ACT_DIR     # liquidator costs, about a minute
+python experiments/run_action_panel.py --logs DIR --out ACT_DIR     # W2 training data, about 14 minutes for both
+python experiments/run_w2_borrower_real.py --actions ACT_DIR --history --rolling --k-grid 1,2,3,4,6   # borrower K sweep and rolling fits, about an hour for both
+python experiments/run_w2_liquidator_real.py --actions ACT_DIR     # liquidator costs with slippage, about a minute
+python ../d1-data-pipeline/scripts/exchange_prices.py --out PRICES_DIR          # Binance and Coinbase prices, depth; about 50 minutes
+python experiments/build_dex_hourly.py --side DIR2                               # hourly WETH/stable pool series
+python experiments/run_w2_arb_price_real.py --prices PRICES_DIR                  # arbitrageur and price process, about 10 minutes
+python experiments/run_real_maps.py --snapshots SNAP_DIR --depth PRICES_DIR/depth_daily.csv.gz   # lambda with exchange depth
+python experiments/run_real_e3.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR   # E3 and the B1 baselines, hours
+python experiments/run_real_e2.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR   # E2
+python experiments/run_real_e1.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR   # E1 (reads the arm E3 selected)
+EXTRACT=DIR PRICES=PRICES_DIR STAGE=all bash experiments/run_real_pipeline.sh                   # the whole chain after the extract
 ```
 
 Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git Bash,
@@ -235,13 +268,17 @@ repo's CLAUDE.md notes.
 
 ## What to do next, in order
 
-Steps 1 and 2 of the earlier list (the real replay and G1) ran on 2026-11-22. What is left:
+The real replay and G1 ran on 2026-11-22, D1's exchange prices and depth, the rest of W2
+and the first real-data E1 to E3 on 2026-12-06. What is left:
 
-1. The authors review the overnight results of 2026-11-23 and the RQ3-first proposal
-   (`paper/proposal-rq3-lead.md`).
-2. Finish D1: exchange prices, gas prices before London (transactions table), and an
-   L_phi that includes exchange depth (M3 P2 on real swaps and exchange returns).
-3. W2 on real data: the borrower and Aave liquidator are fitted (2026-11-29). Left: the
-   activity drift, K past 6, Compound liquidator eligibility, and the arbitrageur and
-   price process once exchange prices exist.
-4. Run E1 to E3 with the runner's protocol, and merge the replay statistics into Appendix A.
+1. The authors review the results of 2026-11-23 and 2026-12-06 (the sections above,
+   `docs/W2_real_fit.md`, `experiments/results/real_e1`, `real_e2`, `real_e3`) and the
+   RQ3-first proposal (`paper/proposal-rq3-lead.md`).
+2. Decide the three fallbacks: the price impact pinned to the Kyle bound (an upper bound,
+   so λ̂ and the simulated price moves are conservative), the Compound v2 liquidator on
+   Aave v2 costs, and the pool-fee dead zone. Each has a recorded alternative in the fit
+   note.
+3. Finish D1: gas prices before London (transactions table), and a liquidator cost fit for
+   Compound v2 that is identified (hourly eligibility, or a different gate).
+4. Rerun E1 to E3 after those decisions, merge the replay statistics into Appendix A and
+   write the results sentences the paper plan leaves as `[TBD: ...]`.
