@@ -1,0 +1,365 @@
+{
+ "hours": 35813,
+ "first": "2020-11-30 00:00:00+00:00",
+ "last": "2024-12-31 23:00:00+00:00",
+ "X0_reference_eth_depth": 558565.0,
+ "gap_abs_median_bp": 6.706685111010809,
+ "gap_abs_p99_bp": 68.93306913178036,
+ "arbitrageur": {
+  "tau_dead_zone": 0.003,
+  "dead_zone_fit": {
+   "tau": 0.046616210680752515,
+   "bracket": [
+    0.04289608834724263,
+    0.050336333014262394
+   ],
+   "separated": false,
+   "misclassified_share": 0.11146195137353963,
+   "n": 9501,
+   "n_trades": 1062,
+   "trivial_misclassified_share": 0.11177770760972529,
+   "label": "net flow against the gap >= 0.005 X0",
+   "tau_source": "fallback: the pool fee 0.003 (dead zone not identified: fitted tau 0.046616210680752515, misclassified share 0.11146195137353963)",
+   "arbitrage_steps": 1062
+  },
+  "active_hours": 3111,
+  "hours": 9501,
+  "fitted": {
+   "b0": -0.46802817704986627,
+   "b1": 0.6825539988255531,
+   "threshold": 0.002999999999999999,
+   "noise": 0.5950540943848358
+  },
+  "closed_fraction_mean": 0.8450050826263868,
+  "closed_fraction_median": 0.9569080723857232,
+  "gap_abs_median_bp": 17.720819833522796,
+  "gap_abs_p99_bp": 79.90890550958059,
+  "by_gas": [
+   {
+    "log_gas": "[2.5, 3.5)",
+    "hours": 2540,
+    "observed_closed_fraction": 0.9451821011323203,
+    "mean_closed_fraction": 0.828968596088225,
+    "predicted": 0.8284205118925672
+   },
+   {
+    "log_gas": "[3.5, 4.5)",
+    "hours": 358,
+    "observed_closed_fraction": 0.9680436825135053,
+    "mean_closed_fraction": 0.900839202148595,
+    "predicted": 0.9092567623530445
+   },
+   {
+    "log_gas": "[4.5, 10)",
+    "hours": 213,
+    "observed_closed_fraction": 1.0200694408097373,
+    "mean_closed_fraction": 0.9423950404572832,
+    "predicted": 0.9400767724908246
+   }
+  ]
+ },
+ "arbitrageur_test": {
+  "tau_dead_zone": 0.003,
+  "active_hours": 987,
+  "closed_fraction_mean": 0.9004744704254745,
+  "closed_fraction_median": 0.9890183847015873,
+  "gap_abs_median_bp": 5.395094583782413
+ },
+ "psi_regression": {
+  "psi": 0.0549377274196398,
+  "se": 0.02331495790687663,
+  "ci": [
+   0.009241249621094245,
+   0.10063420521818536
+  ],
+  "mu": 0.00018593023706169794,
+  "n": 9501,
+  "n_nonzero_flow": 9501,
+  "level": 0.95
+ },
+ "psi_regression_contemporaneous": {
+  "psi": 1.4742420731932881,
+  "se": 0.025643968539922964,
+  "ci": [
+   1.423980818434361,
+   1.5245033279522153
+  ],
+  "mu": 0.00010234116828348993,
+  "n": 9501,
+  "n_nonzero_flow": 9501,
+  "level": 0.95
+ },
+ "psi_from_kyle_lambda": {
+  "kyle_lambda_median": 1.810083467610032e-06,
+  "psi_median": 1.0110492720855975,
+  "psi_p10": 0.5651855863191511,
+  "psi_p90": 1.691167315881393,
+  "days": 975,
+  "period": "training days before 2022-01-01 with a positive slope"
+ },
+ "psi_regression_daily": {
+  "psi": -0.11308611428008176,
+  "se": 0.08166112043479527,
+  "ci": [
+   -0.27313896926946835,
+   0.0469667407093048
+  ],
+  "mu": 0.004707463923970791,
+  "n": 393,
+  "n_nonzero_flow": 393,
+  "level": 0.95
+ },
+ "psi_regression_daily_contemporaneous": {
+  "psi": 1.4608596964185765,
+  "se": 0.0815015332204882,
+  "ci": [
+   1.301119626621625,
+   1.620599766215528
+  ],
+  "mu": 0.002467335449305391,
+  "n": 393,
+  "n_nonzero_flow": 393,
+  "level": 0.95
+ },
+ "psi_used": {
+  "psi": -1.0110492720855975,
+  "source": "kyle_lambda_bound",
+  "regression": -0.11308611428008176,
+  "regression_se": 0.08166112043479527,
+  "kyle_bound": -1.0110492720855975,
+  "rule": "lagged daily regression slope if negative and > 2 se from zero, else the Kyle bound -lambda_K X0 over the training days; the same psi at the hourly and the daily step (permanent impact is per unit sold)"
+ },
+ "p2_check": {
+  "active": {
+   "hours": 3111,
+   "slope": -0.0006863210769783899,
+   "se": 0.0017237874829499436
+  },
+  "inactive": {
+   "hours": 6390,
+   "slope": 0.18358616761930668,
+   "se": 0.09724267752826911
+  }
+ },
+ "price_process": {
+  "none": {
+   "mode": "none",
+   "gate_open": [],
+   "fitted": {
+    "mu": 0.0002952091073438859,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.012346469391018532,
+    "w": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -2.8974602632275195,
+   "nll_test": -3.2113119633828884,
+   "nll_crisis": -3.1570314803512516,
+   "hours": {
+    "train": 9501,
+    "test": 20448,
+    "crisis": 5854
+   }
+  },
+  "dense": {
+   "mode": "dense",
+   "gate_open": [
+    "log_gas",
+    "peg",
+    "vol_7d",
+    "congestion",
+    "hour_of_week_sin",
+    "dex_volume_share"
+   ],
+   "fitted": {
+    "mu": 0.0003609321366654123,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.01182275060672471,
+    "w": [
+     0.0251,
+     0.0296,
+     0.2852,
+     0.0063,
+     0.0886,
+     0.0759
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -2.9912769385418163,
+   "nll_test": -3.3981629423320925,
+   "nll_crisis": -3.308581831885497,
+   "hours": {
+    "train": 9501,
+    "test": 20448,
+    "crisis": 5854
+   }
+  },
+  "sparse": {
+   "mode": "sparse",
+   "gate_open": [
+    "vol_7d",
+    "hour_of_week_sin",
+    "dex_volume_share"
+   ],
+   "fitted": {
+    "mu": 0.00048366742471613755,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.012196979145342566,
+    "w": [
+     0.0144,
+     0.032,
+     0.2698,
+     -0.0049,
+     0.0903,
+     0.0395
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -2.989655261434792,
+   "nll_test": -3.393386461253839,
+   "nll_crisis": -3.3220795314601066,
+   "hours": {
+    "train": 9501,
+    "test": 20448,
+    "crisis": 5854
+   }
+  }
+ },
+ "price_process_daily": {
+  "days": 1489,
+  "none": {
+   "mode": "none",
+   "gate_open": [],
+   "fitted": {
+    "mu": 0.0067054340651026825,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.05763385886406741,
+    "w": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -1.3451588779840817,
+   "nll_test": -1.632304718132145,
+   "nll_crisis": -1.5177508485780908,
+   "hours": {
+    "train": 393,
+    "test": 852,
+    "crisis": 244
+   }
+  },
+  "dense": {
+   "mode": "dense",
+   "gate_open": [
+    "log_gas",
+    "peg",
+    "vol_7d",
+    "congestion",
+    "eth_ret",
+    "dex_volume_share"
+   ],
+   "fitted": {
+    "mu": 0.005584719924314744,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.056758522823549595,
+    "w": [
+     -0.0283,
+     0.0844,
+     0.1799,
+     0.0952,
+     0.0299,
+     0.1808
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -1.3888333733327478,
+   "nll_test": -1.7299558629838623,
+   "nll_crisis": -1.6425444728199121,
+   "hours": {
+    "train": 393,
+    "test": 852,
+    "crisis": 244
+   }
+  },
+  "sparse": {
+   "mode": "sparse",
+   "gate_open": [
+    "peg",
+    "vol_7d"
+   ],
+   "fitted": {
+    "mu": 0.004235762055450545,
+    "psi": -1.0110492720855975,
+    "sigma0": 0.05940852414019702,
+    "w": [
+     0.0693,
+     0.0831,
+     0.1808,
+     0.0293,
+     0.0099,
+     0.0623
+    ]
+   },
+   "psi_pinned": true,
+   "nll_train": -1.3875779781837367,
+   "nll_test": -1.7360123528359999,
+   "nll_crisis": -1.6218151281513717,
+   "hours": {
+    "train": 393,
+    "test": 852,
+    "crisis": 244
+   }
+  }
+ },
+ "arbitrageur_daily": {
+  "tau_dead_zone": 0.003,
+  "dead_zone_fit": {
+   "tau": 0.006087387714103565,
+   "bracket": [
+    0.006053245544273236,
+    0.006121529883933894
+   ],
+   "separated": false,
+   "misclassified_share": 0.3816793893129771,
+   "n": 393,
+   "n_trades": 156,
+   "trivial_misclassified_share": 0.3969465648854962,
+   "label": "net flow against the gap >= 0.005 X0",
+   "tau_source": "fallback: the pool fee 0.003 (dead zone not identified: fitted tau 0.006087387714103565, misclassified share 0.3816793893129771)",
+   "arbitrage_steps": 156
+  },
+  "active_hours": 112,
+  "hours": 393,
+  "fitted": {
+   "b0": -0.479781372349242,
+   "b1": 0.7664082490721755,
+   "threshold": 0.002999999999999999,
+   "noise": 0.5732370386301302
+  },
+  "closed_fraction_mean": 0.8759044028548174,
+  "closed_fraction_median": 0.9724750665613648,
+  "gap_abs_median_bp": 16.18798085984518,
+  "gap_abs_p99_bp": 84.15005075929288,
+  "by_gas": [
+   {
+    "log_gas": "[2.5, 3.5)",
+    "hours": 91,
+    "observed_closed_fraction": 0.9653701555605768,
+    "mean_closed_fraction": 0.865180253002382,
+    "predicted": 0.8598851864240965
+   }
+  ]
+ }
+}

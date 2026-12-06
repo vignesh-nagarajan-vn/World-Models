@@ -55,8 +55,9 @@ class ArbitrageurPolicy(nn.Module):
 
     @property
     def fitted(self):
-        return {"b0": float(self.b0), "b1": float(self.b1), "threshold": float(torch.exp(self.log_threshold)),
-                "noise": float(torch.exp(self.log_noise))}
+        with torch.no_grad():
+            return {"b0": float(self.b0), "b1": float(self.b1), "threshold": float(torch.exp(self.log_threshold)),
+                    "noise": float(torch.exp(self.log_noise))}
 
 
 @dataclass
