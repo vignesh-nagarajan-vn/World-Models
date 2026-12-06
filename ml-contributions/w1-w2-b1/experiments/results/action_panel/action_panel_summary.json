@@ -16,7 +16,7 @@
   },
   "multi_kind_days": 115422,
   "liquidated_rows": 22181,
-  "seconds": 665
+  "seconds": 622
  },
  {
   "protocol": "compound_v2",
@@ -35,6 +35,6 @@
   },
   "multi_kind_days": 110915,
   "liquidated_rows": 14112,
-  "seconds": 272
+  "seconds": 224
  }
 ]

@@ -39,11 +39,24 @@ z per borrower, in the order of `agents.features.Z_NAMES`:
   ltv_headroom    (borrow capacity - debt) / collateral value
   bonus           collateral-weighted liquidation bonus
   log_coll_value  log collateral value in US dollars
-  ret_1           the change in log health factor over the day from prices
+  ret_1           the price-driven change in log health factor over the previous day (the move that led to
+                  the observed state, as the simulator's last_ret; 0 on a position's first row)
                   alone, balances and thresholds held at the end of day t
 
 The panel also keeps, per day, the oracle's ETH/USD and USDC/USD prices, from
 which the exogenous inputs are built (`build_exogenous`).
+
+Added 2026-12-06, for the slippage term and the activity drift:
+  coll_asset      index into `assets` of the borrower's largest collateral asset by value
+  coll_amount     whole tokens of that asset held as collateral at the end of day t
+  coll_share      that asset's share of the borrower's collateral value
+  n_coll_assets   number of collateral assets with a positive balance
+  days_since_action   days since the borrower's last recorded action, -1 when
+                      no action has been seen since the address entered the panel
+  age_days        days since the address entered the panel
+  assets          the asset symbols the indices refer to (the snapshot order on the last day)
+History starts when an address enters the panel, so `days_since_action` is -1
+until its first action and `age_days` counts from the first observed day.
 
 Nothing here is a claim. It is training data.
 """
@@ -102,6 +115,10 @@ class ActionPanel:
         self._liquidated: set = set()
         self._prev: Optional[dict] = None                 # the end-of-day observation the next day's actions answer
         self._chunks: Dict[str, list] = defaultdict(list)
+        self._last_action: Dict[str, int] = {}            # user -> day index of the last recorded action
+        self._last_ret: Dict[str, float] = {}             # user -> price-driven log HF move over the last closed day
+        self._first_seen: Dict[str, int] = {}             # user -> day index of the first observation
+        self.assets: List[str] = []
         state.action_hooks.append(self._on_action)
 
     # ---- hooks ------------------------------------------------------------------------------
@@ -238,17 +255,40 @@ class ActionPanel:
                 i = pos.get(user)
                 if i is not None:
                     liq[i] = True
-            # price-driven change of log HF over the day, balances and thresholds of the end of day t
+            # ret_1 of the row is the price-driven change of log HF over the day before the observation (day t), the
+            # move the simulator carries as last_ret when the policy acts; the move over day t + 1 (balances and
+            # thresholds of the end of day t, prices of the end of day t + 1) is stored for the next row
             pp = np.array([p[idx[s]] if s in idx else 0.0 for s in prev["assets"]])
             wcv_now = prev["C"] @ (pp * prev["lt"])
             dv_now = prev["D"] @ pp
             with np.errstate(divide="ignore", invalid="ignore"):
-                ret = np.log(wcv_now / dv_now) - np.log(prev["wcv"] / prev["dv"])
+                ret = np.nan_to_num(np.log(wcv_now / dv_now) - np.log(prev["wcv"] / prev["dv"]), nan=0.0, posinf=0.0, neginf=0.0)
             z = prev["z"].copy()
-            z[:, 8] = np.nan_to_num(ret, nan=0.0, posinf=0.0, neginf=0.0)
+            z[:, 8] = [self._last_ret.get(u_, 0.0) for u_ in prev["users"]]
+            for i_, u_ in enumerate(prev["users"]):
+                self._last_ret[u_] = float(ret[i_])
             uid = np.array([self.users.setdefault(u, len(self.users)) for u in prev["users"]], np.int32)
+            day_idx = len(self.days)
+            dsa = np.full(n, -1, np.int16)
+            age = np.zeros(n, np.int16)
+            for i, u in enumerate(prev["users"]):
+                first = self._first_seen.setdefault(u, day_idx)
+                age[i] = min(day_idx - first, 32000)
+                last = self._last_action.get(u)
+                if last is not None:
+                    dsa[i] = min(day_idx - last, 32000)
+            # the actions of day t + 1 update the history for the next row
+            for i, u in enumerate(prev["users"]):
+                if action[i]:
+                    self._last_action[u] = day_idx + 1
+            self._chunks["days_since_action"].append(dsa)
+            self._chunks["age_days"].append(age)
+            self._chunks["coll_asset"].append(prev["coll_asset"])
+            self._chunks["coll_amount"].append(prev["coll_amount"])
+            self._chunks["coll_share"].append(prev["coll_share"])
+            self._chunks["n_coll_assets"].append(prev["n_coll"])
             self._chunks["user"].append(uid)
-            self._chunks["day"].append(np.full(n, len(self.days), np.int32))
+            self._chunks["day"].append(np.full(n, day_idx, np.int32))
             self._chunks["z"].append(z.astype(np.float32))
             self._chunks["action"].append(action)
             self._chunks["frac"].append(frac)
@@ -282,9 +322,20 @@ class ActionPanel:
             z[:, 5] = (cap - dv) / cv
             z[:, 6] = cvp @ snap.bonus / cv
             z[:, 7] = np.log(np.maximum(cv * snap.eth_usd, 1e-6)) if np.isfinite(snap.eth_usd) else np.log(np.maximum(cv, 1e-6))
+        # the largest collateral asset per borrower, for the liquidator's slippage term
+        if len(users):
+            j_max = np.argmax(cvp, axis=1)
+            coll_amount = C[np.arange(len(users)), j_max]
+            coll_share = cvp[np.arange(len(users)), j_max] / np.maximum(cv, 1e-12)
+            n_coll = (C > 0).sum(1)
+        else:
+            j_max = np.zeros(0, int); coll_amount = np.zeros(0); coll_share = np.zeros(0); n_coll = np.zeros(0, int)
+        self.assets = list(snap.assets)
         return {"users": users, "pos": {u: i for i, u in enumerate(users)}, "C": C, "D": D, "cv": cv, "dv": dv, "wcv": wcv, "cap": cap,
                 "z": z, "assets": list(snap.assets), "idx": {s: j for j, s in enumerate(snap.assets)}, "lt": snap.lt.copy(),
-                "eth_usd": float(snap.eth_usd), "usdc_usd": usdc_usd}
+                "eth_usd": float(snap.eth_usd), "usdc_usd": usdc_usd,
+                "coll_asset": j_max.astype(np.int16), "coll_amount": coll_amount.astype(np.float32),
+                "coll_share": coll_share.astype(np.float32), "n_coll": n_coll.astype(np.int8)}
 
     # ---- output -----------------------------------------------------------------------------
     def arrays(self) -> dict:
@@ -297,6 +348,7 @@ class ActionPanel:
         out["eth_usd"] = np.array([d["eth_usd"] for d in self.daily])
         out["usdc_usd"] = np.array([d["usdc_usd"] for d in self.daily])
         out["protocol"] = self.protocol
+        out["assets"] = np.array(self.assets)
         return out
 
     def save(self, path: str) -> None:

@@ -100,3 +100,28 @@ Per step: log1p liquidated volume, log1p number of liquidations, CEX log return,
 utilization, log total debt, log total collateral value, three health-factor quantiles,
 the DEX gap, log1p bad-debt increment; and the conditioning inputs (six exogenous inputs
 plus liquidation threshold, LTV and bonus).
+
+## 4. Exchange prices and depth (`d1-data-pipeline/scripts/exchange_prices.py`, added 2026-12-06)
+
+Per asset and UTC hour: the Binance close in its quote and in USD (through the Coinbase
+USDT-USD rate), base and quote volume, the pair and the source. Per asset and day: open,
+high, low, close in USD and USD volume; and from the one-minute klines, Kyle's lambda
+(log price per unit of the asset, with its robust standard error), the Amihud ratio, the
+USD volume, the minutes used and a half-spread proxy. GUSD and RAI come from Coinbase
+only; FRAX, FEI, LUSD, AMPL, DPI, SAI, stETH, xSUSHI and renFIL have no listing and keep the
+oracle series, flagged. Source note: [`EXCHANGE_PRICES.md`](../../d1-data-pipeline/EXCHANGE_PRICES.md).
+
+## 5. Action panel fields added 2026-12-06 (`wmcredit/eval/action_panel.py`)
+
+Per borrower-day, next to z and the action: the largest collateral asset (`coll_asset`,
+index into `assets`), its whole-token amount and share of collateral value, the number of
+collateral assets, `days_since_action` (−1 before the first action is seen) and `age_days`
+since the address was first seen. The first four feed the liquidator's slippage term
+(`run_w2_liquidator_real.py`), the last two the borrower's history features
+(`run_w2_borrower_real.py --history`).
+
+Timing of a row (fixed 2026-12-06): z is the end-of-day t state, the action is the day
+t+1 action, and `ret_1` (z's ninth column) is the price-driven change in log health
+factor over day t, the move that led to the observed state. The simulator supplies the
+same quantity as `last_ret` when the policy acts. The exogenous inputs of the row are the
+end-of-day t values, lagged one day in `real_world.daily_exogenous` for the rollouts.
