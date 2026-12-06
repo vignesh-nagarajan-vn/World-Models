@@ -12,7 +12,9 @@ Targets, fixed before any map was computed:
   event         the block of every clean collateral-parameter change of the
                 RQ1 event file, so the snapshot is the state just before it
 Block numbers for the monthly dates come from the blocks extract of
-`d1-data-pipeline/scripts/aws_blocks.py`.
+`d1-data-pipeline/scripts/aws_blocks.py`, or, with `--index PATH`, from a saved
+`snapshots_index.json` (its `target_block` and `why` fields), so the targets of
+the 2026-11-23 run can be reproduced without the blocks table.
 
 Each snapshot is one `.npz` (`wmcredit/eval/position_snapshots.PositionSnapshot`)
 in SNAP_DIR, which stays outside the repository (tens of MB each); an index
@@ -57,6 +59,11 @@ def month_blocks(blocks_dir: str, first: str, last: str = "2024-12-01") -> dict:
             out[d.isoformat()] = int(pq.read_table(path, columns=["number"]).column("number")[0].as_py())
         d = (d.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
     return out
+
+
+def targets_from_index(protocol: str, index_path: str) -> dict:
+    idx = json.load(open(index_path))
+    return {int(e["target_block"]): e.get("why", "") for e in idx.get(protocol, [])}
 
 
 def targets_for(protocol: str, top: int, blocks_dir: str) -> dict:
@@ -115,7 +122,8 @@ def run(protocol: str, logs: str, targets: dict, out: str, end=None) -> list:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--logs", required=True)
-    ap.add_argument("--blocks", required=True)
+    ap.add_argument("--blocks", default=None, help="blocks extract for the monthly targets")
+    ap.add_argument("--index", default=None, help="a saved snapshots_index.json whose target blocks are reused instead")
     ap.add_argument("--protocol", choices=("aave_v2", "compound_v2", "both"), default="both")
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--out", required=True, help="folder for the .npz files, outside the repository")
@@ -125,7 +133,12 @@ def main(argv=None) -> int:
     index = {}
     for p in (("aave_v2", "compound_v2") if a.protocol == "both" else (a.protocol,)):
         t0 = time.time()
-        tg = targets_for(p, a.top, a.blocks)
+        if a.index:
+            tg = targets_from_index(p, a.index)
+        elif a.blocks:
+            tg = targets_for(p, a.top, a.blocks)
+        else:
+            raise SystemExit("give --blocks or --index")
         index[p] = run(p, a.logs, tg, a.out, a.end)
         print(f"{p}: {len(index[p])} snapshots of {len(tg)} targets, {time.time() - t0:.0f} s")
     with open(os.path.join(a.out, "snapshots_index.json"), "w") as fh:
