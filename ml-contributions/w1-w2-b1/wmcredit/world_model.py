@@ -109,6 +109,7 @@ class WorldModel:
         p = state.params
         x = fast.liquidation_drop(state.collateral, state.debt, state.price, p.lt, asset=0)
         mass = p.close_factor * state.debt[:, 1] * state.price[1] * (1 + p.bonus[0]) / state.price[0]
+        mass = np.minimum(mass, state.collateral[:, 0])        # the seizure is capped at the ETH balance (fast.apply_liquidation)
         ok = np.isfinite(x)
         return np.stack([x[ok], mass[ok]], 1)
 

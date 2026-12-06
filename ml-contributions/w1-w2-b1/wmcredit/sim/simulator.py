@@ -158,7 +158,7 @@ class Simulator:
         # 5. oracle = CEX
         state.price[ETH] = state.cex_price
         hf = fast.health_factor(state.collateral, state.debt, state.price, p.lt)
-        eligible = (hf < 1.0) & (state.debt[:, USDC] > 0)
+        eligible = (hf < 1.0) & ((state.debt[:, USDC] > 0) | (state.debt[:, ETH] > 0))
         cv_e = fast.collateral_value(state.collateral, state.price)
         dv_e = fast.debt_value(state.debt, state.price)
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -176,6 +176,21 @@ class Simulator:
             # liquidations land one at a time; each sale moves the DEX and the
             # next liquidator sees the new slippage (capacity limited by DEX depth)
             for i in idx:
+                if state.debt[i, USDC] <= 0 < state.debt[i, ETH]:
+                    # ETH debt against ETH collateral (the real-data collapse's volatile loops): repaid in kind, the
+                    # liquidator keeps the bonus in ETH and sells nothing into the pool
+                    d_eth = min(p.close_factor * state.debt[i, ETH], state.collateral[i, ETH] / (1.0 + p.bonus[ETH]))
+                    net = d_eth * p.bonus[ETH] * state.price[ETH]
+                    liq_inputs[i] = (net, gas_usd_per_unit)
+                    if d_eth <= 0 or not self.liquidator.decide(net, gas_usd_per_unit, xl, rng):
+                        continue
+                    debt_before = float(state.debt[i, ETH])
+                    state.debt[i, ETH] -= d_eth
+                    state.collateral[i, ETH] -= d_eth * (1.0 + p.bonus[ETH])
+                    liq_volume += float(d_eth * state.price[ETH])
+                    liquidated[i] = True
+                    liq_frac[i] = d_eth / debt_before if debt_before > 0 else np.nan
+                    continue
                 net, d = self.liquidator.profit_inputs(i, state, gas_usd_per_unit)
                 liq_inputs[i] = (net, gas_usd_per_unit)
                 if d <= 0:
@@ -229,9 +244,9 @@ class Simulator:
         # top up: add a fraction of current collateral
         m = action == 1
         C[m, ETH] += frac[m] * np.maximum(C[m, ETH], 1e-9)
-        # repay: a fraction of debt
+        # repay: a fraction of debt (both columns; the synthetic world has no ETH debt)
         m = action == 2
-        D[m, USDC] -= frac[m] * D[m, USDC]
+        D[m] -= frac[m, None] * D[m]
         # borrow: a fraction of the LTV headroom, if positive and liquidity allows
         m = action == 3
         if m.any():
