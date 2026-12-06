@@ -23,7 +23,9 @@ in US dollars and as a share of all collateral of kept borrowers, and the
 already-liquidatable mass. For the pre-cascade snapshots, the realized cascade
 size from `results/real_cascades` sits beside them.
 
-With `--dex`, each snapshot also gets a DEX-only lambda for the ETH shock:
+With `--dex`, each snapshot also gets a DEX-only lambda for the ETH shock, and the same
+for the crypto shock (every volatile asset falls with ETH, the shock the world model and
+`run_real_e3.py`'s true map simulate; keys `dex_crypto`, `cex_crypto`):
   depth       the ETH side of every WETH pool against USDC, USDT or DAI in the
               DEX panel on the snapshot's day (Uniswap v2 reserves plus v3
               virtual reserves of the active range)
@@ -32,7 +34,9 @@ With `--dex`, each snapshot also gets a DEX-only lambda for the ETH shock:
   lambda_dex  `cascades.lambda_hat` of the ETH-shock map (drop, mass in ETH) with
               L_phi_dex, on drops 0 to 0.3, at bandwidths 0.005, 0.01 and 0.02
 This is an upper bound on the paper's lambda: exchange markets add depth the
-DEX panel does not see, and arbitrage links them (M3). It is descriptive.
+DEX panel does not see, and arbitrage links them (M3). With `--depth` as well, the
+transmitted slope with exchange depth (M3 P2) gives the `cex` lambda next to it, with the
+value at the upper end of Kyle's lambda interval as `hi`. It is descriptive.
 """
 from __future__ import annotations
 
@@ -73,7 +77,7 @@ def group_drop(collateral, debt, price, lt, cols) -> np.ndarray:
     return x
 
 
-def summarize(s: PositionSnapshot, eth_depth: float = None) -> dict:
+def summarize(s: PositionSnapshot, eth_depth: float = None, L_cex: dict = None) -> dict:
     price = s.price.copy()
     bad_cols = ~np.isfinite(price)
     price[bad_cols] = 0.0
@@ -99,12 +103,22 @@ def summarize(s: PositionSnapshot, eth_depth: float = None) -> dict:
             row[f"mass_within_{int(d * 100)}pct_eth"] = float(mass[sel].sum())
             row[f"mass_within_{int(d * 100)}pct_share_of_collateral"] = float(mass[sel].sum() / cvalue[ok].sum()) if cvalue[ok].sum() > 0 else float("nan")
         out["shocks"][name] = row
-        if name == "eth" and eth_depth:
+        if eth_depth:
+            # lambda per shock. "eth" shocks WETH alone; "crypto" moves every volatile asset with ETH (beta one), the
+            # shock the world model simulates and run_real_e3.py's true map uses. The ETH-shock values keep their
+            # 2026-11-23 keys ("dex", "cex"); the crypto-shock ones sit under "dex_crypto" and "cex_crypto".
             live = ok & np.isfinite(x) & (x > 0)
             m = np.stack([x[live], mass[live]], 1)
             L = 2.0 / eth_depth
-            out["dex"] = {"eth_depth": float(eth_depth), "L_phi_dex": L,
-                          "lambda_dex": {str(h): lambda_hat(m, L, 0.0, 0.3, h) if len(m) else 0.0 for h in (0.005, 0.01, 0.02)}}
+            sfx = "" if name == "eth" else "_crypto"
+            out["dex" + sfx] = {"eth_depth": float(eth_depth), "L_phi_dex": L,
+                                "lambda_dex": {str(h): lambda_hat(m, L, 0.0, 0.3, h) if len(m) else 0.0 for h in (0.005, 0.01, 0.02)}}
+            if L_cex:
+                # transmitted slope with exchange depth (M3 P2, wmcredit/eval/exchange_depth.py): the slope that
+                # reaches eligibility once arbitrage has carried the pool move to the exchange
+                Lc = L_cex["L_phi"]
+                out["cex" + sfx] = {**L_cex, "lambda_cex": {str(h): lambda_hat(m, Lc, 0.0, 0.3, h) if len(m) else 0.0 for h in (0.005, 0.01, 0.02)},
+                                    "lambda_cex_hi": {str(h): lambda_hat(m, L_cex["L_phi_hi"], 0.0, 0.3, h) if len(m) else 0.0 for h in (0.005, 0.01, 0.02)}}
     return out
 
 
@@ -121,8 +135,13 @@ def main(argv=None) -> int:
     ap.add_argument("--snapshots", required=True)
     ap.add_argument("--out", default=os.path.join(HERE, "results", "real_maps"))
     ap.add_argument("--dex", default=None, help="dex_daily.csv.gz of build_dex_panel.py, for the DEX-only lambda")
+    ap.add_argument("--depth", default=None, help="depth_daily.csv.gz of exchange_prices.py: adds the exchange-depth lambda (M3 P2)")
     a = ap.parse_args(argv)
     depth = eth_depth_by_day(a.dex) if a.dex else {}
+    cex_daily = None
+    if a.depth and a.dex:
+        from wmcredit.eval import exchange_depth as XD
+        cex_daily = XD.daily_L_phi(XD.load_depth(a.depth), depth, "WETH")
     index = json.load(open(os.path.join(a.snapshots, "snapshots_index.json")))
     casc = {}
     cpath = os.path.join(HERE, "results", "real_cascades", "real_cascades.json")
@@ -136,7 +155,11 @@ def main(argv=None) -> int:
             s = PositionSnapshot.load(os.path.join(a.snapshots, e["file"]))
             import datetime as _dt
             day = _dt.datetime.fromtimestamp(s.timestamp, _dt.timezone.utc).strftime("%Y-%m-%d")
-            r = summarize(s, depth.get(day))
+            L_cex = None
+            if cex_daily is not None and len(cex_daily):
+                from wmcredit.eval import exchange_depth as XD
+                L_cex = XD.L_phi_at(cex_daily, day)
+            r = summarize(s, depth.get(day), L_cex)
             r["why"] = e.get("why", "")
             c = casc.get((p, e["target_block"]))
             if c:
@@ -148,15 +171,19 @@ def main(argv=None) -> int:
         json.dump(rows, fh, indent=1)
         fh.write("\n")
     L = ["# Liquidation maps on real positions", "", "Generated by `experiments/run_real_maps.py`; definitions in its docstring. Descriptive.", "",
-         "| Protocol | Snapshot | Borrowers | Collateral (ETH) | ETH shock: mass within 10% (ETH) | within 20% | Crypto shock: within 10% | within 20% | Already liquidatable | DEX-only lambda (h 0.01) | Realized cascade |",
-         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+         "Lambda columns: `lambda_hat` at bandwidth 0.01 on drops 0 to 0.3, for the ETH shock (WETH alone falls) and the crypto shock (every volatile asset falls with ETH, the shock the world model and E3 simulate); DEX-only uses 2 / depth, exchange depth uses M3 P2's transmitted slope from Kyle's lambda (`wmcredit/eval/exchange_depth.py`).", "",
+         "| Protocol | Snapshot | Borrowers | Collateral (ETH) | ETH shock: mass within 10% (ETH) | within 20% | Crypto shock: within 10% | within 20% | Already liquidatable | ETH shock: DEX-only lambda | ETH shock: exchange-depth lambda | Crypto shock: DEX-only lambda | Crypto shock: exchange-depth lambda | Realized cascade |",
+         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
         e, c = r["shocks"]["eth"], r["shocks"]["crypto"]
         real = f"${r['realized_cascade_usd'] / 1e6:,.1f}M" if "realized_cascade_usd" in r else ""
         lam = f"{r['dex']['lambda_dex']['0.01']:.3f}" if "dex" in r else ""
+        lamc = f"{r['cex']['lambda_cex']['0.01']:.3f} (hi {r['cex']['lambda_cex_hi']['0.01']:.3f})" if "cex" in r else ""
+        lam2 = f"{r['dex_crypto']['lambda_dex']['0.01']:.3f}" if "dex_crypto" in r else ""
+        lamc2 = f"{r['cex_crypto']['lambda_cex']['0.01']:.3f} (hi {r['cex_crypto']['lambda_cex_hi']['0.01']:.3f})" if "cex_crypto" in r else ""
         L.append(f"| {r['protocol']} | {r['why']} | {r['borrowers']:,} | {r['collateral_eth']:,.0f} | {e['mass_within_10pct_eth']:,.0f} | "
                  f"{e['mass_within_20pct_eth']:,.0f} | {c['mass_within_10pct_eth']:,.0f} | {c['mass_within_20pct_eth']:,.0f} | "
-                 f"{c['already_liquidatable_mass_eth']:,.0f} | {lam} | {real} |")
+                 f"{c['already_liquidatable_mass_eth']:,.0f} | {lam} | {lamc} | {lam2} | {lamc2} | {real} |")
     pre = [r for r in rows if "realized_cascade_usd" in r]
     if len(pre) >= 5:
         from scipy.stats import spearmanr
