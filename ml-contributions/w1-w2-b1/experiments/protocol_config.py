@@ -113,6 +113,58 @@ CONFIG = {
                    "wall_mass_share": 0.05, "wall_width": 0.01, "lambda_bins": [0.0, 0.25, 0.5, 0.75, 1.0],
                    "lambda_targets": [0.4, 0.7, 0.9]},
 
+    # real-data experiments E1 to E3 (run_real_e1.py, run_real_e2.py, run_real_e3.py), fixed 2026-12-06 before any run
+    "real": {
+        "protocols": ["aave_v2", "compound_v2"],
+        "step": "one UTC day",
+        "H_days": 7,                              # outcome horizon, as in the G1 position check
+        "context_days": 30,                       # history the sequence models condition on
+        "train_end": "2022-01-01",                # fits use days before this, outside crisis windows (the W2 real-fit protocol)
+        "val": "the last 4 monthly-snapshot windows before train_end that end before it, outside crisis windows; the "
+               "sequence baselines train on the days before the first of them and validate on the days from it",
+        "note_tuning_budget": "tuning_budget.val_horizon and context_steps are the synthetic hourly values; the real runs use "
+                              "H_days and context_days and the budget's n_configs, n_samples and n_val_windows",
+        "crises": {"Black Thursday": "2020-03-12", "Terra/UST": "2022-05-09", "FTX": "2022-11-08", "USDC depeg": "2023-03-11",
+                   "Curve exploit": "2023-07-30"},
+        "crisis_half_width_days": 30,
+        "e2": {"held_out_crises": ["Terra/UST", "FTX", "USDC depeg", "Curve exploit"],
+               "arms": ["none", "dense", "sparse"],
+               "metrics": ["held-out NLL per consumer (borrower, price process) on the crisis days",
+                           "scaled CRPS of liquidated volume and number of liquidations on the crisis windows"],
+               "note": "all four held-out crises fall after train_end, so one set of fits serves every fold; Black Thursday "
+                       "(Compound v2 only) lies inside the training period and is excluded from every fit by the crisis mask"},
+        "e3": {"test_windows": "monthly snapshots whose window overlaps a held-out crisis, plus the saved pre-cascade snapshots "
+                               "(the 10 largest cascades per protocol over the replay) dated from train_end on: 5 Aave v2, 6 Compound v2",
+               "cascade_quiet_gap_blocks": 1800, "cascade_size": "USD debt repaid", "rollout_days": 30,
+               "daily_cascade_definition": "for the model-against-realised comparison, both at the simulator's daily step: a run of "
+                                           "consecutive days with at least one liquidation, size the summed USD debt repaid; the "
+                                           "6-hour-gap cascades of run_real_cascades.py remain the descriptive statistic",
+               "candidates": {"world_model": ["sparse+history", "dense+history", "none+history", "sparse"],
+                              "aggregate_borrower": "the same four arms on the collapsed book",
+                              "rssm": "lr x width grid", "transformer": "lr x width grid", "abm": "four rule sizes",
+                              "hawkes": "four training windows (all pre-2022, 2021, last 365 days, last 180 days)",
+                              "garch": "the same four training windows"},
+               "tail_statistics": ["Hill (k = 10%, at least 5)", "CVaR at the supported level", "upper-tail KS at the 90% quantile",
+                                   "jump frequency above the 95% realised quantile"],
+               "m1_measurements": ["cascade error against eta-hat / (1 - lambda-hat)", "Corollary 1 with the smoothed map",
+                                   "breach-shock error against L eta"]},
+        "e1": {"events": "clean, large collateral-parameter changes of Aave v2 and Compound v2 with a snapshot at the event block",
+               "placebos": "the 19 monthly snapshots nearest in time to the event, outside crisis windows, more than H_days from any "
+                           "event, and dated on or after January 1 of the event year (the borrower fit's cutoff); fewer when fewer exist",
+               "n_placebo": 19, "n_samples": 8, "model": "the arm chosen on validation, refitted on data before the event's calendar year "
+                                                            "(the rolling fit of W2_real_fit.md)",
+               "primary_outcomes": ["liq_volume", "borrow_volume"], "placebo_alpha": 0.10, "bh_q": 0.10,
+               "strata": ["ordinary", "wind-down (liquidation threshold or LTV set to 1% or less, G1's rule)"]},
+        "world_state": {"collapse": "two assets, ETH and USD, split by asset class (real_world.STABLE_SYMBOLS): volatile collateral "
+                                    "becomes ETH collateral and stable collateral USD collateral, each scaled by its own threshold-weighted "
+                                    "LT over the market's debt-weighted LT; stable debt becomes USD debt and volatile debt ETH debt, repaid "
+                                    "in kind when it is the only debt; the pool is the day's WETH/stable depth; the rate curve is the "
+                                    "protocol's stablecoin curve",
+                        "rate_curve": {"aave_v2": {"optimal_u": 0.9, "base": 0.0, "slope1": 0.04, "slope2": 0.6, "reserve_factor": 0.1},
+                                       "compound_v2": {"optimal_u": 0.8, "base": 0.0, "slope1": 0.04, "slope2": 1.09, "reserve_factor": 0.075}}},
+        "exogenous": ["log_gas", "peg", "vol_7d", "congestion", "eth_ret", "dex_volume_share"],
+    },
+
     # one tuning budget for every model in B1 and for the world model
     "tuning_budget": {
         "n_configs": 4,
@@ -143,11 +195,24 @@ REVISIONS = [
     "synthetic world, so the predictions about lambda near 1 were not exercised. The same maps are now also evaluated "
     "with the impact slope rescaled so the peak lambda-hat of each state reaches 0.4, 0.7 and 0.9.",
     "2026-11-14 v1: the list of misspecified worlds was renamed to the scenarios of data/synthetic_events.py.",
+    "2026-12-06 v2: real.val read 'the last 20% of the training days', which leaves Aave v2 (data from 2020-12) only two "
+    "monthly snapshots before 2022; changed to the last four monthly windows before train_end, before any E1 to E3 result. "
+    "real.e1.model made explicit: an event without a borrower fit from before its calendar year is not assessable, and the "
+    "placebos are dated on or after that fit's cutoff. real.e1.strata now states G1's wind-down rule (1% or less), which the "
+    "earlier text (0, or a 20-point cut) did not match. real.e3.test_windows counted '10 largest from 2022 on'; the saved "
+    "index holds the 10 largest over the replay, 5 and 6 of them from 2022 on. The liquidator, arbitrageur and price-process "
+    "fits the rollouts use train before train_end (the 2026-11-29 liquidator fit used 2023-01-01 and is kept as a sensitivity "
+    "row). tuning_budget.val_horizon and context_steps are synthetic hourly values; the real runs use real.H_days and "
+    "real.context_days, stated in real.note_tuning_budget.",
+    "2026-12-06 v1: section `real` added for E1 to E3 on chain data, before any of the three ran. Its values come from the "
+    "earlier real-data protocols (G1's 7-day windows, the W2 real-fit split and crisis mask, the 6-hour cascade gap of "
+    "run_real_cascades.py) and the synthetic tuning budget; the wind-down stratum follows G1_position_check.md.",
     "2026-11-14 v1: the two poor-overlap scenarios were rebuilt after their first run. In the first version the "
     "book drifted toward liquidation during the history, so the model had data almost everywhere and the placebo "
     "test alone made no false detection: the scenario did not test the diagnostic. The new version uses a safe book "
     "with no leverage-seeking borrowers and a larger threshold cut. No threshold changed. The world large_change "
     "(the same cut with the true policies as the model) was added to separate model error from a noisier event window.",
+    "2026-12-06 v3, before any E1 to E3 result on real data: real.world_state.collapse split by asset class. The first collapse put every asset into the ETH column, so a stETH-collateral, WETH-debt loop or a USDC-collateral, USDT-debt position was liquidatable by an ETH fall; on the 2022-05-01 Aave v2 state the collapsed book had lambda-hat 5.8 against 0.27 for the true map, and a first debug rollout over-predicted calm-month liquidations tenfold. E3's true map now shocks every volatile asset together, the shock the model simulates. The price process reads last step's flow (the simulator's timing) with psi pinned by psi_rule, and the real arbitrageur's DEX leg carries 1 / (1 + k) of the closed fraction (M3 P2); both are documented in docs/experiment_methods.md.",
 ]
 
 
@@ -159,6 +224,7 @@ E1_SECTIONS = ("ci", "rq1_test", "rq1_overlap", "g1", "e1_synthetic")
 MISSPEC_SECTIONS = ("ci", "rq1_test", "rq1_overlap", "misspecified")
 M1_SECTIONS = MULTISEED_SECTIONS + ("m1_learned",)
 FAIRNESS_SECTIONS = MULTISEED_SECTIONS + ("tuning_budget",)
+REAL_SECTIONS = ("ci", "thresholds", "rq1_test", "rq1_overlap", "tuning_budget", "real")
 
 
 def config_hash(sections=None) -> str:
