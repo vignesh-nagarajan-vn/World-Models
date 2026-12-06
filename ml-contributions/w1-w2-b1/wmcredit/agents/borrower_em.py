@@ -33,18 +33,19 @@ class BorrowerEM:
     _borrower_nll = JointTrainer._borrower_nll
     _env_terms = JointTrainer._env_terms
 
-    def __init__(self, cfg: TrainConfig, x_dim: int):
+    def __init__(self, cfg: TrainConfig, x_dim: int, z_dim: int = 9):
         self.cfg = cfg
+        self.z_dim = z_dim
         torch.manual_seed(cfg.seed)
         self.gate = SparseGate(x_dim, mode=cfg.gate_mode, init_logit=1.0)
-        self.borrower = BorrowerPolicy(K=cfg.K, hidden=cfg.hidden, x_dim=x_dim)
+        self.borrower = BorrowerPolicy(z_dim=z_dim, K=cfg.K, hidden=cfg.hidden, x_dim=x_dim)
         self.resp: Optional[np.ndarray] = None
         self.history = []
 
     def fit(self, ds: ActionDataset) -> "BorrowerEM":
         best, best_ll = None, -np.inf
         for r in range(max(1, self.cfg.restarts if self.cfg.K > 1 else 1)):
-            cand = BorrowerEM(TrainConfig(**{**self.cfg.__dict__, "seed": self.cfg.seed + 17 * r}), self.gate.x_dim)
+            cand = BorrowerEM(TrainConfig(**{**self.cfg.__dict__, "seed": self.cfg.seed + 17 * r}), self.gate.x_dim, self.z_dim)
             cand._fit_once(ds)
             ll = -cand.marginal_nll(ds, prior_logp=None)
             if self.cfg.verbose:
