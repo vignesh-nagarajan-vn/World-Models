@@ -2,17 +2,17 @@
 
 The ICML 2027 main-track submission, drafted section by section in Markdown. The plan it follows is in [`methodology/`](../methodology/README.md), and the page budget comes from the [ML tracker](../ml-contributions/README.md#budget). Convert to the ICML LaTeX template once the experiments are in.
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-13.
 
 ## Sections
 
 | # | Section | Pages | Source | Status |
 |---|---|---|---|---|
-| 1 | Introduction | 1 | [`1-introduction.md`](1-introduction.md) | Drafted 2026-11-13. Results sentences are placeholders |
+| 1 | Introduction | 1 | [`1-introduction.md`](1-introduction.md) | Rewritten RQ3-first 2026-12-13 from [`proposal-rq3-lead.md`](proposal-rq3-lead.md). Results sentences are placeholders holding candidate values for the author check |
 | 2 | Related work | 0.5 | [`2-related-work.md`](2-related-work.md) | Drafted 2026-11-13. About 585 words, so trim to about 450 when laid out in the template |
 | 3 | Model | 1.25 | [`paper_text.md`](../ml-contributions/w1-w2-b1/docs/paper_text.md), model section | Drafted 2026-11-06 by Shriraghav |
 | 4 | Theory | 1.5 | [`4-theory.md`](4-theory.md) | Drafted 2026-11-13. About 1,290 words with displays, so check the fit in the template |
-| 5 | Experiments | 3.25 | Not started | Waits on the RQ1 framing decision and on fitting W2 to real data. Baseline paragraph and table rows are in `paper_text.md` |
+| 5 | Experiments | 3.25 | [`5-experiments.md`](5-experiments.md) | Drafted 2026-12-13 from the 2026-12-06 real-data run: RQ3, RQ1, RQ2, ablations. Every number is a `[TBD]` candidate for the author check. Missing: multi-seed intervals, the real ablation grid, Figure 1, and the RQ1 comparison with models that learn the rules. About 2,150 words with tables, so trim in the template |
 | 6 | Conclusion | 0.5 | Not started | Write last |
 | A | Exact protocol layer | Appendix | `paper_text.md`, Appendix A | Drafted. Replay statistics now exist ([W1 replay](../ml-contributions/w1-w2-b1/docs/W1_real_replay.md)), with a candidate sentence the authors must check; not yet merged in |
 | B | Smoothing tolerance and price impact | Appendix | `paper_text.md`, Appendix B, from [M3](../math-derivations/model-layer-guarantees.md) | Drafted, constants updated after the M3 review |
@@ -22,8 +22,8 @@ Last updated: 2026-11-23.
 
 - **Placeholders.** Any sentence that needs a real result says `[TBD: ...]`. Never fill one from `ml-contributions/w1-w2-b1/experiments/`, whose numbers are synthetic pipeline checks.
 - **Real-data exceptions.** The real-data result folders listed in `CLAUDE.md` may fill a placeholder, but only after an author has checked the number.
-- **Dependencies.** The introduction leads with RQ1. If the G1 outcome check finds governance effects inside the noise, RQ1 becomes a case study, RQ3 leads, and the introduction's order and contributions change.
-- **G1 so far.** The per-position check on Aave v2 (2026-11-22) finds no effect above noise, so the condition above is met ([G1](../ml-contributions/w1-w2-b1/docs/G1_position_check.md)). Its outcome was changed after data was seen. The draft still leads with RQ1 until the authors decide.
+- **Order.** RQ3 leads and RQ1 is reframed as a rule-change test, as agreed on 2026-11-23 after G1 ([G1](../ml-contributions/w1-w2-b1/docs/G1_position_check.md), [proposal](proposal-rq3-lead.md)). The introduction and Section 5 follow it; the methodology and the bold RQ sentences in `README.md` do not yet.
+- **Candidate values.** A `[TBD: candidate ..., file]` placeholder holds the real-data value and its source, so the author check is one pass. It stays a placeholder until checked.
 - **FinFM version.** A 4-page theory-only version (M1 to M3, no experiments) is in the private repo `vignesh-nagarajan-vn/AAAI-FinFM`, for a non-archival AAAI 2027 workshop. ICML allows prior presentation at such workshops. Keep the two from contradicting each other.
 - **Citations.** Cite as author and year in the text. Every source is in [`references.bib`](../literature-review/vignesh-literature/references.bib), except the two in the table below. REFLEX (#15) is cited once, in related work.
 - **Claims.** Each claim follows the methodology's [rules for future work](../methodology/README.md#rules-for-future-work). The novelty-boundary tables decide what is cited and what is claimed.

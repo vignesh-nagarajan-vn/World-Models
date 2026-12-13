@@ -1,0 +1,119 @@
+# 5 Experiments
+
+<!--
+Draft 2026-12-13. Every number below is a candidate from the real-data run of 2026-12-06
+(protocol hash d2022657b4e8b77a) or the 2026-11-23 run, and sits inside [TBD: ...] until an
+author has checked it against the named file. Tables carry candidate values under a caption
+marked [TBD: author check]. Nothing here comes from the synthetic results.
+Budget: 3.25 pages. 5.1 setup 0.25, 5.2 RQ3 1.25, 5.3 RQ1 1, 5.4 RQ2 0.5, 5.5 ablations 0.5
+(the setup comes out of the RQ3 share if the template runs long).
+-->
+
+The experiments follow the order of the questions. Section 5.2 tests the cascade theory and the tails it predicts (RQ3). Section 5.3 measures what the rules alone do at each governance change (RQ1). Section 5.4 holds out crises (RQ2), and Section 5.5 removes one layer at a time.
+
+## 5.1 Setup
+
+**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset and a daily panel of DEX pools (Appendix D). Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
+
+**Splits.** Every learned layer and every baseline trains on data before 2022-01-01, with the five crisis windows (30 days either side) removed. Validation uses the last four monthly snapshots of 2021. Test states are the crisis-month snapshots and the pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen in one configuration before the test runs, and every result file records its hash.
+
+**Baselines.** Six baselines share the data, split and tuning budget (Section 3). Two are sequence world models: a recurrent one in the style of DreamerV3 and a transformer. A hand-coded agent-based simulator shares our exact protocol layer. Two are aggregate tail models, a marked Hawkes process and GARCH-t. The last replaces the agent layer with a single aggregate borrower.
+
+**Metrics.** Rollouts run 30 days from each test state at a daily step. We score liquidated volume and count with CRPS scaled by the training mean per 7-day window, and cascade tails by the Hill index with a bootstrap interval, CVaR and the upper-tail Kolmogorov-Smirnov distance. [TBD: seeds and intervals; the real-data runs have no multi-seed report yet.]
+
+**Fitted constants.** Three constants are not identified by the data and fall back to stated values (Appendix D). The permanent exchange impact uses the Kyle bound, which overstates impact and so makes $\hat\lambda$ conservative. The Compound v2 liquidator uses the Aave v2 costs, and the arbitrage dead zone is the pool fee. [TBD: authors decide whether each fallback stays; reruns follow.]
+
+## 5.2 RQ3: tail dynamics
+
+**Is the system near criticality?** Theorem 1 says cascade predictions are trustworthy only while $\lambda < 1$, so we estimate it first. We compute $\hat\lambda$ on the exact multi-asset liquidation map of each snapshot, with $\hat L_\varphi$ from exchange depth (Section 4.3). The shock moves every volatile asset with ETH. [TBD: candidate, real_maps.md: median 0.46 over 221 snapshots with borrowers; 12% of them, and 7 of the 20 pre-cascade states, at or above 1.] Every value is an upper bound, since the impact constant is. The system spends most of its time where Theorem 1 applies, and crosses into the wall regime before some of its largest cascades. [TBD: candidate, e3.md: $\hat\lambda$ 1.35 and 1.38 before the Aave v2 cascades of 2022-06-10 and 2022-11-22, and 3.16 before the Compound v2 cascade of 2022-06-16.]
+
+**Do the theory's predictions hold on real books?** The simulator carries a two-asset state, so its map differs from the true one by a measured η. We check three predictions on the test states.
+
+- **Corollary 1.** The cascade error stays within $L_\varphi\eta/(1-\bar\lambda)$ in [TBD: candidate all 87 subcritical cases, largest error over bound 0.054; author check].
+- **Proposition 5.** Breach shocks stay within $L_\varphi\eta$ with no slope condition in [TBD: candidate all 53 wall cases; author check].
+- **Theorem 1's slope.** Cascade error rises with $\hat\eta/(1-\hat\lambda)$, with rank correlation [TBD: candidate 0.25 on Aave v2 and 0.55 on Compound v2; author check].
+
+[TBD: Figure 1. Cascade error against $\hat\eta/(1-\hat\lambda)$ per test state, both protocols, with the bound as a line.]
+
+**Do learned agents reproduce the tails?** Table 1 scores every model on the held-out test states.
+
+**Table 1.** [TBD: author check. Candidate values from `real_e3/e3.md`.] Held-out rollouts from the test states. CRPS is scaled, lower is better. Hill is the tail index of cascade sizes with a 95% bootstrap interval; lower means a heavier tail. The realized Hill index over the same days is 0.77 on Aave v2 (40 cascades) and 0.49 on Compound v2 (53).
+
+| Model | Aave v2 CRPS | Aave v2 Hill | Aave v2 KS | Compound v2 CRPS | Compound v2 Hill | Compound v2 KS |
+| --- | --- | --- | --- | --- | --- | --- |
+| World model (ours) | 3.63 | 0.98 [0.78, 1.34] | 0.44 | **4.62** | 1.77 [1.36, 2.33] | **0.46** |
+| Hand-coded ABM, exact rules | **3.56** | 0.94 [0.73, 1.25] | **0.38** | 5.69 | 0.83 [0.62, 1.42] | 0.58 |
+| Aggregate borrower | 4.46 | no cascades | | 6.58 | 8 cascades | 0.60 |
+| RSSM | 4.40 | | | 8.93 | | |
+| Transformer | 11.38 | | | 8.56 | | |
+| Hawkes | 4.35 | degenerate | | 6.56 | degenerate | 1.00 |
+| GARCH-t | 4.22 | 1.03 [0.77, 1.46] | 0.69 | 6.38 | 1.06 [0.87, 1.36] | 0.61 |
+
+[TBD: the RSSM and transformer rows need tail statistics, or a note that their decoders produce no cascade sequence.]
+
+Three findings follow, each to be confirmed once the table is checked.
+
+**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest CRPS on Aave v2 and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 8 on Compound v2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
+
+**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2]. Hawkes repeats one cascade size, so its index is degenerate.
+
+**Learned agents against hand-coded ones.** By CRPS the learned agents [TBD: candidate tie the hand-coded simulator on Aave v2 and beat it on Compound v2]. On Compound v2 our tail is too light [TBD: candidate Hill 1.77 against 0.49 realized], and the hand-coded one is closer. [TBD: authors decide how to report the Compound v2 tail.]
+
+## 5.3 RQ1: what rule changes do
+
+A rule change moves positions in two ways (Section 4.2). The composition effect is what the new rules do with behavior held fixed; it is computed exactly by the protocol layer. The behavioral effect is the rest.
+
+**The rules alone.** At each clean event we apply the new parameters to the snapshot at the announcement block, holding every position fixed. [TBD: candidate, composition.md: the new rules alone make $0.38M of Aave v2 positions and $14.6M of Compound v2 positions liquidatable, one Compound wBTC cut carrying $14.0M, and most of it by value is liquidated within 7 days; author check.] No learned component enters this number.
+
+**Is that what positions show?** The confirmatory test was frozen before the Compound v2 panel existed (Appendix E). It fixed 30 events, a 7-day window, four outcomes and pooled directional tests with Holm's correction, and it recorded two predictions from Aave v2.
+
+- **Liquidations move as the rules predict.** [TBD: candidate pooled score +0.95, p 0.0002, rejected under Holm; author check.]
+- **Collateral ratios do not move detectably.** [TBD: candidate +0.39, p 0.0225, not rejected at Holm's 0.0167; author check.] The pooled test detects an average shift of about 0.5 placebo standard deviations.
+- **Borrow growth and utilization do not move.** [TBD: candidate p 0.079 and 0.64.]
+
+What is detectable in positions after an ordinary rule change is the part the rules produce by themselves. This is evidence for policy invariance, the assumption the agent layer rests on, rather than against it.
+
+**The behavioral split.** For each event we refit the model on data before the event's year, simulate the event window under the new rules, and compare the residual with 19 placebo windows (Section 4.2). The overlap diagnostic withholds any event whose simulated agent states sit off the training support.
+
+**Table 2.** [TBD: author check. Candidate values from `real_e1/e1.md`.] Governance events evaluated by the behavioral split. Detections are at the per-event placebo test; Benjamini-Hochberg runs across assessable events.
+
+| | Aave v2 | Compound v2 |
+| --- | --- | --- |
+| Events evaluated | 26 | 29 |
+| Withheld: off support | 14 | 12 |
+| Withheld: poor overlap | 2 | 4 |
+| Withheld: too few placebos | 1 | 6 |
+| Assessable | 9 | 7 |
+| Behavior change, single event | 4 | 1 |
+| Behavior change, after Benjamini-Hochberg | 0 | 0 |
+
+The diagnostic withholds most events from 2022 on, when borrower activity had drifted away from the pre-2022 training data. Of the assessable events, [TBD: candidate five single-event detections, each through borrow volume at the placebo floor p = 0.05, none surviving correction]. The residual tracks the overlap term on Aave v2, as the bound of Section 4.2 predicts for model error, [TBD: candidate Spearman −0.43, p 0.03 over 26 events], and not on Compound v2 [TBD: candidate 0.02]. [TBD: authors decide whether the sign on Aave v2 fits the bound's prediction or needs a sentence.]
+
+**Execute the rules or learn them?** [TBD: missing experiment. Score composition predictions from the black-box baselines (RSSM, transformer, each conditioned on the parameters) and from the learned protocol layer of Section 5.5 against the exact composition above. This is the second half of RQ1 as posed, and no real-data run exists yet.]
+
+## 5.4 RQ2: regime shift
+
+We hold out each crisis in turn and compare three versions of the exogenous interface that share everything else: no inputs, all six inputs, and the sparse gate. Black Thursday predates the exchange and DEX series, so it enters the borrower rows only.
+
+**Table 3.** [TBD: author check. Candidate values from `real_e2/e2.md`.] Held-out crises. Price process: negative log-likelihood per day, lower is better. Rollouts: scaled CRPS of liquidations, Aave v2 / Compound v2.
+
+| Crisis | Price NLL none | dense | sparse | Rollout none | dense | sparse |
+| --- | --- | --- | --- | --- | --- | --- |
+| Terra | −1.475 | −1.501 | **−1.518** | **0.252** / 3.725 | 0.587 / 2.585 | 0.775 / **2.551** |
+| FTX | −1.175 | **−1.373** | −1.335 | 0.114 / 0.405 | 0.132 / 0.528 | **0.098** / **0.386** |
+| USDC depeg | −1.609 | **−1.649** | −1.553 | 0.152 / 0.438 | 0.167 / 0.685 | **0.150** / **0.402** |
+| Curve exploit | −1.812 | −2.048 | **−2.081** | 0.340 / 0.454 | **0.309** / 0.480 | 0.356 / **0.315** |
+
+The sparse gate keeps two of six inputs for the price process, the stablecoin peg and 7-day volatility. [TBD: candidate, e2.md. It beats no inputs on three of four crises and all inputs on two, Terra and Curve. On the USDC depeg it is worse than no inputs (−1.553 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.005 per borrower-day of the other arms. Rollouts favor it on 2 of 4 crises on Aave v2 and 4 of 4 on Compound v2.] [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows.]
+
+## 5.5 Ablations
+
+[TBD: real-data run needed. The grid exists and has run on the synthetic world only.] The grid removes one layer at a time and scores each cell on the three protocols above.
+
+| Axis | Values |
+| --- | --- |
+| Protocol layer | exact; learned (true functional form, constants estimated from observed protocol behavior) |
+| Agents | latent types; one pooled policy; single aggregate borrower |
+| Exogenous gate | sparse; dense; none |
+
+The main-text table will report one row per removed component against the full model: CRPS and Hill on the RQ3 test states, composition error on the RQ1 events, and price likelihood on the RQ2 crises. [TBD: Table 4 and two sentences once the real grid runs with 5 seeds.] The learned protocol layer row doubles as the "learn the rules" arm of RQ1.

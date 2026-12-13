@@ -80,7 +80,7 @@ math-derivations/
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
 paper/
   README.md               section plan with pages, sources, status; placeholder and citation rules
-  1-introduction.md, 2-related-work.md, 4-theory.md   drafted sections (the model section is in
+  1-introduction.md, 2-related-work.md, 4-theory.md, 5-experiments.md   drafted sections (model section in
                           w1-w2-b1/docs/paper_text.md)
   proposal-rq3-lead.md    proposed RQ3-first reframing, draft introduction and novelty log (2026-11-23)
 ```
