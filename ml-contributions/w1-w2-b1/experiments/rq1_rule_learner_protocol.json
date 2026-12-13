@@ -1,0 +1,21 @@
+{
+  "name": "RQ1 rule learner: can a model that learns the liquidation rule from history predict the composition effect of a rule change?",
+  "frozen": "2026-12-13, before any learner was fitted or any number below was computed",
+  "question": "RQ1's second half as reframed on 2026-11-23: do models that execute the rules predict the rules' own effect where models that learn them cannot",
+  "target": "The exact composition set of run_composition.py at each clean, large collateral-parameter change with a snapshot at its execution block: borrowers with health factor >= 1 under the old parameters and < 1 under the new ones, debt >= 0.01 ETH, every asset priced and supported. Aave LTV-only changes are skipped, as there.",
+  "events": "Every event run_composition.py evaluates, on both protocols; no event is dropped after results are seen",
+  "models": {
+    "exact": "The protocol layer: health factor from the snapshot's balances, prices and the parameters in force. Exact by construction; listed for the table, not fitted",
+    "frozen_boundary": "The learned protocol layer of wmcredit/protocol/learned.py in its eligibility part: liquidatable when debt value over threshold-free collateral value exceeds a boundary fitted on the training rows (max margin: midpoint between the largest ratio labelled healthy and the smallest labelled liquidatable, per protocol). It never reads governance parameters, so a parameter change cannot move its prediction",
+    "parameter_conditioned_gbm": "sklearn HistGradientBoostingClassifier on per-position features: collateral value in USD per asset, debt value in USD per asset, and the liquidation threshold (Aave) or collateral factor (Compound) in force per asset, over the protocol's union of assets (missing asset = 0 value, its parameter as in force or 0 if not listed). Default hyperparameters, max_iter 300, random_state 0. Sees the parameters as inputs, so it can in principle respond to a change"
+  },
+  "training": "For each event, every snapshot of that protocol (monthly, event, announcement, pre-cascade) whose target block is strictly before the event's execution block; label = exact health factor < 1 under the parameters in force at that snapshot; rows filtered as in the target. At most 300,000 rows, a uniform subsample with seed 0 if more. An event with no liquidatable training row is reported as not fittable for the learners",
+  "prediction": "At the event snapshot, a learner's newly liquidatable set is the borrowers it labels healthy under the old parameters and liquidatable under the new ones (probability threshold 0.5)",
+  "metrics": {
+    "per_event": "exact count and exposure (debt in USD at the snapshot's ETH price); each learner's predicted count and exposure; precision, recall and F1 of its set against the exact set (F1 = 1 when both are empty)",
+    "pooled": "per protocol and both: sum of absolute exposure error over events; set F1 over all event-borrower pairs; share of events where the learner's set equals the exact one; also the learners' accuracy on the event snapshot under the old parameters, an in-distribution check",
+    "primary": "pooled absolute exposure error, per learner, against the exact layer's zero"
+  },
+  "reading": "Descriptive. No test, no threshold for a claim. The frozen_boundary row is the analytical case and is expected to predict no change at every event; the gbm row is the fair black-box case. A learner that matches the exact sets would refute the paper's RQ1 framing and is reported as such",
+  "outputs": "experiments/results/rq1_rule_learner/{rule_learner.json, rule_learner.md}, written by experiments/run_rq1_rule_learner.py"
+}
