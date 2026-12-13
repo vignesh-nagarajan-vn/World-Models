@@ -211,7 +211,6 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
   - The decisions list in `ml-contributions/README.md` is current. D1 still lacks gas prices before London (2021-08). The three fit fallbacks of 2026-12-06 (Kyle bound for the price impact, Aave costs for the Compound liquidator, pool fee for the dead zone) and the E1 to E3 real-data results need an author's check before any of it enters the paper.
-  - Commit `ml-contributions/w1-w2-b1/experiments/g1_confirmatory_protocol.json` before its result, so the history shows the order.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

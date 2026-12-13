@@ -33,7 +33,9 @@ The experiments follow the order of the questions. Section 5.2 tests the cascade
 - **Proposition 5.** Breach shocks stay within $L_\varphi\eta$ with no slope condition in [TBD: candidate all 53 wall cases; author check].
 - **Theorem 1's slope.** Cascade error rises with $\hat\eta/(1-\hat\lambda)$, with rank correlation [TBD: candidate 0.25 on Aave v2 and 0.55 on Compound v2; author check].
 
-[TBD: Figure 1. Cascade error against $\hat\eta/(1-\hat\lambda)$ per test state, both protocols, with the bound as a line.]
+**Figure 1.** [TBD: author check. Drawn by `experiments/plot_real_e3_m1.py` from `real_e3/e3.json`; file `real_e3/fig1_m1_bounds.pdf`.] (a) Cascade error against the Corollary 1 bound, one point per subcritical test state and shock. (b) Breach-shock error against $L_\varphi\eta$, one point per wall. Points under the diagonal satisfy the bound.
+
+The bounds hold with room to spare: [TBD: candidate, the largest cascade error is 5.4% of its bound on Aave v2 and 0.9% on Compound v2, and the largest breach error 35% and 3.4% of $L_\varphi\eta$]. Worst-case bounds are loose on typical books, as expected, so the figure tests their validity rather than their tightness. Tightness is Proposition 2's claim, and it is shown on constructed maps (Appendix C).
 
 **Do learned agents reproduce the tails?** Table 1 scores every model on the held-out test states.
 
@@ -89,7 +91,9 @@ What is detectable in positions after an ordinary rule change is the part the ru
 
 The diagnostic withholds most events from 2022 on, when borrower activity had drifted away from the pre-2022 training data. Of the assessable events, [TBD: candidate five single-event detections, each through borrow volume at the placebo floor p = 0.05, none surviving correction]. The residual tracks the overlap term on Aave v2, as the bound of Section 4.2 predicts for model error, [TBD: candidate Spearman −0.43, p 0.03 over 26 events], and not on Compound v2 [TBD: candidate 0.02]. [TBD: authors decide whether the sign on Aave v2 fits the bound's prediction or needs a sentence.]
 
-**Execute the rules or learn them?** [TBD: missing experiment. Score composition predictions from the black-box baselines (RSSM, transformer, each conditioned on the parameters) and from the learned protocol layer of Section 5.5 against the exact composition above. This is the second half of RQ1 as posed, and no real-data run exists yet.]
+**Execute the rules or learn them?** We give two learners the most favorable training signal there is: every position in every earlier snapshot, labelled by its exact eligibility under the parameters then in force (protocol frozen before any fit, Appendix E). The first learns one eligibility boundary and never reads the parameters, as a learned protocol layer would. The second is a gradient-boosted classifier that reads each asset's balances and its parameter, so it can in principle respond to a change. At each event we ask which borrowers each learner moves from healthy to liquidatable when the new parameters replace the old.
+
+[TBD: candidate, `rq1_rule_learner/rule_learner.md`; author check.] The exact rules make 504 borrowers newly liquidatable over 55 events, $14.98M of debt. The frozen boundary predicts none, by construction. The parameter-reading classifier predicts 148, and none of them is in the exact set; its exposure error is $14.95M. It learned eligibility well in distribution, with 97.6% accuracy at the event snapshots under the old parameters against 82.6% for predicting every position healthy. What it did not learn is how eligibility responds to a parameter it has seen move only a few times. [TBD: authors decide whether one off-the-shelf classifier suffices here, or whether the sequence baselines also enter this comparison.]
 
 ## 5.4 RQ2: regime shift
 

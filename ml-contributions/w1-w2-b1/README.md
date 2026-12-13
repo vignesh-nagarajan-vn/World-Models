@@ -176,6 +176,15 @@ Overnight work on real data. Every number is measured on mainnet logs and exchan
 
 Four things the first runs taught, each now in the code and the methods note: the price process must read last step's flow (the same-step slope is reverse causality); with the Kyle bound for ψ and late-2022 pool depth the DEX leg of arbitrage must carry only 1 / (1 + k) of the closed fraction or the two venues leapfrog each other; and the collapse must split assets by class, since putting stETH/WETH loops and stablecoin positions into the ETH column made the collapsed book several times more fragile than the true map. The first E1 run evaluated nothing: it carried Aave's selected arm over to Compound and had no pre-event fits for the dense arm, so the arm is now resolved per protocol and the rolling yearly fits exist for all three arms.
 
+## Added 2026-12-13: Figure 1 and the RQ1 rule learner
+
+Both on real data, neither author-checked.
+
+| Piece | Where | Result |
+|---|---|---|
+| Figure 1, M1 bounds on the real test states | `experiments/plot_real_e3_m1.py`, `experiments/results/real_e3/fig1_m1_bounds.pdf` | Plots the per-case records E3 saved, with no new computation. Every point is under its bound, by one to five orders of magnitude: the largest cascade error is 5.4% (Aave v2) and 0.9% (Compound v2) of the Corollary 1 bound, the largest breach error 35% and 3.4% of L eta |
+| RQ1 rule learner | `experiments/run_rq1_rule_learner.py`, protocol `experiments/rq1_rule_learner_protocol.json` (committed before the run) | At the 55 events of `run_composition.py`, two learners trained on every earlier snapshot with exact eligibility labels. A gradient-boosted classifier that reads per-asset balances and parameters is 97.6% accurate under the old parameters (all-healthy scores 82.6%) but predicts 148 newly liquidatable borrowers, none among the exact 504 ($14.98M; exposure error $14.95M). A boundary that never reads parameters predicts none ([report](experiments/results/rq1_rule_learner/rule_learner.md)) |
+
 ## Layout
 
 ```
