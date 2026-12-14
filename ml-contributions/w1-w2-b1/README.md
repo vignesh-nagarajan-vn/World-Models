@@ -176,13 +176,14 @@ Overnight work on real data. Every number is measured on mainnet logs and exchan
 
 Four things the first runs taught, each now in the code and the methods note: the price process must read last step's flow (the same-step slope is reverse causality); with the Kyle bound for ψ and late-2022 pool depth the DEX leg of arbitrage must carry only 1 / (1 + k) of the closed fraction or the two venues leapfrog each other; and the collapse must split assets by class, since putting stETH/WETH loops and stablecoin positions into the ETH column made the collapsed book several times more fragile than the true map. The first E1 run evaluated nothing: it carried Aave's selected arm over to Compound and had no pre-event fits for the dense arm, so the arm is now resolved per protocol and the rolling yearly fits exist for all three arms.
 
-## Added 2026-12-13: Figure 1 and the RQ1 rule learner
+## Added 2026-12-13 and 2026-12-14: Figure 1, the RQ1 rule learner, E3 over seeds
 
 Both on real data, neither author-checked.
 
 | Piece | Where | Result |
 |---|---|---|
 | Figure 1, M1 bounds on the real test states | `experiments/plot_real_e3_m1.py`, `experiments/results/real_e3/fig1_m1_bounds.pdf` | Plots the per-case records E3 saved, with no new computation. Every point is under its bound, by one to five orders of magnitude: the largest cascade error is 5.4% (Aave v2) and 0.9% (Compound v2) of the Corollary 1 bound, the largest breach error 35% and 3.4% of L eta |
+| E3 over five seeds (2026-12-14) | `run_real_e3.py --seed S` (seeds the harness, the sequence baselines and every rollout; 0 keeps the original streams), `aggregate_real_e3_seeds.py` | Seed 0 reproduces the 2026-12-06 run on 12 of 14 harness rows exactly and on every M1 number; the world model (Aave v2, 3.72 against 3.63) and transformer (Aave v2) differ slightly, probably from the thread count (7 here, 15 there), not checked. Over five seeds the world model and the ABM overlap: Aave v2 3.69 [3.48, 3.91] against 3.42 [3.18, 3.67], Compound v2 4.74 [4.44, 5.03] against 5.26 [4.70, 5.83]. The world model's Compound v2 tail stays too light (Hill 1.31 [0.96, 1.67] against 0.49). Inputs: the repo's `d1_prices` and an action panel rebuilt with history fields (row counts match the committed summary) ([seeds](experiments/results/real_e3_seeds/seeds.md)) |
 | RQ1 rule learner | `experiments/run_rq1_rule_learner.py`, protocol `experiments/rq1_rule_learner_protocol.json` (committed before the run) | At the 55 events of `run_composition.py`, two learners trained on every earlier snapshot with exact eligibility labels. A gradient-boosted classifier that reads per-asset balances and parameters is 97.6% accurate under the old parameters (all-healthy scores 82.6%) but predicts 148 newly liquidatable borrowers, none among the exact 504 ($14.98M; exposure error $14.95M). A boundary that never reads parameters predicts none ([report](experiments/results/rq1_rule_learner/rule_learner.md)) |
 
 ## Layout

@@ -18,7 +18,7 @@ The model has three layers. An exact protocol layer re-implements the lending co
 2. **A theory of cascade prediction error, tested on real cascades.** Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past it, and gives aggregate models an error floor. We test it on [TBD: candidate 2,976 cascades, real_cascades.md] real cascades with exact maps.
 3. **A benchmark of real rule changes.** 77 governance proposals on four protocols, with exact pre- and post-change rules, per-position outcomes, and a confirmatory sample frozen before its data existed.
 4. **Evidence on all three questions.**
-   - RQ3: [TBD: candidate, real_e3. Models that carry the per-position map produce heavy tails, and the aggregate borrower almost none, as Proposition 4 predicts. Learned agents match hand-coded ones on Aave v2 and beat them on Compound v2.]
+   - RQ3: [TBD: candidate, real_e3. Models that carry the per-position map produce heavy tails, and the aggregate borrower almost none, as Proposition 4 predicts. Over five seeds, learned agents match hand-coded ones without hand-set behavior.]
    - RQ1: [TBD: candidate, composition, G1 confirmatory, rq1_rule_learner, real_e1. The measurable response is the part the rules produce alone. A classifier that learns eligibility from history finds none of the 504 borrowers the rules made liquidatable.]
    - RQ2: [TBD: candidate, from real_e2: the sparse gate improves the price process on three of four held-out crises and keeps no input for the borrower; rollouts favor it on 6 of 8 protocol-crisis pairs; author check].
 

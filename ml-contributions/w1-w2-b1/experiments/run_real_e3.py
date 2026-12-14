@@ -53,6 +53,7 @@ from wmcredit.world_model import outcomes_of  # noqa: E402
 
 REAL = CONFIG["real"]; B = CONFIG["tuning_budget"]
 OUT = os.path.join(HERE, "results", "real_e3")
+ROLL = 100_003   # rollout-seed offset per --seed; seed 0 keeps the original streams
 
 
 def daily_run_lengths(liq_usd: np.ndarray) -> np.ndarray:
@@ -110,14 +111,16 @@ def main(argv=None) -> int:
     ap.add_argument("--w2", default=os.path.join(HERE, "results", "w2_real"))
     ap.add_argument("--protocol", choices=("aave_v2", "compound_v2", "both"), default="both")
     ap.add_argument("--out", default=OUT); ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--seed", type=int, default=0, help="one of CONFIG seeds; 0 reproduces the 2026-12-06 run. Seeds the harness, the sequence baselines and every rollout")
     a = ap.parse_args(argv)
-    torch.set_num_threads(max(1, os.cpu_count() - 1))
+    torch.set_num_threads(int(os.environ.get("WM_THREADS", max(1, os.cpu_count() - 1))))   # WM_THREADS when seeds run side by side
     os.makedirs(a.out, exist_ok=True)
     h = freeze(a.out, REAL_SECTIONS)
     results = {}
     for protocol in (("aave_v2", "compound_v2") if a.protocol == "both" else (a.protocol,)):
         t0 = time.time()
         results[protocol] = run_protocol(protocol, a)
+        results[protocol]["seed"] = a.seed
         results[protocol]["seconds"] = round(time.time() - t0)
         json.dump(results, open(os.path.join(a.out, "e3.json"), "w"), indent=1, default=_json)
         print(f"[{protocol}] done in {results[protocol]['seconds']} s", flush=True)
@@ -169,7 +172,7 @@ def run_protocol(protocol: str, a) -> dict:
     liq_usd = data.market["liq_debt"].to_numpy(float) * data.extras["eth_usd"]
     nliq = data.market["n_liq_debt"].to_numpy(float)
     scale = RC.selection_scale(data, H, train_end)
-    harness = FairnessHarness(B, scale, seed=0)
+    harness = FairnessHarness(B, scale, seed=a.seed)
     # ---- training data for the baselines: non-crisis days before the first validation window; validation series after it
     tr_mask = np.zeros(D, bool); tr_mask[:val_start] = True; tr_mask &= ~crisis
     va_mask = np.zeros(D, bool); va_mask[val_start:train_end] = True; va_mask &= ~crisis
@@ -192,11 +195,11 @@ def run_protocol(protocol: str, a) -> dict:
     harness.register(ModelSpec("aggregate_borrower", [{"arm": x} for x in arms], lambda cfg, d: AggregateBorrowerBaseline(RC.build_world_model(data, cfg["arm"])),
                                lambda m, w, n, sd: _sim_sample(m, w, n, sd), "the collapsed book as one position"))
     seq_grid = [{"lr": lr, "width": wd} for lr in (1e-3, 3e-4) for wd in (64, 128)]
-    harness.register(ModelSpec("rssm", seq_grid, lambda cfg, d: RSSMBaseline(RSSMConfig(steps=seq_steps, seed=0, lr=cfg["lr"], hidden=cfg["width"],
+    harness.register(ModelSpec("rssm", seq_grid, lambda cfg, d: RSSMBaseline(RSSMConfig(steps=seq_steps, seed=a.seed, lr=cfg["lr"], hidden=cfg["width"],
                                                                                         seq_len=ctx, batch=16)).fit(d["seq"], val_series=d["seq_val"] or None),
                                lambda m, w, n, sd: m.predict_outcomes(w.y_ctx, w.u_ctx, w.u_future, w.debt0, n, sd)[:, [0, 4]], "daily aggregates"))
     harness.register(ModelSpec("transformer", [{"lr": lr, "width": wd} for lr in (5e-4, 2e-4) for wd in (32, 64)],
-                               lambda cfg, d: TransformerBaseline(TWMConfig(steps=seq_steps, seed=0, lr=cfg["lr"], d_model=cfg["width"], seq_len=ctx, batch=16)).fit(
+                               lambda cfg, d: TransformerBaseline(TWMConfig(steps=seq_steps, seed=a.seed, lr=cfg["lr"], d_model=cfg["width"], seq_len=ctx, batch=16)).fit(
                                    d["seq"], val_series=d["seq_val"] or None),
                                lambda m, w, n, sd: m.predict_outcomes(w.y_ctx, w.u_ctx, w.u_future, w.debt0, n, sd)[:, [0, 4]], "daily aggregates"))
     abm_cfgs = [{"topup_frac": f, "repay_frac": r} for f, r in ((0.1, 0.1), (0.25, 0.2), (0.5, 0.3), (0.25, 0.5))]
@@ -259,14 +262,14 @@ def run_protocol(protocol: str, a) -> dict:
         covered[t0: t0 + Rw] = True
         X = data.X[t0: t0 + Rw]
         for name, m in (("world_model", RC.prepare(sel_wm, w["window"])), ("abm", abm)):
-            v = model_daily_liq(m, w["book"].state, X, Rw, n_rep, 0)
+            v = model_daily_liq(m, w["book"].state, X, Rw, n_rep, ROLL * a.seed)
             sizes[name].append(np.concatenate([daily_cascades(row) for row in v])); daily_rows[name].extend(list(v))
-        v = model_daily_liq(agg_wm.wm, aggregate_state(w["book"].state), X, Rw, n_rep, 0)
+        v = model_daily_liq(agg_wm.wm, aggregate_state(w["book"].state), X, Rw, n_rep, ROLL * a.seed)
         sizes["aggregate_borrower"].append(np.concatenate([daily_cascades(row) for row in v])); daily_rows["aggregate_borrower"].extend(list(v))
         hs = [np.bincount(np.clip(e[:, 0].astype(int), 0, Rw - 1), weights=e[:, 1], minlength=Rw) if len(e) else np.zeros(Rw)
-              for e in (hawkes.simulate(Rw, np.random.default_rng(r)) for r in range(n_rep))]
+              for e in (hawkes.simulate(Rw, np.random.default_rng(r + ROLL * a.seed)) for r in range(n_rep))]
         sizes["hawkes"].append(np.concatenate([daily_cascades(h_) for h_ in hs])); daily_rows["hawkes"].extend(hs)
-        gs = [np.where(v_ >= garch.v_event, v_, 0.0) for v_ in (garch.simulate(Rw, w["window"].debt0, np.random.default_rng(r))[1] for r in range(n_rep))]
+        gs = [np.where(v_ >= garch.v_event, v_, 0.0) for v_ in (garch.simulate(Rw, w["window"].debt0, np.random.default_rng(r + ROLL * a.seed))[1] for r in range(n_rep))]
         sizes["garch"].append(np.concatenate([daily_cascades(g_) for g_ in gs])); daily_rows["garch"].extend(gs)
         # M1: lambda-hat with exchange depth and the collapse error of the 2-asset state
         s = w["book"].state

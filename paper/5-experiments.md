@@ -19,7 +19,7 @@ The experiments follow the order of the questions. Section 5.2 tests the cascade
 
 **Baselines.** Six baselines share the data, split and tuning budget (Section 3). Two are sequence world models: a recurrent one in the style of DreamerV3 and a transformer. A hand-coded agent-based simulator shares our exact protocol layer. Two are aggregate tail models, a marked Hawkes process and GARCH-t. The last replaces the agent layer with a single aggregate borrower.
 
-**Metrics.** Rollouts run 30 days from each test state at a daily step. We score liquidated volume and count with CRPS scaled by the training mean per 7-day window, and cascade tails by the Hill index with a bootstrap interval, CVaR and the upper-tail Kolmogorov-Smirnov distance. [TBD: seeds and intervals; the real-data runs have no multi-seed report yet.]
+**Metrics.** Rollouts run 30 days from each test state at a daily step. We score liquidated volume and count with CRPS scaled by the training mean per 7-day window, and cascade tails by the Hill index with a bootstrap interval, CVaR and the upper-tail Kolmogorov-Smirnov distance. Every model is tuned, selected and rolled out under five seeds; tables report the mean with a 95% Student-t interval.
 
 **Fitted constants.** Three constants are not identified by the data and fall back to stated values (Appendix D). The permanent exchange impact uses the Kyle bound, which overstates impact and so makes $\hat\lambda$ conservative. The Compound v2 liquidator uses the Aave v2 costs, and the arbitrage dead zone is the pool fee. [TBD: authors decide whether each fallback stays; reruns follow.]
 
@@ -39,27 +39,27 @@ The bounds hold with room to spare: [TBD: candidate, the largest cascade error i
 
 **Do learned agents reproduce the tails?** Table 1 scores every model on the held-out test states.
 
-**Table 1.** [TBD: author check. Candidate values from `real_e3/e3.md`.] Held-out rollouts from the test states. CRPS is scaled, lower is better. Hill is the tail index of cascade sizes with a 95% bootstrap interval; lower means a heavier tail. The realized Hill index over the same days is 0.77 on Aave v2 (40 cascades) and 0.49 on Compound v2 (53).
+**Table 1.** [TBD: author check. Candidate values from `real_e3_seeds/seeds.md`, five seeds.] Held-out rollouts from the test states, mean over five seeds with a 95% Student-t interval. CRPS is scaled, lower is better. Hill is the tail index of cascade sizes, lower means a heavier tail; KS is the upper-tail Kolmogorov-Smirnov distance to the realized sizes. The realized Hill index over the same days is 0.77 on Aave v2 (40 cascades) and 0.49 on Compound v2 (53).
 
 | Model | Aave v2 CRPS | Aave v2 Hill | Aave v2 KS | Compound v2 CRPS | Compound v2 Hill | Compound v2 KS |
 | --- | --- | --- | --- | --- | --- | --- |
-| World model (ours) | 3.63 | 0.98 [0.78, 1.34] | 0.44 | **4.62** | 1.77 [1.36, 2.33] | **0.46** |
-| Hand-coded ABM, exact rules | **3.56** | 0.94 [0.73, 1.25] | **0.38** | 5.69 | 0.83 [0.62, 1.42] | 0.58 |
-| Aggregate borrower | 4.46 | no cascades | | 6.58 | 8 cascades | 0.60 |
-| RSSM | 4.40 | | | 8.93 | | |
-| Transformer | 11.38 | | | 8.56 | | |
-| Hawkes | 4.35 | degenerate | | 6.56 | degenerate | 1.00 |
-| GARCH-t | 4.22 | 1.03 [0.77, 1.46] | 0.69 | 6.38 | 1.06 [0.87, 1.36] | 0.61 |
+| World model (ours) | 3.69 [3.48, 3.91] | 0.93 [0.80, 1.05] | **0.30** [0.25, 0.36] | **4.74** [4.44, 5.03] | 1.31 [0.96, 1.67] | **0.45** [0.39, 0.50] |
+| Hand-coded ABM, exact rules | **3.42** [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 5.26 [4.70, 5.83] | 1.03 [0.81, 1.24] | 0.50 [0.38, 0.63] |
+| Aggregate borrower | 4.46 | no cascades | | 6.58 | 2 cascades on average | |
+| RSSM | 4.43 [3.85, 5.01] | | | 10.87 [5.01, 16.74] | | |
+| Transformer | 6.75 [2.98, 10.52] | | | 6.47 [4.95, 7.98] | | |
+| Hawkes | 4.44 [4.37, 4.50] | degenerate in 3 of 5 | | 6.57 [6.55, 6.58] | degenerate in 4 of 5 | |
+| GARCH-t | 4.35 [4.25, 4.44] | 1.50 [1.02, 1.98] | 0.63 [0.45, 0.82] | 6.46 [6.40, 6.52] | 1.36 [1.10, 1.61] | 0.61 [0.56, 0.66] |
 
 [TBD: the RSSM and transformer rows need tail statistics, or a note that their decoders produce no cascade sequence.]
 
 Three findings follow, each to be confirmed once the table is checked.
 
-**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest CRPS on Aave v2 and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 8 on Compound v2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
+**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 2 on average on Compound v2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
 
-**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2]. Hawkes repeats one cascade size, so its index is degenerate.
+**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2, seed 0]. Hawkes repeats one cascade size, so its index is degenerate.
 
-**Learned agents against hand-coded ones.** By CRPS the learned agents [TBD: candidate tie the hand-coded simulator on Aave v2 and beat it on Compound v2]. On Compound v2 our tail is too light [TBD: candidate Hill 1.77 against 0.49 realized], and the hand-coded one is closer. [TBD: authors decide how to report the Compound v2 tail.]
+**Learned agents against hand-coded ones.** Over five seeds the two cannot be told apart by CRPS: their intervals overlap on both protocols, with the hand-coded simulator ahead on Aave v2 and ours on Compound v2 [TBD: candidate, Table 1]. On average ours is closer to the realized tail shape by KS on both, with overlapping intervals. On Compound v2 both tails are too light [TBD: candidate Hill 1.31 and 1.03 against 0.49 realized]. What the learned agents add is that they need no hand-set behavior. [TBD: authors decide how to report the Compound v2 tail, and whether to claim more than parity.]
 
 ## 5.3 RQ1: what rule changes do
 
