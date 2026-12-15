@@ -112,7 +112,30 @@ The sparse gate keeps two of six inputs for the price process, the stablecoin pe
 
 ## 5.5 Ablations
 
-[TBD: real-data run needed. The grid exists and has run on the synthetic world only.] The grid removes one layer at a time and scores each cell on the three protocols above.
+Each row of Table 4 swaps one component of the proposed design and keeps the rest. No row is tuned or selected. Every row is scored on the E3 windows with the metrics of Section 5.2, over five seeds. The full model is the proposed configuration (sparse gate, borrower history, latent types), not the validation pick. On Compound v2, where validation picked that configuration in all five seeds, it reproduces the world-model row of Table 1. The learned protocol layer keeps the true form of every rule and fits its constants and rate curve to the exact layer's behaviour on the training snapshots, so it is a best case for learning the rules.
+
+**Table 4.** [TBD: author check. Candidate values from `real_ablations/ablations.md`.] Test scaled CRPS of the full model, then each row's paired difference from it (row minus full, positive is worse) with a 95% t-interval over five seeds, and the mean number of cascades (realised: 40 on Aave v2, 53 on Compound v2).
+
+| Variant | Aave v2 CRPS | Cascades | Compound v2 CRPS | Cascades |
+| --- | --- | --- | --- | --- |
+| Full model | 3.73 [3.58, 3.87] | 389 | 4.74 [4.44, 5.03] | 417 |
+| Exact rules → learned rules | +1.29 [1.10, 1.48] | 181 | +0.34 [0.02, 0.65] | 210 |
+| Position book → one aggregate position | +0.73 [0.59, 0.88] | 0.4 | +1.74 [1.51, 1.98] | 1.8 |
+| Borrower history removed | −0.03 [−0.12, 0.06] | 409 | +0.38 [0.15, 0.61] | 452 |
+| Sparse gate → no inputs | −0.02 [−0.14, 0.10] | 422 | +0.27 [−0.05, 0.58] | 434 |
+| Sparse gate → all inputs | +0.00 [−0.21, 0.22] | 377 | +0.12 [−0.27, 0.51] | 401 |
+| Latent types → one pooled policy | −0.10 [−0.39, 0.20] | 375 | −0.08 [−0.63, 0.47] | 460 |
+| Learned liquidator → rule liquidator | −0.30 [−0.57, −0.03] | 410 | −0.78 [−1.46, −0.09] | 662 |
+
+[TBD: candidate findings from `real_ablations/ablations.md` and `real_ablations/tail_check.md`; author check.]
+
+**The exact rules and the position book carry the result.** Learned rules worsen CRPS on both protocols and halve the number of cascades. The cascades they do produce are too large. On seed 0 their median is $15M on Aave v2 and $26M on Compound v2, against $0.36M and $0.012M realised. At most one realised cascade reaches the pooled 90% quantile, so the upper-tail KS is undefined for this row. This is the tail-side counterpart of the rule-learner result in Section 5.3. Collapsing the book to one position removes almost every cascade, as Proposition 4 predicts.
+
+**The gate and the history features each matter on one protocol.** Removing the history features worsens Compound v2. Dropping every exogenous input leaves Aave v2's CRPS unchanged but moves its tail away from the realised one: the Hill gap grows by 0.31 [0.09, 0.53] and the upper-tail KS by 0.14 [0.00, 0.27]. Latent types show no effect at this sample size.
+
+**The learned liquidator does not earn its place.** The ABM's profit-gate rule scores better on both protocols. On Compound v2 the learned liquidator carries the Aave v2 cost fit (Section 5.1), so that row tests the fallback as much as the learning. [TBD: authors decide whether the model keeps the learned liquidator or makes the rule liquidator the default.]
+
+The fits are fixed checkpoints, so the intervals measure rollout noise and not fit uncertainty. The borrower's type draws are also the same in every seed, as in Table 1. [TBD: authors decide whether Table 1 and Table 4 should redraw types per seed, which would widen the world model's intervals.]
 
 | Axis | Values |
 | --- | --- |

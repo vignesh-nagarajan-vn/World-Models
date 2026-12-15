@@ -177,6 +177,39 @@ CONFIG = {
         "note": "every model gets exactly n_configs candidate configurations, the same train and validation split, "
                 "the same selection metric and the same test metrics",
     },
+
+    # ablation grid on real data (run_real_ablations.py), fixed 2026-12-14 before any run
+    "ablations_real": {
+        "full_model": "the proposed design, not the validation pick: borrower arm sparse+history at the chosen K of "
+                      "w2_borrower_real_history.json, the liquidator of real_common.liquidator_fit, the daily arbitrageur, "
+                      "the sparse-gate daily price process, the exact protocol layer, the collapsed position book",
+        "rows": {
+            "full": "the full model",
+            "gate_none": "exogenous gate -> no inputs (borrower none+history, price process none)",
+            "gate_dense": "exogenous gate -> dense inputs (borrower dense+history, price process dense)",
+            "no_history": "borrower history features removed (borrower arm sparse)",
+            "pooled_k1": "latent borrower types -> one pooled policy (borrower K1 with history, sparse gate)",
+            "aggregate_book": "position book -> one aggregate position (AggregateBorrowerBaseline of the full model)",
+            "rule_liquidator": "learned liquidator -> the ABM's rule liquidator (profit gate, 400k gas units)",
+            "learned_protocol": "exact protocol layer -> wmcredit.protocol.learned.LearnedProtocol, fitted on the exact layer's "
+                                "rollouts of the full model from the monthly snapshots before the first validation window, "
+                                "outside crisis windows, over H_days with the realised price innovations; every asset of the "
+                                "collapsed state takes the fitted constants, as the collapse gives both one LT; the bonus is "
+                                "the median over the liquidation steps that sold collateral (an ETH-debt liquidation of the "
+                                "collapse is repaid in kind and sells none)",
+        },
+        "seeds": [0, 1, 2, 3, 4],
+        "seed_use": "the harness seed of the CRPS samples and the rollout offset 100003 x seed of the tail rollouts, as run_real_e3.py",
+        "windows": "the validation and test windows of run_real_e3.py; the driver checks the labels against real_e3_seed0/e3.json",
+        "metrics": ["validation and test scaled CRPS (the harness's _score, n_samples of tuning_budget)",
+                    "cascade tails over the 30-day rollouts from the test states (real.e3, 6 rollouts each): Hill, upper-tail KS, "
+                    "number of cascades, absolute log CVaR ratio against the realised cascades"],
+        "comparison": "per row and metric, the paired difference from the full model over seeds with a Student-t interval at ci.level; "
+                      "no row is selected or tuned, and the validation metric is reported only",
+        "note": "the fits are fixed checkpoints, so seed-to-seed spread is rollout noise alone; as in run_real_e3.py, each pass "
+                "(CRPS, tails) builds a fresh model, whose borrower draws types from a generator seeded at construction, so the "
+                "type draws are the same in every seed",
+    },
 }
 
 REVISIONS = [
@@ -213,6 +246,10 @@ REVISIONS = [
     "with no leverage-seeking borrowers and a larger threshold cut. No threshold changed. The world large_change "
     "(the same cut with the true policies as the model) was added to separate model error from a noisier event window.",
     "2026-12-06 v3, before any E1 to E3 result on real data: real.world_state.collapse split by asset class. The first collapse put every asset into the ETH column, so a stETH-collateral, WETH-debt loop or a USDC-collateral, USDT-debt position was liquidatable by an ETH fall; on the 2022-05-01 Aave v2 state the collapsed book had lambda-hat 5.8 against 0.27 for the true map, and a first debug rollout over-predicted calm-month liquidations tenfold. E3's true map now shocks every volatile asset together, the shock the model simulates. The price process reads last step's flow (the simulator's timing) with psi pinned by psi_rule, and the real arbitrageur's DEX leg carries 1 / (1 + k) of the closed fraction (M3 P2); both are documented in docs/experiment_methods.md.",
+    "2026-12-14 v1: section ablations_real added for the real-data ablation grid, before any ablation ran on real data. It "
+    "reuses the windows, budget and tail statistics of real.e3 and the fits of W2; the only new fit is the learned protocol layer. "
+    "A smoke run on three test windows (output discarded) showed the synthetic bonus estimator returning -1 on Aave v2, because "
+    "in-kind ETH-debt liquidations sell no collateral; the bonus median was restricted to steps that sold collateral before the full run.",
 ]
 
 
@@ -225,6 +262,7 @@ MISSPEC_SECTIONS = ("ci", "rq1_test", "rq1_overlap", "misspecified")
 M1_SECTIONS = MULTISEED_SECTIONS + ("m1_learned",)
 FAIRNESS_SECTIONS = MULTISEED_SECTIONS + ("tuning_budget",)
 REAL_SECTIONS = ("ci", "thresholds", "rq1_test", "rq1_overlap", "tuning_budget", "real")
+REAL_ABLATION_SECTIONS = REAL_SECTIONS + ("ablations_real",)
 
 
 def config_hash(sections=None) -> str:

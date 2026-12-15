@@ -66,7 +66,7 @@ ml-contributions/
                            run_p2_dead_zone and run_s1_scaling revise two M3 predictions; d1_confirm_topics
                            checks decoder topic hashes; run_w1_real_replay, run_g1_* and the 2026-11-23 scripts listed
                            in the package README run on real data; run_w2_*_real fit the learned layers, run_real_e1/e2/e3
-                           run the experiments on real data (real_common.py shared, run_real_pipeline.sh the chain);
+                           and run_real_ablations run the experiments on real data (real_common.py shared, run_real_pipeline.sh the chain);
                            results/ holds the output
     docs/                  W1, W2, B1, M3 notes, real replay, G1 notes, data schema, methods, draft model text
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
@@ -96,7 +96,7 @@ paper/
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner) are the exception, and still need an author's check before entering the paper |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner, real_ablations) are the exception, and still need an author's check before entering the paper |
 
 ## Conventions
 
@@ -182,6 +182,10 @@ python ml-contributions/d1-data-pipeline/scripts/exchange_prices.py --out PRICES
 # The whole real-data chain after the extract: STAGE=a (DEX panels, snapshots, action panel, W2 fits), STAGE=fits (action panel and fits only),
 # STAGE=b (arbitrageur and price process, real maps with exchange depth, E3, E2, E1). Hours; writes experiments/results/{w2_real,real_e1,real_e2,real_e3}
 cd ml-contributions/w1-w2-b1 && EXTRACT=DIR PRICES=PRICES_DIR STAGE=all bash experiments/run_real_pipeline.sh
+
+# Real-data ablation grid, one protocol per process (25 to 40 minutes each, two side by side with WM_THREADS=7), then merge the tables
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_ablations.py --snapshots SNAP_DIR --prices experiments/results/d1_prices --actions ACT_DIR --protocol aave_v2
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_ablations.py --render
 
 
 # Model package tests (numpy, scipy, pandas, torch; about 4 minutes on this machine, longer on Shriraghav's)
