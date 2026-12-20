@@ -87,8 +87,7 @@ The pass needs `pyarrow`, bandwidth for about 660 GB and a few GB of scratch spa
 
 ## What this does not cover
 
-- **Traces and transactions.** Internal calls and the price each transaction paid are in other tables of the same bucket. The base fee per block is now extracted (below).
-- **Gas before London.** Prices before the London upgrade (2021-08-05) still need the transactions table, about 400 MB a day.
+- **Traces.** Internal calls are in another table of the same bucket. The base fee per block and the price each transaction paid are extracted (below and in the 2026-12-20 addition).
 - **Centralized-exchange prices.** Another source, not yet chosen.
 - **Other chains and Aave v3, Compound v3.** The spec lists Aave v2 main market and Compound v2 on Ethereum only.
 - **BigQuery itself.** Creating the account, the dry run of `bq_logs.py` and a row-level comparison of the two sources remain for an author.
@@ -107,4 +106,15 @@ A fresh pass of the same range ran on 2026-11-23 with two additions. The main fi
 ```bash
 python ml-contributions/d1-data-pipeline/scripts/aws_extract.py --out DIR --side-out DIR2 --start 2019-05-07 --end 2024-12-31
 python ml-contributions/d1-data-pipeline/scripts/aws_blocks.py --out BLOCKS_DIR
+```
+
+## Added 2026-12-20: gas prices before London
+
+The base fee exists only from the London upgrade (block 12,965,000, 2021-08-05). Before it, the price a transaction paid is only in the bucket's `transactions` table, 240 to 530 MB a day. `scripts/aws_gas_prices.py` reads two columns of each day's Parquet file (`gas_price`, `receipt_effective_gas_price`) over HTTP range requests with pyarrow's anonymous S3 filesystem, about 5 MB a day instead of the whole file, and writes `w1-w2-b1/experiments/results/d1_gas/gas_price_daily.csv`: per day the transaction count and the median, 10th and 90th percentile of the price paid in gwei, every day from 2019-05-07 to 2024-12-31 (2,066 days, 13 minutes on this link, resumable).
+
+- **After London the paid price sits above the base fee** by the priority fee (median ratio 1.125, 10th to 90th percentile 1.06 to 1.33; `w1-w2-b1/experiments/check_gas_imputation.py`). The two series are therefore not spliced: `real_world.daily_exogenous` keeps the base fee where it exists and fills the days before it with the paid price when it is given the file.
+- **The congestion imputation the 2026-12-06 fits used was poor.** On the pre-London days it stood in for, its log gas has a negative correlation with the paid price (−0.19 on Aave v2's days, −0.74 on Compound v2's) and misses the level by a factor near two in opposite directions (median 40 gwei imputed against 75 paid on Aave v2's days, 42 against 24 on Compound v2's). The frozen runs are unchanged; the paid price is read when `WM_PAID_GAS=1` is set, and the fit note records what it changes.
+
+```bash
+python ml-contributions/d1-data-pipeline/scripts/aws_gas_prices.py --out GAS_DIR
 ```
