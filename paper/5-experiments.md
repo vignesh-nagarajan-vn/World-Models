@@ -13,7 +13,7 @@ The experiments follow the order of the questions. Section 5.2 tests the cascade
 
 ## 5.1 Setup
 
-**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset and a daily panel of DEX pools (Appendix D). Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
+**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset, a daily panel of DEX pools, and daily gas prices (the base fee per block from the London upgrade, the median price paid per transaction before it; Appendix D). Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
 
 **Splits.** Every learned layer and every baseline trains on data before 2022-01-01, with the five crisis windows (30 days either side) removed. Validation uses the last four monthly snapshots of 2021. Test states are the crisis-month snapshots and the pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen in one configuration before the test runs, and every result file records its hash.
 
@@ -46,16 +46,16 @@ The bounds hold with room to spare: [TBD: candidate, the largest cascade error i
 | World model (ours) | 3.69 [3.48, 3.91] | 0.93 [0.80, 1.05] | **0.30** [0.25, 0.36] | **4.74** [4.44, 5.03] | 1.31 [0.96, 1.67] | **0.45** [0.39, 0.50] |
 | Hand-coded ABM, exact rules | **3.42** [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 5.26 [4.70, 5.83] | 1.03 [0.81, 1.24] | 0.50 [0.38, 0.63] |
 | Aggregate borrower | 4.46 | no cascades | | 6.58 | 2 cascades on average | |
-| RSSM | 4.43 [3.85, 5.01] | | | 10.87 [5.01, 16.74] | | |
-| Transformer | 6.75 [2.98, 10.52] | | | 6.47 [4.95, 7.98] | | |
+| RSSM | 4.43 [3.85, 5.01] | 1.88 [1.15, 2.60] | undefined | 10.87 [5.01, 16.74] | 2.55 [1.13, 3.97] | undefined |
+| Transformer | 6.75 [2.98, 10.52] | 4.30 [0.53, 8.08] | undefined | 6.47 [4.95, 7.98] | 6.26 [−5.92, 18.44] | 0.35, 2 of 5 seeds |
 | Hawkes | 4.44 [4.37, 4.50] | degenerate in 3 of 5 | | 6.57 [6.55, 6.58] | degenerate in 4 of 5 | |
 | GARCH-t | 4.35 [4.25, 4.44] | 1.50 [1.02, 1.98] | 0.63 [0.45, 0.82] | 6.46 [6.40, 6.52] | 1.36 [1.10, 1.61] | 0.61 [0.56, 0.66] |
 
-[TBD: the RSSM and transformer rows need tail statistics, or a note that their decoders produce no cascade sequence.]
+The RSSM and transformer tails come from 30-day rollouts of the configuration the harness selected in each seed (Appendix F.2). KS is undefined when fewer than two realized cascades exceed the model's pooled 90% quantile, which happens because their cascades are [TBD: candidate three to ten times the realized size, real_e3_seq_tails/seq_tails.md; author check]; the Compound v2 transformer reaches realistic sizes in two of five seeds, so its tail interval is uninformative.
 
 Three findings follow, each to be confirmed once the table is checked.
 
-**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 2 on average on Compound v2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
+**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 2 on average on Compound v2]. The sequence models, which see aggregate state and decode a daily volume, produce ten times as many cascades as were realized, each far too large, with Hill indices above the realized ones [TBD: candidate, Table 1 and Appendix F.2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
 
 **Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2, seed 0]. Hawkes repeats one cascade size, so its index is degenerate.
 
@@ -99,16 +99,16 @@ The diagnostic withholds most events from 2022 on, when borrower activity had dr
 
 We hold out each crisis in turn and compare three versions of the exogenous interface that share everything else: no inputs, all six inputs, and the sparse gate. Black Thursday predates the exchange and DEX series, so it enters the borrower rows only.
 
-**Table 3.** [TBD: author check. Candidate values from `real_e2/e2.md`.] Held-out crises. Price process: negative log-likelihood per day, lower is better. Rollouts: scaled CRPS of liquidations, Aave v2 / Compound v2.
+**Table 3.** [TBD: author check. Candidate values from `real_e2/e2.md` (likelihoods, deterministic) and `real_e2_seeds/seeds.md` (rollouts, five seeds).] Held-out crises. Price process: negative log-likelihood per day, lower is better. Rollouts: scaled CRPS of liquidations over the crisis windows, Aave v2 / Compound v2, mean over five seeds; the lowest mean per protocol and crisis is in bold, and the intervals are in Appendix F.
 
 | Crisis | Price NLL none | dense | sparse | Rollout none | dense | sparse |
 | --- | --- | --- | --- | --- | --- | --- |
-| Terra | −1.475 | −1.501 | **−1.518** | **0.252** / 3.725 | 0.587 / 2.585 | 0.775 / **2.551** |
-| FTX | −1.175 | **−1.373** | −1.335 | 0.114 / 0.405 | 0.132 / 0.528 | **0.098** / **0.386** |
-| USDC depeg | −1.609 | **−1.649** | −1.553 | 0.152 / 0.438 | 0.167 / 0.685 | **0.150** / **0.402** |
-| Curve exploit | −1.812 | −2.048 | **−2.081** | 0.340 / 0.454 | **0.309** / 0.480 | 0.356 / **0.315** |
+| Terra | −1.475 | −1.501 | **−1.518** | 0.491 / 2.829 | **0.461** / 3.253 | 0.617 / **2.522** |
+| FTX | −1.175 | **−1.373** | −1.335 | 0.109 / 0.510 | 0.104 / 0.538 | **0.101** / **0.461** |
+| USDC depeg | −1.609 | **−1.649** | −1.553 | 0.188 / 0.459 | **0.150** / 0.660 | 0.162 / **0.319** |
+| Curve exploit | −1.812 | −2.048 | **−2.081** | 0.347 / 0.522 | **0.335** / 0.475 | 0.349 / **0.278** |
 
-The sparse gate keeps two of six inputs for the price process, the stablecoin peg and 7-day volatility. [TBD: candidate, e2.md. It beats no inputs on three of four crises and all inputs on two, Terra and Curve. On the USDC depeg it is worse than no inputs (−1.553 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.005 per borrower-day of the other arms. Rollouts favor it on 2 of 4 crises on Aave v2 and 4 of 4 on Compound v2.] [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows.]
+The sparse gate keeps two of six inputs for the price process, the stablecoin peg and 7-day volatility. [TBD: candidate, e2.md. It beats no inputs on three of four crises and all inputs on two, Terra and Curve. On the USDC depeg it is worse than no inputs (−1.553 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.005 per borrower-day of the other arms.] The rollouts separate the protocols. [TBD: candidate, real_e2_seeds/seeds.md. On Compound v2 the sparse arm has the lowest mean on all four crises and is lowest in 16 of 20 seed-crisis pairs. On Aave v2 the three arms overlap: each 95% interval contains the other two means on every crisis, the sparse arm has the lowest mean on FTX only, and the single-seed wins of the 2026-12-06 run on FTX and the USDC depeg do not hold over seeds.] Because the borrower's gate keeps nothing, the sparse and no-input arms differ in the rollouts only through the price process. [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows. A sensitivity on the 2022-06-10 window (Appendix F) scores every arm an order of magnitude worse than on the four crises, 7.4 to 7.5 on Aave v2 and 7.7 to 8.3 on Compound v2, with no arm ahead; the 2021-05-18 window lies inside the training period and needs refits.]
 
 ## 5.5 Ablations
 
@@ -135,12 +135,4 @@ Each row of Table 4 swaps one component of the proposed design and keeps the res
 
 **The learned liquidator does not earn its place.** The ABM's profit-gate rule scores better on both protocols. On Compound v2 the learned liquidator carries the Aave v2 cost fit (Section 5.1), so that row tests the fallback as much as the learning. [TBD: authors decide whether the model keeps the learned liquidator or makes the rule liquidator the default.]
 
-The fits are fixed checkpoints, so the intervals measure rollout noise and not fit uncertainty. The borrower's type draws are also the same in every seed, as in Table 1. [TBD: authors decide whether Table 1 and Table 4 should redraw types per seed, which would widen the world model's intervals.]
-
-| Axis | Values |
-| --- | --- |
-| Protocol layer | exact; learned (true functional form, constants estimated from observed protocol behavior) |
-| Agents | latent types; one pooled policy; single aggregate borrower |
-| Exogenous gate | sparse; dense; none |
-
-The main-text table will report one row per removed component against the full model: CRPS and Hill on the RQ3 test states, composition error on the RQ1 events, and price likelihood on the RQ2 crises. [TBD: Table 4 and two sentences once the real grid runs with 5 seeds.] The learned protocol layer row doubles as the "learn the rules" arm of RQ1.
+The fits are fixed checkpoints, so the intervals measure rollout noise and not fit uncertainty. The borrower's type draws are also the same in every seed, as in Table 1. [TBD: authors decide whether Table 1 and Table 4 should redraw types per seed; the sensitivity in Appendix F, which redraws the types with the seed, says how much the world model's intervals widen.] The learned protocol layer row doubles as the "learn the rules" arm of RQ1, and Section 5.3 gives its event-level counterpart.
