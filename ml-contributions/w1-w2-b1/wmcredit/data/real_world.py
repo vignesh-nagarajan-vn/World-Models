@@ -78,8 +78,8 @@ def daily_exogenous(days: Sequence[str], prices_dir: str, gas_csv: str, dex_dail
     the borrower was fitted on end-of-day rows predicting the next day's action. Pre-London gas is imputed
     from congestion by a regression fitted on post-London days before `train_end`; the extras say which days
     are imputed. With `gas_price_csv` (d1_gas/gas_price_daily.csv, the median price transactions paid, every
-    day from 2019), the days with no base fee take that paid price instead and nothing is imputed; the frozen
-    2026-12-06 runs used the imputation, so the paid price is a sensitivity until the next full rerun."""
+    day from 2019), the days with no base fee take that paid price instead and nothing is imputed. The paid
+    price is the default since 2026-12-20 (real.gas_series, v4); the archived 2026-12-06 runs used the imputation."""
     days = list(days)
     px = load_prices_daily(prices_dir)
     eth = px[px.asset == "WETH"].set_index("date")["close_usd"]

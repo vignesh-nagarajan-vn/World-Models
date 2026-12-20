@@ -112,7 +112,7 @@ def build_series(price_dir: str, dex_csv: str, gas_price_csv: Optional[str] = No
     day = df.index.floor("D") - pd.Timedelta(days=1)                  # the previous day's gas statistics
     df["log_gas"] = np.log(gd["base_fee_gwei_median"].reindex(day).to_numpy().astype(float).clip(1e-3))
     df["congestion"] = gd["gas_used_over_limit_mean"].reindex(day).to_numpy().astype(float)
-    if gas_price_csv and os.path.exists(gas_price_csv):            # sensitivity: the paid price fills the days with no base fee
+    if gas_price_csv and os.path.exists(gas_price_csv):            # the paid price fills the days with no base fee (real.gas_series)
         gp = pd.read_csv(gas_price_csv); gp["date"] = pd.to_datetime(gp["date"], utc=True)
         paid = np.log(gp.set_index("date")["gas_price_gwei_median"].reindex(day).to_numpy().astype(float).clip(1e-3))
         df["log_gas"] = df["log_gas"].fillna(pd.Series(paid, index=df.index))
@@ -294,8 +294,9 @@ def main(argv=None) -> int:
     ap.add_argument("--dex", default=os.path.join(HERE, "results", "dex_panel", "dex_hourly_eth.csv.gz"))
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--steps", type=int, default=1500)
-    ap.add_argument("--gas-price-csv", default=None, help="sensitivity: results/d1_gas/gas_price_daily.csv fills the hours before London with the "
-                    "paid gas price instead of the sample median; write to another --out so the frozen fits stay")
+    ap.add_argument("--gas-price-csv", default=os.path.join(HERE, "results", "d1_gas", "gas_price_daily.csv"),
+                    help="results/d1_gas/gas_price_daily.csv fills the hours before London with the paid gas price (real.gas_series, v4); "
+                         "pass an empty string to rebuild the archived 2026-12-06 fit, which filled them with the sample median")
     a = ap.parse_args(argv)
     torch.set_num_threads(max(1, os.cpu_count() - 2))
     df = build_series(a.prices, a.dex, a.gas_price_csv)
