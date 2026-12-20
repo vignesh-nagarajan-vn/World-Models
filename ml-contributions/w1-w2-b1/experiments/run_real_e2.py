@@ -108,7 +108,7 @@ def extra_crises(specs) -> dict:
 
 
 def price_nll_by_crisis(prices_dir: str, w2_dir: str, arms, extra: Optional[dict] = None) -> dict:
-    df = build_series(prices_dir, RC.DEX_HOURLY)
+    df = build_series(prices_dir, RC.DEX_HOURLY, None if RC.IMPUTED_GAS else RC.GAS_PRICE_CSV)   # the same gas fill as the fits (real.gas_series)
     daily = to_daily(df.dropna(subset=["p_dex", "p_cex"]))
     crises = {**REAL["crises"], **(extra or {})}
     out = {}
@@ -140,7 +140,7 @@ def main(argv=None) -> int:
     ap.add_argument("--w2", default=os.path.join(HERE, "results", "w2_real"))
     ap.add_argument("--protocol", choices=("aave_v2", "compound_v2", "both"), default="both")
     ap.add_argument("--out", default=OUT); ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--seed", type=int, default=0, help="one of CONFIG seeds; 0 reproduces the 2026-12-06 run. Seeds every rollout "
+    ap.add_argument("--seed", type=int, default=0, help="one of CONFIG seeds; 0 is the primary run. Seeds every rollout "
                     "(the two likelihoods are deterministic given the checkpoints)")
     ap.add_argument("--extra-crisis", nargs="*", default=[], metavar="NAME=DATE",
                     help="sensitivity: a window outside the frozen crisis list (for example 'stETH=2022-06-10'), scored like a held-out crisis "
