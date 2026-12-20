@@ -7,7 +7,11 @@ file until an author has checked it; nothing comes from the synthetic results.
 Budget: at most 250 words for the abstract body, counted with the placeholders removed (they shrink
 to a number each once filled). Reviewed 2026-12-20: the 77-change benchmark is now separated from the
 events the RQ1 findings come from (Aave v2 and Compound v2 only), the RQ2 result names its comparison
-arm, and the cascade count names its two summands in real_cascades.md.
+arm, and the cascade count names its two summands in real_cascades.md. Updated 2026-12-20 for the
+paid gas series: Section 5 runs under protocol revision v4 (hash 7caafc3bd2da4926), the 2026-12-06
+imputed-gas run is archived in experiments/results/archive_2026-12-06_imputed_gas/, and the
+real_e2 candidate below is refilled from the same-named folder after the rerun. The cascade count,
+the composition and confirmatory results and the rule learner (rq1_rule_learner) read no gas and stand.
 -->
 
 ## Abstract

@@ -1,8 +1,13 @@
 # 5 Experiments
 
 <!--
-Draft 2026-12-13. Every number below is a candidate from the real-data run of 2026-12-06
-(protocol hash d2022657b4e8b77a) or the 2026-11-23 run, and sits inside [TBD: ...] until an
+Draft 2026-12-13, updated 2026-12-20 for the paid gas series. The Section 5 runs use protocol
+revision v4 (2026-12-20, real sections hash 7caafc3bd2da4926, with the ablation section
+d6311e40aeb3cecd), which replaces the congestion imputation of gas before London with the median
+price paid per transaction. Every number below is still a candidate from the 2026-12-06 run
+(hash d2022657b4e8b77a, now archived in
+experiments/results/archive_2026-12-06_imputed_gas/) or the 2026-11-23 run, and is to be refilled
+from the same-named folders after the paid-gas rerun; until then it sits inside [TBD: ...] and no
 author has checked it against the named file. Tables carry candidate values under a caption
 marked [TBD: author check]. Nothing here comes from the synthetic results.
 Budget: 3.25 pages. 5.1 setup 0.25, 5.2 RQ3 1.25, 5.3 RQ1 1, 5.4 RQ2 0.5, 5.5 ablations 0.5
@@ -13,9 +18,9 @@ The experiments follow the order of the questions. Section 5.2 tests the cascade
 
 ## 5.1 Setup
 
-**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset, a daily panel of DEX pools, and daily gas prices (the base fee per block from the London upgrade, the median price paid per transaction before it; Appendix D). Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
+**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset, a daily panel of DEX pools, and daily gas prices (the base fee per block from the London upgrade, the median price paid per transaction before it; Appendix D). The paid series replaced an imputation from block congestion on 2026-12-20; the imputed-gas runs are archived and compared with these in Appendix F.5. Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
 
-**Splits.** Every learned layer and every baseline trains on data before 2022-01-01, with the five crisis windows (30 days either side) removed. Validation uses the last four monthly snapshots of 2021. Test states are the crisis-month snapshots and the pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen in one configuration before the test runs, and every result file records its hash.
+**Splits.** Every learned layer and every baseline trains on data before 2022-01-01, with the five crisis windows (30 days either side) removed. Validation uses the last four monthly snapshots of 2021. Test states are the crisis-month snapshots and the pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen in one configuration before the test runs, and every result file records its hash. One input changed after results had been seen: the gas series before London (revision v4, 2026-12-20) was set after the imputed-gas runs and a one-seed sensitivity under the paid series, with no threshold, split, window, grid or metric changed; Appendix E.1 records the change and Appendix F.5 reports the archived runs.
 
 **Baselines.** Six baselines share the data, split and tuning budget (Section 3). Two are sequence world models: a recurrent one in the style of DreamerV3 and a transformer. A hand-coded agent-based simulator shares our exact protocol layer. Two are aggregate tail models, a marked Hawkes process and GARCH-t. The last replaces the agent layer with a single aggregate borrower.
 

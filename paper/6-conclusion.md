@@ -1,14 +1,17 @@
 <!--
 Draft 2026-12-20, reviewed the same day. Budget 0.5 page. Every real-data number below is a
-candidate copied from Section 5 (the 2026-12-06 real-data run) and sits inside [TBD: ...] until
-an author has checked it against the named file. Nothing here comes from the synthetic results.
+candidate copied from Section 5 and still comes from the 2026-12-06 imputed-gas run, now archived
+in experiments/results/archive_2026-12-06_imputed_gas/; Section 5 runs under protocol revision v4
+(2026-12-20, hash 7caafc3bd2da4926, the paid gas series before London), and each number is to be
+refilled from the same-named folders after the rerun. Until then it sits inside [TBD: ...] and no
+author has checked it against the named file. Nothing here comes from the synthetic results.
 -->
 
 # 6 Limitations and conclusion
 
 ## 6.1 Limitations
 
-The simulator carries a two-asset state, so its liquidation map differs from the exact one by a measured η; Section 5.2 tests the bounds on that η, not on a learned map. Three constants fall back to stated values (Section 5.1). The exchange impact uses the Kyle bound, so every $\hat\lambda$ we report is an upper bound and the count of wall states may be too high. The Compound v2 liquidator carries the Aave v2 costs and the arbitrage dead zone is the pool fee, both recorded as fallbacks; the liquidator row of Table 4 tests the fallback as much as the learning. The overlap diagnostic withholds most events from 2022 on, so the behavioral split rests on [TBD: candidate 9 of 26 Aave v2 and 7 of 29 Compound v2 events, real_e1/e1.md; author check]. Rollouts run 30 days at a daily step, which hides intraday cascades and oracle timing. The data cover one chain and two protocols. The theory (Appendix C) treats the cascade as a static fixed point with deterministic impact and no agent response inside it, needs stablecoin debt for monotone books, and says nothing about the Hill index.
+The simulator carries a two-asset state, so its liquidation map differs from the exact one by a measured η; Section 5.2 tests the bounds on that η, not on a learned map. Three constants fall back to stated values (Section 5.1). The exchange impact uses the Kyle bound, so every $\hat\lambda$ we report is an upper bound and the count of wall states may be too high. The Compound v2 liquidator carries the Aave v2 costs and the arbitrage dead zone is the pool fee, both recorded as fallbacks; the liquidator row of Table 4 tests the fallback as much as the learning. The gas series before London was set after the imputed-gas runs had been seen, with nothing else changed (Appendix E.1); those runs are archived and compared with ours in Appendix F.5. The overlap diagnostic withholds most events from 2022 on, so the behavioral split rests on [TBD: candidate 9 of 26 Aave v2 and 7 of 29 Compound v2 events, real_e1/e1.md; author check]. Rollouts run 30 days at a daily step, which hides intraday cascades and oracle timing. The data cover one chain and two protocols. The theory (Appendix C) treats the cascade as a static fixed point with deterministic impact and no agent response inside it, needs stablecoin debt for monotone books, and says nothing about the Hill index.
 
 ## 6.2 Conclusion
 

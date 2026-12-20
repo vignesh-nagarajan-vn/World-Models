@@ -1,5 +1,13 @@
 # 1 Introduction
 
+<!--
+Updated 2026-12-20 for the paid gas series. Section 5 runs under protocol revision v4 (hash
+7caafc3bd2da4926): the gas input before London is the median price paid per transaction, and the
+2026-12-06 imputed-gas run is archived in experiments/results/archive_2026-12-06_imputed_gas/.
+The real_e1, real_e2, real_e2_seeds and real_e3 candidates below are refilled from the same-named
+folders after the rerun; the replay share, the liquidation count and the cascade count read no gas.
+-->
+
 A world model is a learned simulator of how an environment responds to actions (Ha and Schmidhuber, 2018; Hafner et al., 2025). In economic systems two questions are asked of such a simulator: how bad can things get, and what happens if the rules change. Both are hard for models fit end to end. Rare cascades sit in the tail of the training data, and rule changes move the system to states it has not visited. Lucas (1976) added that agents may re-optimize when the rules change, so a model can be wrong for two reasons: it misses what the rules do, or it misses how agents respond.
 
 Many systems have a structure that games and robots lack: the rules are known code, and the agents are strategic. Payment networks, auctions, exchanges and lending protocols all compute each participant's options from a published rulebook. A world model can then execute the rules exactly and learn only the agents. This paper asks what that buys, for tails and for rule changes.
