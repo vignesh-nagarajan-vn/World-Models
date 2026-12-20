@@ -1,10 +1,12 @@
 <!--
 Draft 2026-12-20, reviewed the same day. Budget 0.5 page. Every real-data number below is a
-candidate copied from Section 5 and still comes from the 2026-12-06 imputed-gas run, now archived
-in experiments/results/archive_2026-12-06_imputed_gas/; Section 5 runs under protocol revision v4
-(2026-12-20, hash 7caafc3bd2da4926, the paid gas series before London), and each number is to be
-refilled from the same-named folders after the rerun. Until then it sits inside [TBD: ...] and no
-author has checked it against the named file. Nothing here comes from the synthetic results.
+candidate copied from Section 5. Section 5 runs under protocol revision v4 (2026-12-20, hash
+7caafc3bd2da4926, the paid gas series before London); the 2026-12-06 imputed-gas run is archived
+in experiments/results/archive_2026-12-06_imputed_gas/. The Table 1 summary and the E2 statement
+were refilled from the paid-gas real_e3_seeds and real_e2 folders on 2026-12-20; the E1 overlap
+count (9 of 26 and 7 of 29) still comes from the archived run and is refilled once real_e1
+finishes. Every number sits inside [TBD: ...] and no author has checked it against the named
+file. Nothing here comes from the synthetic results.
 -->
 
 # 6 Limitations and conclusion
@@ -15,7 +17,7 @@ The simulator carries a two-asset state, so its liquidation map differs from the
 
 ## 6.2 Conclusion
 
-A world model that executes the rules of a strategic system exactly and learns only the agents gains, on tails, a regime in which its predictions can be trusted and a measurement of where the system sits. The system is subcritical most of the time and crosses into the wall regime before some of its largest cascades [TBD: candidate median 0.46, 7 of 20 pre-cascade states at or above 1, real_maps.md; author check]. The bounds hold on every real test state [TBD: candidate 87 subcritical cases, largest error over bound 0.054, real_e3/e3.md; author check]. Models that carry the per-position map produce cascades of realistic size, the aggregate borrower almost none, and learned agents match hand-coded ones without hand-set behavior [TBD: candidate, Table 1]. On rule changes, what is detectable after a governance event is the part the rules produce by themselves, evidence for policy invariance rather than against it (Lucas, 1976). A classifier that learns eligibility from history finds none of the borrowers the rules made liquidatable [TBD: candidate 0 of 504 over 55 events, rq1_rule_learner/rule_learner.md; author check]. On regime shift, the sparse interface helps the price process on most held-out crises and keeps no input for the borrower [TBD: candidate three of four crises, real_e2/e2.md; author check]. Payment networks, auctions and exchanges also compute each participant's options from published code, so the same split applies: execute the rules, learn the agents, and let the rules say when the learned part can be trusted.
+A world model that executes the rules of a strategic system exactly and learns only the agents gains, on tails, a regime in which its predictions can be trusted and a measurement of where the system sits. The system is subcritical most of the time and crosses into the wall regime before some of its largest cascades [TBD: candidate median 0.46, 7 of 20 pre-cascade states at or above 1, real_maps.md; author check]. The bounds hold on every real test state [TBD: candidate 87 subcritical cases, largest error over bound 0.054, real_e3/e3.md; author check]. Models that carry the per-position map produce cascades of realistic size, the aggregate borrower almost none, and learned agents match hand-coded ones on Aave v2 and beat them on Compound v2 without hand-set behavior [TBD: candidate, Table 1: scaled CRPS 3.62 [3.44, 3.80] against the ABM's 3.42 [3.18, 3.67] on Aave v2, 4.62 [4.31, 4.94] against 5.73 [5.39, 6.08] on Compound v2, real_e3_seeds/seeds.md; author check]. On rule changes, what is detectable after a governance event is the part the rules produce by themselves, evidence for policy invariance rather than against it (Lucas, 1976). A classifier that learns eligibility from history finds none of the borrowers the rules made liquidatable [TBD: candidate 0 of 504 over 55 events, rq1_rule_learner/rule_learner.md; author check]. On regime shift, the sparse interface helps the price process on most held-out crises and keeps no input for the borrower [TBD: candidate three of four crises against no inputs and two of four against all inputs, real_e2/e2.md; author check]. Payment networks, auctions and exchanges also compute each participant's options from published code, so the same split applies: execute the rules, learn the agents, and let the rules say when the learned part can be trusted.
 
 ## Reproducibility statement
 
