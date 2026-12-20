@@ -1,0 +1,1320 @@
+[
+ {
+  "protocol": "aave_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 9947,
+   "test": 301216
+  },
+  "liquidated_share": {
+   "train": 0.013672464059515431,
+   "test": 0.010643524912355254
+  },
+  "slippage_summary": {
+   "rows_with_pool": 311163,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.11632343096579945,
+   "median_slippage_share_of_gross": 0.04589020455353575
+  },
+  "fitted": {
+   "alpha": 0.02029101320934374,
+   "gas_units": 365541.61294708337,
+   "margin": 166.04818832604704
+  },
+  "coef": {
+   "a_per_usd": 0.02029101320934374,
+   "b_per_usd_gas": -7417.209696874088,
+   "c": -3.3692859827114177,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.05270102182133512,
+   "test": 0.062469759000207715,
+   "base_rate_train": 0.07226586058589833,
+   "base_rate_test": 0.05930622762250221
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 4190,
+    "observed": 0.0,
+    "predicted": 0.006,
+    "gas_cost_usd_median": 101.56
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 268510,
+    "observed": 0.0055,
+    "predicted": 0.0259,
+    "gas_cost_usd_median": 11.66
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 5285,
+    "observed": 0.0106,
+    "predicted": 0.0095,
+    "gas_cost_usd_median": 109.8
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 31213,
+    "observed": 0.045,
+    "predicted": 0.0265,
+    "gas_cost_usd_median": 28.36
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 472,
+    "observed": 0.1695,
+    "predicted": 0.129,
+    "gas_cost_usd_median": 129.16
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 1478,
+    "observed": 0.2131,
+    "predicted": 0.2764,
+    "gas_cost_usd_median": 98.17
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 15,
+    "observed": 0.4,
+    "predicted": 1.0,
+    "gas_cost_usd_median": 28.59
+   }
+  ]
+ },
+ {
+  "protocol": "aave_v2",
+  "hf_max": 0.98,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 8102,
+   "test": 269619
+  },
+  "liquidated_share": {
+   "train": 0.01073808936065169,
+   "test": 0.009450372562764493
+  },
+  "slippage_summary": {
+   "rows_with_pool": 277721,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.1118969432919883,
+   "median_slippage_share_of_gross": 0.045877071227296215
+  },
+  "fitted": {
+   "alpha": 0.021136290895424965,
+   "gas_units": 394001.89694680885,
+   "margin": 162.75656224642805
+  },
+  "coef": {
+   "a_per_usd": 0.021136290895424962,
+   "b_per_usd_gas": -8327.738707217006,
+   "c": -3.440070044779843,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.0425495616656515,
+   "test": 0.056661341797276596,
+   "base_rate_train": 0.05936627589200761,
+   "base_rate_test": 0.05354172427407824
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 3345,
+    "observed": 0.0,
+    "predicted": 0.0048,
+    "gas_cost_usd_median": 108.37
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 241257,
+    "observed": 0.005,
+    "predicted": 0.0234,
+    "gas_cost_usd_median": 12.7
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 4409,
+    "observed": 0.0088,
+    "predicted": 0.0073,
+    "gas_cost_usd_median": 118.34
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 27181,
+    "observed": 0.0413,
+    "predicted": 0.0234,
+    "gas_cost_usd_median": 30.56
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 348,
+    "observed": 0.1379,
+    "predicted": 0.1118,
+    "gas_cost_usd_median": 139.22
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 1171,
+    "observed": 0.1939,
+    "predicted": 0.2632,
+    "gas_cost_usd_median": 105.82
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 10,
+    "observed": 0.3,
+    "predicted": 1.0,
+    "gas_cost_usd_median": 30.72
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 18262,
+   "test": 139711
+  },
+  "liquidated_share": {
+   "train": 0.002737925747453729,
+   "test": 0.010035000823127742
+  },
+  "slippage_summary": {
+   "rows_with_pool": 157973,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.18448107250122803,
+   "median_slippage_share_of_gross": 0.040512503738306234
+  },
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 2308334260626210.0,
+   "margin": 5197905953144.576
+  },
+  "coef": {
+   "a_per_usd": -1.6855205584396932e-05,
+   "b_per_usd_gas": -2308.3342606262026,
+   "c": -5.197905953144576,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.018735201306831234,
+   "test": 0.05815773927340563,
+   "base_rate_train": 0.018889454763411282,
+   "base_rate_test": 0.061926238941217356
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 10726,
+    "observed": 0.0,
+    "predicted": 0.0029,
+    "gas_cost_usd_median": 628727211872.18
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 111767,
+    "observed": 0.0058,
+    "predicted": 0.0049,
+    "gas_cost_usd_median": 61617590547.02
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 6607,
+    "observed": 0.0027,
+    "predicted": 0.0026,
+    "gas_cost_usd_median": 762447626640.77
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 23558,
+    "observed": 0.0274,
+    "predicted": 0.0045,
+    "gas_cost_usd_median": 138768621166.93
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 692,
+    "observed": 0.0462,
+    "predicted": 0.0026,
+    "gas_cost_usd_median": 800285604219.9
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 4224,
+    "observed": 0.0251,
+    "predicted": 0.0047,
+    "gas_cost_usd_median": 85824003276.26
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 121,
+    "observed": 0.0,
+    "predicted": 0.0028,
+    "gas_cost_usd_median": 634898903850.11
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 157,
+    "observed": 0.0,
+    "predicted": 0.0048,
+    "gas_cost_usd_median": 90954591152.67
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 116,
+    "observed": 0.0,
+    "predicted": 0.0028,
+    "gas_cost_usd_median": 651868771337.94
+   },
+   {
+    "split": "test",
+    "net_usd": "[10000, inf)",
+    "rows": 5,
+    "observed": 0.0,
+    "predicted": 0.0029,
+    "gas_cost_usd_median": 619945671870.21
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 0.98,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 15630,
+   "test": 123170
+  },
+  "liquidated_share": {
+   "train": 0.00236724248240563,
+   "test": 0.009499066331087115
+  },
+  "slippage_summary": {
+   "rows_with_pool": 138800,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.1752173295426207,
+   "median_slippage_share_of_gross": 0.040520777955359424
+  },
+  "fitted": {
+   "alpha": 0.0014124319531546533,
+   "gas_units": 2625545.0211858335,
+   "margin": 3561.0675487140643
+  },
+  "coef": {
+   "a_per_usd": 0.0014124319531546537,
+   "b_per_usd_gas": -3708.403682368984,
+   "c": -5.029765593145861,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.016076285976543894,
+   "test": 0.054417258719349826,
+   "base_rate_train": 0.0166768562581355,
+   "base_rate_test": 0.05977917094211341
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 9861,
+    "observed": 0.0,
+    "predicted": 0.0024,
+    "gas_cost_usd_median": 715.13
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 101792,
+    "observed": 0.0055,
+    "predicted": 0.0055,
+    "gas_cost_usd_median": 70.86
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 5616,
+    "observed": 0.0025,
+    "predicted": 0.002,
+    "gas_cost_usd_median": 908.65
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 19052,
+    "observed": 0.0282,
+    "predicted": 0.0049,
+    "gas_cost_usd_median": 171.72
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 136,
+    "observed": 0.1691,
+    "predicted": 0.0022,
+    "gas_cost_usd_median": 1004.86
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 2326,
+    "observed": 0.0297,
+    "predicted": 0.0076,
+    "gas_cost_usd_median": 131.93
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 17,
+    "observed": 0.0,
+    "predicted": 0.0812,
+    "gas_cost_usd_median": 1146.95
+   }
+  ]
+ },
+ {
+  "protocol": "aave_v2",
+  "hf_max": 1.0,
+  "slippage": false,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 9947,
+   "test": 301216
+  },
+  "liquidated_share": {
+   "train": 0.013672464059515431,
+   "test": 0.010643524912355254
+  },
+  "slippage_summary": {
+   "rows_with_pool": 0,
+   "share_with_pool": 0.0,
+   "median_slippage_usd": null,
+   "median_slippage_share_of_gross": null
+  },
+  "fitted": {
+   "alpha": 0.01625786873991159,
+   "gas_units": 436775.0306719469,
+   "margin": 204.8031307437
+  },
+  "coef": {
+   "a_per_usd": 0.016257868739911596,
+   "b_per_usd_gas": -7101.031117535372,
+   "c": -3.3296624171540277,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.05405855240863015,
+   "test": 0.063056896728482,
+   "base_rate_train": 0.07226586058589833,
+   "base_rate_test": 0.05930622762250221
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 4056,
+    "observed": 0.0,
+    "predicted": 0.0064,
+    "gas_cost_usd_median": 122.61
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 266545,
+    "observed": 0.0053,
+    "predicted": 0.027,
+    "gas_cost_usd_median": 13.86
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 5339,
+    "observed": 0.0099,
+    "predicted": 0.0091,
+    "gas_cost_usd_median": 131.19
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 32958,
+    "observed": 0.0437,
+    "predicted": 0.0264,
+    "gas_cost_usd_median": 33.33
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 552,
+    "observed": 0.1504,
+    "predicted": 0.1109,
+    "gas_cost_usd_median": 144.27
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 1696,
+    "observed": 0.1993,
+    "predicted": 0.2015,
+    "gas_cost_usd_median": 117.3
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 17,
+    "observed": 0.3529,
+    "predicted": 1.0,
+    "gas_cost_usd_median": 34.16
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": false,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 18262,
+   "test": 139711
+  },
+  "liquidated_share": {
+   "train": 0.002737925747453729,
+   "test": 0.010035000823127742
+  },
+  "slippage_summary": {
+   "rows_with_pool": 0,
+   "share_with_pool": 0.0,
+   "median_slippage_usd": null,
+   "median_slippage_share_of_gross": null
+  },
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 2308044462462394.0,
+   "margin": 5197861522644.233
+  },
+  "coef": {
+   "a_per_usd": -1.6435675276842735e-05,
+   "b_per_usd_gas": -2308.0444624623888,
+   "c": -5.197861522644233,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.018735203238758377,
+   "test": 0.05815743514728127,
+   "base_rate_train": 0.018889454763411282,
+   "base_rate_test": 0.061926238941217356
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 10322,
+    "observed": 0.0,
+    "predicted": 0.0029,
+    "gas_cost_usd_median": 628648278766.75
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 110028,
+    "observed": 0.0057,
+    "predicted": 0.0049,
+    "gas_cost_usd_median": 60853788080.16
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 6972,
+    "observed": 0.0024,
+    "predicted": 0.0026,
+    "gas_cost_usd_median": 749776570752.98
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 24971,
+    "observed": 0.0265,
+    "predicted": 0.0045,
+    "gas_cost_usd_median": 137009759239.49
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 731,
+    "observed": 0.0451,
+    "predicted": 0.0026,
+    "gas_cost_usd_median": 827867209935.72
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 4545,
+    "observed": 0.0255,
+    "predicted": 0.0047,
+    "gas_cost_usd_median": 87079769145.91
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 117,
+    "observed": 0.0,
+    "predicted": 0.0029,
+    "gas_cost_usd_median": 595230150439.56
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 162,
+    "observed": 0.0,
+    "predicted": 0.0048,
+    "gas_cost_usd_median": 94372997838.77
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 120,
+    "observed": 0.0,
+    "predicted": 0.0028,
+    "gas_cost_usd_median": 667746764060.61
+   },
+   {
+    "split": "test",
+    "net_usd": "[10000, inf)",
+    "rows": 5,
+    "observed": 0.0,
+    "predicted": 0.0029,
+    "gas_cost_usd_median": 619867841236.91
+   }
+  ]
+ },
+ {
+  "protocol": "aave_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2023-01-01",
+  "rows": {
+   "train": 79826,
+   "test": 231337
+  },
+  "liquidated_share": {
+   "train": 0.025693383108260467,
+   "test": 0.005580603189286625
+  },
+  "slippage_summary": {
+   "rows_with_pool": 311163,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.11632343096579945,
+   "median_slippage_share_of_gross": 0.04589020455353575
+  },
+  "fitted": {
+   "alpha": 0.015035013018059202,
+   "gas_units": 296842.0787415757,
+   "margin": 238.26400072710666
+  },
+  "coef": {
+   "a_per_usd": 0.015035013018059207,
+   "b_per_usd_gas": -4463.024518187346,
+   "c": -3.582302352666917,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.10880746414528021,
+   "test": 0.04376604998090392,
+   "base_rate_train": 0.11943732636858127,
+   "base_rate_test": 0.04631746453794878
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 54869,
+    "observed": 0.0106,
+    "predicted": 0.0229,
+    "gas_cost_usd_median": 6.13
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 217831,
+    "observed": 0.0041,
+    "predicted": 0.023,
+    "gas_cost_usd_median": 10.9
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 23148,
+    "observed": 0.0467,
+    "predicted": 0.02,
+    "gas_cost_usd_median": 51.44
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 13350,
+    "observed": 0.0283,
+    "predicted": 0.0271,
+    "gas_cost_usd_median": 16.97
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 1800,
+    "observed": 0.2111,
+    "predicted": 0.1799,
+    "gas_cost_usd_median": 88.33
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 150,
+    "observed": 0.1,
+    "predicted": 0.2143,
+    "gas_cost_usd_median": 18.72
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 9,
+    "observed": 0.5556,
+    "predicted": 1.0,
+    "gas_cost_usd_median": 76.66
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 6,
+    "observed": 0.1667,
+    "predicted": 1.0,
+    "gas_cost_usd_median": 20.54
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2023-01-01",
+  "rows": {
+   "train": 64146,
+   "test": 93827
+  },
+  "liquidated_share": {
+   "train": 0.014950269697253141,
+   "test": 0.0052543510929689745
+  },
+  "slippage_summary": {
+   "rows_with_pool": 157973,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.18448107250122803,
+   "median_slippage_share_of_gross": 0.040512503738306234
+  },
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 4107170896252484.0,
+   "margin": 3718223795510.829
+  },
+  "coef": {
+   "a_per_usd": -6.627686984528014e-06,
+   "b_per_usd_gas": -4107.170896252481,
+   "c": -3.718223795510829,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.07565032988836953,
+   "test": 0.039892005821280906,
+   "base_rate_train": 0.07767432462852791,
+   "base_rate_test": 0.037068178319369524
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 43603,
+    "observed": 0.0063,
+    "predicted": 0.0164,
+    "gas_cost_usd_median": 144821073335.63
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 78890,
+    "observed": 0.0048,
+    "predicted": 0.02,
+    "gas_cost_usd_median": 120103982129.71
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 18548,
+    "observed": 0.0297,
+    "predicted": 0.0119,
+    "gas_cost_usd_median": 796371084851.61
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 11617,
+    "observed": 0.0097,
+    "predicted": 0.0192,
+    "gas_cost_usd_median": 161833602712.92
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 1753,
+    "observed": 0.077,
+    "predicted": 0.0117,
+    "gas_cost_usd_median": 976994051960.99
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 3163,
+    "observed": 0.0009,
+    "predicted": 0.0197,
+    "gas_cost_usd_median": 142451037514.9
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 121,
+    "observed": 0.0,
+    "predicted": 0.008,
+    "gas_cost_usd_median": 1129662347622.2
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 157,
+    "observed": 0.0,
+    "predicted": 0.019,
+    "gas_cost_usd_median": 161833602712.92
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 121,
+    "observed": 0.0,
+    "predicted": 0.0078,
+    "gas_cost_usd_median": 1158869730587.76
+   }
+  ]
+ },
+ {
+  "protocol": "aave_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 18525,
+   "test": 301216
+  },
+  "liquidated_share": {
+   "train": 0.045937921727395414,
+   "test": 0.010643524912355254
+  },
+  "slippage_summary": {
+   "rows_with_pool": 319711,
+   "share_with_pool": 0.9999061740596296,
+   "median_slippage_usd": 0.11990380496920494,
+   "median_slippage_share_of_gross": 0.04589062249460005
+  },
+  "gas_source": "paid",
+  "row_days": {
+   "first": "2020-12-05",
+   "last": "2024-12-31"
+  },
+  "fitted": {
+   "alpha": 0.010687083790772125,
+   "gas_units": 654988.0956767467,
+   "margin": 223.13941986370946
+  },
+  "coef": {
+   "a_per_usd": 0.010687083790772123,
+   "b_per_usd_gas": -6999.912660455663,
+   "c": -2.3847096771077445,
+   "consistent_with_profit_gate": true
+  },
+  "nll": {
+   "train": 0.14563420865710816,
+   "test": 0.09205142670689426,
+   "base_rate_train": 0.1863763655498949,
+   "base_rate_test": 0.07931300870514854
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 7922,
+    "observed": 0.0029,
+    "predicted": 0.0325,
+    "gas_cost_usd_median": 129.23
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 268510,
+    "observed": 0.0055,
+    "predicted": 0.0639,
+    "gas_cost_usd_median": 24.17
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 8741,
+    "observed": 0.0492,
+    "predicted": 0.0305,
+    "gas_cost_usd_median": 176.35
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 31213,
+    "observed": 0.045,
+    "predicted": 0.054,
+    "gas_cost_usd_median": 56.21
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 1846,
+    "observed": 0.208,
+    "predicted": 0.1682,
+    "gas_cost_usd_median": 163.31
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 1478,
+    "observed": 0.2131,
+    "predicted": 0.154,
+    "gas_cost_usd_median": 188.06
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 16,
+    "observed": 0.875,
+    "predicted": 0.9993,
+    "gas_cost_usd_median": 163.31
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 15,
+    "observed": 0.4,
+    "predicted": 0.9998,
+    "gas_cost_usd_median": 55.14
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 63999,
+   "test": 139711
+  },
+  "liquidated_share": {
+   "train": 0.01351583618494039,
+   "test": 0.010035000823127742
+  },
+  "slippage_summary": {
+   "rows_with_pool": 203171,
+   "share_with_pool": 0.9973540817829267,
+   "median_slippage_usd": 0.17140492059550638,
+   "median_slippage_share_of_gross": 0.04053266324281347
+  },
+  "gas_source": "paid",
+  "row_days": {
+   "first": "2019-05-31",
+   "last": "2024-09-17"
+  },
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 5032732292552360.0,
+   "margin": 3701613608303.0933
+  },
+  "coef": {
+   "a_per_usd": -1.4306388345022135e-05,
+   "b_per_usd_gas": -5032.732292552344,
+   "c": -3.7016136083030933,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.0690357655721495,
+   "test": 0.05846824150343362,
+   "base_rate_train": 0.07159479881814051,
+   "base_rate_test": 0.056661022299082424
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 49314,
+    "observed": 0.0079,
+    "predicted": 0.0152,
+    "gas_cost_usd_median": 270071940797.48
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 111767,
+    "observed": 0.0058,
+    "predicted": 0.019,
+    "gas_cost_usd_median": 157925575349.59
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 13036,
+    "observed": 0.0305,
+    "predicted": 0.008,
+    "gas_cost_usd_median": 1324486092222.28
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 23558,
+    "observed": 0.0274,
+    "predicted": 0.0158,
+    "gas_cost_usd_median": 333369384489.36
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 935,
+    "observed": 0.0759,
+    "predicted": 0.0064,
+    "gas_cost_usd_median": 1564827000528.36
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 4224,
+    "observed": 0.0251,
+    "predicted": 0.0175,
+    "gas_cost_usd_median": 207196955067.71
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 501,
+    "observed": 0.01,
+    "predicted": 0.0093,
+    "gas_cost_usd_median": 1103498522700.55
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 157,
+    "observed": 0.0,
+    "predicted": 0.018,
+    "gas_cost_usd_median": 222787271446.9
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 213,
+    "observed": 0.0047,
+    "predicted": 0.0084,
+    "gas_cost_usd_median": 1286558423040.67
+   },
+   {
+    "split": "test",
+    "net_usd": "[10000, inf)",
+    "rows": 5,
+    "observed": 0.0,
+    "predicted": 0.0058,
+    "gas_cost_usd_median": 1437074527749.23
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 18262,
+   "test": 139711
+  },
+  "liquidated_share": {
+   "train": 0.002737925747453729,
+   "test": 0.010035000823127742
+  },
+  "slippage_summary": {
+   "rows_with_pool": 157973,
+   "share_with_pool": 1.0,
+   "median_slippage_usd": 0.18448107250122803,
+   "median_slippage_share_of_gross": 0.040512503738306234
+  },
+  "gas_source": "base_fee",
+  "row_days": {
+   "first": "2021-08-05",
+   "last": "2024-09-17"
+  },
+  "fixed_gas_units_from": "aave_v2",
+  "fixed_gas_units": 365541.61294708337,
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 365541.61294708337,
+   "margin": 5895814700572.895
+  },
+  "coef": {
+   "a_per_usd": -1.4133504409929698e-05,
+   "b_per_usd_gas": 5.166383998600417,
+   "c": -5.8958147005728945,
+   "fixed_gas_units": 365541.61294708337,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.018889460219035595,
+   "test": 0.061911662720744116,
+   "base_rate_train": 0.018889454763411282,
+   "base_rate_test": 0.061926238941217356
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 10726,
+    "observed": 0.0,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 99.56
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 111767,
+    "observed": 0.0058,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 9.76
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 6607,
+    "observed": 0.0027,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 120.74
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 23558,
+    "observed": 0.0274,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 21.98
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 692,
+    "observed": 0.0462,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 126.73
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 4224,
+    "observed": 0.0251,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 13.59
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 121,
+    "observed": 0.0,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 100.54
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 157,
+    "observed": 0.0,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 14.4
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 116,
+    "observed": 0.0,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 103.23
+   },
+   {
+    "split": "test",
+    "net_usd": "[10000, inf)",
+    "rows": 5,
+    "observed": 0.0,
+    "predicted": 0.0027,
+    "gas_cost_usd_median": 98.17
+   }
+  ]
+ },
+ {
+  "protocol": "compound_v2",
+  "hf_max": 1.0,
+  "slippage": true,
+  "test_start": "2022-01-01",
+  "rows": {
+   "train": 63999,
+   "test": 139711
+  },
+  "liquidated_share": {
+   "train": 0.01351583618494039,
+   "test": 0.010035000823127742
+  },
+  "slippage_summary": {
+   "rows_with_pool": 203171,
+   "share_with_pool": 0.9973540817829267,
+   "median_slippage_usd": 0.17140492059550638,
+   "median_slippage_share_of_gross": 0.04053266324281347
+  },
+  "gas_source": "paid",
+  "row_days": {
+   "first": "2019-05-31",
+   "last": "2024-09-17"
+  },
+  "fixed_gas_units_from": "aave_v2",
+  "fixed_gas_units": 365541.61294708337,
+  "fitted": {
+   "alpha": 1.000000000000001e-12,
+   "gas_units": 365541.61294708337,
+   "margin": 4289568566397.2856
+  },
+  "coef": {
+   "a_per_usd": -1.5792508221386915e-05,
+   "b_per_usd_gas": 5.772818927725847,
+   "c": -4.289568566397286,
+   "fixed_gas_units": 365541.61294708337,
+   "consistent_with_profit_gate": false
+  },
+  "nll": {
+   "train": 0.07159480224378056,
+   "test": 0.05666352028989704,
+   "base_rate_train": 0.07159479881814051,
+   "base_rate_test": 0.056661022299082424
+  },
+  "by_profit": [
+   {
+    "split": "train",
+    "net_usd": "[0, 10)",
+    "rows": 49314,
+    "observed": 0.0079,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 19.62
+   },
+   {
+    "split": "test",
+    "net_usd": "[0, 10)",
+    "rows": 111767,
+    "observed": 0.0058,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 11.47
+   },
+   {
+    "split": "train",
+    "net_usd": "[10, 100)",
+    "rows": 13036,
+    "observed": 0.0305,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 96.2
+   },
+   {
+    "split": "test",
+    "net_usd": "[10, 100)",
+    "rows": 23558,
+    "observed": 0.0274,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 24.21
+   },
+   {
+    "split": "train",
+    "net_usd": "[100, 1000)",
+    "rows": 935,
+    "observed": 0.0759,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 113.66
+   },
+   {
+    "split": "test",
+    "net_usd": "[100, 1000)",
+    "rows": 4224,
+    "observed": 0.0251,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 15.05
+   },
+   {
+    "split": "train",
+    "net_usd": "[1000, 10000)",
+    "rows": 501,
+    "observed": 0.01,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 80.15
+   },
+   {
+    "split": "test",
+    "net_usd": "[1000, 10000)",
+    "rows": 157,
+    "observed": 0.0,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 16.18
+   },
+   {
+    "split": "train",
+    "net_usd": "[10000, inf)",
+    "rows": 213,
+    "observed": 0.0047,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 93.45
+   },
+   {
+    "split": "test",
+    "net_usd": "[10000, inf)",
+    "rows": 5,
+    "observed": 0.0,
+    "predicted": 0.0135,
+    "gas_cost_usd_median": 104.38
+   }
+  ]
+ }
+]

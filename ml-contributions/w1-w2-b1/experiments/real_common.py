@@ -180,10 +180,13 @@ def liquidator_fit(liq: list, protocol: str):
     """The liquidator costs a protocol's rollouts use: its primary slippage fit (health factor under 1, the frozen
     split) when its signs agree with the profit gate. Compound v2's does not (daily eligibility does not identify
     its costs; docs/W2_real_fit.md), so its rollouts take the Aave v2 costs, which are the liquidator's own (gas
-    units and margin), not the protocol's. Returns (row, source note)."""
+    units and margin), not the protocol's. The 2026-12-20 sensitivity rows of run_w2_liquidator_real.py (paid gas
+    price, "gas_source"; gas units fixed at another protocol's, "fixed_gas_units_from") are never primary, so the
+    frozen rollouts keep the base-fee row with fitted gas units. Returns (row, source note)."""
     def primary(p):
         return next((r for r in liq if r["protocol"] == p and r.get("slippage") and r["hf_max"] == 1.0 and "fitted" in r
-                     and r.get("test_start", REAL["train_end"]) == REAL["train_end"]), None)
+                     and r.get("test_start", REAL["train_end"]) == REAL["train_end"]
+                     and r.get("gas_source", "base_fee") == "base_fee" and not r.get("fixed_gas_units_from")), None)
     own = primary(protocol)
     if own is not None and own.get("coef", {}).get("consistent_with_profit_gate", True):
         return own, f"{protocol} primary slippage fit"
