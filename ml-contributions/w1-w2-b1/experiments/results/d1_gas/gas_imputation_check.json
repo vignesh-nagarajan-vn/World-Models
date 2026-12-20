@@ -1,0 +1,34 @@
+{
+ "days": 2066,
+ "first_day": "2019-05-07",
+ "last_day": "2024-12-31",
+ "pre_london_days": 821,
+ "paid_over_base_fee_post_london": {
+  "median_ratio": 1.1252267747331715,
+  "p10_ratio": 1.0610653221684414,
+  "p90_ratio": 1.3266930558786916,
+  "median_gap_gwei": 2.4086000000000016
+ },
+ "imputation_vs_paid": {
+  "aave_v2": {
+   "imputed_feature_rows": 248,
+   "mean_log_gap": -0.49731374741651235,
+   "rmse_log": 0.9638270739535733,
+   "corr_log": -0.18669324784484123,
+   "median_imputed_gwei": 40.14348841386194,
+   "median_paid_gwei": 74.99999999999997,
+   "p90_paid_gwei": 169.94861314279396,
+   "p10_paid_gwei": 19.55652616954769
+  },
+  "compound_v2": {
+   "imputed_feature_rows": 821,
+   "mean_log_gap": 0.5111029549675691,
+   "rmse_log": 1.3212080313768242,
+   "corr_log": -0.7412950421733081,
+   "median_imputed_gwei": 41.95866255497335,
+   "median_paid_gwei": 24.000000000000004,
+   "p90_paid_gwei": 133.0,
+   "p10_paid_gwei": 7.000699999999999
+  }
+ }
+}
