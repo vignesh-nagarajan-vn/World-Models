@@ -1,0 +1,258 @@
+{
+ "seed": 2,
+ "quick": false,
+ "protocol_hash": "d2022657b4e8b77a",
+ "aave_v2": {
+  "protocol": "aave_v2",
+  "seed": 2,
+  "e3_source": "results/real_e3_seed2/e3.json",
+  "windows": {
+   "validation": [
+    "aave_v2@2021-09-01",
+    "aave_v2@2021-10-01",
+    "aave_v2@2021-11-01",
+    "aave_v2@2021-12-01"
+   ],
+   "test": [
+    "aave_v2@2022-05-01",
+    "aave_v2@2022-06-01",
+    "aave_v2@2022-11-01",
+    "aave_v2@2022-12-01",
+    "aave_v2@2023-03-01",
+    "aave_v2@2023-04-01",
+    "aave_v2@2023-07-01",
+    "aave_v2@2023-08-01",
+    "aave_v2@2022-01-20",
+    "aave_v2@2022-05-07",
+    "aave_v2@2022-06-10",
+    "aave_v2@2022-11-22",
+    "aave_v2@2024-08-02"
+   ]
+  },
+  "rollout_days": 30,
+  "n_rep": 6,
+  "seq_steps": 1500,
+  "n_samples_crps": 10,
+  "scale": [
+   10045725.086017113,
+   139.82142857142858
+  ],
+  "n_train_segments": 1,
+  "n_val_segments": 1,
+  "n_real_cascades": 40,
+  "models": {
+   "rssm": {
+    "config": {
+     "lr": 0.001,
+     "width": 128
+    },
+    "tails": {
+     "cvar_level": 0.75,
+     "hill_real": 0.7729089943512705,
+     "cvar_real": 48364607.74263586,
+     "hill_real_ci": [
+      0.3182915454460945,
+      5.656877148117498
+     ],
+     "cvar_real_ci": [
+      11996530.642144486,
+      90195999.88999477
+     ],
+     "jump_freq_real": 0.05,
+     "n_real": 40,
+     "n_model": 236,
+     "hill_model": 1.6452290724855165,
+     "cvar_model": 239757364.65254238,
+     "hill_model_ci": [
+      0.9648264045514009,
+      4.3817941195109436
+     ],
+     "cvar_model_ci": [
+      152191525.38303098,
+      334934509.45879775
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.1864406779661017
+    },
+    "n_cascades": 236,
+    "refit_test_crps": 4.279773419295675,
+    "e3_test_crps": 4.27752179935497,
+    "val_nll": 7.28896951675415,
+    "day_share_with_liquidation": 0.2153846153846154,
+    "fit_seconds": 438.0,
+    "rollout_seconds": 5.3,
+    "seconds": 443.2
+   },
+   "transformer": {
+    "config": {
+     "lr": 0.0005,
+     "width": 32
+    },
+    "tails": {
+     "cvar_level": 0.75,
+     "hill_real": 0.7729089943512705,
+     "cvar_real": 48364607.74263586,
+     "hill_real_ci": [
+      0.3182915454460945,
+      5.656877148117498
+     ],
+     "cvar_real_ci": [
+      11996530.642144486,
+      90195999.88999477
+     ],
+     "jump_freq_real": 0.05,
+     "n_real": 40,
+     "n_model": 446,
+     "hill_model": 3.8898436543843755,
+     "cvar_model": 168447898.5,
+     "hill_model_ci": [
+      2.8604661493294974,
+      6.098460903084604
+     ],
+     "cvar_model_ci": [
+      149092614.4535714,
+      184284263.98947203
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.22869955156950672
+    },
+    "n_cascades": 446,
+    "refit_test_crps": 4.3624909883283145,
+    "e3_test_crps": 4.362492481658507,
+    "val_nll": 17.93722152709961,
+    "day_share_with_liquidation": 0.7423076923076923,
+    "fit_seconds": 42.4,
+    "rollout_seconds": 8.0,
+    "seconds": 50.4
+   }
+  },
+  "seconds": 504
+ },
+ "compound_v2": {
+  "protocol": "compound_v2",
+  "seed": 2,
+  "e3_source": "results/real_e3_seed2/e3.json",
+  "windows": {
+   "validation": [
+    "compound_v2@2021-09-01",
+    "compound_v2@2021-10-01",
+    "compound_v2@2021-11-01",
+    "compound_v2@2021-12-01"
+   ],
+   "test": [
+    "compound_v2@2022-05-01",
+    "compound_v2@2022-06-01",
+    "compound_v2@2022-11-01",
+    "compound_v2@2022-12-01",
+    "compound_v2@2023-03-01",
+    "compound_v2@2023-04-01",
+    "compound_v2@2023-07-01",
+    "compound_v2@2023-08-01",
+    "compound_v2@2022-01-20",
+    "compound_v2@2022-05-11",
+    "compound_v2@2022-06-10",
+    "compound_v2@2022-06-14",
+    "compound_v2@2022-06-16",
+    "compound_v2@2024-08-02"
+   ]
+  },
+  "rollout_days": 30,
+  "n_rep": 6,
+  "seq_steps": 1500,
+  "n_samples_crps": 10,
+  "scale": [
+   4943371.664370471,
+   64.2063492063492
+  ],
+  "n_train_segments": 2,
+  "n_val_segments": 1,
+  "n_real_cascades": 53,
+  "models": {
+   "rssm": {
+    "config": {
+     "lr": 0.001,
+     "width": 128
+    },
+    "tails": {
+     "cvar_level": 0.8113207547169812,
+     "hill_real": 0.49284672948536273,
+     "cvar_real": 34752480.69225757,
+     "hill_real_ci": [
+      0.27674353847334066,
+      2.588642108022947
+     ],
+     "cvar_real_ci": [
+      5899437.959285601,
+      71392904.73975606
+     ],
+     "jump_freq_real": 0.05660377358490566,
+     "n_real": 53,
+     "n_model": 352,
+     "hill_model": 4.430409256224165,
+     "cvar_model": 515207408.7164179,
+     "hill_model_ci": [
+      2.4320641212651806,
+      6.181965611522169
+     ],
+     "cvar_model_ci": [
+      445387518.7862427,
+      568069286.4542581
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.7329545454545454
+    },
+    "n_cascades": 352,
+    "refit_test_crps": 18.41075829240101,
+    "e3_test_crps": 18.410753971074065,
+    "val_nll": 17.182058334350586,
+    "day_share_with_liquidation": 0.8793650793650793,
+    "fit_seconds": 426.0,
+    "rollout_seconds": 3.8,
+    "seconds": 429.7
+   },
+   "transformer": {
+    "config": {
+     "lr": 0.0005,
+     "width": 32
+    },
+    "tails": {
+     "cvar_level": 0.8113207547169812,
+     "hill_real": 0.49284672948536273,
+     "cvar_real": 34752480.69225757,
+     "hill_real_ci": [
+      0.27674353847334066,
+      2.588642108022947
+     ],
+     "cvar_real_ci": [
+      5899437.959285601,
+      71392904.73975606
+     ],
+     "jump_freq_real": 0.05660377358490566,
+     "n_real": 53,
+     "n_model": 508,
+     "hill_model": 23.61372330216964,
+     "cvar_model": 102961299.30208333,
+     "hill_model_ci": [
+      12.679453087166575,
+      65.57513700707663
+     ],
+     "cvar_model_ci": [
+      84380727.05884968,
+      119588237.2586877
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.1515748031496063
+    },
+    "n_cascades": 508,
+    "refit_test_crps": 5.583485361962917,
+    "e3_test_crps": 5.583480580937449,
+    "val_nll": 13.776457786560059,
+    "day_share_with_liquidation": 0.705952380952381,
+    "fit_seconds": 48.8,
+    "rollout_seconds": 7.4,
+    "seconds": 56.1
+   }
+  },
+  "seconds": 495
+ }
+}
