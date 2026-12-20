@@ -46,7 +46,7 @@ $$|M| \le \mathrm{span}(Y) \sum_{t=0}^{H-1} \bar n_t \sqrt{1+\chi^2\big(d_t \Ver
 
 Here $d_t$ is the distribution of agent observations at step t of the simulated rollout under the new parameters, $d^{\mathrm{obs}}$ is the training distribution, $\bar n_t$ the number of active agents, and ε the policies' in-distribution error. We estimate each χ² term with a classifier density ratio (Bickel, Brückner, and Scheffer, 2009). Because ε is one number for the model, the error should scale with the overlap term across events. We fix an overlap threshold before seeing results, and claim behavior change only for events below it.
 
-For a liquidation-threshold change by a factor $e^s$, the composition effect on cascades has a closed form: every liquidation drop shifts by s, so $D^{\ast}_ {\mu_s}(\delta) = s + D^{\ast}_ \mu(\delta - s)$ exactly (Proposition 7). Composition predictions are therefore no harder than ordinary ones at a shifted shock.
+For a liquidation-threshold change by a factor $e^s$, the composition effect on cascades has a closed form: every liquidation drop shifts by s, so $D^{\ast}_ {\mu_s}(\delta) = s + D^{\ast}_ \mu(\delta - s)$ exactly (Appendix C.1, Proposition 7). Composition predictions are therefore no harder than ordinary ones at a shifted shock.
 
 **What is and is not new.** None of this is a new theorem. The bound is the simulation lemma (Kearns and Singh, 2002; Ross, Gordon, and Bagnell, 2011) with a standard change of measure (Metelli et al., 2018), and the split follows public finance (Saez, Slemrod, and Giertz, 2012). The contribution is empirical: the measurement on many real interventions in a system with exact rules.
 
