@@ -1,11 +1,11 @@
 # CLAUDE.md
 
 Orientation for agents working in World-Models. Read this before making changes.
-**Last verified: 2026-11-23.**
+**Last verified: 2026-12-20.**
 
 ## What this project is
 
-A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). Real chain data arrived on 2026-11-22: every Aave v2 and Compound v2 log from 2019 to 2024, extracted keylessly from AWS Open Data. The exact protocol layer replays it (W1 done). G1 has run per position on both protocols, the Compound run under a protocol frozen in advance, and real cascade tails, position snapshots and the composition effect at each event are measured. Exchange prices and depth entered D1 on 2026-12-06 (`d1-data-pipeline/EXCHANGE_PRICES.md`). All four learned layers are fitted to real data (`w1-w2-b1/docs/W2_real_fit.md`, 2026-11-29 and 2026-12-06), with three recorded fallbacks: the price impact is pinned to the Kyle bound, the Compound v2 liquidator uses the Aave v2 costs, and the arbitrage dead zone is the pool fee. E1 to E3 and the baselines ran on real data on 2026-12-06 (`w1-w2-b1/experiments/results/real_e1`, `real_e2`, `real_e3`); none of it is author-checked. The authors agreed on 2026-11-23 to lead with RQ3; the proposed text is in `paper/proposal-rq3-lead.md`.
+A research repository for one paper, targeting the ICML main track: world models for credit, using on-chain (DeFi) lending as the testbed. The authors are Vignesh Nagarajan and Shriraghav Ashok. The repo is private on GitHub (`vignesh-nagarajan-vn/World-Models`). The repo holds the literature review, the chosen methodology, the math derivations, the RQ1 governance-event count, and the model code (`wmcredit`). Real chain data arrived on 2026-11-22: every Aave v2 and Compound v2 log from 2019 to 2024, extracted keylessly from AWS Open Data. The exact protocol layer replays it (W1 done). G1 has run per position on both protocols, the Compound run under a protocol frozen in advance, and real cascade tails, position snapshots and the composition effect at each event are measured. Exchange prices and depth entered D1 on 2026-12-06 (`d1-data-pipeline/EXCHANGE_PRICES.md`). All four learned layers are fitted to real data (`w1-w2-b1/docs/W2_real_fit.md`, 2026-11-29 and 2026-12-06), with three recorded fallbacks: the price impact is pinned to the Kyle bound, the Compound v2 liquidator uses the Aave v2 costs, and the arbitrage dead zone is the pool fee. E1 to E3 and the baselines ran on real data on 2026-12-06 (`w1-w2-b1/experiments/results/real_e1`, `real_e2`, `real_e3`), E3 and the ablations over five seeds on 2026-12-14 (`real_e3_seeds`, `real_ablations`), and E2 over five seeds on 2026-12-20 (`real_e2_seeds`), with the sequence-baseline tails and three sensitivities (type redraw, the June 2022 window, the paid gas series) in their own folders; none of it is author-checked. D1 has daily gas prices before London since 2026-12-20 (`d1_gas/gas_price_daily.csv`); the frozen fits still use the congestion imputation. The authors agreed on 2026-11-23 to lead with RQ3; the abstract, introduction, Section 5 and conclusion follow it, the methodology and the bold RQ sentences do not yet. Every paper section and appendix is drafted in `paper/`, with real-data numbers held as `[TBD: candidate ...]` placeholders for the author check.
 
 A 4-page theory version of the paper (M1 to M3 only, no experiments) is in a separate private repo, `vignesh-nagarajan-vn/AAAI-FinFM`, for the non-archival FinFM workshop at AAAI 2027. Edit that repo through the GitHub API only; keep no local clone of it.
 
@@ -46,7 +46,8 @@ literature-review/
 ml-contributions/
   README.md                tracker: ICML bar, page budget, work items, status, links
   d1-data-pipeline/        AWS_SOURCE.md, scripts/aws_extract.py (the keyless log extract, with a side output
-                           for governance and DEX logs), scripts/aws_blocks.py (base fee per block), and
+                           for governance and DEX logs), scripts/aws_blocks.py (base fee per block),
+                           scripts/aws_gas_prices.py (price paid per transaction per day, for gas before London), and
                            EXCHANGE_PRICES.md with scripts/exchange_prices.py (Binance public dump and Coinbase
                            candles: hourly and daily prices, Kyle's lambda per asset-day for L_phi);
                            README.md and scripts/bq_logs.py (BigQuery route, drafted, not run)
@@ -67,6 +68,8 @@ ml-contributions/
                            checks decoder topic hashes; run_w1_real_replay, run_g1_* and the 2026-11-23 scripts listed
                            in the package README run on real data; run_w2_*_real fit the learned layers, run_real_e1/e2/e3
                            and run_real_ablations run the experiments on real data (real_common.py shared, run_real_pipeline.sh the chain);
+                           aggregate_real_e2_seeds and aggregate_real_e3_seeds pool seeds; run_real_e3_seq_tails, run_real_e3_types
+                           and check_gas_imputation add the sequence-baseline tails and the 2026-12-20 sensitivities;
                            results/ holds the output
     docs/                  W1, W2, B1, M3 notes, real replay, G1 notes, data schema, methods, draft model text
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package
@@ -80,8 +83,10 @@ math-derivations/
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
 paper/
   README.md               section plan with pages, sources, status; placeholder and citation rules
-  1-introduction.md, 2-related-work.md, 4-theory.md, 5-experiments.md   drafted sections (model section in
-                          w1-w2-b1/docs/paper_text.md)
+  0-abstract.md, 1-introduction.md, 2-related-work.md, 3-model.md, 4-theory.md, 5-experiments.md, 6-conclusion.md
+                          every section, drafted; real-data numbers stay [TBD: candidate ...] until an author checks them
+  appendix-A-protocol-layer.md, appendix-B-model-layer.md, appendix-C-proofs.md, appendix-D-data.md,
+  appendix-E-protocols.md, appendix-F-additional-results.md   the six appendices
   proposal-rq3-lead.md    proposed RQ3-first reframing, draft introduction and novelty log (2026-11-23)
 ```
 
@@ -96,7 +101,7 @@ paper/
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner, real_ablations) are the exception, and still need an author's check before entering the paper |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner, real_ablations, real_e2_seed0 to real_e2_seed4, real_e2_seeds, real_e2_extra, real_e2_paid_gas, real_e3_paid_gas, real_e3_seq_tails, real_e3_types, w2_real_paid_gas) are the exception, and still need an author's check before entering the paper |
 
 ## Conventions
 
@@ -176,6 +181,17 @@ cd ml-contributions/w1-w2-b1 && python experiments/run_g1_positions.py --window 
 cd ml-contributions/w1-w2-b1 && python experiments/run_action_panel.py --logs DIR --out ACT_DIR
 cd ml-contributions/w1-w2-b1 && python experiments/run_w2_borrower_real.py --actions ACT_DIR && python experiments/run_w2_liquidator_real.py --actions ACT_DIR
 
+# Gas prices per day from the AWS transactions table (two columns per day, about 13 minutes for 2019 to 2024, per-day cache in CACHE)
+python ml-contributions/d1-data-pipeline/scripts/aws_gas_prices.py --out CACHE --start 2019-05-07 --end 2024-12-31
+
+# E2 over seeds (about a minute each), then the pooled table; --extra-crisis NAME=DATE adds a sensitivity window
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_e2.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR --seed 1 --out experiments/results/real_e2_seed1
+cd ml-contributions/w1-w2-b1 && python experiments/aggregate_real_e2_seeds.py
+
+# Sequence-baseline tails (about 25 minutes per seed) and the type-draw sensitivity (about 10 minutes per protocol and seed)
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_e3_seq_tails.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR --seed 0 && python experiments/run_real_e3_seq_tails.py --aggregate
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_e3_types.py --snapshots SNAP_DIR --prices PRICES_DIR --actions ACT_DIR
+
 # Exchange prices into D1 (Binance monthly dumps and Coinbase candles, about 40 minutes the first time; cached afterwards)
 python ml-contributions/d1-data-pipeline/scripts/exchange_prices.py --out PRICES_DIR --start 2020-11-01 --end 2024-12-31
 
@@ -214,7 +230,9 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
 - **Heredocs and stdin.** `python - <<'EOF' ... < /dev/null` runs nothing, because the redirect replaces the heredoc. A bare `cat > file` with no input blocks until the tool times out.
 - **Line endings.** LF to CRLF warnings on commit are expected and harmless.
 - **Open items.**
-  - The decisions list in `ml-contributions/README.md` is current. D1 still lacks gas prices before London (2021-08). The three fit fallbacks of 2026-12-06 (Kyle bound for the price impact, Aave costs for the Compound liquidator, pool fee for the dead zone) and the E1 to E3 real-data results need an author's check before any of it enters the paper.
+  - The decisions list in `ml-contributions/README.md` is current. The three fit fallbacks of 2026-12-06 (Kyle bound for the price impact, Aave costs for the Compound liquidator, pool fee for the dead zone) and every real-data result need an author's check before any of it enters the paper.
+  - The gas series before London exists since 2026-12-20 but the frozen fits still impute it from congestion; `WM_PAID_GAS=1` and `--gas-price-csv` switch the fits and runs to the paid price (`W2_real_fit.md`, Next item 5). The paid series flips the arbitrageur's gas sign, so adopting it means a full rerun and refreeze.
+  - `PRICES_DIR` for the real-data scripts is the extract's `prices/` folder (hourly.parquet, daily.csv.gz, depth_daily.csv.gz); the repo's `experiments/results/d1_prices` holds summaries only.
   - Journal versions of Todd and Wolpin (2006) and Cifuentes, Ferrucci, and Shin (2005) need confirming.
   - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.
