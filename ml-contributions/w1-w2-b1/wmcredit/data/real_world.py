@@ -70,13 +70,16 @@ def load_prices_daily(prices_dir: str) -> pd.DataFrame:
 
 
 def daily_exogenous(days: Sequence[str], prices_dir: str, gas_csv: str, dex_daily_csv: Optional[str] = None,
-                    oracle_eth_usd: Optional[np.ndarray] = None, train_end: str = "2022-01-01") -> Tuple[np.ndarray, dict]:
+                    oracle_eth_usd: Optional[np.ndarray] = None, train_end: str = "2022-01-01",
+                    gas_price_csv: Optional[str] = None) -> Tuple[np.ndarray, dict]:
     """X [D, 6] in X_REAL order, plus extras: eth_usd (exchange, oracle where the exchange is missing),
     ret (daily exchange log return), usdc_usd. Row t of X holds what is known at the start of day t, that is
     the end-of-day-(t-1) values: the simulator's step t produces day t's actions and price move from X[t], and
     the borrower was fitted on end-of-day rows predicting the next day's action. Pre-London gas is imputed
     from congestion by a regression fitted on post-London days before `train_end`; the extras say which days
-    are imputed."""
+    are imputed. With `gas_price_csv` (d1_gas/gas_price_daily.csv, the median price transactions paid, every
+    day from 2019), the days with no base fee take that paid price instead and nothing is imputed; the frozen
+    2026-12-06 runs used the imputation, so the paid price is a sensitivity until the next full rerun."""
     days = list(days)
     px = load_prices_daily(prices_dir)
     eth = px[px.asset == "WETH"].set_index("date")["close_usd"]
@@ -93,6 +96,12 @@ def daily_exogenous(days: Sequence[str], prices_dir: str, gas_csv: str, dex_dail
     base = np.array([g["base_fee_gwei_median"].get(d, np.nan) for d in days], float)
     cong = np.array([g["gas_used_over_limit_mean"].get(d, np.nan) for d in days], float)
     cong = np.nan_to_num(cong, nan=float(np.nanmean(cong)) if np.isfinite(cong).any() else 0.5)
+    paid = np.zeros(len(days), bool)
+    if gas_price_csv and os.path.exists(gas_price_csv):
+        gp = pd.read_csv(gas_price_csv).set_index("date")["gas_price_gwei_median"]
+        paid_px = np.array([gp.get(d, np.nan) for d in days], float)
+        paid = ~np.isfinite(base) & np.isfinite(paid_px)
+        base = np.where(paid, paid_px, base)
     log_gas = np.log(np.maximum(base, 1e-3))
     imputed = ~np.isfinite(base)
     post = np.isfinite(base) & (np.array(days) >= LONDON) & (np.array(days) < train_end)
@@ -116,7 +125,7 @@ def daily_exogenous(days: Sequence[str], prices_dir: str, gas_csv: str, dex_dail
             share[i] = a / (a + b) if np.isfinite(b) and (a + b) > 0 else 0.0
     feat = np.stack([log_gas, np.nan_to_num(usdc_usd - 1.0, nan=0.0), np.log(np.maximum(vol, 1e-4)), cong, lr, share], 1)
     X = np.vstack([feat[:1], feat[:-1]])                       # X[t] = end of day t - 1 (X[0] repeats day 0)
-    return X.astype(np.float64), {"eth_usd": eth_usd, "ret": lr, "usdc_usd": usdc_usd, "gas_imputed": imputed, "days": days}
+    return X.astype(np.float64), {"eth_usd": eth_usd, "ret": lr, "usdc_usd": usdc_usd, "gas_imputed": imputed, "gas_paid_price": paid, "days": days}
 
 
 def eth_depth_by_day(dex_daily_csv: str) -> Dict[str, float]:

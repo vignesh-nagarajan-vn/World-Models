@@ -34,6 +34,7 @@ from wmcredit.world_model import WorldModel  # noqa: E402
 REAL = CONFIG["real"]
 RESULTS = os.path.join(HERE, "results")
 GAS_CSV = os.path.join(RESULTS, "d1_gas", "gas_daily.csv")
+GAS_PRICE_CSV = os.path.join(RESULTS, "d1_gas", "gas_price_daily.csv")   # the paid price, every day from 2019; read when WM_PAID_GAS is set (sensitivity)
 DEX_DAILY = os.path.join(RESULTS, "dex_panel", "dex_daily.csv.gz")
 DEX_HOURLY = os.path.join(RESULTS, "dex_panel", "dex_hourly_eth.csv.gz")
 
@@ -83,7 +84,8 @@ def load_protocol_data(protocol: str, snap_dir: str, prices_dir: str, actions_di
     days = market["date"].tolist()
     assets = pd.read_csv(os.path.join(RESULTS, "g1_positions", f"{protocol}_daily_assets.csv.gz"))
     ltv_by_day = {d: dict(zip(g.asset, g.ltv_bps / 1e4)) for d, g in assets.groupby("date")}
-    X, extras = RW.daily_exogenous(days, prices_dir, GAS_CSV, DEX_DAILY, oracle_eth_usd=market["eth_usd"].to_numpy(float))
+    X, extras = RW.daily_exogenous(days, prices_dir, GAS_CSV, DEX_DAILY, oracle_eth_usd=market["eth_usd"].to_numpy(float),
+                                   gas_price_csv=GAS_PRICE_CSV if os.environ.get("WM_PAID_GAS") else None)
     depth = RW.eth_depth_by_day(DEX_DAILY)
     idx = json.load(open(os.path.join(snap_dir, "snapshots_index.json")))
     snaps = [e for e in idx.get(protocol, []) if os.path.exists(os.path.join(snap_dir, e["file"])) and e["positions"] > 0]
