@@ -1,0 +1,19 @@
+# World models for systems with known rules and strategic agents: exact rules, learned agents, real cascades
+
+<!--
+Draft 2026-12-20. Working title, open to the authors. The abstract follows the RQ3-first order of
+1-introduction.md and 5-experiments.md. Every real-data number sits inside [TBD: ...] with its source
+file until an author has checked it; nothing comes from the synthetic results.
+Budget: at most 250 words for the abstract body, counted with the placeholders removed (they shrink
+to a number each once filled). Reviewed 2026-12-20: the 77-change benchmark is now separated from the
+events the RQ1 findings come from (Aave v2 and Compound v2 only), the RQ2 result names its comparison
+arm, and the cascade count names its two summands in real_cascades.md.
+-->
+
+## Abstract
+
+Payment networks, auctions, exchanges and lending protocols compute each participant's options from published code. The rules are known and the agents are strategic. We build a world model for such systems that executes the rules exactly and learns only the agents, and ask what that buys for two questions: how bad things can get, and what rule changes do. The model has three layers: an exact re-implementation of the protocol, policies for borrowers, liquidators and arbitrageurs trained on per-address actions and seeing the market only through protocol-computed quantities, and a sparse learned interface to external inputs. The testbed is on-chain lending on Aave v2 and Compound v2 from 2019 to 2024, where every action, position and rule change is public. Our theory of cascade prediction error shows that map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality, with a sharp bound, a failure radius and an error floor for aggregate-state models. We test it on real liquidation maps against [TBD: candidate 2,976, 1,363 on Aave v2 plus 1,613 on Compound v2 at the primary gap, real_cascades.md; author check] real cascades. Three findings follow, each awaiting author check. Models that carry per-position state reproduce cascade tails that aggregate, Hawkes and GARCH baselines miss, and learned agents match a hand-coded simulator without hand-set behavior. On the Aave v2 and Compound v2 events of a benchmark of 77 real governance changes with exact rules, the detectable response is the part the rules produce alone, and a classifier that learns the rules predicts none of it [TBD: candidate, composition, G1 confirmatory, rq1_rule_learner/rule_learner.md; author check]. The sparse interface improves the price process over no external inputs on [TBD: candidate three of four, and over all inputs on two, real_e2/e2.md; author check] held-out crises.
+
+## Keywords
+
+world models; strategic multi-agent systems; interventions and rule changes; cascade tails; decentralized finance
