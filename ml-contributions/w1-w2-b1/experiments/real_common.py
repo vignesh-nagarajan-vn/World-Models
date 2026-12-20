@@ -200,13 +200,15 @@ def liquidator_fit(liq: list, protocol: str):
     return r, f"{protocol} first available fit"
 
 
-def build_world_model(data: ProtocolData, arm: str, liq_json: Optional[dict] = None) -> WorldModel:
-    """arm: 'sparse+history', 'dense+history', 'none+history' or 'sparse' (no history features)."""
+def build_world_model(data: ProtocolData, arm: str, liq_json: Optional[dict] = None, type_seed: Optional[int] = None) -> WorldModel:
+    """arm: 'sparse+history', 'dense+history', 'none+history' or 'sparse' (no history features). type_seed seeds the
+    fitted borrower's latent-type draws (RealBorrower's own generator); None keeps the default of seed 0, the frozen
+    E3 behaviour. Anything else is a sensitivity (run_real_e3_types.py)."""
     gate, history = (arm.split("+")[0], "history" in arm)
     liq = liq_json or json.load(open(os.path.join(data.w2_dir, "w2_liquidator_real.json")))
     fit, source = liquidator_fit(liq, data.protocol)
     kb = _borrower_checkpoint(data, gate, history)
-    borrower = RW.RealBorrower(kb, data.actions_npz)
+    borrower = RW.RealBorrower(kb, data.actions_npz) if type_seed is None else RW.RealBorrower(kb, data.actions_npz, seed=type_seed)
     liquidator = RW.RealLiquidator(fit["fitted"])
     liquidator.source = source
     arb_pt = os.path.join(data.w2_dir, "arbitrageur_daily.pt")        # the daily-step fit; the hourly one if it is missing
