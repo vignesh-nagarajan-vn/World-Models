@@ -1,6 +1,6 @@
 # Appendix D: Data, fitted constants and the rule-change benchmark
 
-<!-- Draft 2026-12-20, reviewed. Every number is a [TBD] candidate with its real-data file; nothing is synthetic. -->
+<!-- Draft 2026-12-20, reviewed; updated the same day for protocol revision v4 (the paid gas series). Every number is a [TBD] candidate with its real-data file; nothing is synthetic. Candidates from the arbitrageur and price-process fits await the paid-gas rerun and are marked for refill. -->
 
 Every input is public and keyless, and every script that builds a series is in the repository.
 
@@ -19,7 +19,7 @@ Every input is public and keyless, and every script that builds a series is in t
 
 The check on the extract is by use: the exact layer replays it and reproduces [TBD: candidate every Compound v2 liquidation it can price (20,009) and 99.6% of 32,827 checked on Aave v2, `w1_real/w1_real.md`; author check] to the smallest token unit (Appendix A).
 
-**Gas.** The base fee exists only from London. Before it the gas input is the daily median price paid per transaction, read from the transactions table as two columns per day over HTTP range requests (`d1-data-pipeline/scripts/aws_gas_prices.py`, `experiments/results/d1_gas/gas_price_daily.csv`). The paid price sits above the base fee by the priority fee [TBD: candidate median ratio 1.125, `d1_gas/gas_imputation_check.md`; author check], so neither series is rescaled onto the other. [TBD: the frozen Section 5 runs predate this series and impute pre-London gas from block congestion; paid-price reruns are in `w2_real_paid_gas`, `real_e2_paid_gas` and `real_e3_paid_gas`. Authors decide which series the paper reports.]
+**Gas.** The base fee exists only from London. Before it the gas input is the daily median price paid per transaction, read from the transactions table as two columns per day over HTTP range requests (`d1-data-pipeline/scripts/aws_gas_prices.py`, `experiments/results/d1_gas/gas_price_daily.csv`). The paid price sits above the base fee by the priority fee [TBD: candidate median ratio 1.125, `d1_gas/gas_imputation_check.md`; author check], so neither series is rescaled onto the other. Section 5 uses this series under protocol revision v4 (2026-12-20, Appendix E.1). The runs of 2026-12-06 to 2026-12-20 instead imputed pre-London gas from block congestion; they are archived in `experiments/results/archive_2026-12-06_imputed_gas` and compared with the Section 5 runs in Appendix F.5. `WM_IMPUTED_GAS=1` rebuilds the imputation.
 
 ## D.2 Position snapshots and panels
 
@@ -41,18 +41,18 @@ The Binance public dump covers the volatile collateral of both protocols apart f
 
 Every learned layer trains before 2022-01-01 with the five crisis windows (30 days either side) removed, under the frozen configuration (Appendix E).
 
-**Table D.2.** [TBD: author check. Candidates from `w2_real/w2_borrower_real_history.md`, `w2_liquidator_real.md`, `w2_arb_price_real.md`; paid-gas refits in `w2_real_paid_gas/`.]
+**Table D.2.** [TBD: author check. Candidates from `w2_real/w2_borrower_real_history.md`, `w2_liquidator_real.md` and `w2_arb_price_real.md`, the paid-gas fits of revision v4; the imputed-gas fits are in `archive_2026-12-06_imputed_gas/w2_real/`. The arbitrageur and price-process rows carry the archived candidates until the paid-gas rerun refills them.]
 
 | Constant | Value used | Chosen by; recorded alternative |
 | --- | --- | --- |
 | Borrower types K | 6, with history features | Validation over 1, 2, 3, 4, 6; NLL still falls at the edge |
 | Liquidator gas, margin (Aave v2) | 365,542 gas units, $166 | Logistic fit with slippage; 436,775 and $205 without |
 | Liquidator costs (Compound v2) | **Fallback:** Aave v2 values | Own fit contradicts the gate; recorded in every result file |
-| Closed fraction, sigmoid in log gas | $b_0=-0.480$, $b_1=0.766$ (daily) | Imputed gas; the paid-gas refit flips the sign ($3.57$, $-0.365$) at about the same level |
+| Closed fraction, sigmoid in log gas | [TBD: refill after the paid-gas rerun, `w2_real/w2_arb_price_real.md`; the 2026-12-20 sensitivity gave $3.57$, $-0.365$ (daily), a negative slope] | Archived imputed-gas fit $b_0=-0.480$, $b_1=0.766$, a positive slope at about the same level |
 | Dead zone τ | **Fallback:** pool fee, 30 bp | Fitted 466 bp classifies no better than the trivial rule (11.1% against 11.2%) |
 | Permanent impact ψ | **Fallback:** Kyle bound, $-1.011$ | Lagged daily slope $-0.113$ (s.e. 0.082), within two s.e. of zero |
 | Reference reserve $X_0$; volatility $\sigma_0$ | 558,565 ETH; 5.8% per day | Training median WETH/stable depth; Gaussian likelihood, inputs clipped at ±5 s.d. |
-| Sparse gate, price process | USDC peg, 7-day volatility | Invariance penalty across half-years; the borrower keeps none |
+| Sparse gate, price process | [TBD: refill after the paid-gas rerun, `w2_real/w2_arb_price_real.md`; the paid-gas fit also keeps log gas] | Invariance penalty across half-years; the archived imputed-gas fit kept the USDC peg and 7-day volatility; the borrower keeps none |
 
 Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table 4) tests that row. [TBD: authors decide whether each fallback stays.]
 

@@ -6,9 +6,11 @@ g1_confirmatory_protocol.json, rq1_rule_learner_protocol.json, run_real_e3.py, d
 docs/B1_baselines.md, docs/paper_text.md, docs/G1_position_check.md, results/real_e3_seed*/e3.json,
 results/real_e1/e1.json, results/rq1_rule_learner/rule_learner.json, the package README. Hashes and thresholds
 are protocol constants and are stated plainly; every measured number, wall clock included, sits in [TBD: ...].
+Updated 2026-12-20 for protocol revision v4 (the paid gas series): the imputed-gas result folders of 2026-12-06 to 2026-12-20
+are archived under results/archive_2026-12-06_imputed_gas, and measured candidates await the paid-gas rerun.
 -->
 
-Every threshold, split, grid and seed in Section 5 was fixed before the result it governs was computed.
+Every threshold, split, grid and seed in Section 5 was fixed before the result it governs was computed. One input changed after results had been seen: the gas series before London (revision v4, 2026-12-20, Table E.1 and Appendix F.5). No threshold, split, window, grid or metric changed with it.
 
 ## E.1 What was frozen and when
 
@@ -18,11 +20,12 @@ Before computing anything an experiment writes the sections of `protocol_config.
 | --- | --- | --- | --- |
 | `CONFIG` v1 (`ci`, `thresholds`, `rq1_test`, `rq1_overlap`, `tuning_budget`) | 2026-11-14 | Intervals, cascade and tail thresholds, placebo and overlap cuts, one tuning budget for every model | `config_frozen.json` in every result folder |
 | G1 confirmatory (`g1_confirmatory_protocol.json`) | 2026-11-23, before the Compound v2 position panel existed | 30 events, 7-day window, four outcomes, per-event rule, pooled directional tests with Holm, two predictions from Aave v2 | The file; result in `g1_positions/g1_compound_confirmatory` |
-| `CONFIG["real"]` (E1 to E3) | 2026-12-06, before any of the three ran | Training end, crisis windows, validation and test states, E1 placebos and strata, E2 folds, E3 candidates and cascade definition | Hash `d2022657b4e8b77a` in `real_e1`, `real_e2`, `real_e3` and `real_e3_seed0` to `4` |
+| `CONFIG["real"]` (E1 to E3) | 2026-12-06, before any of the three ran | Training end, crisis windows, validation and test states, E1 placebos and strata, E2 folds, E3 candidates and cascade definition | Hash `7caafc3bd2da4926` (v4, 2026-12-20) in `real_e1`, `real_e2`, `real_e3` and `real_e3_seed0` to `4`; the 2026-12-06 hash `d2022657b4e8b77a` is in the archived imputed-gas folders under `archive_2026-12-06_imputed_gas` |
 | Rule learner (`rq1_rule_learner_protocol.json`) | 2026-12-13, in its own commit before any fit | Target set, two learners, training rows, metrics, descriptive reading | The file; result in `rq1_rule_learner` |
-| `CONFIG["ablations_real"]` | 2026-12-14, before any ablation ran on real data | The eight rows of Table 4, the full model as the proposed design, paired differences with no selection | Hash `a49a6b60e84d940c` in `real_ablations` |
+| `CONFIG["ablations_real"]` | 2026-12-14, before any ablation ran on real data | The eight rows of Table 4, the full model as the proposed design, paired differences with no selection | Hash `d6311e40aeb3cecd` (with v4) in `real_ablations`; the 2026-12-14 hash `a49a6b60e84d940c` is in the archived folder |
+| `CONFIG["real"]["gas_series"]`, revision v4 | 2026-12-20, after the imputed-gas results (2026-12-06 to 2026-12-20) and a paid-gas sensitivity had been seen | The gas series before London: the median price paid per transaction per day in place of the congestion imputation; nothing else | Hash `7caafc3bd2da4926` in every rerun folder (`d6311e40aeb3cecd` with the ablation section); the imputed-gas runs in `archive_2026-12-06_imputed_gas` |
 
-The revision log dates every change made after code had run and before any result it affects. Four touch real-data sections: the overlap diagnostic dropped its absolute chi-squared cut, the validation set became the last four monthly windows, the state collapse was split by asset class (Appendix D), and the learned-protocol bonus estimator kept only steps that sold collateral. One check was not clean: the exploratory Aave v2 G1 check changed its position outcome twice after seeing data, so the Compound v2 test was frozen in advance and all three readings are reported.
+The revision log dates every change made after code had run. Five touch real-data sections. Four came before any result they affect: the overlap diagnostic dropped its absolute chi-squared cut, the validation set became the last four monthly windows, the state collapse was split by asset class (Appendix D), and the learned-protocol bonus estimator kept only steps that sold collateral. The fifth did not: the gas series before London (v4, 2026-12-20) was adopted after the imputed-gas results and a paid-gas sensitivity on seed 0 had been seen. It changed no threshold, split, window, grid or metric, every Section 5 folder carries the v4 hash, and the imputed-gas runs are archived in `archive_2026-12-06_imputed_gas` and reported in Appendix F.5. One check was not clean: the exploratory Aave v2 G1 check changed its position outcome twice after seeing data, so the Compound v2 test was frozen in advance and all three readings are reported.
 
 ## E.2 Splits and windows
 
@@ -64,7 +67,7 @@ The G1 confirmatory rule and pooled tests are in Section 5.3 and the frozen file
 
 ## E.5 Seeds and intervals
 
-Tables 1 and 4 report the mean over seeds 0 to 4 with a 95% Student-t interval; seed 0 reproduces the 2026-12-06 run. The seed drives the harness's CRPS samples, the RSSM and transformer training (refitted in every run), the Hawkes and GARCH simulation streams and every rollout stream, offset by 100,003 times the seed. The Hawkes and GARCH maximum-likelihood fits do not change with it.
+Tables 1 and 4 report the mean over seeds 0 to 4 with a 95% Student-t interval; seed 0 is the run the single-seed folders hold, and the seed-0 run of 2026-12-06 is the archived imputed-gas run of Appendix F.5. The seed drives the harness's CRPS samples, the RSSM and transformer training (refitted in every run), the Hawkes and GARCH simulation streams and every rollout stream, offset by 100,003 times the seed. The Hawkes and GARCH maximum-likelihood fits do not change with it.
 
 The borrower, liquidator, arbitrageur and price-process checkpoints are fixed, and the borrower draws its latent types from a generator seeded at construction, so the type draws are identical in every seed. The world model's intervals therefore measure rollout and sampling noise, not fit or type uncertainty; the sequence baselines' intervals include fit variance. Appendix F.3 reports the world-model row with the type draw seeded per seed [TBD: authors decide whether Table 1 adopts it]. In E2 the held-out likelihoods are deterministic across seeds, so Table 3's likelihood columns need no interval; its rollout columns are five-seed means with the intervals in Appendix F.1. E1 ran under one seed [TBD: author check]. The sequence-baseline tails of Appendix F.2 reuse each seed's selected configuration and the simulators' rollout offsets.
 
