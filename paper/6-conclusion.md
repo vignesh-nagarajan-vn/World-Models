@@ -1,0 +1,19 @@
+<!--
+Draft 2026-12-20, reviewed the same day. Budget 0.5 page. Every real-data number below is a
+candidate copied from Section 5 (the 2026-12-06 real-data run) and sits inside [TBD: ...] until
+an author has checked it against the named file. Nothing here comes from the synthetic results.
+-->
+
+# 6 Limitations and conclusion
+
+## 6.1 Limitations
+
+The simulator carries a two-asset state, so its liquidation map differs from the exact one by a measured η; Section 5.2 tests the bounds on that η, not on a learned map. Three constants fall back to stated values (Section 5.1). The exchange impact uses the Kyle bound, so every $\hat\lambda$ we report is an upper bound and the count of wall states may be too high. The Compound v2 liquidator carries the Aave v2 costs and the arbitrage dead zone is the pool fee, both recorded as fallbacks; the liquidator row of Table 4 tests the fallback as much as the learning. The overlap diagnostic withholds most events from 2022 on, so the behavioral split rests on [TBD: candidate 9 of 26 Aave v2 and 7 of 29 Compound v2 events, real_e1/e1.md; author check]. Rollouts run 30 days at a daily step, which hides intraday cascades and oracle timing. The data cover one chain and two protocols. The theory (Appendix C) treats the cascade as a static fixed point with deterministic impact and no agent response inside it, needs stablecoin debt for monotone books, and says nothing about the Hill index.
+
+## 6.2 Conclusion
+
+A world model that executes the rules of a strategic system exactly and learns only the agents gains, on tails, a regime in which its predictions can be trusted and a measurement of where the system sits. The system is subcritical most of the time and crosses into the wall regime before some of its largest cascades [TBD: candidate median 0.46, 7 of 20 pre-cascade states at or above 1, real_maps.md; author check]. The bounds hold on every real test state [TBD: candidate 87 subcritical cases, largest error over bound 0.054, real_e3/e3.md; author check]. Models that carry the per-position map produce cascades of realistic size, the aggregate borrower almost none, and learned agents match hand-coded ones without hand-set behavior [TBD: candidate, Table 1]. On rule changes, what is detectable after a governance event is the part the rules produce by themselves, evidence for policy invariance rather than against it (Lucas, 1976). A classifier that learns eligibility from history finds none of the borrowers the rules made liquidatable [TBD: candidate 0 of 504 over 55 events, rq1_rule_learner/rule_learner.md; author check]. On regime shift, the sparse interface helps the price process on most held-out crises and keeps no input for the borrower [TBD: candidate three of four crises, real_e2/e2.md; author check]. Payment networks, auctions and exchanges also compute each participant's options from published code, so the same split applies: execute the rules, learn the agents, and let the rules say when the learned part can be trusted.
+
+## Reproducibility statement
+
+Appendix E gives the code, the keyless extraction of every protocol log from a public copy of the chain, the frozen protocols with their hashes, and the seeds behind every table [TBD: release URL].
