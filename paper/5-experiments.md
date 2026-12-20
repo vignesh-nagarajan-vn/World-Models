@@ -4,12 +4,16 @@
 Draft 2026-12-13, updated 2026-12-20 for the paid gas series. The Section 5 runs use protocol
 revision v4 (2026-12-20, real sections hash 7caafc3bd2da4926, with the ablation section
 d6311e40aeb3cecd), which replaces the congestion imputation of gas before London with the median
-price paid per transaction. Every number below is still a candidate from the 2026-12-06 run
-(hash d2022657b4e8b77a, now archived in
-experiments/results/archive_2026-12-06_imputed_gas/) or the 2026-11-23 run, and is to be refilled
-from the same-named folders after the paid-gas rerun; until then it sits inside [TBD: ...] and no
-author has checked it against the named file. Tables carry candidate values under a caption
-marked [TBD: author check]. Nothing here comes from the synthetic results.
+price paid per transaction. Numbers pass, wave 1 (2026-12-20): Table 1, Table 3 and the 5.2 and
+5.4 prose that read them carry the paid-gas numbers from real_e3_seeds, real_e3, real_e2,
+real_e2_seeds and real_e2_extra. Section 5.3 (real_e1), Section 5.5 (real_ablations), the sequence
+baseline tails (real_e3_seq_tails: the RSSM and transformer Hill and KS cells of Table 1, the
+Compound v2 transformer KS footnote, the "three to ten times" and "ten times as many" sentences)
+and the type redraw (real_e3_types) are still candidates from the 2026-12-06 run (hash
+d2022657b4e8b77a, archived in experiments/results/archive_2026-12-06_imputed_gas/) or the
+2026-11-23 run, to be refilled in wave 2. Every number sits inside [TBD: ...] and no author has
+checked it against the named file. Tables carry candidate values under a caption marked
+[TBD: author check]. Nothing here comes from the synthetic results.
 Budget: 3.25 pages. 5.1 setup 0.25, 5.2 RQ3 1.25, 5.3 RQ1 1, 5.4 RQ2 0.5, 5.5 ablations 0.5
 (the setup comes out of the RQ3 share if the template runs long).
 -->
@@ -48,11 +52,11 @@ The bounds hold with room to spare: [TBD: candidate, the largest cascade error i
 
 | Model | Aave v2 CRPS | Aave v2 Hill | Aave v2 KS | Compound v2 CRPS | Compound v2 Hill | Compound v2 KS |
 | --- | --- | --- | --- | --- | --- | --- |
-| World model (ours) | 3.69 [3.48, 3.91] | 0.93 [0.80, 1.05] | **0.30** [0.25, 0.36] | **4.74** [4.44, 5.03] | 1.31 [0.96, 1.67] | **0.45** [0.39, 0.50] |
-| Hand-coded ABM, exact rules | **3.42** [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 5.26 [4.70, 5.83] | 1.03 [0.81, 1.24] | 0.50 [0.38, 0.63] |
-| Aggregate borrower | 4.46 | no cascades | | 6.58 | 2 cascades on average | |
-| RSSM | 4.43 [3.85, 5.01] | 1.88 [1.15, 2.60] | undefined | 10.87 [5.01, 16.74] | 2.55 [1.13, 3.97] | undefined |
-| Transformer | 6.75 [2.98, 10.52] | 4.30 [0.53, 8.08] | undefined | 6.47 [4.95, 7.98] | 6.26 [−5.92, 18.44] | 0.35, 2 of 5 seeds |
+| World model (ours) | 3.62 [3.44, 3.80] | 0.86 [0.84, 0.88] | **0.31** [0.21, 0.40] | **4.62** [4.31, 4.94] | 1.37 [1.21, 1.53] | **0.44** [0.32, 0.56] |
+| Hand-coded ABM, exact rules | **3.42** [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 5.73 [5.39, 6.08] | 0.80 [0.71, 0.89] | 0.59 [0.52, 0.67] |
+| Aggregate borrower | 4.46 | 1 cascade on average | | 6.57 [6.54, 6.60] | 3 cascades on average | |
+| RSSM | 3.87 [3.56, 4.19] | 1.88 [1.15, 2.60] | undefined | 6.08 [5.81, 6.34] | 2.55 [1.13, 3.97] | undefined |
+| Transformer | 4.25 [3.27, 5.22] | 4.30 [0.53, 8.08] | undefined | 6.28 [5.65, 6.90] | 6.26 [−5.92, 18.44] | 0.35, 2 of 5 seeds |
 | Hawkes | 4.44 [4.37, 4.50] | degenerate in 3 of 5 | | 6.57 [6.55, 6.58] | degenerate in 4 of 5 | |
 | GARCH-t | 4.35 [4.25, 4.44] | 1.50 [1.02, 1.98] | 0.63 [0.45, 0.82] | 6.46 [6.40, 6.52] | 1.36 [1.10, 1.61] | 0.61 [0.56, 0.66] |
 
@@ -60,11 +64,11 @@ The RSSM and transformer tails come from 30-day rollouts of the configuration th
 
 Three findings follow, each to be confirmed once the table is checked.
 
-**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate none on Aave v2 and 2 on average on Compound v2]. The sequence models, which see aggregate state and decode a daily volume, produce ten times as many cascades as were realized, each far too large, with Hill indices above the realized ones [TBD: candidate, Table 1 and Appendix F.2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
+**Per-position state is what produces the tail.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols and produce cascades of realistic size. The aggregate borrower produces [TBD: candidate 1 on Aave v2 and 3 on average on Compound v2, real_e3_seeds/seeds.md; author check]. The sequence models, which see aggregate state and decode a daily volume, produce ten times as many cascades as were realized, each far too large, with Hill indices above the realized ones [TBD: candidate, Table 1 and Appendix F.2]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
 
-**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2, seed 0]. Hawkes repeats one cascade size, so its index is degenerate.
+**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2, seed 0, real_e3/e3.md; author check]. Hawkes repeats one cascade size, so its index is degenerate.
 
-**Learned agents against hand-coded ones.** Over five seeds the two cannot be told apart by CRPS: their intervals overlap on both protocols, with the hand-coded simulator ahead on Aave v2 and ours on Compound v2 [TBD: candidate, Table 1]. On average ours is closer to the realized tail shape by KS on both, with overlapping intervals. On Compound v2 both tails are too light [TBD: candidate Hill 1.31 and 1.03 against 0.49 realized]. What the learned agents add is that they need no hand-set behavior. [TBD: authors decide how to report the Compound v2 tail, and whether to claim more than parity.]
+**Learned agents against hand-coded ones.** Over five seeds the two cannot be told apart by CRPS on Aave v2, where their intervals overlap and the hand-coded simulator is ahead [TBD: candidate 3.42 against 3.62, real_e3_seeds/seeds.md; author check]. On Compound v2 ours is ahead and the intervals separate [TBD: candidate 4.62 [4.31, 4.94] against 5.73 [5.39, 6.08], real_e3_seeds/seeds.md; author check]. On average ours is closer to the realized tail shape by KS on both, with overlapping intervals. On Compound v2 both tails are too light, ours more so, and the simulator's is closer to the realized index at a worse CRPS and KS [TBD: candidate Hill 1.37 and 0.80 against 0.49 realized, real_e3_seeds/seeds.md; author check]. The simulator's Compound v2 row moved with the gas series, since its threshold calibration window straddles London (Appendix F.5). What the learned agents add is that they need no hand-set behavior. [TBD: authors decide how to report the Compound v2 tail, and whether to claim more than parity on Compound v2, where the CRPS intervals separate.]
 
 ## 5.3 RQ1: what rule changes do
 
@@ -108,12 +112,12 @@ We hold out each crisis in turn and compare three versions of the exogenous inte
 
 | Crisis | Price NLL none | dense | sparse | Rollout none | dense | sparse |
 | --- | --- | --- | --- | --- | --- | --- |
-| Terra | −1.475 | −1.501 | **−1.518** | 0.491 / 2.829 | **0.461** / 3.253 | 0.617 / **2.522** |
-| FTX | −1.175 | **−1.373** | −1.335 | 0.109 / 0.510 | 0.104 / 0.538 | **0.101** / **0.461** |
-| USDC depeg | −1.609 | **−1.649** | −1.553 | 0.188 / 0.459 | **0.150** / 0.660 | 0.162 / **0.319** |
-| Curve exploit | −1.812 | −2.048 | **−2.081** | 0.347 / 0.522 | **0.335** / 0.475 | 0.349 / **0.278** |
+| Terra | −1.475 | −1.497 | **−1.509** | 0.535 / 2.943 | 0.457 / 3.432 | **0.428** / **2.517** |
+| FTX | −1.175 | −1.340 | **−1.381** | 0.107 / 0.568 | **0.087** / **0.493** | 0.089 / 0.532 |
+| USDC depeg | −1.609 | **−1.661** | −1.567 | 0.193 / 0.455 | 0.165 / 0.488 | **0.147** / **0.402** |
+| Curve exploit | −1.812 | **−2.065** | −2.014 | **0.291** / 0.497 | 0.347 / 0.669 | 0.315 / **0.306** |
 
-The sparse gate keeps two of six inputs for the price process, the stablecoin peg and 7-day volatility. [TBD: candidate, e2.md. It beats no inputs on three of four crises and all inputs on two, Terra and Curve. On the USDC depeg it is worse than no inputs (−1.553 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.005 per borrower-day of the other arms.] The rollouts separate the protocols. [TBD: candidate, real_e2_seeds/seeds.md. On Compound v2 the sparse arm has the lowest mean on all four crises and is lowest in 16 of 20 seed-crisis pairs. On Aave v2 the three arms overlap: each 95% interval contains the other two means on every crisis, the sparse arm has the lowest mean on FTX only, and the single-seed wins of the 2026-12-06 run on FTX and the USDC depeg do not hold over seeds.] Because the borrower's gate keeps nothing, the sparse and no-input arms differ in the rollouts only through the price process. [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows. A sensitivity on the 2022-06-10 window (Appendix F) scores every arm an order of magnitude worse than on the four crises, 7.4 to 7.5 on Aave v2 and 7.7 to 8.3 on Compound v2, with no arm ahead; the 2021-05-18 window lies inside the training period and needs refits.]
+The sparse gate keeps three of six inputs for the price process: log gas, the stablecoin peg and 7-day volatility. [TBD: candidate, real_e2/e2.md; author check. It beats no inputs on three of four crises and all inputs on two, Terra and FTX. On the USDC depeg it is worse than no inputs (−1.567 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.007 per borrower-day of the other arms.] The rollouts favor the sparse arm more on Compound v2 than on Aave v2. [TBD: candidate, real_e2_seeds/seeds.md; author check. On Compound v2 the sparse arm has the lowest mean on three of four crises, all inputs on FTX, and is lowest in 15 of 20 seed-crisis pairs; its interval is separated from the all-inputs arm on the Curve exploit only. On Aave v2 the sparse arm has the lowest mean on Terra and the USDC depeg, all inputs on FTX and no inputs on the Curve exploit, 10 of 20 pairs, and its interval overlaps both other arms on every crisis. Of the seed-0 sparse wins on Aave v2 (Terra, FTX and the USDC depeg, real_e2/e2.md), Terra and the USDC depeg hold over seeds and FTX does not.] Because the borrower's gate keeps nothing, the sparse and no-input arms differ in the rollouts only through the price process. [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows. A sensitivity on the 2022-06-10 window (Appendix F; real_e2_extra/seeds.md) scores every arm an order of magnitude worse than on the four crises, 7.0 to 7.3 on Aave v2 and 7.5 to 8.2 on Compound v2, with the sparse arm lowest on both and its interval separated from the no-input arm on Compound v2 only; the 2021-05-18 window lies inside the training period and needs refits.]
 
 ## 5.5 Ablations
 
