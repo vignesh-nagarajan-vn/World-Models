@@ -15,7 +15,10 @@ Seeds, sizes, splits, thresholds and the tuning budget live in one `CONFIG` dict
   it computes anything.
 - A script stops if the folder already holds results from another hash.
 - A change to a threshold needs a dated line in `REVISIONS` saying what changed and why.
-  The lines written so far each predate the result they affect.
+  Every line but one predates the result it affects. The exception is the 2026-12-20 v4
+  line (`real.gas_series`, the gas series before London), written after the imputed-gas
+  results and the paid-gas sensitivity had been seen; it changed no threshold, split,
+  window, grid or metric, and the runs it replaces are archived.
 
 ## Multi-seed runs (`experiments/run_multiseed.py`)
 
@@ -139,7 +142,11 @@ training moments is its fitting step.
 
 The same protocols run on the chain data, with the frozen section `CONFIG["real"]` of
 `protocol_config.py` (hash written to each result folder before anything is computed; a
-REVISIONS line dates the section). What differs from the synthetic drivers:
+REVISIONS line dates the section). The current revision is 2026-12-20 v4, which added
+`gas_series`: the real sections hash to `7caafc3bd2da4926`, and to `d6311e40aeb3cecd` with
+the ablation section. The 2026-12-06 folders under the earlier hashes (`d2022657b4e8b77a`
+and `a49a6b60e84d940c`) are archived in `results/archive_2026-12-06_imputed_gas/`, and the
+same folder names are being rewritten under v4. What differs from the synthetic drivers:
 
 - **State.** The simulator's two-asset `WorldState` is built from a position snapshot
   (`wmcredit/data/real_world.world_state_from_snapshot`): each position's collateral
@@ -147,10 +154,13 @@ REVISIONS line dates the section). What differs from the synthetic drivers:
   market's debt-weighted threshold, and its debt becomes USD. The pool is the day's
   WETH/stable depth from the DEX panel, the rate curve the protocol's stablecoin curve.
   The collapse error against the full multi-asset map is measured in E3 (Corollary 1).
-- **Step and inputs.** One UTC day. The six exogenous inputs are log base fee (imputed by
-  regression on congestion before London), the USDC peg, 7-day volatility, congestion, the
-  ETH return and the DEX share of volume, built from the exchange prices, the gas table and
-  the DEX panel (`real_world.daily_exogenous`).
+- **Step and inputs.** One UTC day. The six exogenous inputs are log gas (the daily median
+  base fee from London, 2021-08-05, and the median price paid per transaction before it,
+  `results/d1_gas/gas_price_daily.csv`; `real.gas_series`, v4), the USDC peg, 7-day
+  volatility, congestion, the ETH return and the DEX share of volume, built from the
+  exchange prices, the gas tables and the DEX panel (`real_world.daily_exogenous`).
+  `real_common.py` passes the paid series by default; `WM_IMPUTED_GAS=1` rebuilds the
+  regression-on-congestion imputation of the archived 2026-12-06 runs.
 - **Fitted layers.** The borrower checkpoint of the arm (`run_w2_borrower_real.py`, with
   history features; types for known addresses from their training posterior, history from
   the panel at the window start), the liquidator's slippage fit, the daily-step arbitrageur
