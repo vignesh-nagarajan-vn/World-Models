@@ -1,0 +1,613 @@
+{
+ "price_process": {
+  "none": {
+   "gate_open": [],
+   "by_crisis": {
+    "Terra/UST": {
+     "days": 61,
+     "nll": -1.474603210022705,
+     "realised_vol": 0.043118509827103024
+    },
+    "FTX": {
+     "days": 61,
+     "nll": -1.1748584643620272,
+     "realised_vol": 0.048645504433997185
+    },
+    "USDC depeg": {
+     "days": 61,
+     "nll": -1.609437795527326,
+     "realised_vol": 0.029581402774386603
+    },
+    "Curve exploit": {
+     "days": 61,
+     "nll": -1.8121039244003059,
+     "realised_vol": 0.01854089004774396
+    }
+   }
+  },
+  "dense": {
+   "gate_open": [
+    "log_gas",
+    "peg",
+    "vol_7d",
+    "congestion",
+    "eth_ret",
+    "dex_volume_share"
+   ],
+   "by_crisis": {
+    "Terra/UST": {
+     "days": 61,
+     "nll": -1.4965012496058911,
+     "realised_vol": 0.043118509827103024
+    },
+    "FTX": {
+     "days": 61,
+     "nll": -1.340081435774106,
+     "realised_vol": 0.048645504433997185
+    },
+    "USDC depeg": {
+     "days": 61,
+     "nll": -1.660775103388724,
+     "realised_vol": 0.029581402774386603
+    },
+    "Curve exploit": {
+     "days": 61,
+     "nll": -2.0647330188679764,
+     "realised_vol": 0.01854089004774396
+    }
+   }
+  },
+  "sparse": {
+   "gate_open": [
+    "log_gas",
+    "peg",
+    "vol_7d"
+   ],
+   "by_crisis": {
+    "Terra/UST": {
+     "days": 61,
+     "nll": -1.508764736775908,
+     "realised_vol": 0.043118509827103024
+    },
+    "FTX": {
+     "days": 61,
+     "nll": -1.3811535840133835,
+     "realised_vol": 0.048645504433997185
+    },
+    "USDC depeg": {
+     "days": 61,
+     "nll": -1.5671940007729095,
+     "realised_vol": 0.029581402774386603
+    },
+    "Curve exploit": {
+     "days": 61,
+     "nll": -2.0136811454245707,
+     "realised_vol": 0.01854089004774396
+    }
+   }
+  }
+ },
+ "seed": 3,
+ "extra_crises": {},
+ "aave_v2": {
+  "borrower": {
+   "none": {
+    "K": 6,
+    "gate_open": [],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 490833,
+      "nll": 0.14601920545101166,
+      "observed_action_rate": 0.03314365578516522
+     },
+     "FTX": {
+      "rows": 513199,
+      "nll": 0.13233515620231628,
+      "observed_action_rate": 0.031007464940500662
+     },
+     "USDC depeg": {
+      "rows": 514942,
+      "nll": 0.09681255370378494,
+      "observed_action_rate": 0.021243169133611163
+     },
+     "Curve exploit": {
+      "rows": 466492,
+      "nll": 0.059318892657756805,
+      "observed_action_rate": 0.011650789295422001
+     }
+    }
+   },
+   "dense": {
+    "K": 6,
+    "gate_open": [
+     "vol_7d",
+     "peg",
+     "eth_ret",
+     "congestion"
+    ],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 490833,
+      "nll": 0.1456131935119629,
+      "observed_action_rate": 0.03314365578516522
+     },
+     "FTX": {
+      "rows": 513199,
+      "nll": 0.13210216164588928,
+      "observed_action_rate": 0.031007464940500662
+     },
+     "USDC depeg": {
+      "rows": 514942,
+      "nll": 0.09686863422393799,
+      "observed_action_rate": 0.021243169133611163
+     },
+     "Curve exploit": {
+      "rows": 466492,
+      "nll": 0.06003750115633011,
+      "observed_action_rate": 0.011650789295422001
+     }
+    }
+   },
+   "sparse": {
+    "K": 6,
+    "gate_open": [],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 490833,
+      "nll": 0.14980219304561615,
+      "observed_action_rate": 0.03314365578516522
+     },
+     "FTX": {
+      "rows": 513199,
+      "nll": 0.1365119218826294,
+      "observed_action_rate": 0.031007464940500662
+     },
+     "USDC depeg": {
+      "rows": 514942,
+      "nll": 0.10140147060155869,
+      "observed_action_rate": 0.021243169133611163
+     },
+     "Curve exploit": {
+      "rows": 466492,
+      "nll": 0.06457103788852692,
+      "observed_action_rate": 0.011650789295422001
+     }
+    }
+   }
+  },
+  "rollouts": {
+   "Terra/UST": {
+    "none": {
+     "windows": [
+      "aave_v2@2022-05-01",
+      "aave_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 5195343.7657144945,
+     "crps_n_liq": 52.80500000000001,
+     "scaled_crps": 0.44741494751661515,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "dense": {
+     "windows": [
+      "aave_v2@2022-05-01",
+      "aave_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 9185967.669972297,
+     "crps_n_liq": 40.67999999999999,
+     "scaled_crps": 0.60267906128227,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "aave_v2@2022-05-01",
+      "aave_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 8838779.714911982,
+     "crps_n_liq": 23.15,
+     "scaled_crps": 0.5227115773354071,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    }
+   },
+   "FTX": {
+    "none": {
+     "windows": [
+      "aave_v2@2022-11-01",
+      "aave_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 414594.07107698155,
+     "crps_n_liq": 23.294999999999995,
+     "scaled_crps": 0.10393803023882983,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "dense": {
+     "windows": [
+      "aave_v2@2022-11-01",
+      "aave_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 170103.90583958698,
+     "crps_n_liq": 21.65,
+     "scaled_crps": 0.08588666102864942,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "aave_v2@2022-11-01",
+      "aave_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 354145.2285621592,
+     "crps_n_liq": 17.905,
+     "scaled_crps": 0.08165476042086256,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    }
+   },
+   "USDC depeg": {
+    "none": {
+     "windows": [
+      "aave_v2@2023-03-01",
+      "aave_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 233460.2808587859,
+     "crps_n_liq": 41.11999999999999,
+     "scaled_crps": 0.15866458190468136,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "dense": {
+     "windows": [
+      "aave_v2@2023-03-01",
+      "aave_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 91205.25823030242,
+     "crps_n_liq": 35.135,
+     "scaled_crps": 0.13018190700307913,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "aave_v2@2023-03-01",
+      "aave_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 285338.67630766507,
+     "crps_n_liq": 40.985,
+     "scaled_crps": 0.16076393632235714,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    }
+   },
+   "Curve exploit": {
+    "none": {
+     "windows": [
+      "aave_v2@2023-07-01",
+      "aave_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 1019332.8324963327,
+     "crps_n_liq": 67.37,
+     "scaled_crps": 0.29164908864247147,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "dense": {
+     "windows": [
+      "aave_v2@2023-07-01",
+      "aave_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 103620.08660271097,
+     "crps_n_liq": 91.115,
+     "scaled_crps": 0.33098373104148604,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "aave_v2@2023-07-01",
+      "aave_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 261214.95069413594,
+     "crps_n_liq": 98.72,
+     "scaled_crps": 0.36602301034981133,
+     "scale": [
+      10045725.086017113,
+      139.82142857142858
+     ]
+    }
+   }
+  }
+ },
+ "compound_v2": {
+  "borrower": {
+   "none": {
+    "K": 6,
+    "gate_open": [],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 252493,
+      "nll": 0.1241905689239502,
+      "observed_action_rate": 0.028388905831052743
+     },
+     "FTX": {
+      "rows": 204985,
+      "nll": 0.0739411786198616,
+      "observed_action_rate": 0.01682562138693075
+     },
+     "USDC depeg": {
+      "rows": 187778,
+      "nll": 0.05521784722805023,
+      "observed_action_rate": 0.013063298149943017
+     },
+     "Curve exploit": {
+      "rows": 174699,
+      "nll": 0.04351513087749481,
+      "observed_action_rate": 0.00977681612373282
+     },
+     "Black Thursday": {
+      "rows": 60417,
+      "nll": 0.36176973581314087,
+      "observed_action_rate": 0.11433867951073373
+     }
+    }
+   },
+   "dense": {
+    "K": 6,
+    "gate_open": [
+     "vol_7d",
+     "peg",
+     "eth_ret",
+     "congestion"
+    ],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 252493,
+      "nll": 0.12656421959400177,
+      "observed_action_rate": 0.028388905831052743
+     },
+     "FTX": {
+      "rows": 204985,
+      "nll": 0.07441059499979019,
+      "observed_action_rate": 0.01682562138693075
+     },
+     "USDC depeg": {
+      "rows": 187778,
+      "nll": 0.05504128336906433,
+      "observed_action_rate": 0.013063298149943017
+     },
+     "Curve exploit": {
+      "rows": 174699,
+      "nll": 0.0432346947491169,
+      "observed_action_rate": 0.00977681612373282
+     },
+     "Black Thursday": {
+      "rows": 60417,
+      "nll": 0.3619276285171509,
+      "observed_action_rate": 0.11433867951073373
+     }
+    }
+   },
+   "sparse": {
+    "K": 6,
+    "gate_open": [],
+    "by_crisis": {
+     "Terra/UST": {
+      "rows": 252493,
+      "nll": 0.12525643408298492,
+      "observed_action_rate": 0.028388905831052743
+     },
+     "FTX": {
+      "rows": 204985,
+      "nll": 0.07717302441596985,
+      "observed_action_rate": 0.01682562138693075
+     },
+     "USDC depeg": {
+      "rows": 187778,
+      "nll": 0.05863970145583153,
+      "observed_action_rate": 0.013063298149943017
+     },
+     "Curve exploit": {
+      "rows": 174699,
+      "nll": 0.04687061905860901,
+      "observed_action_rate": 0.00977681612373282
+     },
+     "Black Thursday": {
+      "rows": 60417,
+      "nll": 0.36841249465942383,
+      "observed_action_rate": 0.11433867951073373
+     }
+    }
+   }
+  },
+  "rollouts": {
+   "Terra/UST": {
+    "none": {
+     "windows": [
+      "compound_v2@2022-05-01",
+      "compound_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 15482815.597708523,
+     "crps_n_liq": 31.605,
+     "scaled_crps": 1.8121382747433095,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "dense": {
+     "windows": [
+      "compound_v2@2022-05-01",
+      "compound_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 25612815.27756656,
+     "crps_n_liq": 42.495,
+     "scaled_crps": 2.9215472670689504,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "compound_v2@2022-05-01",
+      "compound_v2@2022-06-01"
+     ],
+     "crps_liq_volume": 26913514.261979036,
+     "crps_n_liq": 50.199999999999996,
+     "scaled_crps": 3.113109023309409,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    }
+   },
+   "FTX": {
+    "none": {
+     "windows": [
+      "compound_v2@2022-11-01",
+      "compound_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 5962677.16133558,
+     "crps_n_liq": 30.205,
+     "scaled_crps": 0.8383163762360022,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "dense": {
+     "windows": [
+      "compound_v2@2022-11-01",
+      "compound_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 2707675.1913548736,
+     "crps_n_liq": 18.45,
+     "scaled_crps": 0.41754665081952425,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "compound_v2@2022-11-01",
+      "compound_v2@2022-12-01"
+     ],
+     "crps_liq_volume": 4784174.577111534,
+     "crps_n_liq": 29.424999999999997,
+     "scaled_crps": 0.7130419294716417,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    }
+   },
+   "USDC depeg": {
+    "none": {
+     "windows": [
+      "compound_v2@2023-03-01",
+      "compound_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 3652174.6994098863,
+     "crps_n_liq": 18.935000000000002,
+     "scaled_crps": 0.5168554493200062,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "dense": {
+     "windows": [
+      "compound_v2@2023-03-01",
+      "compound_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 3342696.748145747,
+     "crps_n_liq": 17.99,
+     "scaled_crps": 0.47819404930628434,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "compound_v2@2023-03-01",
+      "compound_v2@2023-04-01"
+     ],
+     "crps_liq_volume": 2051053.3596365163,
+     "crps_n_liq": 16.365,
+     "scaled_crps": 0.3348955686080737,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    }
+   },
+   "Curve exploit": {
+    "none": {
+     "windows": [
+      "compound_v2@2023-07-01",
+      "compound_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 3661694.271614104,
+     "crps_n_liq": 16.294999999999998,
+     "scaled_crps": 0.4972595971357783,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "dense": {
+     "windows": [
+      "compound_v2@2023-07-01",
+      "compound_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 5222291.793488776,
+     "crps_n_liq": 17.61,
+     "scaled_crps": 0.6653474976126502,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    },
+    "sparse": {
+     "windows": [
+      "compound_v2@2023-07-01",
+      "compound_v2@2023-08-01"
+     ],
+     "crps_liq_volume": 1158819.8216396044,
+     "crps_n_liq": 16.169999999999998,
+     "scaled_crps": 0.24313158354477885,
+     "scale": [
+      4943371.664370471,
+      64.2063492063492
+     ]
+    }
+   }
+  }
+ }
+}
