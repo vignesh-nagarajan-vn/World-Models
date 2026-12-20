@@ -187,6 +187,22 @@ Both on real data, neither author-checked.
 | RQ1 rule learner | `experiments/run_rq1_rule_learner.py`, protocol `experiments/rq1_rule_learner_protocol.json` (committed before the run) | At the 55 events of `run_composition.py`, two learners trained on every earlier snapshot with exact eligibility labels. A gradient-boosted classifier that reads per-asset balances and parameters is 97.6% accurate under the old parameters (all-healthy scores 82.6%) but predicts 148 newly liquidatable borrowers, none among the exact 504 ($14.98M; exposure error $14.95M). A boundary that never reads parameters predicts none ([report](experiments/results/rq1_rule_learner/rule_learner.md)) |
 | Ablations on real data (2026-12-14) | `experiments/run_real_ablations.py` (protocol `CONFIG["ablations_real"]`, set before the run), `experiments/real_ablation_tail_check.py` | Seven swaps of the proposed design (sparse gate, history, K = 6 types, position book, learned liquidator, exact rules) on the E3 windows, five seeds, paired differences. The full model reproduces E3's Compound v2 world-model scores on all five seeds. Learned rules worsen test CRPS by 1.29 (Aave v2) and 0.34 (Compound v2), with half the cascades at 40 to 2,000 times the realised median size; the one-position book by 0.73 and 1.74. The rule liquidator beats the learned one (−0.30, −0.78). Gate, history and types matter on one protocol or none ([table](experiments/results/real_ablations/ablations.md), [sizes](experiments/results/real_ablations/tail_check.md)) |
 
+## Added 2026-12-20: gas before London, E2 over seeds, sequence-baseline tails, three sensitivities
+
+All on real data, none author-checked. The frozen runs of 2026-12-06 and 2026-12-14 stay as they are;
+the sensitivities below live in their own folders and are labelled as outside the frozen protocols.
+
+| Piece | Where | Result |
+|---|---|---|
+| Gas prices before London | `d1-data-pipeline/scripts/aws_gas_prices.py`, `experiments/results/d1_gas/gas_price_daily.csv`, `experiments/check_gas_imputation.py` | The median, p10 and p90 price paid per transaction per day for all 2,066 days, from two columns of the public transactions table (13 minutes, keyless). Against it the congestion imputation of `real_world.daily_exogenous` has correlation −0.19 on the pre-London days Aave v2's fits read and −0.74 on Compound v2's, and misses the level by about a factor of two (40 against 75 gwei, 42 against 24). Post-London the paid median sits 12.5% above the base fee ([check](experiments/results/d1_gas/gas_imputation_check.md)) |
+| The paid series wired in | `real_world.daily_exogenous(gas_price_csv=...)`, `real_common.load_protocol_data` under `WM_PAID_GAS=1`, `run_w2_arb_price_real.py --gas-price-csv`, `run_w2_liquidator_real.py --gas-source paid` | Default behaviour unchanged; the frozen json and md reproduce byte for byte without the new flags |
+| Fits under the paid series (sensitivity) | `experiments/results/w2_real_paid_gas/` | Arbitrageur: closed fraction sigmoid(2.80 − 0.25 log gas) per hour instead of sigmoid(−0.47 + 0.68 log gas), so the gas sign flips to the cost story at about the same level for test-period gas. Price process: the daily sparse gate keeps log gas, peg and 7-day volatility (held-out NLL −1.684 against −1.736 frozen; crisis days −1.618 against −1.622). Liquidator: Aave v2 from 2020-12-05 (18.5k eligible rows) gives 655k gas units and a $223 margin, consistent with the gate but further from the base rate out of sample; Compound v2 stays unidentified with paid gas from 2019-05, with the gas units fixed at Aave v2's value, and with both ([rows](docs/W2_real_fit.md)) |
+| E2 over five seeds | `run_real_e2.py --seed S`, `aggregate_real_e2_seeds.py` | Seed 0 reproduces the 2026-12-06 run within thread noise; the likelihood columns are identical across seeds. Rollouts: on Compound v2 the sparse arm has the lowest mean scaled CRPS on all four crises and is lowest in 16 of 20 seed-crisis pairs; on Aave v2 the three arms overlap and sparse is lowest on FTX only, so the seed-0 wins on FTX and the USDC depeg do not hold ([seeds](experiments/results/real_e2_seeds/seeds.md)) |
+| A sixth window for E2 (sensitivity) | `run_real_e2.py --extra-crisis stETH=2022-06-10`, `experiments/results/real_e2_extra/` | The 2022-06-10 cascade lies after the training period, so it can be scored held out: scaled CRPS 7.39 [6.89, 7.89], 7.52, 7.53 (none, dense, sparse) over three Aave v2 windows and 8.27, 7.70, 7.85 over six Compound v2 windows, an order of magnitude above the four crises, with no arm ahead. 2021-05-18 lies inside the training period and needs refits |
+| E2 and E3 under the paid gas series (sensitivity, seed 0) | `experiments/results/real_e2_paid_gas/`, `experiments/results/real_e3_paid_gas/` | E2: the refitted sparse price gate beats all inputs on Terra and FTX instead of Terra and Curve, and the sparse rollouts are lowest on three of four crises on each protocol (one seed, inside the five-seed overlap). E3: the world model's test CRPS falls from 3.72 to 3.37 on Aave v2 and from 4.62 to 4.37 on Compound v2, below the five-seed intervals of `real_e3_seeds`; its Aave v2 tail moves toward the realised one (Hill 0.87 against 1.06, KS 0.25 against 0.38) and its Compound v2 tail stays too light (Hill 1.26 against 1.80); the RSSM and transformer, whose training inputs carried the imputed series, improve most (3.43 against 4.40, 5.48 against 11.34 on Aave v2); the ABM, Hawkes, GARCH and every M1 number are unchanged. One seed |
+| Tail statistics for the sequence baselines | `run_real_e3_seq_tails.py`, `experiments/results/real_e3_seq_tails/` | Refits the RSSM and transformer with the configuration the harness selected for each seed (the refit reproduces the harness's test CRPS), rolls them 30 days from every test state with the simulators' rollout seeds and applies the cascade definition to the sampled daily volume. The pooled refit CRPS matches `real_e3_seeds` within 0.01 on every row. Over five seeds the two produce 279 to 501 cascades against 40 and 53 realised, at a CVaR of $92M to $340M against $48M and $35M, so the upper-tail KS is undefined except for the Compound v2 transformer in two seeds (0.46, 0.24); Hill 1.88 [1.15, 2.60] and 2.55 [1.13, 3.97] for the RSSM against 0.77 and 0.49 realised, and 4.30 and 6.26 with uninformative intervals for the transformer ([table](experiments/results/real_e3_seq_tails/seq_tails.md)) |
+| Type draws redrawn per seed (sensitivity) | `run_real_e3_types.py`, `experiments/results/real_e3_types/` | The selected world-model arm with the type draw seeded per seed, scored harness-style on the test windows with 30-day tails, against the fixed draw of Table 1. The fixed-draw row reproduces `real_e3_seeds` within 0.04 scaled CRPS per seed. Redrawing changes nothing beyond noise: paired difference −0.07 [−0.37, 0.22] on Aave v2 and −0.07 [−0.51, 0.37] on Compound v2, KS within 0.01, cascades within ten ([table](experiments/results/real_e3_types/types.md)) |
+
 ## Layout
 
 ```
@@ -280,16 +296,20 @@ repo's CLAUDE.md notes.
 ## What to do next, in order
 
 The real replay and G1 ran on 2026-11-22, D1's exchange prices and depth, the rest of W2
-and the first real-data E1 to E3 on 2026-12-06. What is left:
+and the first real-data E1 to E3 on 2026-12-06, the seeds and ablations on 2026-12-14, and
+the gas series, E2 seeds, sequence tails and sensitivities on 2026-12-20. Every paper
+section and appendix is drafted in `paper/` with the real-data numbers as candidates. What
+is left:
 
-1. The authors review the results of 2026-11-23 and 2026-12-06 (the sections above,
-   `docs/W2_real_fit.md`, `experiments/results/real_e1`, `real_e2`, `real_e3`) and the
-   RQ3-first proposal (`paper/proposal-rq3-lead.md`).
+1. The authors check every `[TBD: candidate ...]` placeholder in `paper/` against its
+   result file (the sections above, `docs/W2_real_fit.md`, `experiments/results/real_e1`,
+   `real_e2`, `real_e3`, `real_e3_seeds`, `real_e2_seeds`, `real_ablations`).
 2. Decide the three fallbacks: the price impact pinned to the Kyle bound (an upper bound,
    so λ̂ and the simulated price moves are conservative), the Compound v2 liquidator on
-   Aave v2 costs, and the pool-fee dead zone. Each has a recorded alternative in the fit
-   note.
-3. Finish D1: gas prices before London (transactions table), and a liquidator cost fit for
-   Compound v2 that is identified (hourly eligibility, or a different gate).
-4. Rerun E1 to E3 after those decisions, merge the replay statistics into Appendix A and
-   write the results sentences the paper plan leaves as `[TBD: ...]`.
+   Aave v2 costs (now unidentified in four variants, so the fallback stands on evidence),
+   and the pool-fee dead zone.
+3. Decide whether the next full run fits on the paid gas series (`WM_PAID_GAS=1` and
+   `--gas-price-csv`; it changes the arbitrageur's gas sign and the price gate's inputs),
+   whether the type draw takes the seed, and whether RQ2 adds the June 2022 window.
+4. Rerun E1 to E3 and refreeze if any of those change, then fill the placeholders and
+   convert to the template.
