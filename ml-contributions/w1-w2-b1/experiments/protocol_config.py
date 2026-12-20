@@ -117,6 +117,10 @@ CONFIG = {
     "real": {
         "protocols": ["aave_v2", "compound_v2"],
         "step": "one UTC day",
+        "gas_series": "log gas is the daily median base fee from London (2021-08-05); before it, the daily median gas price "
+                      "paid per transaction (results/d1_gas/gas_price_daily.csv, D1 transactions table). Adopted 2026-12-20 "
+                      "(v4); every run before it (2026-12-06 to 2026-12-20) imputed the pre-London days from block congestion; "
+                      "those runs are archived in results/archive_2026-12-06_imputed_gas",
         "H_days": 7,                              # outcome horizon, as in the G1 position check
         "context_days": 30,                       # history the sequence models condition on
         "train_end": "2022-01-01",                # fits use days before this, outside crisis windows (the W2 real-fit protocol)
@@ -250,6 +254,15 @@ REVISIONS = [
     "reuses the windows, budget and tail statistics of real.e3 and the fits of W2; the only new fit is the learned protocol layer. "
     "A smoke run on three test windows (output discarded) showed the synthetic bonus estimator returning -1 on Aave v2, because "
     "in-kind ETH-debt liquidations sell no collateral; the bonus median was restricted to steps that sold collateral before the full run.",
+    "2026-12-20 v4, after the imputed-gas results had been seen: real.gas_series added. The base fee exists only from London "
+    "(2021-08-05), and every run before this revision (2026-12-06 to 2026-12-20: E1 to E3, the E2 and E3 seeds, the ablations, "
+    "the sequence-baseline tails and the type redraw) imputed log gas before it from block congestion (and the arbitrageur's "
+    "hourly fit filled those hours with the sample median). On 2026-12-20 the price paid per transaction per day entered D1 for "
+    "every day from 2019; against it the imputation has correlation -0.19 (Aave v2 rows) and -0.74 (Compound v2 rows) and misses "
+    "the level by about a factor of two (results/d1_gas/gas_imputation_check.md). A sensitivity under the paid series (seed 0) "
+    "flipped the arbitrageur's gas slope to the cost story and lowered the world model's E3 test CRPS on both protocols with the "
+    "M1 numbers unchanged. The authors adopted the paid series on 2026-12-20; no threshold, split, window, grid or metric "
+    "changed, and the imputed-gas runs are kept in results/archive_2026-12-06_imputed_gas and reported in the paper's Appendix F.",
 ]
 
 
