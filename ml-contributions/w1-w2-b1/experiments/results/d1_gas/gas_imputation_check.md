@@ -19,4 +19,4 @@ The gap is the priority fee, so the two series are not spliced: the base fee sta
 | aave_v2 | 248 | -0.497 | 0.964 | -0.19 | 40.1 | 75.0 | 20 to 170 |
 | compound_v2 | 821 | +0.511 | 1.321 | -0.74 | 42.0 | 24.0 | 7 to 133 |
 
-The imputation enters only `log_gas` (x[0]), which the arbitrageur's closed fraction and the dense price-process arm read; the borrower's inputs do not include it and the liquidator fit starts at London. Set `WM_PAID_GAS=1` to build the exogenous features from the paid price (`real_common.load_protocol_data`); the frozen 2026-12-06 runs used the imputation.
+The imputation enters only `log_gas` (x[0]), which the arbitrageur's closed fraction and the dense price-process arm read; the borrower's inputs do not include it and the liquidator fit starts at London. Since 2026-12-20 (real.gas_series, v4) the paid price fills the pre-London days of the exogenous features by default (`real_common.load_protocol_data`); `WM_IMPUTED_GAS=1` rebuilds the imputation the archived 2026-12-06 runs used.

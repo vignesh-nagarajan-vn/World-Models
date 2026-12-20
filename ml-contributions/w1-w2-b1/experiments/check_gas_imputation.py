@@ -78,8 +78,8 @@ def main(argv=None) -> int:
         L.append(f"| {proto} | {r['imputed_feature_rows']} | {r['mean_log_gap']:+.3f} | {r['rmse_log']:.3f} | {r['corr_log']:.2f} | {r['median_imputed_gwei']:.1f} | "
                  f"{r['median_paid_gwei']:.1f} | {r['p10_paid_gwei']:.0f} to {r['p90_paid_gwei']:.0f} |")
     L += ["", "The imputation enters only `log_gas` (x[0]), which the arbitrageur's closed fraction and the dense price-process arm read; the borrower's "
-          "inputs do not include it and the liquidator fit starts at London. Set `WM_PAID_GAS=1` to build the exogenous features from the paid price "
-          "(`real_common.load_protocol_data`); the frozen 2026-12-06 runs used the imputation.", ""]
+          "inputs do not include it and the liquidator fit starts at London. Since 2026-12-20 (real.gas_series, v4) the paid price fills the pre-London days of the exogenous features by default "
+          "(`real_common.load_protocol_data`); `WM_IMPUTED_GAS=1` rebuilds the imputation the archived 2026-12-06 runs used.", ""]
     open(os.path.join(a.out, "gas_imputation_check.md"), "w", encoding="utf-8").write("\n".join(L))
     print("\n".join(L))
     return 0
