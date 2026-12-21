@@ -20,7 +20,14 @@ The count columns of `seeds.md`, `seq_tails.md` and `ablations.md` pool 6 rollou
 
 | Ablation row | Pooled cascades | Per window | Ratio to realised |
 | --- | --- | --- | --- |
-| full | 404 (1 seed) | 5.18 (1 seed) | 1.32 (1 seed) |
+| full | 424 [406, 443] | 5.44 [5.20, 5.68] | 1.39 [1.33, 1.45] |
+| gate_none | 438 [423, 453] | 5.62 [5.43, 5.81] | 1.43 [1.38, 1.48] |
+| gate_dense | 385 [366, 404] | 4.94 [4.70, 5.18] | 1.26 [1.20, 1.32] |
+| no_history | 435 [414, 457] | 5.58 [5.31, 5.86] | 1.42 [1.35, 1.49] |
+| pooled_k1 | 417 [396, 438] | 5.35 [5.08, 5.62] | 1.36 [1.30, 1.43] |
+| aggregate_book | 0 [-0, 1] | 0.00 [-0.00, 0.01] | 0.00 [-0.00, 0.00] |
+| rule_liquidator | 442 [430, 455] | 5.67 [5.51, 5.84] | 1.45 [1.40, 1.49] |
+| learned_protocol | 197 [191, 202] | 2.52 [2.45, 2.59] | 0.64 [0.62, 0.66] |
 
 ## compound_v2
 
