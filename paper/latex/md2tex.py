@@ -86,7 +86,7 @@ def placeholders(s: str, where: str) -> str:
         else:
             val = clean(raw)
             report.append(f"VALUE   {where}: {raw[:200]!r} -> {val[:200]!r}")
-            if val and len(val) > 60 and val[-1] not in ".:" and re.match(r"\s+[A-Z*\[]|\s*$", s[k: k + 3]) and re.search(r"(?:^|[.*:]\s*)$", s[i:j]):
+            if val and len(val) > 60 and val[-1] not in ".:" and re.match(r"\s+[A-Z*\[]|\s*$|\n(?:\n|- |\d)", s[k: k + 3]) and re.search(r"(?:^|[.*:]\s*)$", s[i:j]):
                 val += "."                                          # the placeholder was a whole sentence
             if val and val[0].islower() and re.search(r"(?:^|\. |RQ\d: |\n\n)$", s[i:j]) and " " in val:
                 val = val[0].upper() + val[1:]

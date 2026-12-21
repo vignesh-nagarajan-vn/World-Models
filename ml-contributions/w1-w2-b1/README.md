@@ -316,7 +316,8 @@ sections, a2cf6713111648c9 with the ablation section.
 | What remains | `experiments/check_real_e3_defence.py` | With every borrower frozen, 60% of the debt the Compound v2 replay liquidates (positions of $1M or more) belongs to borrowers who in reality cut debt or added collateral first. Training excludes crises, so the agents never see it |
 | Before the largest cascades | `experiments/check_lambda_precascade.py`, `plot_lambda_timeline.py` | Median λ̂ 0.87 just before the 20 largest cascades against 0.45 in ordinary months of the same span (exploratory) |
 
-The type-redraw sensitivity (`real_e3_types`) ran under v4 and was not repeated.
+The type-redraw sensitivity was repeated under v5 the same day (`real_e3_types`): redrawn minus fixed is −0.05 [−0.25, 0.14] in CRPS on Aave v2 and −0.06 [−0.22, 0.11] on
+Compound v2, with intervals about a quarter wider. The fixed row reproduces `real_e3_seeds` exactly.
 
 ## How this maps onto the paper
 
