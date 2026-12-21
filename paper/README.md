@@ -43,6 +43,11 @@ Last updated: 2026-12-21.
 
 Adding them to `references.bib` needs a decision on where paper-only citations go, since the file holds only the selected 15 and the novelty-boundary entries.
 
+## Corrections
+
+- **Cascade counts (2026-12-21).** Section 5.2, Table 4 and Appendix F compared model counts pooled over six rollouts with one realised history. They now use counts per 30-day window (Appendix F.7), which removes the claim that the sequence models produce far too many cascades. The world model's CVaR is now reported, including its overshoot on Compound v2.
+- **E1 correction across events (2026-12-21).** The Benjamini-Hochberg null could not have been otherwise with 19 placebos, so the paper no longer reads it as evidence for policy invariance.
+
 ## Before the template
 
 - Author check of every `[TBD: candidate ...]` placeholder against its file. The paid-gas rerun (v4, adopted 2026-12-20) finished on 2026-12-20 and every candidate was refilled from its folders on 2026-12-20 and 2026-12-21, so the check is one pass.

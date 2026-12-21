@@ -70,7 +70,8 @@ ml-contributions/
                            and run_real_ablations run the experiments on real data (real_common.py shared, run_real_pipeline.sh the chain);
                            aggregate_real_e2_seeds and aggregate_real_e3_seeds pool seeds; run_real_e3_seq_tails and run_real_e3_types
                            add the sequence-baseline tails and the type-redraw sensitivity; check_gas_imputation scores the archived
-                           congestion imputation against the paid gas series; results/ holds the output, with the imputed-gas runs
+                           congestion imputation against the paid gas series; check_real_e3_exposure puts cascade counts on matched exposure
+                           (pooled counts cover six rollouts, the realised count one history) and check_real_e1_power gives E1's p-value floor; results/ holds the output, with the imputed-gas runs
                            under results/archive_2026-12-06_imputed_gas/
     docs/                  W1, W2, B1, M3 notes, real replay, G1 notes, data schema, methods, draft model text
     VERIFICATION.md        independent re-check of M1 and M2, and the review log for this package

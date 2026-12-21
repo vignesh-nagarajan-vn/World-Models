@@ -268,7 +268,7 @@ def render(out: str, h: str) -> str:
          "`experiments/run_real_ablations.py`. Each row swaps one component of the proposed design and is scored on the E3 windows; "
          f"mean over seeds with a Student-t {int(100 * lv)}% interval. A star marks a row whose paired difference from the full model "
          "has an interval excluding 0. The fits are fixed, so the spread over seeds is rollout noise alone. Lower is better in every "
-         "column but Hill and Cascades, which are compared with the realised values. KS upper is n/a when a sample has fewer than two "
+         "column but Hill, which is compared with the realised value, and Cascades. Cascade counts pool six rollouts per test window, so they do not compare with the realised count; real_e3_seeds/exposure.md has both per window. KS upper is n/a when a sample has fewer than two "
          "cascades at or above the pooled 90% quantile; `tail_check.md` (experiments/real_ablation_tail_check.py) shows which sample. "
          "Real chain data; not a paper result until an author has checked it.", ""]
     summary = {}
