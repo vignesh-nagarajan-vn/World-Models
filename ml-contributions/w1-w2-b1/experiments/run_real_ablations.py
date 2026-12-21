@@ -247,6 +247,15 @@ def run(a) -> None:
         json.dump(res, open(os.path.join(a.out, f"quick_{protocol}.json"), "w"), indent=1, default=E3._json)
 
 
+def fmt_n(s: dict) -> str:
+    """fmt, with the seed count appended when some seeds have no value (an undefined KS or a degenerate Hill), so that an
+    interval over two seeds does not read like one over five."""
+    text = fmt(s)
+    if s is not None and s.get("n", 0) >= 2 and s.get("n_missing", 0):
+        text += f" (n={s['n']} of {s['n'] + s['n_missing']})"
+    return text
+
+
 def render(out: str, h: str) -> str:
     lv = CONFIG["ci"]["level"]
     names = dict(METRICS)
@@ -284,14 +293,14 @@ def render(out: str, h: str) -> str:
             for m in COMPACT + ["val_metric"]:
                 star = " *" if x != "full" and diff and diff[x][m]["excludes_zero"] else ""
                 extra = f" (degenerate in {degen[x]})" if m == "abs_hill_gap" and degen[x] else ""
-                cells.append(fmt(grid[x][m]) + star + extra)
+                cells.append(fmt_n(grid[x][m]) + star + extra)
             L.append(f"| {labels[x]} | " + " | ".join(cells) + " |")
         if diff:
             L += ["", "Paired difference from the full model (row minus full):", "",
                   "| Variant | " + " | ".join(names[m] for m in COMPACT) + " |", "| --- |" + " --- |" * len(COMPACT)]
             for x in rows:
                 if x != "full":
-                    L.append(f"| {labels[x]} | " + " | ".join(fmt(diff[x][m]) for m in COMPACT) + " |")
+                    L.append(f"| {labels[x]} | " + " | ".join(fmt_n(diff[x][m]) for m in COMPACT) + " |")
         lp = r.get("learned_protocol")
         if lp:
             L += ["", f"Learned protocol layer: LT {lp['lt']:.3f}, LTV {lp['ltv']:.3f}, bonus {lp['bonus']:.3f}, close factor "

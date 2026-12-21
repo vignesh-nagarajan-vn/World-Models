@@ -46,6 +46,7 @@ def paired_summary(a: Sequence[float], b: Sequence[float], level: float = 0.95) 
     a, b = np.asarray(a, float), np.asarray(b, float)
     ok = np.isfinite(a) & np.isfinite(b)
     out = summarize(a[ok] - b[ok], level)
+    out["n_missing"] = int((~ok).sum())
     out["excludes_zero"] = bool(out["n"] > 1 and (out["lo"] > 0 or out["hi"] < 0))
     return out
 

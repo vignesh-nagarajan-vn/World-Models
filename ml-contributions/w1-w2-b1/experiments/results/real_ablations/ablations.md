@@ -15,7 +15,7 @@ Seeds [0, 1, 2, 3, 4]. Realised cascades over the test days: 40, Hill 0.77.
 | Latent types -> one pooled policy | 3.71 [3.56, 3.85] | 0.169 [-0.0232, 0.362] | 0.275 [0.154, 0.396] | 410 [388, 432] | 0.904 [0.762, 1.05] |
 | Position book -> one aggregate position | 4.46 [4.46, 4.46] * | n/a (degenerate in 2) | 0.667 (n=1) | 0.8 [-0.819, 2.42] * | 1.38 [1.38, 1.38] * |
 | Learned liquidator -> rule liquidator | 3.46 [3.25, 3.67] * | 0.289 [0.145, 0.434] | 0.337 [0.237, 0.438] | 428 [421, 435] * | 1.04 [0.871, 1.21] |
-| Exact protocol layer -> learned layer | 5.04 [4.75, 5.33] * | 0.667 [0.428, 0.906] * | 0.854 [0.808, 0.899] | 194 [188, 200] * | 2.09 [1.68, 2.51] * |
+| Exact protocol layer -> learned layer | 5.04 [4.75, 5.33] * | 0.667 [0.428, 0.906] * | 0.854 [0.808, 0.899] (n=2 of 5) | 194 [188, 200] * | 2.09 [1.68, 2.51] * |
 
 Paired difference from the full model (row minus full):
 
@@ -27,7 +27,7 @@ Paired difference from the full model (row minus full):
 | Latent types -> one pooled policy | -0.0518 [-0.19, 0.0859] | -0.061 [-0.421, 0.299] | -0.0775 [-0.249, 0.0937] | 2.6 [-33.5, 38.7] |
 | Position book -> one aggregate position | 0.706 [0.567, 0.845] | n/a | 0.42 (n=1) | -407 [-425, -388] |
 | Learned liquidator -> rule liquidator | -0.296 [-0.533, -0.0589] | 0.059 [-0.118, 0.236] | -0.0149 [-0.0813, 0.0515] | 20.4 [3.54, 37.3] |
-| Exact protocol layer -> learned layer | 1.28 [0.886, 1.68] | 0.437 [0.226, 0.647] | 0.502 [-0.156, 1.16] | -213 [-229, -198] |
+| Exact protocol layer -> learned layer | 1.28 [0.886, 1.68] | 0.437 [0.226, 0.647] | 0.502 [-0.156, 1.16] (n=2 of 5) | -213 [-229, -198] |
 
 Learned protocol layer: LT 0.752, LTV 0.716, bonus 0.058, close factor 0.50, reserve factor 0.100, utilization range [0.1460500101566684, 0.3975103605371846], fitted on 16 rollouts from 8 training snapshots.
 
@@ -44,7 +44,7 @@ Seeds [0, 1, 2, 3, 4]. Realised cascades over the test days: 53, Hill 0.49.
 | Exogenous gate -> dense inputs | 4.73 [4.56, 4.9] | 1.12 [0.902, 1.33] | 0.711 (n=1) | 388 [355, 422] | 5.39 [3.69, 7.09] * |
 | Borrower history features removed | 4.89 [4.49, 5.29] | 1.08 [0.821, 1.35] | 0.402 [0.33, 0.473] | 479 [457, 501] | 5.36 [3.96, 6.77] * |
 | Latent types -> one pooled policy | 4.71 [4.45, 4.96] | 1.09 [0.854, 1.32] | 0.403 [0.247, 0.559] | 474 [458, 490] | 3.69 [2.14, 5.25] |
-| Position book -> one aggregate position | 6.46 [6.15, 6.76] * | 0.706 [-4.89, 6.31] | 0.425 [-1.8, 2.65] | 2.6 [-2.01, 7.21] * | 0.87 [0.846, 0.893] * |
+| Position book -> one aggregate position | 6.46 [6.15, 6.76] * | 0.706 [-4.89, 6.31] (n=2 of 5) | 0.425 [-1.8, 2.65] (n=2 of 5) | 2.6 [-2.01, 7.21] * | 0.87 [0.846, 0.893] * |
 | Learned liquidator -> rule liquidator | 4.07 [3.77, 4.37] * | 0.645 [0.464, 0.825] | 0.252 [0.206, 0.298] * | 664 [655, 674] * | 2.38 [1.56, 3.2] |
 | Exact protocol layer -> learned layer | 4.89 [4.44, 5.35] | 1.59 [0.765, 2.42] | n/a | 219 [210, 228] * | 10.8 [9.52, 12] * |
 
@@ -56,7 +56,7 @@ Paired difference from the full model (row minus full):
 | Exogenous gate -> dense inputs | 0.161 [-0.189, 0.51] | 0.266 [-0.115, 0.646] | 0.378 (n=1) | -47.6 [-96.1, 0.941] |
 | Borrower history features removed | 0.318 [-0.0662, 0.703] | 0.233 [-0.0989, 0.565] | -0.0563 [-0.173, 0.0606] | 43.4 [-2.09, 88.9] |
 | Latent types -> one pooled policy | 0.136 [-0.129, 0.402] | 0.237 [-0.063, 0.538] | -0.0551 [-0.26, 0.149] | 38.2 [-8.43, 84.8] |
-| Position book -> one aggregate position | 1.88 [1.63, 2.14] | -0.188 [-7.43, 7.06] | 0.00252 [-1.09, 1.09] | -433 [-472, -395] |
+| Position book -> one aggregate position | 1.88 [1.63, 2.14] | -0.188 [-7.43, 7.06] (n=2 of 5) | 0.00252 [-1.09, 1.09] (n=2 of 5) | -433 [-472, -395] |
 | Learned liquidator -> rule liquidator | -0.497 [-0.9, -0.0949] | -0.205 [-0.523, 0.112] | -0.206 [-0.294, -0.118] | 228 [188, 269] |
 | Exact protocol layer -> learned layer | 0.322 [-0.0689, 0.713] | 0.74 [-0.21, 1.69] | n/a | -217 [-248, -185] |
 
