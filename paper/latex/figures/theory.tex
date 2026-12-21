@@ -1,0 +1,27 @@
+% Figure 2: the cascade map, and how a small map error becomes a large cascade error. Schematic, not data.
+\begin{tikzpicture}[x=1in,y=1in,font=\scriptsize,ax/.style={-{Stealth[length=3.5pt]},line width=0.5pt,color=black!60}]
+\begin{scope}
+  \draw[ax] (0,0) -- (1.42,0) node[below left,inner sep=2pt] {drop $D$}; \draw[ax] (0,0) -- (0,1.3);
+  \draw[black!45,line width=0.5pt] (0,0) -- (1.25,1.25) node[above left,inner sep=1pt,color=black!60] {$D$};
+  \draw[wmblue,line width=1pt] (0,0.22) -- (1.32,0.9);
+  \draw[wmorange,line width=1pt,dash pattern=on 3pt off 1.5pt] (0,0.32) -- (1.32,1.0);
+  \node[wmblue,anchor=west] at (0.02,0.12) {$T_\mu$}; \node[wmorange!90!black,anchor=south west] at (0.0,0.38) {$T_\nu$};
+  \fill[wmblue] (0.4537,0.4537) circle (1.6pt); \fill[wmorange] (0.660,0.660) circle (1.6pt);
+  \draw[black!40,densely dotted] (0.4537,0.4537) -- (0.4537,0); \draw[black!40,densely dotted] (0.660,0.660) -- (0.660,0);
+  \draw[{Stealth[length=2.5pt]}-{Stealth[length=2.5pt]},line width=0.5pt] (0.4537,0.07) -- (0.660,0.07);
+  \node[anchor=west,inner sep=1pt,fill=white] at (0.70,0.15) {$\le\dfrac{L_\varphi\eta}{1-\bar\lambda}$};
+  \node[anchor=south,font=\scriptsize\bfseries] at (0.68,1.3) {(a) Stable: $\bar\lambda<1$};
+\end{scope}
+\begin{scope}[xshift=1.72in]
+  \draw[ax] (0,0) -- (1.42,0) node[below left,inner sep=2pt] {drop $D$}; \draw[ax] (0,0) -- (0,1.3);
+  \draw[black!45,line width=0.5pt] (0,0) -- (1.25,1.25);
+  \draw[wmblue,line width=1pt] (0,0.24) -- (0.50,0.42) -- (0.50,0.89) -- (1.32,1.125);
+  \draw[wmorange,line width=1pt,dash pattern=on 3pt off 1.5pt] (0,0.34) -- (0.50,0.5204) -- (0.50,0.99) -- (1.32,1.225);
+  \fill[wmblue] (0.375,0.375) circle (1.6pt); \fill[wmorange] (1.187,1.187) circle (1.6pt);
+  \draw[black!40,densely dotted] (0.375,0.375) -- (0.375,0); \draw[black!40,densely dotted] (1.187,1.187) -- (1.187,0);
+  \draw[{Stealth[length=2.5pt]}-{Stealth[length=2.5pt]},line width=0.5pt] (0.375,0.07) -- (1.187,0.07);
+  \node[fill=white,inner sep=1pt] at (0.79,0.17) {jump $\ge L_\varphi m$};
+  \node[anchor=west,color=black!70,inner sep=1pt] at (0.74,0.52) {wall, mass $m$};\draw[black!40,line width=0.4pt] (0.74,0.55) -- (0.515,0.68);
+  \node[anchor=south,font=\scriptsize\bfseries] at (0.68,1.3) {(b) At a wall};
+\end{scope}
+\end{tikzpicture}

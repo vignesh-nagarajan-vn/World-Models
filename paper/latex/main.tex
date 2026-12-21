@@ -1,0 +1,47 @@
+% The body is generated: edit ../N-*.md and ../appendix-*.md, then run `python md2tex.py`. See ../README.md.
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,amsthm,tabularx,array,enumitem}
+\usepackage{tikz}\usetikzlibrary{arrows.meta}
+\definecolor{wmblue}{HTML}{257DE0}\definecolor{wmorange}{HTML}{F47230}\definecolor{wmgreen}{HTML}{008A17}
+\definecolor{wmred}{HTML}{C62F30}\definecolor{wmgray}{HTML}{666666}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\usepackage{icml2027} % official file, 2026-12-02 version; do not edit it
+\hypersetup{colorlinks=true,linkcolor=[rgb]{0,0.08,0.45},citecolor=[rgb]{0,0.08,0.45},urlcolor=[rgb]{0,0.08,0.45}}
+\setlist{nosep,leftmargin=1.4em,beginpenalty=10000}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% \cand marks a real-data number no author has checked yet. Black here; main-check.tex builds the same
+% paper with those numbers in red. The Markdown source names the file behind each one.
+\newif\ifcheck \ifdefined\checkbuild\checktrue\else\checkfalse\fi
+\newcommand{\cand}[1]{\ifcheck\begingroup\color[rgb]{0.65,0.05,0.05}#1\endgroup\else#1\fi}
+\icmltitlerunning{World Models for Systems with Known Rules and Strategic Agents}
+\begin{document}
+\twocolumn[
+\icmltitle{World Models for Systems with Known Rules and Strategic Agents:\\ Exact Rules, Learned Agents, Real Cascades}
+\begin{icmlauthorlist}\icmlauthor{Anonymous}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@anonymous.org}
+\icmlkeywords{world models, multi-agent systems, interventions, tail risk, decentralized finance}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\begin{abstract}\input{sections/0-abstract}\end{abstract}
+\input{sections/1-introduction}
+\input{sections/2-related-work}
+\input{sections/3-model}
+\input{sections/4-theory}
+\input{sections/5-experiments}
+\input{sections/6-conclusion}
+\label{endofmain}
+\input{sections/statements}
+\bibliography{references,paper_only}
+\bibliographystyle{icml2027}
+\newpage\appendix\onecolumn
+\input{sections/appendix-A-protocol-layer}
+\input{sections/appendix-B-model-layer}
+\input{sections/appendix-C-proofs}
+\input{sections/appendix-D-data}
+\input{sections/appendix-E-protocols}
+\input{sections/appendix-F-additional-results}
+\end{document}

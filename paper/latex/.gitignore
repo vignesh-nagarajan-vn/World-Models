@@ -1,0 +1,10 @@
+# Build output. sections/, references.bib and figures/ are generated too, but kept, with main.pdf, so the folder compiles on its own (Overleaf).
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+build_report.txt
+main-check.pdf
