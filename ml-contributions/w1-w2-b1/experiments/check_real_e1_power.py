@@ -43,6 +43,8 @@ def main() -> int:
          "| Protocol | Assessable | Floor | Needed at the floor | Observed detections | Expected under the null, at most | P(at least observed) |",
          "| --- | --- | --- | --- | --- | --- | --- |"]
     for p, ev in groups.items():
+        if not ev:                                                  # every event withheld by the diagnostic
+            out[p] = {"assessable": 0}; L.append(f"| {p} | 0 | n/a | n/a | 0 | 0.0 | n/a |"); continue
         m = len(ev); floor = min(e["floor"] for e in ev)
         need = math.ceil(floor * m / q - 1e-9); det = sum(e["p_bonferroni"] <= alpha + 1e-12 for e in ev)
         pb = float(binom.sf(det - 1, m, alpha))

@@ -207,6 +207,23 @@ class Window:
     observed: np.ndarray             # observed outcomes over the window (world_model.OUTCOMES)
     params_old: object
     params_new: Optional[object] = None
+    users: Optional[Sequence[str]] = None     # addresses and date of the window's positions, for a borrower with types
+    date: Optional[str] = None                # and history per address (data/real_world.RealBorrower)
+    agents: Optional[tuple] = None            # the types and history drawn for this window, set by place_agents
+
+
+def place_agents(model, w: Window) -> None:
+    """Give the borrower the types and history of this window's positions. The first call draws them; later calls
+    restore the same draw, so every rollout of a window, factual or counterfactual, starts from the same agents."""
+    b = getattr(model, "borrower", None)
+    if w.users is None or not hasattr(b, "set_positions"):
+        return
+    if w.agents is None:
+        b.set_positions(list(w.users), w.date)
+        w.agents = b._init
+    else:
+        b._init = w.agents
+        b.reset()
 
 
 def placebo_p(event_residual: float, placebo_residuals: np.ndarray) -> float:
@@ -219,14 +236,16 @@ def evaluate_event(model, event: Window, placebos: Sequence[Window], ref_obs: Op
                    test_cfg: Optional[dict] = None, overlap_cfg: Optional[dict] = None, n_samples: int = 8, seed: int = 0,
                    obs_names: Optional[Sequence[str]] = None, n_overlap_placebos: Optional[int] = None,
                    obs_cols: Optional[Sequence[int]] = None,
-                   obs_col_variants: Optional[Dict[str, Sequence[int]]] = None) -> dict:
+                   obs_col_variants: Optional[Dict[str, Sequence[int]]] = None, active_rows=None) -> dict:
     """M2's estimators for one event, with the checks that decide whether the
     behavioral estimate may be read at all. `ref_obs` None skips the overlap
     diagnostic (the verdict then says so). `obs_cols` restricts the overlap
     diagnostic to some columns of the observation; M2 defines it on the whole
     observation, so a restricted run is a variant and should be labelled.
     `obs_col_variants` maps a label to a column subset and adds, for each, the
-    overlap and the verdict it would give, without repeating the rollouts."""
+    overlap and the verdict it would give, without repeating the rollouts.
+    `active_rows(obs, window)` -> bool mask adds the variant "active" on the rows it keeps: Proposition 3 sums over active
+    agents, and a position that closed during the rollout takes no further decision."""
     tc = dict(TEST_DEFAULTS); tc.update(test_cfg or {})
     oc = dict(OVERLAP_DEFAULTS); oc.update(overlap_cfg or {})
     names = list(outcome_names)
@@ -234,12 +253,14 @@ def evaluate_event(model, event: Window, placebos: Sequence[Window], ref_obs: Op
     # placebo residuals R_p = Y_p - mu(theta_p, pi_hat)
     pres, psd = [], []
     for p in placebos:
+        place_agents(model, p)
         sp = model.with_price_path(p.eps).rollout(p.state, p.X, n_samples, seed, p.params_old)
         pres.append(np.asarray(p.observed, float) - sp.mean(0))
         psd.append(sp.std(0, ddof=1) if n_samples > 1 else np.zeros(len(names)))
     pres = np.array(pres).reshape(len(placebos), len(names))
     psd = np.array(psd).reshape(len(placebos), len(names))
     m = model.with_price_path(event.eps)
+    place_agents(model, event)
     est = m.composition_and_behavior(event.state, event.X, event.params_old, event.params_new, np.asarray(event.observed, float),
                                      pres if len(pres) else None, n_samples, seed)
     out = {"composition": est["composition"].tolist(), "composition_se": est["composition_se"].tolist(),
@@ -294,6 +315,7 @@ def evaluate_event(model, event: Window, placebos: Sequence[Window], ref_obs: Op
         obs_p = []
         for j in pick:
             p = placebos[int(j)]
+            place_agents(model, p)
             obs_p.append(rollout_observations(model.with_price_path(p.eps), p.state, p.X, p.params_old, 2, seed, x_cols) + (p.X.shape[0],))
 
         def diagnose(cols):
@@ -323,6 +345,14 @@ def evaluate_event(model, event: Window, placebos: Sequence[Window], ref_obs: Op
         for vname, vcols in (obs_col_variants or {}).items():
             ov, fl = diagnose(vcols)
             out["overlap_variants"][vname] = {"overlap": ov, "flags": fl, "verdict": verdict_of(fl)}
+        if active_rows is not None:
+            keep = active_rows(o_e, event)
+            share = float(keep.mean())
+            o_e, s_e = o_e[keep], s_e[keep]
+            cut = [active_rows(o, placebos[int(j)]) for (o, _, _), j in zip(obs_p, pick)]
+            obs_p = [(o[c], s[c], hp) for (o, s, hp), c in zip(obs_p, cut)]
+            ov, fl = diagnose(obs_cols)
+            out["overlap_variants"]["active"] = {"overlap": ov, "flags": fl, "verdict": verdict_of(fl), "active_share": share}
     else:
         out["overlap"] = None
         flags = ["overlap_not_checked"] + (["too_few_placebos"] if few else [])

@@ -51,15 +51,18 @@ class ReplayPriceProcess:
     conditioning on the realised exogenous path x_{1:H} (common random
     numbers): every counterfactual faces the same external shocks while the
     endogenous feedback through forced sales and arbitrage stays live.
-    `reset()` restarts the path. With psi = 0 it replays the total return."""
+    `reset()` restarts the path and calls `on_reset` (the borrower's own reset). With psi = 0 it replays the total return."""
 
-    def __init__(self, eps, psi: float = 0.0):
+    def __init__(self, eps, psi: float = 0.0, on_reset=None):
         self.eps = np.asarray(eps, float)
         self.psi = float(psi)
+        self.on_reset = on_reset
         self.t = 0
 
     def reset(self):
         self.t = 0
+        if self.on_reset is not None:
+            self.on_reset()
 
     def sample(self, x, flow, rng):
         e = self.eps[min(self.t, len(self.eps) - 1)]

@@ -37,6 +37,7 @@ import real_common as RC  # noqa: E402
 from protocol_config import CONFIG, REAL_SECTIONS, freeze  # noqa: E402
 from wmcredit.data import d1_spec  # noqa: E402
 from wmcredit.data import real_world as RW  # noqa: E402
+from wmcredit.agents.features import LOG_HF_CLIP, Z_NAMES  # noqa: E402
 from wmcredit.eval.intervention import Window, evaluate_event, across_events, reference_observations  # noqa: E402
 from wmcredit.eval.position_snapshots import PositionSnapshot  # noqa: E402
 from wmcredit.sim.simulator import ActionDataset  # noqa: E402
@@ -68,6 +69,14 @@ def reference_obs(data, train_end: int, max_rows: int = 200_000, seed: int = 0) 
     return np.concatenate([a["z"][keep].astype(float), data.X[np.minimum(xi + 1, len(data.X) - 1)]], 1)   # X[t+1] = end of day t
 
 
+def active_rows(obs: np.ndarray, w: Window) -> np.ndarray:
+    """The panel's own filter on simulated rows: debt of at least DUST_ETH and collateral worth at least the debt. Where the
+    log health factor is clipped at +3 the debt is known only up to a limit, and the row goes only if the limit is dust."""
+    cv = np.exp(obs[:, Z_NAMES.index("log_coll_value")]); lhf = obs[:, Z_NAMES.index("log_hf")]
+    dv = obs[:, Z_NAMES.index("lt")] * cv * np.exp(-lhf)
+    return (lhf > -LOG_HF_CLIP) & (cv >= dv) & (dv >= RW.DUST_ETH * float(w.state.price[0]))
+
+
 WINDDOWN_PCT = 1.0      # G1's rule (run_g1_positions.py, G1_position_check.md): a threshold or LTV set to 1% or less
 
 
@@ -86,7 +95,7 @@ def main(argv=None) -> int:
     ap.add_argument("--arm", default="selected", help="world-model arm; 'selected' reads the arm E3 chose on validation (results/real_e3/e3.json)")
     ap.add_argument("--out", default=OUT); ap.add_argument("--quick", action="store_true")
     a = ap.parse_args(argv)
-    torch.set_num_threads(max(1, os.cpu_count() - 1))
+    torch.set_num_threads(int(os.environ.get("WM_THREADS", max(1, os.cpu_count() - 1))))
     os.makedirs(a.out, exist_ok=True)
     h = freeze(a.out, REAL_SECTIONS)
     results = {}
@@ -145,8 +154,7 @@ def run_protocol(protocol: str, a) -> dict:
         p_new = RW.params_after_change(book, snap, ch, protocol, symbol_of)
         X0 = wm.cfg.dex_eth_reserve
         eps = RC.innovations(data, w["t0"], H, wm.price.psi, X0)
-        wm.borrower.set_positions(book.users, day)
-        event = Window(book.state, w["window"].X, eps, w["observed6"], p_old, p_new)
+        event = Window(book.state, w["window"].X, eps, w["observed6"], p_old, p_new, users=book.users, date=day)
         # placebos: the nearest monthly snapshots outside crises and away from every event, dated on or after the borrower
         # fit's cutoff (January 1 of the event year), so the placebo null is out of sample like the event window
         cands = []
@@ -164,11 +172,11 @@ def run_protocol(protocol: str, a) -> dict:
         placebos = []
         for _, m, wm_ in cands[: n_pl]:
             eps_p = RC.innovations(data, wm_["t0"], H, wm.price.psi, X0)
-            placebos.append(Window(wm_["book"].state, wm_["window"].X, eps_p, wm_["observed6"], wm_["book"].state.params, None))
+            placebos.append(Window(wm_["book"].state, wm_["window"].X, eps_p, wm_["observed6"], wm_["book"].state.params, None, users=wm_["book"].users, date=m["date"]))
         t0 = time.time()
         ref = ref_obs[:, list(range(9)) + [9 + c for c in wm.gate.selection()["borrower"]]] if ref_obs is not None else None
         res = evaluate_event(wm, event, placebos, ref, OUTCOMES, test_cfg=CONFIG["rq1_test"], overlap_cfg=CONFIG["rq1_overlap"],
-                             n_samples=ns, seed=0, n_overlap_placebos=4)
+                             n_samples=ns, seed=0, n_overlap_placebos=4, active_rows=active_rows)
         res_row = {"date": day, "block": int(e["target_block"]), "proposal": str(ch.proposal_label.iloc[0]) if "proposal_label" in ch else "",
                    "assets": sorted(set(ch.symbol.astype(str))), "changes": [f"{r.symbol} {r.param_class} {r.old_pct}->{r.new_pct}" for r in ch.itertuples()],
                    "stratum": "wind-down" if is_wind_down(ch) else "ordinary", "lt_ref_old": [float(v) for v in p_old.lt], "lt_ref_new": [float(v) for v in p_new.lt],
@@ -176,6 +184,10 @@ def run_protocol(protocol: str, a) -> dict:
                    "n_placebos": len(placebos), "positions": book.kept, "model": os.path.basename(kb), "seconds": round(time.time() - t0),
                    **{k: v for k, v in res.items() if k in ("composition", "composition_se", "residual", "behavioral", "placebo_p", "p_bonferroni",
                                                              "verdict", "assessable", "flags", "warnings", "mu_old", "mu_new")}}
+        va = res["overlap_variants"].get("active")
+        if va:                                                # post hoc (2026-12-21): the same diagnostic on active positions only
+            res_row["active"] = {"share": va["active_share"], "flags": va["flags"], "verdict": va["verdict"], "off_support_share": va["overlap"]["event"]["off_support_share"],
+                                 "off_support_share_all": res["overlap"]["event"]["off_support_share"]}
         rows.append(res_row); evals.append(res)
         print(f"[{protocol}] {day} {res_row['stratum']}: C liq {res['composition'][0]:.3g} B {res['behavioral'][0]:.3g} verdict {res['verdict']} ({res_row['seconds']} s)", flush=True)
     out = {"protocol": protocol, "n_events_with_snapshot": len(event_snaps), "n_evaluated": len(rows), "events": rows, "skipped": skipped, "arm": arm,

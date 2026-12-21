@@ -65,10 +65,11 @@ class WorldModel:
 
     def with_price_path(self, eps: np.ndarray) -> "WorldModel":
         """Copy of the model whose price process replays realised exogenous
-        innovations, keeping the model's own fitted impact coefficient psi."""
+        innovations, keeping the model's own fitted impact coefficient psi. Every
+        rollout still puts a borrower with a history back at the window start."""
         from .agents.price_process import ReplayPriceProcess
         psi = float(getattr(self.price, "psi", 0.0)) if not hasattr(self.price, "fitted") else float(self.price.fitted.get("psi", 0.0))
-        return WorldModel(self.cfg, self.borrower, self.liquidator, self.arbitrageur, ReplayPriceProcess(eps, psi), self.gate, self.types, self.protocol)
+        return WorldModel(self.cfg, self.borrower, self.liquidator, self.arbitrageur, ReplayPriceProcess(eps, psi, getattr(self.borrower, "reset", None)), self.gate, self.types, self.protocol)
 
     def rollout(self, state: WorldState, X: np.ndarray, n_samples: int = 20, seed: int = 0,
                 params: Optional[fast.MarketParams] = None) -> np.ndarray:

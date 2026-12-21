@@ -146,13 +146,20 @@ def main(argv=None) -> int:
                     help="sensitivity: a window outside the frozen crisis list (for example 'stETH=2022-06-10'), scored like a held-out crisis "
                          "on the monthly and pre-cascade snapshots inside its window; the fits are unchanged, so a date inside the training "
                          "period is not a held-out test")
+    ap.add_argument("--price-nll-from", help="e2.json of an earlier run with the same price-process fits and crises: its price likelihoods are copied. "
+                    "They never read the simulator and do not depend on the seed; computing them needs hourly.parquet in --prices")
     a = ap.parse_args(argv)
     torch.set_num_threads(max(1, os.cpu_count() - 1))
     os.makedirs(a.out, exist_ok=True)
     h = freeze(a.out, REAL_SECTIONS)
     arms = E2["arms"]
     extra = extra_crises(a.extra_crisis)
-    results = {"price_process": price_nll_by_crisis(a.prices, a.w2, arms, extra), "seed": a.seed, "extra_crises": extra}
+    if a.price_nll_from:
+        old = json.load(open(a.price_nll_from, encoding="utf-8"))
+        if old["extra_crises"] != extra or sorted(old["price_process"]) != sorted(arms):
+            raise SystemExit(f"{a.price_nll_from} was run on other crises or arms")
+    results = {"price_process": old["price_process"] if a.price_nll_from else price_nll_by_crisis(a.prices, a.w2, arms, extra), "seed": a.seed,
+               "extra_crises": extra, "price_nll_from": a.price_nll_from}
     for protocol in (("aave_v2", "compound_v2") if a.protocol == "both" else (a.protocol,)):
         r = {"borrower": borrower_nll_by_crisis(protocol, a.w2, os.path.join(a.actions, f"{protocol}_actions.npz"), arms, extra), "rollouts": {}}
         data = RC.load_protocol_data(protocol, a.snapshots, a.prices, a.actions, a.w2)
@@ -209,7 +216,7 @@ def render(results: dict, h: str) -> str:
         L += ["Rows marked \"sensitivity\" are windows outside the frozen crisis list (`--extra-crisis`); the fits are the same, so they are "
               "held-out tests only where the window lies after the training period.", ""]
     for p, r in results.items():
-        if p in ("price_process", "seed", "extra_crises"):
+        if p not in ("aave_v2", "compound_v2"):
             continue
         L += [f"## {p}", "", "Borrower NLL per borrower-day on the crisis days (history features; types of known addresses from their training posterior):", "",
               "| Crisis | none | dense | sparse | rows | observed action rate |", "| --- | --- | --- | --- | --- | --- |"]
