@@ -111,7 +111,7 @@ def tex_plain(s: str) -> str:
 
 
 def load_bib() -> dict:
-    keys = {}
+    keys, found = {}, {}
     for path in (BIB, os.path.join(HERE, "paper_only.bib")):
         t = open(path, encoding="utf-8").read()
         for m in re.finditer(r"@\w+\{([^,]+),(.*?)\n\}", t, re.S):
@@ -122,7 +122,10 @@ def load_bib() -> dict:
             if len(L) == 3:
                 names.add(f"{L[0]}, {L[1]}, and {L[2]}")
             for n in names:
-                keys.setdefault((n, y), m.group(1))
+                found.setdefault((n, y), []).append((tex_plain(re.search(r"title\s*=\s*\{(.*?)\},\s*\n", m.group(2), re.S).group(1)), m.group(1)))
+    for (n, y), v in found.items():                                 # same authors and year: 2026a, 2026b by title, as the .bst letters them
+        for i, (_, key) in enumerate(sorted(v)):
+            keys[n, y if len(v) == 1 else y + "abcdef"[i]] = key
     return keys
 
 
@@ -134,15 +137,15 @@ def cite(s: str, keys: dict, where: str) -> str:
         parts = [p.strip() for p in m.group(1).split(";")]
         ks, tail = [], ""
         for p in parts:
-            q = re.fullmatch(rf"({N}),? (\d{{4}})(.*)", p)
+            q = re.fullmatch(rf"({N}),? (\d{{4}}[a-f]?)(.*)", p)
             if not q or (q.group(1), q.group(2)) not in keys:
                 return m.group(0)
             ks.append(keys[q.group(1), q.group(2)]); tail = q.group(3) or tail
         return rf"@@P{','.join(ks)}¦{tail.strip(' ,')}@@"
     s = re.sub(r"\(([^()]*\d{4}[^()]*)\)", paren, s)
-    s = re.sub(rf"({N}|Granovetter's) \((\d{{4}})\)", lambda m: ("Granovetter's " if m.group(1).endswith("'s") else "") +
+    s = re.sub(rf"({N}|Granovetter's) \((\d{{4}}[a-f]?)\)", lambda m: ("Granovetter's " if m.group(1).endswith("'s") else "") +
                ("@@Y" if m.group(1).endswith("'s") else "@@T") + keys[m.group(1).removesuffix("'s"), m.group(2)] + "¦@@", s)
-    left = re.search(r"\((?:[^()]*[A-Z][\w\-]+(?: et al\.| and [A-Z]\w+)?), (?:19|20)\d\d\)", s)
+    left = re.search(r"\((?:[^()]*[A-Z][\w\-]+(?: et al\.| and [A-Z]\w+)?), (?:19|20)\d\d[a-f]?\)", s)
     if left and "ICML" not in left.group(0):
         raise SystemExit(f"{where}: citation not in the .bib files: {left.group(0)}")
     return s

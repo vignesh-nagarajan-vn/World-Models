@@ -48,7 +48,7 @@ Research questions (from the top-level [README](../../README.md)):
 | 12 | Liu, Makarov, and Schoar, *Anatomy of a Run: The Terra Luna Crash*, NBER WP 31160, 2023 | DeFi lending | RQ2 |
 | 13 | Kao et al., *An Analysis of the Market Risk to Participants in the Compound Protocol*, FAB 2020 | Simulation | RQ1, RQ3 |
 | 14 | Byrd, Hybinette, and Balch, *ABIDES*, arXiv 2019 | Simulation | RQ3 |
-| 15 | Nagarajan and Ashok, *REFLEX*, arXiv 2026 | Simulation | RQ1 |
+| 15 | Nagarajan and Ashok, *REFLEX*, ICAIF 2026 | Simulation | RQ1 |
 
 ### How the list was balanced
 
@@ -88,13 +88,12 @@ All 49 arXiv IDs in this review (27 from the first pass, 22 from the novelty che
 |---|---|
 | Stated in the PDF | Richens and Everitt; AdaRL; Qin et al.; Kao et al.; Lehar and Parlour |
 | arXiv comment field | Ha and Schmidhuber; Wang et al.; Klages-Mundt and Minca; Schölkopf et al. |
-| Publisher listing | DreamerV3 (Nature); Gudgeon et al. (AFT); Liu et al. (NBER) |
-| No venue yet, cited as arXiv | Merchant et al.; ABIDES (2019 preprint); REFLEX |
+| Publisher listing | REFLEX (ICAIF, Crossref); DreamerV3 (Nature); Gudgeon et al. (AFT); Liu et al. (NBER) |
+| No venue yet, cited as arXiv | Merchant et al.; ABIDES (2019 preprint) |
 
 Open items:
 
 - DreamerV3's Nature title is *Mastering diverse control tasks through world models*. The PDF here is the arXiv version, *Mastering Diverse Domains through World Models*.
-- REFLEX's PDF header says ICAIF '26, but its DOI is still a placeholder. Update the entry once the proceedings are out.
 - The Lehar and Parlour PDF is marked "Preliminary". Check for a newer version before quoting numbers.
 - Todd and Wolpin (AER 2006) and Cifuentes, Ferrucci, and Shin (JEEA 2005) are not on arXiv. Their venues are from memory and a working-paper listing, so confirm the journal versions before citing.
 - The PDFs are for private reference in this repository only. Do not redistribute them.

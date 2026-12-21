@@ -135,7 +135,7 @@ The one candidate new result is cascade error amplification near criticality, pr
 **Citations.**
 - Verify every reference's title, authors, and venue against the arXiv API or the publisher before it enters `references.bib`.
 - Every BibTeX entry uses the same fields in the same order: author, title, venue, year, note, url.
-- The selected 15 are balanced: 3 world models, 4 causality, 5 DeFi lending, 3 simulation; at most one paper per research group; REFLEX (#15, the authors' own work) cited once. Adding or swapping a selected paper means rebalancing and updating the counts in the lit-review README.
+- The selected 15 are balanced: 3 world models, 4 causality, 5 DeFi lending, 3 simulation; at most one paper per research group; REFLEX (#15, the authors' own work, ICAIF 2026) cited once. The paper also cites the authors' Herd Immunity preprint (arXiv:2612.15545, at Vignesh's request, 2026-12-21) from `paper/latex/paper_only.bib`; it is not one of the 15. Adding or swapping a selected paper means rebalancing and updating the counts in the lit-review README.
 - Novelty-boundary references are cited by arXiv link only. Do not store PDFs for them.
 
 **Keep in sync.**
@@ -248,5 +248,4 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
   - `run_real_e3.py --seq-from DIR` copies the RSSM and transformer rows from an earlier run of the same seed. They never read the simulator, and RSSM training is not bit-reproducible across thread counts, so the v5 runs reuse the v4 rows that `real_e3_seq_tails` was made from.
   - `PRICES_DIR` can be the repo's `experiments/results/d1_prices` (daily.csv.gz, depth_daily.csv.gz) for E1, E3, the ablations and the checks. E2's price likelihoods need `hourly.parquet`, which is not on this machine (checked 2026-12-21): rebuild it with `exchange_prices.py`, or copy the likelihoods with `run_real_e2.py --price-nll-from OLD/e2.json`, since they never read the simulator.
   - E1's frozen overlap rule counts positions that closed during a rollout, so it admits 4 of 55 events under v5. The `active` field of each event in `e1.json` repeats it on live positions, post hoc; there 5 of 12 Aave v2 events are detected, which the paper calls a lead and not a finding.
-  - REFLEX's DOI is still a placeholder.
   - Check the current ICML call's application-driven area wording.

@@ -66,6 +66,6 @@ Uses agent-based simulation to stress-test Compound and concludes that its colla
 An agent-based discrete-event market simulator with standardized message passing between agents and variable network latency, designed for AI research on equity markets.
 *Tie:* the reference multi-agent market simulator in ML venues. RQ3 extends this style of simulation to lending, and the network latency it models is analogous to the congestion factor in our external inputs.
 
-**15. Nagarajan and Ashok (2026).** *REFLEX: Reflexive Equilibrium Fixed-point Learning for Endogenous eXchanges* (subtitle: Analytic Stability Boundaries for Performative Market Making in OTC Corporate Bond Markets). arXiv:2608.16155.
+**15. Nagarajan and Ashok (2026).** *REFLEX: Reflexive Equilibrium Fixed-point Learning for Endogenous eXchanges* (subtitle: Analytic Stability Boundaries for Performative Market Making in OTC Corporate Bond Markets). ICAIF 2026, pp. 1547 to 1554, doi:10.1145/3858063.3858863. arXiv:2608.16155.
 Derives closed-form stability conditions for dealers whose quoting models are retrained on the order flow their own quotes attract, and checks them against a learned market simulator.
 *Tie:* relevant to RQ1. Governance changes, like retrained quoting policies, respond to and reshape the market that generates the next round of data, so intervention effects are entangled with the model's own influence.

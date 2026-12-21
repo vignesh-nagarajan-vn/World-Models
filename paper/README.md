@@ -30,7 +30,7 @@ Last updated: 2026-12-21.
 - **Candidate values.** A `[TBD: candidate ..., file]` placeholder holds the real-data value and its source, so the author check is one pass. It stays a placeholder until checked.
 - **Sensitivities.** Appendix F's sensitivities (type redraw, the June 2022 window, the liquidator variants) lie outside the frozen protocols and say so. The paper's results are the runs under protocol revision v5 (2026-12-21). The runs under v4 (`archive_2026-12-20_v4_single_action/`) and the imputed-gas runs before it (`archive_2026-12-06_imputed_gas/`) are archived, and Appendices F.8 and F.5 report them.
 - **FinFM version.** A 4-page theory-only version (M1 to M3, no experiments) is in the private repo `vignesh-nagarajan-vn/AAAI-FinFM`, for a non-archival AAAI 2027 workshop. ICML allows prior presentation at such workshops. Keep the two from contradicting each other.
-- **Citations.** Cite as author and year in the text. Every source is in [`references.bib`](../literature-review/vignesh-literature/references.bib), except the six paper-only ones, which are in [`latex/paper_only.bib`](latex/paper_only.bib) because `references.bib` holds only the selected 15 and the novelty-boundary entries. REFLEX (#15) is cited once, in related work.
+- **Citations.** Cite as author and year in the text. Every source is in [`references.bib`](../literature-review/vignesh-literature/references.bib), except the seven paper-only ones, which are in [`latex/paper_only.bib`](latex/paper_only.bib) because `references.bib` holds only the selected 15 and the novelty-boundary entries. REFLEX (#15, ICAIF 2026) and the authors' Herd Immunity preprint (arXiv:2612.15545) are cited once each, in one sentence of related work and in the third person. Two papers by the same authors in one year are written 2026a and 2026b, lettered by title as BibTeX does.
 - **Claims.** Each claim follows the methodology's [rules for future work](../methodology/README.md#rules-for-future-work). The novelty-boundary tables decide what is cited and what is claimed.
 - **Style.** No em dashes, one hedge per sentence at most, and the prose-guard linter on every edit. Each file carries one H1 and `## N.n` subsections.
 
@@ -49,7 +49,7 @@ cd paper/latex && latexmk -pdf main.tex
 - **Placeholder forms.** `[TBD: candidate 13, file.md; author check]` prints the value. Text after `; note:` is for the authors and does not print. `[TBD: pending rerun: ...]` and `[TBD: authors decide ...]` print nothing.
 - **Page count, 2026-12-21, official style.** The main text fits the 8 pages.
 
-Paper-only citations, checked on 2026-12-21: Lucas (1976), Engle and Hendry (1993) and Estrella and Fuhrer (2003) against Crossref; Krueger et al. (arXiv:2003.00688), Takeishi and Kalousis (arXiv:2102.13156) and Wehenkel et al. (arXiv:2202.03881) against the arXiv API. Krueger et al. is cited as ICML 2021 (PMLR 139), checked against the PMLR page the same day.
+Paper-only citations, checked on 2026-12-21: Lucas (1976), Engle and Hendry (1993) and Estrella and Fuhrer (2003) against Crossref; Krueger et al. (arXiv:2003.00688), Takeishi and Kalousis (arXiv:2102.13156) and Wehenkel et al. (arXiv:2202.03881) against the arXiv API. Krueger et al. is cited as ICML 2021 (PMLR 139), checked against the PMLR page the same day. REFLEX's pages and DOI were checked against Crossref, and Herd Immunity against the arXiv API, also on 2026-12-21.
 
 ## Corrections
 
