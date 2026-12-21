@@ -41,8 +41,10 @@ experiment that runs the RQ1, RQ2 and RQ3 protocols on the synthetic world
   2026-12-20 the paid gas series replaced the congestion imputation of gas before London**
   (protocol revision v4); the imputed-gas fits and runs of 2026-12-06 to 2026-12-20 are
   archived in `experiments/results/archive_2026-12-06_imputed_gas/`, and the full chain was
-  rerun under the paid series into the same folder names, finishing the same day. The sections
-  below quote that rerun and name the archive where they compare against it.
+  rerun under the paid series into the same folder names, finishing the same day. **On 2026-12-21
+  the size of a simulated borrower action was corrected (v5)** and every simulator-based run repeated;
+  the section "Added 2026-12-21" has the numbers, and the sections before it quote the v4 runs, now in
+  `archive_2026-12-20_v4_single_action/`.
 
 ## What the full synthetic run shows (`experiments/results/results.md`)
 
@@ -233,7 +235,7 @@ wmcredit/
               rpc_logs.py (keyless JSON-RPC log source) aws_logs.py d1_spec.py (AWS Open Data extract and its filter)
               real_world.py (the collapsed real-data world: snapshots to simulator state, the fitted-layer adapters)
   world_model.py
-tests/        pytest suite, 981 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
+tests/        pytest suite, 992 tests (W1 exactness and replay, chain rebuilds, panels and snapshots, W2 recovery, B1 recovery,
               metrics, decoders, RPC and AWS sources, position panel, tail statistics, RQ1 analysis,
               M1 and M3 measurements, harness)
 experiments/  protocol_config.py m3_config.py pipeline.py run_smoke.py run_multiseed.py run_ablations.py
@@ -253,7 +255,7 @@ VERIFICATION.md
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 981 tests; about 2 to 4 minutes on 16 cores, longer on 4
+pytest -q                       # 992 tests; about 2 to 4 minutes on 16 cores, longer on 4
 python experiments/run_smoke.py --quick    # about 6 minutes, pipeline check only
 python experiments/run_smoke.py            # the full-size run behind experiments/results/, about 26 minutes
 python experiments/scan_gate.py            # gate penalty selection on a held-out pre-crisis regime
@@ -293,6 +295,29 @@ Python 3.11+ with numpy, scipy, pandas and torch (CPU is enough). On Windows Git
 set `PYTHONIOENCODING=utf-8` or call `sys.stdout.reconfigure(encoding="utf-8")` as the
 repo's CLAUDE.md notes.
 
+## Added 2026-12-21: the size of a simulated borrower action (protocol revision v5)
+
+All on real data, none author-checked. Until v4 a rollout applied only the largest of a borrower's
+actions on a day, which turned a repay-and-withdraw into a withdrawal to the loan-to-value limit and
+left Compound v2 positions at a health factor of one. v5 moves the net deposits and net borrows of a
+real training day instead. No fit, threshold, split, window, grid or metric changed. The cause was found
+by running the simulator on the test windows, so v5 is not blind to the test data; the paper says so in
+Sections 5.1 and 6.1 and Appendices E.1 and F.8. The v4 runs are in
+`experiments/results/archive_2026-12-20_v4_single_action/`. Hashes: bc9a9ab66425f946 for the real
+sections, a2cf6713111648c9 with the ablation section.
+
+| Piece | Where | Result |
+|---|---|---|
+| Action sizes | `wmcredit/agents/flow_sizes.py`, `experiments/run_w2_sizes_real.py`, action panels with net flows (`actions_v3`) | On held-out Compound v2 addresses before 2022, withdrawals that end the day under a health factor of 1.05 fall from 41.6% to 5.3%, against 4.9% realized ([table](experiments/results/w2_real/w2_sizes_real.md)) |
+| E3 over five seeds | `experiments/run_real_e3.py --seq-from` | World model CRPS 3.68 [3.50, 3.85] on Aave v2 (hand-coded simulator 3.42 [3.18, 3.67]) and 4.97 [4.71, 5.23] on Compound v2 (5.73 [5.39, 6.08]). KS 0.36 and 0.31. CVaR $22M against $48M realized on Aave v2, $82M against $35M on Compound v2 (v4: $45M and $110M) |
+| E1 | `experiments/run_real_e1.py` | 4 and 0 assessable events, 1 and 0 single-event detections, none after Benjamini-Hochberg. A missing reset between rollouts, in E1 only, was fixed the same day. On active positions only (post hoc) 12 and 8 events are assessable, with 5 and 0 detections and 0 after Benjamini-Hochberg |
+| E2 over five seeds | `experiments/run_real_e2.py` | The sparse arm has the lowest mean rollout CRPS on 2 of 4 crises on Aave v2 and 3 of 4 on Compound v2; the price-process likelihoods do not use the simulator and are unchanged |
+| Ablations | `experiments/run_real_ablations.py` | Paired CRPS difference from the full model, Aave v2 and Compound v2: learned rules 1.33 ± 0.32 and −0.33 ± 0.27, aggregate borrower 0.74 ± 0.32 and 1.62 ± 0.36, rule liquidator −0.32 ± 0.27 and −0.42 ± 0.70 |
+| What remains | `experiments/check_real_e3_defence.py` | With every borrower frozen, 60% of the debt the Compound v2 replay liquidates (positions of $1M or more) belongs to borrowers who in reality cut debt or added collateral first. Training excludes crises, so the agents never see it |
+| Before the largest cascades | `experiments/check_lambda_precascade.py`, `plot_lambda_timeline.py` | Median λ̂ 0.87 just before the 20 largest cascades against 0.45 in ordinary months of the same span (exploratory) |
+
+The type-redraw sensitivity (`real_e3_types`) ran under v4 and was not repeated.
+
 ## How this maps onto the paper
 
 - Model section (1.25 pages): `docs/paper_text.md`, from the implemented W2.
@@ -315,11 +340,8 @@ folder, d6311e40aeb3cecd for the ablations). Every paper section and appendix is
 `paper/` with the real-data numbers as candidates, refilled from the rerun's folders on
 2026-12-21. What is left:
 
-1. The authors check every placeholder against its result file (the sections above,
-   `docs/W2_real_fit.md`, `experiments/results/real_e1`, `real_e2`, `real_e2_seeds`,
-   `real_e2_extra`, `real_e3`, `real_e3_seeds`, `real_ablations`, `real_e3_seq_tails`,
-   `real_e3_types`); the imputed-gas runs in `archive_2026-12-06_imputed_gas/` are the
-   comparison, not a source.
+1. The authors check every placeholder against its result file. `paper/latex/main-check.tex` builds the
+   paper with the unchecked numbers in red.
 2. Decide the three fallbacks: the price impact pinned to the Kyle bound (an upper bound,
    so λ̂ and the simulated price moves are conservative), the Compound v2 liquidator on
    Aave v2 costs (now unidentified in four variants, so the fallback stands on evidence),
@@ -327,5 +349,5 @@ folder, d6311e40aeb3cecd for the ablations). Every paper section and appendix is
    (2026-12-20, v4; it reverses the arbitrageur's gas sign and adds log gas to the price
    gate). Still open: whether the type draw takes the seed, and whether RQ2 adds the June
    2022 window.
-3. Rerun E1 to E3 and refreeze again if any of those change, then fill the placeholders and
-   convert to the template.
+3. Rerun E1 to E3 and refreeze again if any of those change, then rebuild the paper
+   (`paper/latex/md2tex.py`).
