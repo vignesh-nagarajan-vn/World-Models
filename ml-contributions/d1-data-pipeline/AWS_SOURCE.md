@@ -88,7 +88,7 @@ The pass needs `pyarrow`, bandwidth for about 660 GB and a few GB of scratch spa
 ## What this does not cover
 
 - **Traces.** Internal calls are in another table of the same bucket. The base fee per block and the price each transaction paid are extracted (below and in the 2026-12-20 addition).
-- **Centralized-exchange prices.** Another source, not yet chosen.
+- **Centralized-exchange prices.** Not in the bucket; they come from Binance's public dump and Coinbase candles since 2026-12-06 ([`EXCHANGE_PRICES.md`](EXCHANGE_PRICES.md)).
 - **Other chains and Aave v3, Compound v3.** The spec lists Aave v2 main market and Compound v2 on Ethereum only.
 - **BigQuery itself.** Creating the account, the dry run of `bq_logs.py` and a row-level comparison of the two sources remain for an author.
 
@@ -114,7 +114,7 @@ The base fee exists only from the London upgrade (block 12,965,000, 2021-08-05).
 
 - **After London the paid price sits above the base fee** by the priority fee (median ratio 1.125, 10th to 90th percentile 1.06 to 1.33; `w1-w2-b1/experiments/check_gas_imputation.py`). The two series are therefore not spliced: `real_world.daily_exogenous` keeps the base fee where it exists and fills the days before it with the paid price, which `w1-w2-b1/experiments/real_common.py` passes by default since 2026-12-20 (`GAS_PRICE_CSV`); `WM_IMPUTED_GAS=1` rebuilds the old congestion imputation.
 - **The congestion imputation the 2026-12-06 fits used was poor.** On the pre-London days it stood in for, its log gas has a negative correlation with the paid price (−0.19 on Aave v2's days, −0.74 on Compound v2's) and misses the level by a factor near two in opposite directions (median 40 gwei imputed against 75 paid on Aave v2's days, 42 against 24 on Compound v2's).
-- **Adopted as the default (2026-12-20, protocol revision v4).** `CONFIG["real"]["gas_series"]` in `w1-w2-b1/experiments/protocol_config.py` records the series (real sections hash `7caafc3bd2da4926`, `d6311e40aeb3cecd` with the ablation section), and the whole chain is being rerun on it. The `WM_PAID_GAS` flag is gone. The imputed-gas fits and runs are archived in `w1-w2-b1/experiments/results/archive_2026-12-06_imputed_gas/`; `w1-w2-b1/docs/W2_real_fit.md` records what the series changes in each fit.
+- **Adopted as the default (2026-12-20, protocol revision v4).** `CONFIG["real"]["gas_series"]` in `w1-w2-b1/experiments/protocol_config.py` records the series (real sections hash `7caafc3bd2da4926`, `d6311e40aeb3cecd` with the ablation section), and the whole chain was rerun on it, finishing on 2026-12-20 with no failures; the paper's candidate numbers and the trackers quote that rerun. The `WM_PAID_GAS` flag is gone. The imputed-gas fits and runs are archived in `w1-w2-b1/experiments/results/archive_2026-12-06_imputed_gas/`; `w1-w2-b1/docs/W2_real_fit.md` records what the series changes in each fit.
 
 ```bash
 python ml-contributions/d1-data-pipeline/scripts/aws_gas_prices.py --out GAS_DIR
