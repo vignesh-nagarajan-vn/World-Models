@@ -8,7 +8,8 @@ results/real_e1/e1.json, results/rq1_rule_learner/rule_learner.json, the package
 are protocol constants and are stated plainly; every measured number, wall clock included, sits in [TBD: ...].
 Updated 2026-12-20 for protocol revision v4 (the paid gas series): the imputed-gas result folders of 2026-12-06 to 2026-12-20
 are archived under results/archive_2026-12-06_imputed_gas; the E3 wall-clock candidates were refilled from the paid-gas rerun
-(numbers pass of 2026-12-20), and the E1 timing still awaits its rerun folder.
+(numbers pass of 2026-12-20); the E1 and ablation timings were refilled from the paid-gas real_e1 and real_ablations
+folders on 2026-12-21.
 -->
 
 Every threshold, split, grid and seed in Section 5 was fixed before the result it governs was computed. One input changed after results had been seen: the gas series before London (revision v4, 2026-12-20, Table E.1 and Appendix F.5). No threshold, split, window, grid or metric changed with it.
@@ -78,4 +79,5 @@ Everything runs on CPU. The learned layers are W2 checkpoints, so the sequence b
 
 - **E3, one protocol and seed.** [TBD: candidate 463 to 730 seconds (606 to 730 on Aave v2, 463 to 538 on Compound v2), `seconds` in real_e3_seed*/e3.json; ledger fit: RSSM 338 to 421 seconds over four candidates, transformer 38 to 46, ABM 7 to 14, Hawkes and GARCH under 0.7, world model under 0.5; no run is an outlier, and the 61,166-second Aave v2 seed 4 of the archived imputed-gas run (60,641 in the RSSM fit) did not recur; author check.]
 - **W2 fits and data, once.** [TBD: candidate, package README: action panel about 14 minutes, borrower sweep and rolling fits about an hour, arbitrageur and price process 10 minutes; log extract 3 hours, exact replay 15 minutes, exchange prices 50 minutes; author check.]
-- **E1 and the rule learner.** [TBD: candidate 2 to 9 seconds per event in e1.json and 0.2 to 20 in rule_learner.json; author check.] The ablation grid's wall clock went unrecorded.
+- **E1 and the rule learner.** [TBD: candidate 2 to 10 seconds per event in e1.json (5 to 10 on Aave v2, 2 to 7 on Compound v2) and 0.2 to 20 in rule_learner.json; author check.]
+- **Ablations, one row, protocol and seed.** [TBD: candidate 17 to 40 seconds per row (4 to 5 for the one-position book) and 6 seconds for the learned-protocol fit, `seconds` in real_ablations/ablations_aave_v2.json and ablations_compound_v2.json; author check.] The grid's total wall clock went unrecorded.
