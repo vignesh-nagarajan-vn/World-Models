@@ -2,7 +2,7 @@
 
 The ICML 2027 main-track submission, drafted section by section in Markdown. The plan it follows is in [`methodology/`](../methodology/README.md), and the page budget comes from the [ML tracker](../ml-contributions/README.md#budget). Convert to the ICML LaTeX template once the experiments are in.
 
-Last updated: 2026-12-20.
+Last updated: 2026-12-21.
 
 ## Sections
 
@@ -13,14 +13,14 @@ Last updated: 2026-12-20.
 | 2 | Related work | 0.5 | [`2-related-work.md`](2-related-work.md) | Drafted 2026-11-13. About 585 words, so trim to about 450 when laid out in the template |
 | 3 | Model | 1.25 | [`3-model.md`](3-model.md) | Drafted 2026-12-20 from Shriraghav's [`paper_text.md`](../ml-contributions/w1-w2-b1/docs/paper_text.md) (2026-11-06), updated to the real-data fits and the daily rollout order. About 810 words of prose |
 | 4 | Theory | 1.5 | [`4-theory.md`](4-theory.md) | Drafted 2026-11-13. About 1,290 words with displays, so check the fit in the template |
-| 5 | Experiments | 3.25 | [`5-experiments.md`](5-experiments.md) | Drafted 2026-12-13 from the 2026-12-06 real-data run: RQ3, RQ1, RQ2, ablations. That run is now the archived imputed-gas run (`archive_2026-12-06_imputed_gas/`), and every candidate number awaits the paid-gas rerun under protocol revision v4 (2026-12-20). Every number is a `[TBD]` candidate for the author check. Figure 1 and the RQ1 rule-learner comparison added the same day. Table 1 carries five-seed intervals since 2026-12-14, and Section 5.5 has the real ablation grid (Table 4) since the same day. Table 3's rollout columns are five-seed means since 2026-12-20, with the intervals in Appendix F, and Table 1's RSSM and transformer tail cells are filled from Appendix F.2 the same day. About 2,200 words with tables, so trim in the template |
+| 5 | Experiments | 3.25 | [`5-experiments.md`](5-experiments.md) | Drafted 2026-12-13 from the 2026-12-06 real-data run: RQ3, RQ1, RQ2, ablations. That run is now the archived imputed-gas run (`archive_2026-12-06_imputed_gas/`), and every candidate number was refilled from the paid-gas rerun under protocol revision v4 (2026-12-20) in the numbers pass of 2026-12-20 and 2026-12-21. Every number is a `[TBD]` candidate for the author check. Figure 1 and the RQ1 rule-learner comparison added 2026-12-13. Table 1 carries five-seed intervals since 2026-12-14, and Section 5.5 has the real ablation grid (Table 4) since the same day. Table 3's rollout columns are five-seed means since 2026-12-20, with the intervals in Appendix F, and Table 1's RSSM and transformer tail cells are filled from Appendix F.2 the same day. About 2,200 words with tables, so trim in the template |
 | 6 | Limitations and conclusion | 0.5 | [`6-conclusion.md`](6-conclusion.md) | Drafted 2026-12-20, with the reproducibility statement. Candidate numbers copied from Section 5 inside placeholders |
 | A | Exact protocol layer | Appendix | [`appendix-A-protocol-layer.md`](appendix-A-protocol-layer.md) | Drafted 2026-12-20 from `paper_text.md` with the replay statistics of [W1 replay](../ml-contributions/w1-w2-b1/docs/W1_real_replay.md) merged in as placeholders |
 | B | Smoothing tolerance and price impact | Appendix | [`appendix-B-model-layer.md`](appendix-B-model-layer.md) | Drafted 2026-12-20 from `paper_text.md` Appendix B and [M3](../math-derivations/model-layer-guarantees.md), with the fitted constants as placeholders |
 | C | Proofs | Appendix | [`appendix-C-proofs.md`](appendix-C-proofs.md) | Condensed 2026-12-20 from [M1](../math-derivations/cascade-amplification.md) and [M2](../math-derivations/intervention-evaluation.md); symbol collisions of the derivation files resolved |
 | D | Data | Appendix | [`appendix-D-data.md`](appendix-D-data.md) | Drafted 2026-12-20: sources, snapshots and panels, splits, fitted constants and fallbacks, the gas series |
-| E | Frozen protocols, baselines, seeds, compute | Appendix | [`appendix-E-protocols.md`](appendix-E-protocols.md) | Drafted 2026-12-20 with the freeze table and hashes; records revision v4 (the paid gas series, made after the imputed-gas results had been seen) in E.1 |
-| F | Additional results and sensitivities | Appendix | [`appendix-F-additional-results.md`](appendix-F-additional-results.md) | Drafted 2026-12-20: Table 3 intervals, sequence-baseline tails, type redraw, the June 2022 window, the gas series (F.5 compares the archived imputed-gas runs with the paid-gas runs of Section 5), ablation cascade sizes. Tables wait for the paid-gas rerun |
+| E | Frozen protocols, baselines, seeds, compute | Appendix | [`appendix-E-protocols.md`](appendix-E-protocols.md) | Drafted 2026-12-20 with the freeze table and hashes; records revision v4 (the paid gas series, made after the imputed-gas results had been seen) in E.1. Wall-clock candidates refilled from the paid-gas folders on 2026-12-20 and 2026-12-21 |
+| F | Additional results and sensitivities | Appendix | [`appendix-F-additional-results.md`](appendix-F-additional-results.md) | Drafted 2026-12-20: Table 3 intervals, sequence-baseline tails, type redraw, the June 2022 window, the gas series (F.5 compares the archived imputed-gas runs with the paid-gas runs of Section 5), ablation cascade sizes. Every table refilled from the paid-gas folders on 2026-12-20 and 2026-12-21 |
 
 ## Conventions
 
@@ -45,8 +45,7 @@ Adding them to `references.bib` needs a decision on where paper-only citations g
 
 ## Before the template
 
-- Author check of every `[TBD: candidate ...]` placeholder against its file.
-- Fill the pending type-redraw table of Appendix F.3 once its run is checked.
-- Finish the paid-gas rerun (the gas decision is made: paid series adopted 2026-12-20, v4), then refill every candidate number from the new folders in a numbers pass.
+- Author check of every `[TBD: candidate ...]` placeholder against its file. The paid-gas rerun (v4, adopted 2026-12-20) finished on 2026-12-20 and every candidate was refilled from its folders on 2026-12-20 and 2026-12-21, so the check is one pass.
+- Decide whether Table 1 adopts the type redraw of Appendix F.3.
 - Decide the remaining fallbacks and sensitivities listed under [decisions](../ml-contributions/README.md#decisions-needed), then rerun and refreeze again if any changes.
 - Trim Sections 2, 4 and 5 to the page budget.
