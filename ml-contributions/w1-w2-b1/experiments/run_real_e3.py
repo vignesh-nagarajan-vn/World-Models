@@ -112,6 +112,8 @@ def main(argv=None) -> int:
     ap.add_argument("--protocol", choices=("aave_v2", "compound_v2", "both"), default="both")
     ap.add_argument("--out", default=OUT); ap.add_argument("--quick", action="store_true")
     ap.add_argument("--seed", type=int, default=0, help="one of CONFIG seeds; 0 reproduces the 2026-12-06 run. Seeds the harness, the sequence baselines and every rollout")
+    ap.add_argument("--seq-from", help="folder of an earlier run of the same seed whose RSSM and transformer rows are copied instead of refitted. "
+                    "They never read the simulator, and RSSM training is not bit-reproducible across CPU thread counts")
     a = ap.parse_args(argv)
     torch.set_num_threads(int(os.environ.get("WM_THREADS", max(1, os.cpu_count() - 1))))   # WM_THREADS when seeds run side by side
     os.makedirs(a.out, exist_ok=True)
@@ -194,14 +196,23 @@ def run_protocol(protocol: str, a) -> dict:
                                lambda m, w, n, sd: _sim_sample(m, w, n, sd), "fitted layers of W2 on real data; the arm is the candidate"))
     harness.register(ModelSpec("aggregate_borrower", [{"arm": x} for x in arms], lambda cfg, d: AggregateBorrowerBaseline(RC.build_world_model(data, cfg["arm"])),
                                lambda m, w, n, sd: _sim_sample(m, w, n, sd), "the collapsed book as one position"))
+    seq_old = None
+    if a.seq_from:
+        seq_old = json.load(open(os.path.join(a.seq_from, "e3.json")))[protocol]
+        labels = {"validation": [w["window"].label for w in val_w], "test": [w["window"].label for w in test_w]}
+        if seq_old["seed"] != a.seed or seq_old["windows"] != labels or not np.allclose(seq_old["scale"], scale, rtol=1e-9):
+            raise SystemExit(f"{protocol}: {a.seq_from} was run on another seed, window set or scale")
     seq_grid = [{"lr": lr, "width": wd} for lr in (1e-3, 3e-4) for wd in (64, 128)]
-    harness.register(ModelSpec("rssm", seq_grid, lambda cfg, d: RSSMBaseline(RSSMConfig(steps=seq_steps, seed=a.seed, lr=cfg["lr"], hidden=cfg["width"],
+    seq_specs = []
+    seq_specs.append(ModelSpec("rssm", seq_grid, lambda cfg, d: RSSMBaseline(RSSMConfig(steps=seq_steps, seed=a.seed, lr=cfg["lr"], hidden=cfg["width"],
                                                                                         seq_len=ctx, batch=16)).fit(d["seq"], val_series=d["seq_val"] or None),
                                lambda m, w, n, sd: m.predict_outcomes(w.y_ctx, w.u_ctx, w.u_future, w.debt0, n, sd)[:, [0, 4]], "daily aggregates"))
-    harness.register(ModelSpec("transformer", [{"lr": lr, "width": wd} for lr in (5e-4, 2e-4) for wd in (32, 64)],
+    seq_specs.append(ModelSpec("transformer", [{"lr": lr, "width": wd} for lr in (5e-4, 2e-4) for wd in (32, 64)],
                                lambda cfg, d: TransformerBaseline(TWMConfig(steps=seq_steps, seed=a.seed, lr=cfg["lr"], d_model=cfg["width"], seq_len=ctx, batch=16)).fit(
                                    d["seq"], val_series=d["seq_val"] or None),
                                lambda m, w, n, sd: m.predict_outcomes(w.y_ctx, w.u_ctx, w.u_future, w.debt0, n, sd)[:, [0, 4]], "daily aggregates"))
+    for spec in seq_specs if seq_old is None else ():
+        harness.register(spec)
     abm_cfgs = [{"topup_frac": f, "repay_frac": r} for f, r in ((0.1, 0.1), (0.25, 0.2), (0.5, 0.3), (0.25, 0.5))]
 
     def fit_abm(cfg, d):
@@ -237,8 +248,13 @@ def run_protocol(protocol: str, a) -> dict:
     harness.register(ModelSpec("garch", [{"window": k} for k in windows_days], fit_garch,
                                lambda m, w, n, sd: m.sample_outcomes(w.H, w.debt0, n, sd)[:, [0, 1]], "GARCH-t returns with an aggregate liquidation response"))
     report = harness.run(train, [w["window"] for w in val_w], [w["window"] for w in test_w])
+    fit_s = {k: v["fit_seconds_total"] for k, v in harness.ledger.items()}
+    if seq_old is not None:                           # keep the table order of a full run
+        order = ["world_model", "aggregate_borrower", "rssm", "transformer", "abm", "hawkes", "garch"]
+        report = {k: seq_old["harness"][k] if k in ("rssm", "transformer") else report[k] for k in order}
+        fit_s = {k: seq_old["ledger_fit_seconds"][k] if k in ("rssm", "transformer") else fit_s[k] for k in order}
     out = {"protocol": protocol, "windows": {"validation": [w["window"].label for w in val_w], "test": [w["window"].label for w in test_w]},
-           "scale": scale.tolist(), "harness": report, "ledger_fit_seconds": {k: v["fit_seconds_total"] for k, v in harness.ledger.items()},
+           "scale": scale.tolist(), "harness": report, "ledger_fit_seconds": fit_s, "sequence_rows_from": os.path.basename(os.path.normpath(a.seq_from)) if a.seq_from else None,
            "selected": {k: v["selected_config"] for k, v in report.items()}}
     # ---- RQ3 tails: 30-day rollouts from each test state against the realised days
     n_rep = 2 if a.quick else 6

@@ -121,6 +121,15 @@ CONFIG = {
                       "paid per transaction (results/d1_gas/gas_price_daily.csv, D1 transactions table). Adopted 2026-12-20 "
                       "(v4); every run before it (2026-12-06 to 2026-12-20) imputed the pre-London days from block congestion; "
                       "those runs are archived in results/archive_2026-12-06_imputed_gas",
+        "action_sizes": {"rule": "an acting position moves the net flows of a training day drawn from the 50 nearest in health factor "
+                                 "with the same action and debt size (wmcredit/agents/flow_sizes.py): net deposits over collateral and net borrows "
+                                 "over debt, both legs together, scaled down to the loan-to-value limit",
+                         "debt_edges_usd": [1e5, 1e6, 1e7], "k_nearest": 50,
+                         "fit_rows": "the rows of the borrower fit it serves (before its cutoff, outside crisis windows, without the "
+                                     "held-out fifth of addresses), days with an action and no liquidation; results/w2_real/sizes_*.npz",
+                         "adopted": "2026-12-21 (v5); up to v4 the simulator applied the day's largest action alone at its Beta size"},
+        "borrower_types": "a position whose address is in the training data draws its type from that address's posterior, any other from "
+                          "the mixing weights; up to v4 the address lookup never matched and every type came from the mixing weights",
         "H_days": 7,                              # outcome horizon, as in the G1 position check
         "context_days": 30,                       # history the sequence models condition on
         "train_end": "2022-01-01",                # fits use days before this, outside crisis windows (the W2 real-fit protocol)
@@ -263,6 +272,17 @@ REVISIONS = [
     "flipped the arbitrageur's gas slope to the cost story and lowered the world model's E3 test CRPS on both protocols with the "
     "M1 numbers unchanged. The authors adopted the paid series on 2026-12-20; no threshold, split, window, grid or metric "
     "changed, and the imputed-gas runs are kept in results/archive_2026-12-06_imputed_gas and reported in the paper's Appendix F.",
+    "2026-12-21 v5, after the v4 results had been seen: real.action_sizes and real.borrower_types added. The v4 world model's "
+    "Compound v2 cascades had a CVaR about three times the realised one. A diagnosis on the E3 test windows (seed 0) traced the excess "
+    "to the sizes of borrower actions: with borrowers frozen it fell by half, and switching off withdrawals did the same. Two errors were "
+    "found. (1) The action panel keeps a day's largest action, and the simulator applied it alone, up to the loan-to-value limit. A "
+    "borrower who repays everything and withdraws everything was simulated as withdrawing down to the limit, which on Compound v2 is the "
+    "liquidation threshold. The panel now records the day's net flows and the simulator draws from them; the table is fitted on training "
+    "rows only. A first version with fixed health-factor bins failed the check on held-out addresses before 2022 and was replaced by the 50 "
+    "nearest training days (results/w2_real/w2_sizes_real.md). (2) RealBorrower and run_real_e2 looked up training posteriors by address in "
+    "a table keyed by panel index, so known addresses were treated as new. The test windows were used to find these errors, and versions of "
+    "the size rule had been run on them on seed 0 before this entry was written, so v5 is not blind to the test data. No fit, "
+    "threshold, split, window, grid or metric changed; the v4 runs are kept in results/archive_2026-12-20_v4_single_action.",
 ]
 
 

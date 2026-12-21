@@ -55,6 +55,15 @@ Added 2026-12-06, for the slippage term and the activity drift:
                       no action has been seen since the address entered the panel
   age_days        days since the address entered the panel
   assets          the asset symbols the indices refer to (the snapshot order on the last day)
+
+Added 2026-12-21, for the size of a simulated action:
+  net_coll        (deposits - withdrawals of collateral assets) / collateral, over day t + 1
+  net_debt        (borrows - repayments) / debt, over day t + 1
+Both are signed and cover every action of the day, not only the largest: half
+of all withdrawal days, and 8 in 10 of those by Compound v2 borrowers above
+$10M, also carry a repayment, a deposit or a borrow. Values are at the prices
+of the end of day t + 1 over balances at the end of day t; 0 without an action.
+
 History starts when an address enters the panel, so `days_since_action` is -1
 until its first action and `age_days` counts from the first observed day.
 
@@ -215,12 +224,14 @@ class ActionPanel:
             frac = np.full(n, 0.5, np.float32)
             n_kinds = np.zeros(n, np.int8)
             liq = np.zeros(n, bool)
+            net_coll, net_debt = np.zeros(n, np.float32), np.zeros(n, np.float32)
             pos = prev["pos"]
             for user, acts in self._acts.items():
                 i = pos.get(user)
                 if i is None:
                     continue
                 best, best_v, kinds = 0, 0.0, 0
+                value = {1: 0.0, 2: 0.0, 3: 0.0, 4: 0.0}
                 for a, per_asset in acts.items():
                     v = 0.0
                     for asset, amt in per_asset.items():
@@ -234,6 +245,7 @@ class ActionPanel:
                             if not was and not (si is not None and snap.collateral[si, j] > 0):
                                 continue
                         v += amt / 10.0 ** dec[j] * p[j]
+                    value[a] = v
                     if v > 0:
                         kinds += 1
                         if v > best_v:
@@ -250,6 +262,8 @@ class ActionPanel:
                     else:
                         f = best_v / cv
                     action[i] = best
+                    net_coll[i] = (value[1] - value[4]) / cv
+                    net_debt[i] = (value[3] - value[2]) / dv
                     frac[i] = float(np.clip(f, EPS, 1 - EPS))
             for user in self._liquidated:
                 i = pos.get(user)
@@ -293,6 +307,8 @@ class ActionPanel:
             self._chunks["action"].append(action)
             self._chunks["frac"].append(frac)
             self._chunks["n_kinds"].append(n_kinds)
+            self._chunks["net_coll"].append(net_coll)
+            self._chunks["net_debt"].append(net_debt)
             self._chunks["liquidated"].append(liq)
             self._chunks["debt_eth"].append(prev["dv"].astype(np.float32))
             self.days.append(date)

@@ -136,7 +136,7 @@ def run_protocol(protocol: str, a) -> dict:
             skipped.append({"date": day, "reason": f"no borrower fit before {year}"}); continue
         if kb not in models:
             wm = RC.build_world_model(data, arm)
-            wm.borrower = RW.RealBorrower(kb, data.actions_npz)
+            wm.borrower = RC.real_borrower(data, kb)
             models[kb] = wm
         wm = models[kb]
         snap = PositionSnapshot.load(os.path.join(data.snap_dir, e["file"]))

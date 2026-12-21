@@ -98,3 +98,26 @@ def test_transmitted_slope_matches_p2_with_x0_cancelled():
         e = estimate_L_phi(lam * X0, 0.0, X, X0, f)          # psi = lambda * X0
         assert e["L_phi"] == pytest.approx(s["L_phi"], rel=1e-12) and e["k"] == pytest.approx(s["k"], rel=1e-12)
     assert s["L_phi"] < lam and s["L_dex"] == pytest.approx((2 - f) / X)
+
+
+def test_net_flows_cover_every_action_of_the_day():
+    """A day that withdraws collateral and repays debt records both legs, signed; the action is the larger one."""
+    w = F.LoggedAave()
+    eth = 10**18
+    lender, b1 = F.addr(1), F.addr(2)
+    w.list_reserve("WETH", 18, 8000, 8250, 10500, underlying=F.WETH)
+    w.list_reserve("DAI", 18, 7500, 8000, 10500)
+    w.set_price("WETH", eth); w.set_price("DAI", 5 * 10**14)
+    w.deposit(lender, "DAI", 1_000_000 * eth)
+    w.deposit(b1, "WETH", 100 * eth); w.borrow(b1, "DAI", 50_000 * eth)
+    w.mine(86_400 * 3)
+    w.repay(b1, "DAI", 10_000 * eth); w.withdraw(b1, "WETH", 20 * eth)
+    w.mine(86_400 * 2)
+    w.deposit(lender, "DAI", eth)
+    a = panel_arrays(w)
+    acted = np.flatnonzero(a["action"] > 0)
+    assert len(acted) == 1 and a["n_kinds"][acted[0]] == 2
+    assert a["action"][acted[0]] == 4                                       # 20 WETH against 5 ETH of DAI
+    assert a["net_coll"][acted[0]] == pytest.approx(-0.2, abs=1e-3)
+    assert a["net_debt"][acted[0]] == pytest.approx(-0.2, abs=1e-3)
+    assert (a["net_coll"][a["action"] == 0] == 0).all() and (a["net_debt"][a["action"] == 0] == 0).all()

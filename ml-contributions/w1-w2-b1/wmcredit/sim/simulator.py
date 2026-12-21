@@ -30,6 +30,7 @@ import numpy as np
 
 from ..protocol import fast
 from ..agents.features import position_features, Z_DIM
+from ..agents.flow_sizes import apply_flows
 from .amm import ConstantProductPool
 
 ETH, USDC = 0, 1
@@ -146,7 +147,11 @@ class Simulator:
         z = self.features(state)
         xb = self.gated(x, "borrower")
         action, frac = self.borrower.act(z, xb, rng)
-        self._apply_borrower_actions(state, action, frac)
+        sizes = getattr(self.borrower, "sizes", None)
+        if sizes is None:
+            self._apply_borrower_actions(state, action, frac)
+        else:                                                # real data: net daily flows (agents/flow_sizes.py)
+            apply_flows(state, action, sizes, rng)
         # 4. CEX price move: exogenous innovation plus the permanent impact of
         #    last step's arbitrage flow (both inside the price process)
         xp = self.gated(x, "price")

@@ -43,6 +43,7 @@ import torch
 from ..agents.arbitrageur import ArbitrageurPolicy, _trade_for_fraction
 from ..agents.borrower import BorrowerPolicy, EPS, N_ACTIONS
 from ..agents.exogate import SparseGate
+from ..agents.flow_sizes import FlowSizes
 from ..agents.liquidator import LiquidatorPolicy, profit_inputs_for
 from ..agents.price_process import PriceProcess
 from ..eval.position_snapshots import PositionSnapshot
@@ -310,13 +311,31 @@ def _panel_history(path: str) -> dict:
     return _PANEL_CACHE[path]
 
 
+def training_index(train_users: Optional[np.ndarray], panel_users: Optional[np.ndarray]) -> Optional[Dict[str, int]]:
+    """Address -> row of the training posterior. A checkpoint stores its training addresses as indices into the action
+    panel's `users`, so they need the panel to become addresses. Until 2026-12-21 the index itself was used as the key:
+    no address ever matched, and every rollout drew every type from the mixing weights."""
+    if train_users is None:
+        return None
+    ids = np.asarray(train_users)
+    if not np.issubdtype(ids.dtype, np.integer):
+        return {str(u): i for i, u in enumerate(ids)}
+    if panel_users is None:
+        return None
+    if len(ids) and int(ids.max()) >= len(panel_users):
+        raise ValueError("the checkpoint's training addresses do not come from this action panel")
+    return {str(panel_users[int(u)]): i for i, u in enumerate(ids)}
+
+
 class RealBorrower:
     """The fitted borrower (run_w2_borrower_real.py checkpoint) acting on the simulator's z and X_REAL rows.
     Types per position come from the training posterior of known addresses (the panel file) or the mixing
     weights; the history features, when the checkpoint has them, are tracked per position from the panel's
-    last-action day at the window start."""
+    last-action day at the window start. `sizes_npz` holds the net daily flows its actions move (agents/flow_sizes.py,
+    protocol v5); without it the simulator applies the Beta size of the single action."""
 
-    def __init__(self, pt_path: str, panel_npz: Optional[str] = None, resp: Optional[np.ndarray] = None, seed: int = 0):
+    def __init__(self, pt_path: str, panel_npz: Optional[str] = None, resp: Optional[np.ndarray] = None, seed: int = 0,
+                 sizes_npz: Optional[str] = None):
         ck = torch.load(pt_path, map_location="cpu", weights_only=False)
         self.K = int(ck["K"]); self.z_dim = int(ck.get("z_dim", 9)); self.x_names = list(ck["x_names"])
         self.history = bool(ck.get("history_features"))
@@ -325,12 +344,14 @@ class RealBorrower:
         self.policy = BorrowerPolicy(z_dim=self.z_dim, x_dim=len(self.x_names), K=self.K, hidden=hidden)
         self.policy.load_state_dict(ck["borrower"])
         self.gate = SparseGate(len(self.x_names), mode=ck.get("gate_mode", "sparse")); self.gate.load_state_dict(ck["gate"]); self.gate.hard = True
-        self.resp = ck.get("resp"); self.train_users = {str(u): i for i, u in enumerate(ck["train_users"])} if ck.get("train_users") is not None else None
+        self.sizes = FlowSizes.load(sizes_npz) if sizes_npz else None
+        self.resp = ck.get("resp")
         self.cols = [X_REAL.index(n) for n in self.x_names]
         self.types: Optional[np.ndarray] = None
         self.dsa: Optional[np.ndarray] = None
         self.age: Optional[np.ndarray] = None
         self.panel = _panel_history(panel_npz) if panel_npz else None
+        self.train_users = training_index(ck.get("train_users"), self.panel["users"] if self.panel else None)
         self.rng = np.random.default_rng(seed)
 
     def set_positions(self, users: List[str], date: str, resp: Optional[np.ndarray] = None, user_ids: Optional[Dict[str, int]] = None) -> None:

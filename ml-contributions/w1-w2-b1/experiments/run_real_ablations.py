@@ -98,7 +98,7 @@ def build(data, row, learned=None):
         kb = os.path.join(data.w2_dir, f"borrower_{data.protocol}_K1{'_history' if history else ''}.pt")
     liq = json.load(open(os.path.join(data.w2_dir, "w2_liquidator_real.json")))
     fit, source = RC.liquidator_fit(liq, data.protocol)
-    borrower = RW.RealBorrower(kb, data.actions_npz)
+    borrower = RC.real_borrower(data, kb)
     if row == "rule_liquidator":
         liquidator = RuleLiquidator(); source = "ABM rule liquidator"
     else:

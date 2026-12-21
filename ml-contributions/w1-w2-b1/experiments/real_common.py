@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
@@ -209,13 +210,23 @@ def build_world_model(data: ProtocolData, arm: str, liq_json: Optional[dict] = N
     liq = liq_json or json.load(open(os.path.join(data.w2_dir, "w2_liquidator_real.json")))
     fit, source = liquidator_fit(liq, data.protocol)
     kb = _borrower_checkpoint(data, gate, history)
-    borrower = RW.RealBorrower(kb, data.actions_npz) if type_seed is None else RW.RealBorrower(kb, data.actions_npz, seed=type_seed)
+    borrower = real_borrower(data, kb, 0 if type_seed is None else type_seed)
     liquidator = RW.RealLiquidator(fit["fitted"])
     liquidator.source = source
     arb_pt = os.path.join(data.w2_dir, "arbitrageur_daily.pt")        # the daily-step fit; the hourly one if it is missing
     arb = RW.RealArbitrageur(arb_pt if os.path.exists(arb_pt) else os.path.join(data.w2_dir, "arbitrageur.pt"))
     price = RW.RealPrice(os.path.join(data.w2_dir, f"price_process_daily_{gate}.pt"))
     return RW.build_world_model(data.protocol, borrower, liquidator, arb, price, price.X0)
+
+
+def real_borrower(data: ProtocolData, kb: str, seed: int = 0) -> RW.RealBorrower:
+    """The fitted borrower of a checkpoint with the action sizes of the same training period (run_w2_sizes_real.py):
+    a rolling fit `..._before2023.pt` takes the sizes before 2023, the main fit those before train_end."""
+    m = re.search(r"_before(\d{4})\.pt$", kb)
+    path = os.path.join(data.w2_dir, f"sizes_{data.protocol}_before{m.group(1) if m else REAL['train_end'][:4]}.npz")
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"{path}: run experiments/run_w2_sizes_real.py first")
+    return RW.RealBorrower(kb, data.actions_npz, seed=seed, sizes_npz=path)
 
 
 def _borrower_checkpoint(data: ProtocolData, gate: str, history: bool, before_year: Optional[int] = None) -> str:

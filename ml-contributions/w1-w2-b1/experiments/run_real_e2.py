@@ -80,7 +80,7 @@ def borrower_nll_by_crisis(protocol: str, w2_dir: str, actions_npz: str, arms, e
         x = ((x_raw - np.asarray(ck["x_mean"])) / np.asarray(ck["x_std"])).astype(np.float32)
         zx = history_features(a)
         res = {"K": K, "gate_open": rec.get("fits", {}).get(str(K), {}).get("gate_open", []), "by_crisis": {}}
-        train_users = {str(u): i for i, u in enumerate(ck["train_users"])} if ck.get("train_users") is not None else {}
+        train_users = RW.training_index(ck.get("train_users"), a["users"]) or {}
         crises = {**REAL["crises"], **(extra or {})}
         for cname in E2["held_out_crises"] + (["Black Thursday"] if protocol == "compound_v2" else []) + list((extra or {}).keys()):
             rows = crisis_rows(a, crises[cname], REAL["crisis_half_width_days"])
