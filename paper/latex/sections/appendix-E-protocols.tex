@@ -1,0 +1,95 @@
+\section{Frozen Protocols, Baselines, Seeds and Compute}\label{app:E}
+
+Every threshold, split, grid and seed in Section~\ref{sec:5} was fixed before the result it governs was computed. Two things changed after results had been seen: the gas series before London (revision v4, 2026-12-20, Appendix~\ref{app:F.5}) and the size of a simulated borrower action (revision v5, 2026-12-21, Appendix~\ref{app:F.8}). No threshold, split, window, grid or metric changed with either. A missing reset between rollouts, which affects the behavioral split of Section~\ref{sec:5.3} alone, was also fixed on 2026-12-21 after its results had been seen (Appendix~\ref{app:F.11}).
+
+\subsection{What Was Frozen and When}\label{app:E.1}
+
+Before computing anything an experiment writes the sections of \texttt{protocol\_\allowbreak{}config.\allowbreak{}CONFIG} it reads, their hash and the dated revision log to \texttt{config\_\allowbreak{}frozen.\allowbreak{}json} in its output folder, and refuses a folder written under another hash. Two protocols were frozen as separate files before their data existed or before any fit.
+
+\begin{table}[!ht]
+\renewcommand{\thetable}{E.1}\caption{Frozen protocols and their revisions.}\label{tab:E.1}
+\centering\footnotesize
+\begin{tabular}{@{}L{\dimexpr 0.212\linewidth-2\tabcolsep}L{\dimexpr 0.258\linewidth-2\tabcolsep}L{\dimexpr 0.258\linewidth-2\tabcolsep}L{\dimexpr 0.258\linewidth-2\tabcolsep}@{}}
+\toprule
+Protocol & Frozen & What it fixes & Where recorded \\
+\midrule
+\texttt{CONFIG} v1 (\texttt{ci}, \texttt{thresholds}, \texttt{rq1\_\allowbreak{}test}, \texttt{rq1\_\allowbreak{}overlap}, \texttt{tuning\_\allowbreak{}budget}) & 2026-11-14 & Intervals, cascade and tail thresholds, placebo and overlap cuts, one tuning budget for every model & \texttt{config\_\allowbreak{}frozen.\allowbreak{}json} in every result folder \\
+Rule-change test (\texttt{g1\_\allowbreak{}confirmatory\_\allowbreak{}protocol.\allowbreak{}json}) & 2026-11-23, before the Compound v2 position panel existed & 30 events, 7-day window, four outcomes, per-event rule, pooled directional tests with Holm, two predictions from Aave v2 & The file; result in \texttt{g1\_\allowbreak{}positions/\allowbreak{}g1\_\allowbreak{}compound\_\allowbreak{}confirmatory} \\
+\texttt{CONFIG[\allowbreak{}"real"]} (all real-data experiments) & 2026-12-06, before any of the three ran & Training end, crisis windows, validation and test states, placebos and strata, crisis folds, model candidates and cascade definition & Hash \texttt{bc9a9ab66425f946} (v5, 2026-12-21) in \texttt{real\_\allowbreak{}e1}, \texttt{real\_\allowbreak{}e2}, \texttt{real\_\allowbreak{}e3} and \texttt{real\_\allowbreak{}e3\_\allowbreak{}seed0} to \texttt{4}; the v4 hash \texttt{7caafc3bd2da4926} in \texttt{archive\_\allowbreak{}2026-12-20\_\allowbreak{}v4\_\allowbreak{}single\_\allowbreak{}action}; the 2026-12-06 hash \texttt{d2022657b4e8b77a} is in the archived imputed-gas folders under \texttt{archive\_\allowbreak{}2026-12-06\_\allowbreak{}imputed\_\allowbreak{}gas} \\
+Rule learner (\texttt{rq1\_\allowbreak{}rule\_\allowbreak{}learner\_\allowbreak{}protocol.\allowbreak{}json}) & 2026-12-13, in its own commit before any fit & Target set, two learners, training rows, metrics, descriptive reading & The file; result in \texttt{rq1\_\allowbreak{}rule\_\allowbreak{}learner} \\
+\texttt{CONFIG[\allowbreak{}"ablations\_\allowbreak{}real"]} & 2026-12-14, before any ablation ran on real data & The eight rows of Table~\ref{tab:4}, the full model as the proposed design, paired differences with no selection & Hash \texttt{a2cf6713111648c9} (with v5) in \texttt{real\_\allowbreak{}ablations}; \texttt{d6311e40aeb3cecd} (with v4) in the v4 archive; the 2026-12-14 hash \texttt{a49a6b60e84d940c} is in the archived folder \\
+\texttt{CONFIG[\allowbreak{}"real"][\allowbreak{}"gas\_\allowbreak{}series"]}, revision v4 & 2026-12-20, after the imputed-gas results (2026-12-06 to 2026-12-20) and a paid-gas sensitivity had been seen & The gas series before London: the median price paid per transaction per day in place of the congestion imputation; nothing else & Hash \texttt{7caafc3bd2da4926} (\texttt{d6311e40aeb3cecd} with the ablation section), now in \texttt{archive\_\allowbreak{}2026-12-20\_\allowbreak{}v4\_\allowbreak{}single\_\allowbreak{}action}; the imputed-gas runs in \texttt{archive\_\allowbreak{}2026-12-06\_\allowbreak{}imputed\_\allowbreak{}gas} \\
+\texttt{CONFIG[\allowbreak{}"real"][\allowbreak{}"action\_\allowbreak{}sizes"]} and \texttt{[\allowbreak{}"borrower\_\allowbreak{}types"]}, revision v5 & 2026-12-21, after the v4 results and a diagnosis on the test windows had been seen & Rollout sizes from the net flows of training days, and training posteriors looked up by address; no fit, threshold or metric & Hash \texttt{bc9a9ab66425f946} in every simulator-based folder; the v4 runs in \texttt{archive\_\allowbreak{}2026-12-20\_\allowbreak{}v4\_\allowbreak{}single\_\allowbreak{}action} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The revision log dates every change made after code had run. Six touch real-data sections. Four came before any result they affect: the overlap diagnostic dropped its absolute chi-squared cut, the validation set became the last four monthly windows, the state collapse was split by asset class (Appendix~\ref{app:D}), and the learned-protocol bonus estimator kept only steps that sold collateral. The fifth did not: the gas series before London (v4, 2026-12-20) was adopted after the imputed-gas results and a paid-gas sensitivity on seed 0 had been seen. It changed no threshold, split, window, grid or metric, and the imputed-gas runs are archived in \texttt{archive\_\allowbreak{}2026-12-06\_\allowbreak{}imputed\_\allowbreak{}gas} and reported in Appendix~\ref{app:F.5}. The sixth is the size of a simulated borrower action (v5, 2026-12-21). It was made because the v4 cascades on Compound v2 were too large, and the errors behind that were found by running the simulator on the test windows. The replacement is fitted on training rows and was checked on held-out addresses before 2022, but versions of it had also been run on the test windows on seed 0 before v5 was recorded. The v5 results are therefore not blind to the test data. The v4 runs are archived and Appendix~\ref{app:F.8} reports both. One check was not clean: the exploratory Aave v2 rule-change check changed its position outcome twice after seeing data, so the Compound v2 test was frozen in advance and all three readings are reported.
+
+\subsection{Splits and Windows}\label{app:E.2}
+
+The step is one UTC day, the outcome horizon 7 days, the sequence context and tail rollouts 30 days.
+
+\begin{itemize}
+\item \textbf{Training.} Days before 2022-01-01, minus 30 days either side of the five crises: 2020-03-12, 2022-05-09, 2022-11-08, 2023-03-11 and 2023-07-30.
+\item \textbf{Validation.} The last four monthly snapshot windows ending before 2022-01-01, outside crises \cand{2021-09-01 to 2021-12-01 on both protocols}. The sequence baselines train before the first and stop early on the days from it.
+\item \textbf{Test states (RQ3).} Monthly snapshots from 2022 on whose window overlaps a held-out crisis, plus the saved pre-cascade snapshots from 2022 on \cand{13 Aave v2 and 14 Compound v2}.
+\item \textbf{Held-out crises (RQ2).} Leave-one-out over Terra, FTX, the USDC depeg and the Curve exploit, all after the training end, so one set of fits serves every fold. Black Thursday lies inside the training period, masked from every fit, on Compound v2 only.
+\item \textbf{Events (RQ1).} Each clean, large collateral-parameter change with a snapshot at its block, the model refitted on data before the event's year, and the 19 nearest monthly placebos outside crises and over 7 days from any event. Wind-downs (threshold or LTV at 1\% or less) form a separate stratum.
+\end{itemize}
+
+\subsection{Baselines and the Fairness Harness}\label{app:E.3}
+
+Every model gets four candidates, the same split, validation windows and metrics. The harness refuses any other candidate count, scores test windows only for the candidate chosen on validation by mean scaled CRPS from 10 samples per window, and logs candidates, scores and fit time.
+
+\begin{table}[!ht]
+\renewcommand{\thetable}{E.2}\caption{Candidate grids of the fairness harness.}\label{tab:E.2}
+\centering\footnotesize
+\begin{tabular}{@{}L{\dimexpr 0.239\linewidth-2\tabcolsep}L{\dimexpr 0.339\linewidth-2\tabcolsep}L{\dimexpr 0.407\linewidth-2\tabcolsep}@{}}
+\toprule
+Model & Candidate grid (four) & Notes \\
+\midrule
+World model (ours) & Arms sparse+history, dense+history, none+history, sparse & Fitted checkpoints as agent layers \\
+Aggregate borrower & The four arms on the book collapsed to one position & Proposition 4's ablation \\
+RSSM \citep{hafner2025dreamerv3} & Learning rate {1e-3, 3e-4} by width {64, 128} & GRU state, categorical latent with 1\% unimix, symlog targets, KL balancing; 1,500 steps \\
+Transformer & Learning rate {5e-4, 2e-4} by width {32, 64} & Same inputs, targets and training length \\
+Hand-coded ABM \citep[style]{kao2020compound} & (top-up, repay) in {(0.1, 0.1), (0.25, 0.2), (0.5, 0.3), (0.25, 0.5)} & Our exact rules, slippage and arbitrage; GBM price with impact; calibrated to training moments \\
+Marked Hawkes & Window: all pre-2022, 2021, last 365 days, last 180 days & Exponential kernel, maximum likelihood, empirical marks \\
+GARCH(1,1)-t & The same four windows & Maximum likelihood plus a least-squares liquidation response \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sequence models see the aggregate protocol state, the six exogenous inputs and the governance parameters, decode the zero-inflated liquidation series with a hurdle (Bernoulli activity, Gaussian size), and are clipped to the training range. Hawkes and GARCH never see positions and have no hyperparameters, so their candidates are specifications.
+
+\subsection{Metrics}\label{app:E.4}
+
+\begin{itemize}
+\item \textbf{Scaled CRPS.} CRPS of liquidated USD volume and of the number of liquidations over 7-day windows, each over its training mean, averaged. Lower is better.
+\item \textbf{Cascade.} Consecutive days with at least one liquidation, size the summed USD debt repaid; realized cascades are counted once over the covered days. Descriptive statistics use a 6-hour quiet gap.
+\item \textbf{Hill index.} On the largest 10\% of cascade sizes, at least 5, with a 400-draw bootstrap interval; degenerate when every cascade has one size.
+\item \textbf{CVaR.} At the highest level the realized sample supports with 10 tail points, capped at 0.99.
+\item \textbf{Upper-tail KS.} Distance between model and realized cascade sizes above the realized 90\% quantile, with a 999-draw permutation p and a Fisher test on how often each reaches the tail.
+\item \textbf{Placebo p (RQ1).} Rank of the event residual among 19 placebos \citep{abadie2010synthetic}, floor 0.05; Bonferroni over liquidated and borrowed volume at 0.10, then Benjamini-Hochberg at q = 0.10 across assessable events.
+\item \textbf{Overlap verdicts (RQ1).} Off support when over 2\% of simulated agent observations fall outside the training range widened by 5\%; poor overlap when $\sqrt{1+\chi^2}$, from a classifier density ratio \citep{bickel2009covariate}, exceeds twice the placebo median; or too few placebos.
+\end{itemize}
+
+The confirmatory rule of the rule-change test and pooled tests are in Section~\ref{sec:5.3} and the frozen file of Table~\ref{tab:E.1}.
+
+\subsection{Seeds and Intervals}\label{app:E.5}
+
+Tables 1 and 4 report the mean over seeds 0 to 4 with a 95\% Student-t interval. The seed drives the harness's CRPS samples, the RSSM and transformer training, the Hawkes and GARCH simulation streams and every rollout stream, offset by 100,003 times the seed. The Hawkes and GARCH maximum-likelihood fits do not change with it.
+
+The RSSM and the transformer never read the simulator, so revision v5 does not touch them. Their rows are copied from the v4 run of the same seed instead of refitted, because RSSM training is not bit-reproducible across CPU thread counts and Appendix~\ref{app:F.2} rolls out those same configurations. A full refit of seed 0 left every other row unchanged to the last digit. The price-process likelihoods of Table~\ref{tab:3} do not read the simulator or the seed either and are copied in the same way.
+
+The borrower, liquidator, arbitrageur and price-process checkpoints are fixed, and the borrower draws its latent types from a generator seeded at construction, so the type draws are identical in every seed. The world model's intervals therefore measure rollout and sampling noise, not fit or type uncertainty; the sequence baselines' intervals include fit variance. Appendix~\ref{app:F.3} reports the world-model row with the type draw seeded per seed. In Section~\ref{sec:5.4} the held-out likelihoods are deterministic across seeds, so Table~\ref{tab:3}'s likelihood columns need no interval; its rollout columns are five-seed means with the intervals in Appendix~\ref{app:F.1}. The behavioral split ran under one seed. The sequence-baseline tails of Appendix~\ref{app:F.2} reuse each seed's selected configuration and the simulators' rollout offsets.
+
+\subsection{Compute}\label{app:E.6}
+
+Everything runs on CPU. The learned layers are fitted once, so the sequence baselines dominate the cost of the cascade experiment.
+
+\begin{itemize}
+\item \textbf{Cascade tails, one protocol and seed.} It takes \cand{8 to 12 minutes}. The RSSM takes most of it, \cand{338 to 421 seconds over four candidates}, against \cand{38 to 46 for the transformer and under a minute for each of the others}.
+\item \textbf{Data and agent fits, once.} The log extract takes \cand{3 hours, the exact replay 15 minutes and the exchange prices 50 minutes, package README}. The action panel takes \cand{14 minutes, the borrower fits an hour, and the arbitrageur and price process 10 minutes, package README}.
+\item \textbf{The behavioral split, the rule learner and the ablations.} Each takes under a minute per event, or per row and seed.
+\end{itemize}
