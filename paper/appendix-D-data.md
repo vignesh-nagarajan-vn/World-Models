@@ -6,7 +6,7 @@ Every input is public and keyless, and every script that builds a series is in t
 
 ## D.1 Sources
 
-**Table D.1.** [TBD: author check against `AWS_SOURCE.md`, `EXCHANGE_PRICES.md`, `dex_panel/dex_pools.json`, `rq1-governance-events/README.md`.]
+**Table D.1.** [TBD: author check against `AWS_SOURCE.md`, `EXCHANGE_PRICES.md`, `dex_panel/dex_pools.json`, `rq1-governance-events/README.md`.] Data sources.
 
 | Series | Source | Span | Granularity |
 | --- | --- | --- | --- |
@@ -29,19 +29,19 @@ Three datasets derive from the replayed state, which is known for every position
 
 **Daily position panel.** One row per borrower-day with debt, collateral, health factor and per-asset breakdown, with market series per asset. A borrower holds at least 0.01 ETH of debt at the day's oracle price; insolvent accounts and holders of an unpriced asset are counted but left out of position statistics. The Compound v2 panel was built after the confirmatory protocol was frozen (Appendix E).
 
-**Action panel.** One row per borrower-day for the agent fits: z at the end of day t, the log health-factor move over day t, the largest action on day t+1 and its size, a liquidation flag, the largest collateral asset, days since the last action and the position's age. [TBD: candidate 9,335,951 borrower-days from 36,160 addresses on Aave v2 and 5,793,878 from 25,213 on Compound v2, `action_panel/action_panel_summary.json`; agreement with the position panel within 0.15%, `W2_real_fit.md`; author check.]
+**Action panel.** One row per borrower-day for the agent fits: z at the end of day t, the log health-factor move over day t, the largest action on day t+1 and its size, the net deposits over collateral and net borrows over debt of all that day's actions, a liquidation flag, the largest collateral asset, days since the last action and the position's age. [TBD: candidate 9,335,951 borrower-days from 36,160 addresses on Aave v2 and 5,793,878 from 25,213 on Compound v2, `action_panel/action_panel_summary.json`; agreement with the position panel within 0.15%, `W2_real_fit.md`; author check.]
 
 ## D.3 Exchange prices and depth
 
 The Binance public dump covers the volatile collateral of both protocols apart from nine small assets, carries taker-buy volume (signed order flow, which impact estimation needs) and may be redistributed; paid tick data cannot ship with the dataset. Coinbase's public candles give the dollar leg and an independent check. Each asset maps to one pair by a rule fixed before the download. [TBD: candidate 34 assets priced hourly, 23 with daily depth; nine unlisted assets (FRAX, FEI, LUSD, AMPL, DPI, SAI, stETH, xSUSHI, renFIL) keep the oracle series, flagged, `d1_prices/coverage.md`; author check.] Binance and Coinbase ETH and BTC prices differ by [TBD: candidate 1.4 bp at the median; the 99th percentile is 21 bp in `EXCHANGE_PRICES.md` and 32 bp per asset in `d1_prices/crosscheck_coinbase.csv`, reconcile; author check].
 
-**Depth.** Per asset-day, the one-minute log return is regressed on signed order flow with robust standard errors. The slope is Kyle's lambda $\lambda_K$, which stands in for $\psi/X_0$ in Section 4.3, so $L_\varphi = \lambda_K(1-f)/(1+k)$. It bounds the permanent impact from above twice over, one venue and a contemporaneous slope with transient impact in it, so every $\hat\lambda$ in Section 5 is an upper bound. Negative slopes and days under 200 priced minutes are dropped; each snapshot takes the median over the 30 days before it. [TBD: candidate ETH $L_\varphi$ 0.86e-6 to 1.45e-6 per ETH by year, `EXCHANGE_PRICES.md`; author check.]
+**Depth.** Per asset-day, the one-minute log return is regressed on signed order flow with robust standard errors. The slope is Kyle's lambda $\lambda_K$, which stands in for $\psi/X_0$ in Section 4.3, so $L_\varphi = \lambda_K(1-f)/(1+k)$. It bounds the permanent impact from above twice over, one venue and a contemporaneous slope with transient impact in it, so every $\hat\lambda$ in Section 5 is an upper bound. Negative slopes and days under 200 priced minutes are dropped; each snapshot takes the median over the 30 days before it. By year, the ETH $L_\varphi$ runs from [TBD: candidate $0.86 \times 10^{-6}$ to $1.45 \times 10^{-6}$ per ETH, `EXCHANGE_PRICES.md`; author check].
 
 ## D.4 Fitted constants and fallbacks
 
 Every learned layer trains before 2022-01-01 with the five crisis windows (30 days either side) removed, under the frozen configuration (Appendix E).
 
-**Table D.2.** [TBD: author check. Candidates from `w2_real/w2_borrower_real_history.md`, `w2_liquidator_real.md` and `w2_arb_price_real.md`, the paid-gas fits of revision v4; the imputed-gas fits are in `archive_2026-12-06_imputed_gas/w2_real/`, and the two rows the gas series moved name the archived fit as the recorded alternative.]
+**Table D.2.** [TBD: author check. Candidates from `w2_real/w2_borrower_real_history.md`, `w2_liquidator_real.md` and `w2_arb_price_real.md`, the paid-gas fits of revision v4; the imputed-gas fits are in `archive_2026-12-06_imputed_gas/w2_real/`, and the two rows the gas series moved name the archived fit as the recorded alternative.] Fitted constants, how each was chosen, and the recorded alternative.
 
 | Constant | Value used | Chosen by; recorded alternative |
 | --- | --- | --- |
@@ -72,4 +72,4 @@ Each fallback errs in a known direction: the Kyle bound overstates impact, so $\
 
 **Limits.** Most changes follow risk-vendor recommendations posted earlier, so timing is not random and the announcement is the first treatment date. Tests read a multi-asset proposal through one asset. Compound v2 reserve-factor and rate-model logs are incomplete (the collateral tier is complete), and most Aave v3 changes since 2025 executed outside votes.
 
-**Licence.** [TBD: licence for the event CSV, snapshots and panels; the chain data are public, the Binance dump is redistributable, the Aave address-book files are MIT; authors decide.]
+**License.** The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. [TBD: authors choose the license of the event table, snapshots and panels.]

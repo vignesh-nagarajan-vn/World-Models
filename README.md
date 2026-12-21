@@ -34,5 +34,5 @@ World-Models/
 │   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
 │   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, real W1 replay and G1
 ├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees
-└── paper/                         ICML draft by section: introduction, related work, theory, with a section tracker
+└── paper/                         ICML draft by section, appendices, section tracker, and the LaTeX build (latex/)
 ```
