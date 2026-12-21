@@ -1,6 +1,6 @@
 """Where the cascade sizes of the ablation rows sit against the realised ones, seed 0.
 
-    python experiments/real_ablation_tail_check.py --snapshots SNAP_DIR --prices PRICE_DIR --actions ACT_DIR [--rows full learned_protocol]
+    python experiments/real_ablation_tail_check.py --snapshots SNAP_DIR --prices PRICE_DIR --actions ACT_DIR [--rows ROW ...] (default: every row)
 
 The upper-tail KS of run_real_ablations.py is undefined when either sample has fewer than two cascades above the
 pooled 90% quantile. This reruns the tail rollouts of seed 0 for the named rows and reports, per protocol, the size
@@ -32,7 +32,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--snapshots", required=True); ap.add_argument("--prices", required=True); ap.add_argument("--actions", required=True)
     ap.add_argument("--w2", default=os.path.join(HERE, "results", "w2_real"))
-    ap.add_argument("--rows", nargs="+", default=["full", "learned_protocol"], choices=AB.ROWS)
+    ap.add_argument("--rows", nargs="+", default=list(AB.ROWS), choices=AB.ROWS)
     ap.add_argument("--out", default=AB.OUT)
     a = ap.parse_args(argv)
     torch.set_num_threads(int(os.environ.get("WM_THREADS", max(1, os.cpu_count() - 1))))
