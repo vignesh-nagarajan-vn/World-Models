@@ -1,0 +1,56 @@
+{
+ "aave_v2, same span": {
+  "n_pre": 10,
+  "n_monthly": 40,
+  "median_pre": 0.8469160558678777,
+  "median_monthly": 0.4846772708675876,
+  "share_ge1_pre": 0.3,
+  "share_ge1_monthly": 0.075,
+  "p": 0.004149792510374482
+ },
+ "compound_v2, same span": {
+  "n_pre": 10,
+  "n_monthly": 46,
+  "median_pre": 0.9259082040816133,
+  "median_monthly": 0.41145077309930755,
+  "share_ge1_pre": 0.4,
+  "share_ge1_monthly": 0.13043478260869565,
+  "p": 0.0034998250087495625
+ },
+ "both, same span": {
+  "n_pre": 20,
+  "n_monthly": 86,
+  "median_pre": 0.8700866041617661,
+  "median_monthly": 0.4505480244069091,
+  "share_ge1_pre": 0.35,
+  "share_ge1_monthly": 0.10465116279069768,
+  "p": 0.00014999250037498125
+ },
+ "aave_v2, all months": {
+  "n_pre": 10,
+  "n_monthly": 46,
+  "median_pre": 0.8469160558678777,
+  "median_monthly": 0.44271126543820827,
+  "share_ge1_pre": 0.3,
+  "share_ge1_monthly": 0.06521739130434782,
+  "p": 0.0014499275036248187
+ },
+ "compound_v2, all months": {
+  "n_pre": 10,
+  "n_monthly": 51,
+  "median_pre": 0.9259082040816133,
+  "median_monthly": 0.40245904503372293,
+  "share_ge1_pre": 0.4,
+  "share_ge1_monthly": 0.11764705882352941,
+  "p": 0.00119994000299985
+ },
+ "both, all months": {
+  "n_pre": 20,
+  "n_monthly": 97,
+  "median_pre": 0.8700866041617661,
+  "median_monthly": 0.4171164098229106,
+  "share_ge1_pre": 0.35,
+  "share_ge1_monthly": 0.09278350515463918,
+  "p": 4.999750012499375e-05
+ }
+}
