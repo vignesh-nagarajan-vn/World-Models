@@ -1,0 +1,258 @@
+{
+ "seed": 0,
+ "quick": false,
+ "protocol_hash": "7caafc3bd2da4926",
+ "aave_v2": {
+  "protocol": "aave_v2",
+  "seed": 0,
+  "e3_source": "results/real_e3_seed0/e3.json",
+  "windows": {
+   "validation": [
+    "aave_v2@2021-09-01",
+    "aave_v2@2021-10-01",
+    "aave_v2@2021-11-01",
+    "aave_v2@2021-12-01"
+   ],
+   "test": [
+    "aave_v2@2022-05-01",
+    "aave_v2@2022-06-01",
+    "aave_v2@2022-11-01",
+    "aave_v2@2022-12-01",
+    "aave_v2@2023-03-01",
+    "aave_v2@2023-04-01",
+    "aave_v2@2023-07-01",
+    "aave_v2@2023-08-01",
+    "aave_v2@2022-01-20",
+    "aave_v2@2022-05-07",
+    "aave_v2@2022-06-10",
+    "aave_v2@2022-11-22",
+    "aave_v2@2024-08-02"
+   ]
+  },
+  "rollout_days": 30,
+  "n_rep": 6,
+  "seq_steps": 1500,
+  "n_samples_crps": 10,
+  "scale": [
+   10045725.086017113,
+   139.82142857142858
+  ],
+  "n_train_segments": 1,
+  "n_val_segments": 1,
+  "n_real_cascades": 40,
+  "models": {
+   "rssm": {
+    "config": {
+     "lr": 0.0003,
+     "width": 128
+    },
+    "tails": {
+     "cvar_level": 0.75,
+     "hill_real": 0.7729089943512705,
+     "cvar_real": 48364607.74263586,
+     "hill_real_ci": [
+      0.3182915454460945,
+      5.656877148117498
+     ],
+     "cvar_real_ci": [
+      11996530.642144486,
+      90195999.88999477
+     ],
+     "jump_freq_real": 0.05,
+     "n_real": 40,
+     "n_model": 411,
+     "hill_model": 2.78199015673433,
+     "cvar_model": 138864149.21177185,
+     "hill_model_ci": [
+      1.9331688009390195,
+      5.209007937776566
+     ],
+     "cvar_model_ci": [
+      107911633.29887909,
+      168787931.1633419
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.16058394160583941
+    },
+    "n_cascades": 411,
+    "refit_test_crps": 3.4337079462330147,
+    "e3_test_crps": 3.4337079462330147,
+    "val_nll": 6.59705114364624,
+    "day_share_with_liquidation": 0.43205128205128207,
+    "fit_seconds": 115.1,
+    "rollout_seconds": 1.4,
+    "seconds": 116.5
+   },
+   "transformer": {
+    "config": {
+     "lr": 0.0002,
+     "width": 32
+    },
+    "tails": {
+     "cvar_level": 0.75,
+     "hill_real": 0.7729089943512705,
+     "cvar_real": 48364607.74263586,
+     "hill_real_ci": [
+      0.3182915454460945,
+      5.656877148117498
+     ],
+     "cvar_real_ci": [
+      11996530.642144486,
+      90195999.88999477
+     ],
+     "jump_freq_real": 0.05,
+     "n_real": 40,
+     "n_model": 451,
+     "hill_model": 3.97057492856252,
+     "cvar_model": 165795912.3539823,
+     "hill_model_ci": [
+      2.764023227275706,
+      7.085725748579712
+     ],
+     "cvar_model_ci": [
+      144933380.2442478,
+      185234138.7382667
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.22172949002217296
+    },
+    "n_cascades": 451,
+    "refit_test_crps": 5.475635457550835,
+    "e3_test_crps": 5.475635457550835,
+    "val_nll": 6.358606815338135,
+    "day_share_with_liquidation": 0.7209401709401709,
+    "fit_seconds": 10.6,
+    "rollout_seconds": 2.1,
+    "seconds": 12.7
+   }
+  },
+  "seconds": 135
+ },
+ "compound_v2": {
+  "protocol": "compound_v2",
+  "seed": 0,
+  "e3_source": "results/real_e3_seed0/e3.json",
+  "windows": {
+   "validation": [
+    "compound_v2@2021-09-01",
+    "compound_v2@2021-10-01",
+    "compound_v2@2021-11-01",
+    "compound_v2@2021-12-01"
+   ],
+   "test": [
+    "compound_v2@2022-05-01",
+    "compound_v2@2022-06-01",
+    "compound_v2@2022-11-01",
+    "compound_v2@2022-12-01",
+    "compound_v2@2023-03-01",
+    "compound_v2@2023-04-01",
+    "compound_v2@2023-07-01",
+    "compound_v2@2023-08-01",
+    "compound_v2@2022-01-20",
+    "compound_v2@2022-05-11",
+    "compound_v2@2022-06-10",
+    "compound_v2@2022-06-14",
+    "compound_v2@2022-06-16",
+    "compound_v2@2024-08-02"
+   ]
+  },
+  "rollout_days": 30,
+  "n_rep": 6,
+  "seq_steps": 1500,
+  "n_samples_crps": 10,
+  "scale": [
+   4943371.664370471,
+   64.2063492063492
+  ],
+  "n_train_segments": 2,
+  "n_val_segments": 1,
+  "n_real_cascades": 53,
+  "models": {
+   "rssm": {
+    "config": {
+     "lr": 0.001,
+     "width": 64
+    },
+    "tails": {
+     "cvar_level": 0.8113207547169812,
+     "hill_real": 0.49284672948536273,
+     "cvar_real": 34752480.69225757,
+     "hill_real_ci": [
+      0.27674353847334066,
+      2.588642108022947
+     ],
+     "cvar_real_ci": [
+      5899437.959285601,
+      71392904.73975606
+     ],
+     "jump_freq_real": 0.05660377358490566,
+     "n_real": 53,
+     "n_model": 476,
+     "hill_model": 0.5334418704589882,
+     "cvar_model": 156177.96721869573,
+     "hill_model_ci": [
+      0.43647924468350013,
+      0.7627945548371571
+     ],
+     "cvar_model_ci": [
+      47919.46333708749,
+      287942.8165969907
+     ],
+     "ks_upper": 0.30028735632183906,
+     "jump_freq_model": 0.0
+    },
+    "n_cascades": 476,
+    "refit_test_crps": 6.260800748278905,
+    "e3_test_crps": 6.260800748278905,
+    "val_nll": 4.408937931060791,
+    "day_share_with_liquidation": 0.7357142857142858,
+    "fit_seconds": 99.8,
+    "rollout_seconds": 1.1,
+    "seconds": 100.9
+   },
+   "transformer": {
+    "config": {
+     "lr": 0.0002,
+     "width": 32
+    },
+    "tails": {
+     "cvar_level": 0.8113207547169812,
+     "hill_real": 0.49284672948536273,
+     "cvar_real": 34752480.69225757,
+     "hill_real_ci": [
+      0.27674353847334066,
+      2.588642108022947
+     ],
+     "cvar_real_ci": [
+      5899437.959285601,
+      71392904.73975606
+     ],
+     "jump_freq_real": 0.05660377358490566,
+     "n_real": 53,
+     "n_model": 458,
+     "hill_model": 6.138576670165672,
+     "cvar_model": 120522427.5862069,
+     "hill_model_ci": [
+      3.8879019743051293,
+      11.48890356863073
+     ],
+     "cvar_model_ci": [
+      100685529.6375,
+      138080699.8363636
+     ],
+     "ks_upper": NaN,
+     "jump_freq_model": 0.17685589519650655
+    },
+    "n_cascades": 458,
+    "refit_test_crps": 7.16057416224306,
+    "e3_test_crps": 7.16057416224306,
+    "val_nll": 8.303788185119629,
+    "day_share_with_liquidation": 0.7535714285714286,
+    "fit_seconds": 9.4,
+    "rollout_seconds": 2.2,
+    "seconds": 11.7
+   }
+  },
+  "seconds": 118
+ }
+}
