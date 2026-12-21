@@ -4,10 +4,12 @@
 Updated 2026-12-20 for the paid gas series. Section 5 runs under protocol revision v4 (hash
 7caafc3bd2da4926): the gas input before London is the median price paid per transaction, and the
 2026-12-06 imputed-gas run is archived in experiments/results/archive_2026-12-06_imputed_gas/.
-The real_e2, real_e2_seeds and real_e3_seeds candidates below were refilled from the paid-gas
-folders on 2026-12-20; the RQ1 bullet quotes only gas-free numbers (rule learner, composition, G1),
-and its first sentence, the E1 finding, is re-checked once real_e1 finishes; the replay share, the
-liquidation count and the cascade count read no gas.
+The rerun under v4 finished on 2026-12-20. The real_e2, real_e2_seeds and real_e3_seeds candidates
+below were refilled from the paid-gas folders on 2026-12-20; the RQ1 bullet's E1 sentence was
+checked against the paid-gas real_e1/e1.md and e1.json on 2026-12-21 (five detections at the
+placebo floor over 20 assessable events, none after Benjamini-Hochberg) and its other numbers
+read no gas (rule learner, composition, G1); the replay share, the liquidation count and the
+cascade count read no gas. Nothing is pending but the author check.
 -->
 
 A world model is a learned simulator of how an environment responds to actions (Ha and Schmidhuber, 2018; Hafner et al., 2025). In economic systems two questions are asked of such a simulator: how bad can things get, and what happens if the rules change. Both are hard for models fit end to end. Rare cascades sit in the tail of the training data, and rule changes move the system to states it has not visited. Lucas (1976) added that agents may re-optimize when the rules change, so a model can be wrong for two reasons: it misses what the rules do, or it misses how agents respond.
@@ -29,7 +31,7 @@ The model has three layers. An exact protocol layer re-implements the lending co
 3. **A benchmark of real rule changes.** 77 governance proposals on four protocols, with exact pre- and post-change rules, per-position outcomes, and a confirmatory sample frozen before its data existed.
 4. **Evidence on all three questions.**
    - RQ3: [TBD: candidate, real_e3_seeds/seeds.md. Models that carry the per-position map produce heavy tails, and the aggregate borrower almost none (1 and 3 cascades on average against 399 and 434), as Proposition 4 predicts. Over five seeds, learned agents match hand-coded ones on Aave v2 (scaled CRPS 3.62 [3.44, 3.80] against 3.42 [3.18, 3.67]) and beat them on Compound v2 (4.62 [4.31, 4.94] against 5.73 [5.39, 6.08]), without hand-set behavior; author check.]
-   - RQ1: [TBD: candidate, composition, G1 confirmatory, rq1_rule_learner, real_e1. The measurable response is the part the rules produce alone. A classifier that learns eligibility from history finds none of the 504 borrowers the rules made liquidatable.]
+   - RQ1: [TBD: candidate, composition/composition.md, G1 confirmatory g1_positions/g1_compound_confirmatory/g1_compound.md, rq1_rule_learner/rule_learner.md, real_e1/e1.md and e1.json. The measurable response is the part the rules produce alone: of the 20 assessable events, five show a behavioral residual at the placebo floor and none survives Benjamini-Hochberg. A classifier that learns eligibility from history finds none of the 504 borrowers the rules made liquidatable; author check.]
    - RQ2: [TBD: candidate, from real_e2/e2.md and real_e2_seeds/seeds.md: the sparse gate improves the price process over no external inputs on three of four held-out crises and keeps no input for the borrower; over five seeds its rollouts have the lowest mean error on three of four crises on Compound v2 and on two of four on Aave v2, where its interval overlaps the other two arms on every crisis; author check].
 
 Each contribution sits next to known work. Exact protocol simulators already exist (Spadea and Seneviratne, 2026); we did not find one combined with agents trained on on-chain behavior. Models that embed a known mechanism extrapolate under parameter and intervention shifts when the mechanism is right (Takeishi and Kalousis, 2021; Wehenkel et al., 2023). What we add is a test on many real interventions in a strategic system whose mechanism is verified exactly. Tests of policy invariance around regime changes are standard in econometrics (Engle and Hendry, 1993; Estrella and Fuhrer, 2003). Here the mechanical part of each response is computed from the rules rather than estimated. The multiplier in the theory is classic (Brunnermeier and Pedersen, 2009). We did not find it applied to model error, and each result names the experiment that tests it.
