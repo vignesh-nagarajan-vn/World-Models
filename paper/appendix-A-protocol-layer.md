@@ -21,7 +21,7 @@ Every library function is checked against an independent rational-arithmetic ref
 
 **Liquidations.** Compound v2 matches outright: [TBD: candidate 20,080 liquidations, 20,009 priced and all matched to the unit, including the 3,932 of 2020 that cover Black Thursday; W1_real_replay.md; author check]. Aave v2 has [TBD: candidate 33,390 liquidations, 32,827 checked; W1_real_replay.md; author check], counted three ways in Table A.1 because a Chainlink feed proxy can have several aggregators answering at once and logs nothing when it switches, so the aggregator the oracle read must be inferred. The first row is an existence claim, that some live aggregator reproduces every liquidation; the second learns the switch timeline from the same liquidations it prices; the third learns it from other days and is the prediction.
 
-**Table A.1.** Aave v2 liquidations matched to the unit [TBD: candidate values from W1_real_replay.md; author check].
+**Table A.1.** [TBD: author check. Candidate values from `W1_real_replay.md`.] Aave v2 liquidations matched to the unit.
 
 | Oracle state | Matched | Share of checked |
 | --- | --- | --- |

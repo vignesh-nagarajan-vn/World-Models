@@ -15,7 +15,7 @@ Every library function is checked against an independent rational-arithmetic ref
 \textbf{Liquidations.} Compound v2 matches outright: \cand{20,080 liquidations, 20,009 priced and all matched to the unit, including the 3,932 of 2020 that cover Black Thursday}. Aave v2 has \cand{33,390 liquidations, 32,827 checked}, counted three ways in Table~\ref{tab:A.1} because a Chainlink feed proxy can have several aggregators answering at once and logs nothing when it switches, so the aggregator the oracle read must be inferred. The first row is an existence claim, that some live aggregator reproduces every liquidation; the second learns the switch timeline from the same liquidations it prices; the third learns it from other days and is the prediction.
 
 \begin{table}[!ht]
-\renewcommand{\thetable}{A.1}\caption{Aave v2 liquidations matched to the unit \cand{values from W1\_real\_replay.md}.}\label{tab:A.1}
+\renewcommand{\thetable}{A.1}\caption{Aave v2 liquidations matched to the unit.}\label{tab:A.1}
 \centering\small
 \begin{tabular}{@{}lll@{}}
 \toprule

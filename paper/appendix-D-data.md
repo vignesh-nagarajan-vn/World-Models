@@ -72,4 +72,4 @@ Each fallback errs in a known direction: the Kyle bound overstates impact, so $\
 
 **Limits.** Most changes follow risk-vendor recommendations posted earlier, so timing is not random and the announcement is the first treatment date. Tests read a multi-asset proposal through one asset. Compound v2 reserve-factor and rate-model logs are incomplete (the collateral tier is complete), and most Aave v3 changes since 2025 executed outside votes.
 
-**License.** The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. [TBD: authors choose the license of the event table, snapshots and panels.]
+**License.** The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. [TBD: authors decide the license of the event table, snapshots and panels.]
