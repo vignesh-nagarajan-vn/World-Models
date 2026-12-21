@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import shutil
 
 import matplotlib
 
@@ -33,7 +34,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     rows = [r for r in json.load(open(a.maps, encoding="utf-8")) if r["borrowers"] > 0 and r.get("cex_crypto")]
     lam = lambda r: r["cex_crypto"]["lambda_cex"]["0.01"]  # noqa: E731
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "DejaVu Serif"], "mathtext.fontset": "stix", "pdf.fonttype": 42})
+    plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "stix", "pdf.fonttype": 42})
+    if shutil.which("latex"):                                          # Type 1 fonts, as ICML asks
+        plt.rcParams.update({"text.usetex": True, "text.latex.preamble": r"\usepackage{mathptmx}\usepackage{amsmath}"})
     fig, axes = plt.subplots(1, 2, figsize=(6.75, 1.75), sharey=True, constrained_layout=True, gridspec_kw={"width_ratios": [1, 1.25]})
     for ax, (proto, (name, color)) in zip(axes, STYLE.items()):
         when = lambda r: dt.datetime.fromtimestamp(r["timestamp"], dt.timezone.utc)  # noqa: E731

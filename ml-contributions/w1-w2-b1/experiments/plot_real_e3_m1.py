@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 
 import matplotlib
 
@@ -49,11 +50,11 @@ def panel(ax, data, xlabel, ylabel, title):
             continue
         name, color, marker = STYLE.get(proto, (proto, "#666666", "s"))
         y = np.maximum(y, FLOOR)
-        ax.scatter(x, y, s=28, marker=marker, color=color, edgecolor="white", linewidth=0.6, label=f"{name} ({len(x)})", zorder=3)
+        ax.scatter(x, y, s=20, marker=marker, color=color, edgecolor="white", linewidth=0.6, label=f"{name} ({len(x)})", zorder=3)
         lo = min(lo, x.min(), y.min()); hi = max(hi, x.max(), y.max())
     lo, hi = lo / 3, hi * 3
     ax.plot([lo, hi], [lo, hi], color="#555555", linewidth=1.2, zorder=2)
-    ax.text(hi / 1.6, hi / 1.25, "bound", ha="right", va="top", fontsize=8, color="#555555")
+    ax.text(hi / 30, hi / 12, "bound", ha="right", va="bottom", fontsize=8, color="#555555")
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel(xlabel, fontsize=9); ax.set_ylabel(ylabel, fontsize=9); ax.set_title(title, fontsize=9, loc="left")
     ax.grid(True, which="major", color="#e6e6e6", linewidth=0.6, zorder=0)
@@ -70,10 +71,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     e3 = json.load(open(a.e3, encoding="utf-8"))
     corr, breach = collect(e3)
-    fig, axes = plt.subplots(1, 2, figsize=(6.75, 3.0), constrained_layout=True)
+    plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "stix", "pdf.fonttype": 42})
+    if shutil.which("latex"):                                          # Type 1 fonts, as ICML asks
+        plt.rcParams.update({"text.usetex": True, "text.latex.preamble": r"\usepackage{mathptmx}\usepackage{amsmath}"})
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 2.35), constrained_layout=True)
     panel(axes[0], corr, r"Corollary 1 bound (log-price drop)", r"cascade error $|D^*_\mu - D^*_\nu|$",
-          "(a) Cascade error, subcritical states")
-    panel(axes[1], breach, r"$L_\varphi\,\eta$ (log-price drop)", "breach-shock error", "(b) Breach shocks at walls")
+          "(a) subcritical states")
+    panel(axes[1], breach, r"$L_\varphi\,\eta$ (log-price drop)", "breach-shock error", "(b) walls")
     os.makedirs(a.out, exist_ok=True)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(a.out, f"fig1_m1_bounds.{ext}"), dpi=200)
