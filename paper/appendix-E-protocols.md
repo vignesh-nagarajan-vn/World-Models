@@ -84,6 +84,6 @@ The borrower, liquidator, arbitrageur and price-process checkpoints are fixed, a
 
 Everything runs on CPU. The learned layers are fitted once, so the sequence baselines dominate the cost of the cascade experiment.
 
-- **Cascade tails, one protocol and seed.** It takes [TBD: candidate 8 to 12 minutes, `seconds` in the v4 archive's e3.json files; author check]. The RSSM takes most of it, [TBD: candidate 338 to 421 seconds over four candidates, the same files; author check], against [TBD: candidate 38 to 46 for the transformer and under a minute for each of the others, the same files; author check].
+- **Cascade tails, one protocol and seed.** It takes [TBD: candidate 8 to 12 minutes; note: `seconds` in the v4 archive's e3.json files; author check]. The RSSM takes most of it, [TBD: candidate 338 to 421 seconds over four candidates; note: the same files; author check], against [TBD: candidate 38 to 46 for the transformer and under a minute for each of the others; note: the same files; author check].
 - **Data and agent fits, once.** The log extract takes [TBD: candidate 3 hours, the exact replay 15 minutes and the exchange prices 50 minutes, package README; author check]. The action panel takes [TBD: candidate 14 minutes, the borrower fits an hour, and the arbitrageur and price process 10 minutes, package README; author check].
 - **The behavioral split, the rule learner and the ablations.** Each takes under a minute per event, or per row and seed.

@@ -1,151 +1,106 @@
 # 5 Experiments
 
 <!--
-Draft 2026-12-13, updated 2026-12-20 and 2026-12-21 for the paid gas series. The Section 5 runs
-use protocol revision v4 (2026-12-20, real sections hash 7caafc3bd2da4926, with the ablation
-section d6311e40aeb3cecd), which replaces the congestion imputation of gas before London with the
-median price paid per transaction. The rerun under it finished on 2026-12-20, and every number in
-this section is refilled from it: Table 1 and the 5.2 prose from real_e3_seeds, real_e3 and
-real_e3_seq_tails; Table 2 and the 5.3 prose from real_e1; Table 3 and the 5.4 prose from real_e2,
-real_e2_seeds and real_e2_extra; Table 4 and the 5.5 prose from real_ablations. Nothing is
-pending. The imputed-gas runs are archived in experiments/results/archive_2026-12-06_imputed_gas/
-and compared in Appendix F.5. Every number sits inside [TBD: ...] and no author has checked it
-against the named file. Tables carry candidate values under a caption marked [TBD: author check].
-Nothing here comes from the synthetic results.
-Budget: 3.25 pages. 5.1 setup 0.25, 5.2 RQ3 1.25, 5.3 RQ1 1, 5.4 RQ2 0.5, 5.5 ablations 0.5
-(the setup comes out of the RQ3 share if the template runs long).
+Rewritten 2026-12-21 for the ICML page limit and protocol revision v5 (hashes bc9a9ab66425f946 for the real sections and
+a2cf6713111648c9 with the ablation section). v5 replaces the size of a simulated borrower action; its cause was found on the test
+windows, which Section 5.1, Section 6.1 and Appendices E.1 and F.8 say. The RSSM and transformer rows never read the simulator and are
+copied from the v4 run of the same seed. Sources: Table 1 from real_e3_seeds/seeds.json and exposure.json and real_e3_seq_tails;
+Table 2 from rq1_rule_learner; Table 3 from real_e2 and real_e2_seeds; Table 4 from real_ablations. The v4 runs are in
+experiments/results/archive_2026-12-20_v4_single_action/. Every real-data number sits inside [TBD: ...] until an author has checked it.
+Nothing here comes from the synthetic results. Detail moved out of this section: F.1 to F.12.
 -->
 
-The experiments follow the order of the questions. Section 5.2 tests the cascade theory and the tails it predicts (RQ3). Section 5.3 measures what the rules alone do at each governance change (RQ1). Section 5.4 holds out crises (RQ2), and Section 5.5 removes one layer at a time.
+We take the questions in order: cascade tails (Section 5.2), rule changes (Section 5.3) and held-out crises (Section 5.4). Section 5.5 then removes one layer at a time.
 
 ## 5.1 Setup
 
-**Data.** Every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, read from a public copy of the Ethereum chain, with hourly exchange prices and one-minute depth for every collateral asset, a daily panel of DEX pools, and daily gas prices (the base fee per block from the London upgrade, the median price paid per transaction before it; Appendix D). The paid series replaced an imputation from block congestion on 2026-12-20; the imputed-gas runs are archived and compared with these in Appendix F.5. Positions are snapshotted at every clean governance event, monthly, and before each of the ten largest cascades per protocol.
+**Figure 3.** The estimated branching ratio $\hat\lambda$ on real positions. Lines join monthly snapshots. Marks are the states just before the ten largest cascades of each protocol, with area growing in the debt repaid. In the shaded region, $\hat\lambda \geq 1$, a small price move can set off a large cascade. Dashed lines are the crises held out in Section 5.4.
 
-**Splits.** Every learned layer and every baseline trains on data before 2022-01-01, with the five crisis windows (30 days either side) removed. Validation uses the last four monthly snapshots of 2021. Test states are the crisis-month snapshots and the pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen in one configuration before the test runs, and every result file records its hash. One input changed after results had been seen: the gas series before London (revision v4, 2026-12-20) was set after the imputed-gas runs and a one-seed sensitivity under the paid series, with no threshold, split, window, grid or metric changed; Appendix E.1 records the change and Appendix F.5 reports the archived runs.
+**Data and splits.** We use every Aave v2 and Compound v2 log from 2019-05-07 to 2024-12-31, with exchange prices and depth, DEX pools and gas prices (Appendix D). Every learned layer and baseline trains on data before 2022, with the five crisis windows (30 days either side) removed, and is selected on late 2021. Test states are the crisis-month and pre-cascade snapshots from 2022 on: [TBD: candidate 13 on Aave v2 and 14 on Compound v2, real_e3/e3.md; author check]. Splits, metrics and thresholds were frozen and hashed before the test runs. Two simulator inputs, early gas prices and the size of a borrower action, were corrected afterwards; the second error was diagnosed on the test windows. Appendices E.1, F.5 and F.8 give both corrections and the results before them, and Appendix F.11 a fix that touches only the behavioral split.
 
-**Baselines.** Six baselines share the data, split and tuning budget (Section 3). Two are sequence world models: a recurrent one in the style of DreamerV3 and a transformer. A hand-coded agent-based simulator shares our exact protocol layer. Two are aggregate tail models, a marked Hawkes process and GARCH-t. The last replaces the agent layer with a single aggregate borrower.
+**Baselines.** Six baselines share the data, splits and tuning budget (Appendix E.3): two sequence world models, a recurrent one in the style of DreamerV3 (RSSM) and a transformer; a hand-coded agent-based simulator (ABM) on our exact protocol layer; a marked Hawkes process and GARCH-t; and our model with the book collapsed to one aggregate borrower.
 
-**Metrics.** Rollouts run 30 days from each test state at a daily step. We score liquidated volume and count with CRPS scaled by the training mean per 7-day window, and cascade tails by the Hill index with a bootstrap interval, CVaR and the upper-tail Kolmogorov-Smirnov distance. Every model is tuned, selected and rolled out under five seeds; tables report the mean with a 95% Student-t interval.
-
-**Fitted constants.** Three constants are not identified by the data and fall back to stated values (Appendix D). The permanent exchange impact uses the Kyle bound, which overstates impact and so makes $\hat\lambda$ conservative. The Compound v2 liquidator uses the Aave v2 costs, and the arbitrage dead zone is the pool fee. [TBD: authors decide whether each fallback stays; reruns follow.]
+**Metrics.** Rollouts run 30 days from each test state. We score liquidated volume and count with scaled CRPS, and cascade tails with CVaR, the Hill index and the upper-tail Kolmogorov-Smirnov distance (KS). Tables give the mean over five seeds with the half-width of a 95% Student-t interval. Three constants the data do not identify take stated values (Appendix D); the impact constant is an upper bound.
 
 ## 5.2 RQ3: tail dynamics
 
-**Is the system near criticality?** Theorem 1 says cascade predictions are trustworthy only while $\lambda < 1$, so we estimate it first. We compute $\hat\lambda$ on the exact multi-asset liquidation map of each snapshot, with $\hat L_\varphi$ from exchange depth (Section 4.3). The shock moves every volatile asset with ETH. [TBD: candidate, real_maps/real_maps.md: median 0.46 over 221 snapshots with borrowers; 12% of them, and 7 of the 20 pre-cascade states, at or above 1; author check.] Every value is an upper bound, since the impact constant is. The system spends most of its time where Theorem 1 applies, and crosses into the wall regime before some of its largest cascades. [TBD: candidate, real_e3/e3.md: $\hat\lambda$ 1.35 and 1.38 before the Aave v2 cascades of 2022-06-10 and 2022-11-22, and 3.16 before the Compound v2 cascade of 2022-06-16; author check.]
+**Large cascades start near criticality.** Theorem 1 says predictions can be trusted while $\lambda < 1$, so we first measure where real markets sit. Figure 3 shows $\hat\lambda$ on the exact multi-asset map of each snapshot. [TBD: candidate, real_maps/real_maps.md: The median is 0.46 over 221 snapshots, and 12% are at or above 1; author check.] The states before the largest cascades are different: [TBD: candidate their median is 0.87 against 0.45 for ordinary months of the same period, and 35% against 10% are at or above 1 (one-sided permutation test, $p < 0.001$), real_maps/lambda_precascade.md; author check]. The test is exploratory and treats snapshots as exchangeable. $\hat\lambda$ uses the book just before the cascade and the median exchange depth of the 30 days ending that day.
 
-**Do the theory's predictions hold on real books?** The simulator carries a two-asset state, so its map differs from the true one by a measured η. We check three predictions on the test states.
+**Table 1.** [TBD: author check. Candidate values from `real_e3_seeds/seeds.json`, `real_e3_seeds/exposure.json` and `real_e3_seq_tails/seq_tails.md`.] Held-out 30-day rollouts, mean over five seeds with the half-width of a 95% interval. Our row uses the input setting that validation picks in each seed (Appendix F.12). CRPS and KS: lower is better, best mean in bold. Hill (lower is heavier) and CVaR (in millions of dollars) should match the realized row. Superscripts count seeds when fewer than five are defined; n/a marks a statistic that too few cascades or seeds define.
 
-- **Corollary 1.** The cascade error stays within $L_\varphi\eta/(1-\bar\lambda)$ in [TBD: candidate all 87 subcritical cases, largest error over bound 0.054, real_e3/e3.md; author check].
-- **Proposition 5.** Breach shocks stay within $L_\varphi\eta$ with no slope condition in [TBD: candidate all 53 wall cases, real_e3/e3.md; author check].
-- **Theorem 1's slope.** Cascade error rises with $\hat\eta/(1-\hat\lambda)$, with rank correlation [TBD: candidate 0.25 on Aave v2 and 0.55 on Compound v2, real_e3/e3.md; author check].
+| Model | Aave v2: CRPS | Hill | KS | CVaR | Compound v2: CRPS | Hill | KS | CVaR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| *Realized* | | 0.77 |  | 48 |  | 0.49 |  | 35 |
+| World model (ours) | 3.68 ± 0.18 | 0.87 ± 0.21 | **0.36** ± 0.14 | 22 ± 10 | **4.97** ± 0.26 | 1.04 ± 0.04 | **0.31** ± 0.11 | 82 ± 28 |
+| Hand-coded ABM | **3.42** ± 0.24 | 1.06 ± 0.24 | 0.40 ± 0.08 | 54 ± 14 | 5.73 ± 0.34 | 0.80 ± 0.09 | 0.59 ± 0.07 | 13 ± 8 |
+| Aggregate borrower | 4.45 ± 0.04 | n/a | n/a | n/a | 6.55 ± 0.05 | n/a | n/a | n/a |
+| RSSM | 3.87 ± 0.31 | 4.92 ± 5.97 | 0.81 ± 2.44$^{2}$ | 116 ± 49 | 6.08 ± 0.26 | 1.38 ± 1.79 | 0.33 ± 0.08$^{4}$ | 50 ± 75 |
+| Transformer | 4.25 ± 0.98 | 13.03 ± 17.29 | n/a | 142 ± 31 | 6.28 ± 0.62 | 1.67 ± 3.10 | 0.40 ± 0.22$^{4}$ | 36 ± 60 |
+| Hawkes | 4.44 ± 0.06 | n/a | n/a | 16 ± 43 | 6.57 ± 0.01 | n/a | 1.00 ± 0.00$^{3}$ | 0 ± 1 |
+| GARCH-t | 4.35 ± 0.09 | 1.50 ± 0.48 | 0.63 ± 0.19 | 11 ± 7 | 6.46 ± 0.06 | 1.36 ± 0.25 | 0.61 ± 0.05 | 4 ± 2 |
 
-**Figure 1.** [TBD: author check. Drawn by `experiments/plot_real_e3_m1.py` from `real_e3/e3.json`; file `real_e3/fig1_m1_bounds.pdf`.] (a) Cascade error against the Corollary 1 bound, one point per subcritical test state and shock. (b) Breach-shock error against $L_\varphi\eta$, one point per wall. Points under the diagonal satisfy the bound.
+**The theory's predictions hold on real books.** The simulator carries a two-asset state, so its map differs from the true one by a measured $\hat\eta$. That gives a direct test on held-out books.
 
-The bounds hold with room to spare: [TBD: candidate, the largest cascade error is 5.4% of its bound on Aave v2 and 0.9% on Compound v2, and the largest breach error 35% and 3.4% of $L_\varphi\eta$, real_e3/e3.md; author check]. Worst-case bounds are loose on typical books, as expected, so the figure tests their validity rather than their tightness. Tightness is Proposition 2's claim, and it is shown on constructed maps (Appendix C).
+- **Corollary 1.** The cascade error stays within $L_\varphi\hat\eta/(1-\bar\lambda)$ in [TBD: candidate all 87 subcritical cases, real_e3/e3.md; author check].
+- **Proposition 5.** Breach shocks stay within $L_\varphi\hat\eta$ in [TBD: candidate all 53 wall cases, real_e3/e3.md; author check], where $\hat\lambda$ is no longer below 1.
+- **Theorem 1.** Cascade error rises with $\hat\eta/(1-\hat\lambda)$, with rank correlation [TBD: candidate 0.55 on Compound v2 and a weaker 0.25 on Aave v2 ($p = 0.11$), real_e3/e3.md; author check].
 
-**Do learned agents reproduce the tails?** Table 1 scores every model on the held-out test states.
+The bounds are worst case, and typical errors sit far below them (Appendix F.10).
 
-**Table 1.** [TBD: author check. Candidate values from `real_e3_seeds/seeds.md`, five seeds; the RSSM and transformer Hill and KS cells from `real_e3_seq_tails/seq_tails.md`.] Held-out rollouts from the test states, mean over five seeds with a 95% Student-t interval. CRPS is scaled, lower is better. Hill is the tail index of cascade sizes, lower means a heavier tail; KS is the upper-tail Kolmogorov-Smirnov distance to the realized sizes. The realized Hill index over the same days is 0.77 on Aave v2 (40 cascades) and 0.49 on Compound v2 (53).
+**Per-position state is what produces cascades.** The two models that carry the liquidation map, ours and the ABM, have the lowest CRPS on both protocols. With the same rules and policies but one aggregate borrower, cascades all but disappear: [TBD: candidate 0 per seed on Aave v2 and 6 on Compound v2, against 424 and 508 with the full book, real_e3_seeds/seeds.md; author check]. This is Proposition 4's prediction, that a state of aggregates cannot see the local mass that drives a cascade.
 
-| Model | Aave v2 CRPS | Aave v2 Hill | Aave v2 KS | Compound v2 CRPS | Compound v2 Hill | Compound v2 KS |
-| --- | --- | --- | --- | --- | --- | --- |
-| World model (ours) | 3.62 [3.44, 3.80] | 0.86 [0.84, 0.88] | **0.31** [0.21, 0.40] | **4.62** [4.31, 4.94] | 1.37 [1.21, 1.53] | **0.44** [0.32, 0.56] |
-| Hand-coded ABM, exact rules | **3.42** [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 5.73 [5.39, 6.08] | 0.80 [0.71, 0.89] | 0.59 [0.52, 0.67] |
-| Aggregate borrower | 4.46 | 1 cascade on average | | 6.57 [6.54, 6.60] | 3 cascades on average | |
-| RSSM | 3.87 [3.56, 4.19] | 4.92 [−1.05, 10.88] | 0.81 [−1.64, 3.25], 2 of 5 seeds | 6.08 [5.81, 6.34] | 1.38 [−0.40, 3.17] | 0.33 [0.24, 0.41], 4 of 5 seeds |
-| Transformer | 4.25 [3.27, 5.22] | 13.03 [−4.26, 30.32] | undefined | 6.28 [5.65, 6.90] | 1.67 [−1.44, 4.77] | 0.40 [0.18, 0.61], 4 of 5 seeds |
-| Hawkes | 4.44 [4.37, 4.50] | degenerate in 3 of 5 | | 6.57 [6.55, 6.58] | degenerate in 4 of 5 | |
-| GARCH-t | 4.35 [4.25, 4.44] | 1.50 [1.02, 1.98] | 0.63 [0.45, 0.82] | 6.46 [6.40, 6.52] | 1.36 [1.10, 1.61] | 0.61 [0.56, 0.66] |
+**Learned agents compete with hand-coded ones.** Our agents have no hand-set behavior. On Compound v2 they beat the ABM by CRPS with separated intervals, [TBD: candidate 4.97 [4.71, 5.23] against 5.73 [5.39, 6.08], real_e3_seeds/seeds.md; author check]. On Aave v2 the ABM is ahead in every seed, by 8% on average, with overlapping intervals [TBD: candidate 3.68 [3.50, 3.85] against 3.42 [3.18, 3.67], real_e3_seeds/seeds.md; author check]. Both sequence models trail both simulators on each protocol.
 
-The RSSM and transformer tails come from 30-day rollouts of the configuration the harness selected in each seed (Appendix F.2). KS is undefined when fewer than two realized cascades exceed the model's pooled 90% quantile. That happens in every Aave v2 transformer seed and three of five Aave v2 RSSM seeds, where the models' cascades are too large: their pooled CVaR is [TBD: candidate $116M for the RSSM and $142M for the transformer against $48.4M realized, real_e3_seq_tails/seq_tails.md; author check]. On Compound v2 the pooled CVaR is [TBD: candidate $50M and $36M against $34.8M realized, real_e3_seq_tails/seq_tails.md; author check] and both models' KS is defined in four of five seeds. The Hill intervals are wide because single seeds sit far from the rest: on Compound v2 one seed of each model has a Hill index above 3.8 and a CVaR above $120M, and on Aave v2 two seeds of each model have Hill indices above 8 [TBD: candidate, real_e3_seq_tails/seed0.md to seed4.md; author check].
-
-Four findings follow, each to be confirmed once the table is checked.
-
-**Per-position state produces the cascades a single aggregate borrower misses.** The two models that carry the liquidation map, ours and the hand-coded simulator, have the lowest mean CRPS on both protocols. The aggregate borrower produces [TBD: candidate 1 on Aave v2 and 3 on average on Compound v2, real_e3_seeds/seeds.md; author check]. That is Proposition 4's prediction: a state of aggregates cannot see the local mass that drives a cascade.
-
-**Cascade frequency does not separate the models; size does, on Aave v2 only.** We compare counts per 30-day window, since each model has six rollouts per test state and history has one (Appendix F.7). The sequence models produce cascades at about the realized rate, and so do we: [TBD: candidate, as ratios to the realized rate, 1.30 for ours, 1.08 for the simulator, 0.83 for the RSSM and 1.35 for the transformer on Aave v2; 1.06, 0.53, 0.92 and 1.00 on Compound v2, real_e3_seeds/exposure.md; author check]. On Aave v2 the sequence models' cascades are too large and ours match: [TBD: candidate CVaR $116M and $142M against our $45.5M and $48.4M realized, real_e3_seeds/exposure.md; author check]. On Compound v2 the order reverses. Our cascades are about three times too large in the tail, the simulator's are too small, and the sequence models are closer on average with intervals that include zero: [TBD: candidate CVaR $110M [$81M, $139M] for ours, $13M for the simulator, $50M and $36M for the RSSM and transformer, against $34.8M realized, real_e3_seeds/exposure.md; author check]. The RSSM and transformer also have a lower mean KS than ours there, over the four seeds where it is defined.
-
-**Tail shape alone is not enough.** GARCH-t reaches a heavy Hill index, but its cascades are an order of magnitude too small: [TBD: candidate CVaR $7.0M against $48.4M realized on Aave v2, seed 0, real_e3/e3.md; author check]. Hawkes repeats one cascade size, so its index is degenerate.
-
-**Learned agents against hand-coded ones.** Over five seeds the two cannot be told apart by CRPS on Aave v2, where their intervals overlap and the hand-coded simulator is ahead [TBD: candidate 3.42 against 3.62, real_e3_seeds/seeds.md; author check]. On Compound v2 ours is ahead and the intervals separate [TBD: candidate 4.62 [4.31, 4.94] against 5.73 [5.39, 6.08], real_e3_seeds/seeds.md; author check]. On average ours is closer to the realized tail shape by KS on both, with overlapping intervals. On Compound v2 both Hill indices are above the realized one, ours more so, and the simulator's is closer at a worse CRPS and KS [TBD: candidate Hill 1.37 and 0.80 against 0.49 realized, real_e3_seeds/seeds.md; author check]. A light index does not mean small cascades: ours are too large throughout, at the median as well as in the CVaR (Appendix F.6). The simulator's Compound v2 row moved with the gas series, since its threshold calibration window straddles London (Appendix F.5). What the learned agents add is that they need no hand-set behavior. [TBD: authors decide how to report the Compound v2 tail, and whether to claim more than parity on Compound v2, where the CRPS intervals separate.]
+**Where the tails still miss.** By KS our tail shape is the closest to the realized one on both protocols, with overlapping intervals. The size of the losses is off by about a factor of two, in opposite directions: [TBD: candidate CVaR is $22M against $48M realized on Aave v2, where the ABM's $54M is close, and $82M against $35M on Compound v2, where the ABM's $13M is too small, real_e3_seeds/exposure.md; author check]. The Compound v2 excess has a visible cause. We replay each test window with every borrower frozen and follow the addresses it liquidates for $1M or more. [TBD: candidate On Compound v2, 60% of the debt this replay liquidates belongs to borrowers who in reality cut their debt or added collateral in time, and 41% on Aave v2, real_e3_seeds/defence.md; author check.] Training excludes every crisis by design, so the agents never see this defense (Appendix F.8). The Aave v2 shortfall remains open.
 
 ## 5.3 RQ1: what rule changes do
 
-A rule change moves positions in two ways (Section 4.2). The composition effect is what the new rules do with behavior held fixed; it is computed exactly by the protocol layer. The behavioral effect is the rest.
+**The rules alone.** The composition effect is computed exactly: at each clean event we apply the new parameters to the book at the announcement block and hold every position fixed. [TBD: candidate, composition.md: The rules alone make $0.38M of Aave v2 debt and $14.6M of Compound v2 debt liquidatable, and most of it by value is liquidated within 7 days; author check.] No learned component enters.
 
-**The rules alone.** At each clean event we apply the new parameters to the snapshot at the announcement block, holding every position fixed. [TBD: candidate, composition.md: the new rules alone make $0.38M of Aave v2 positions and $14.6M of Compound v2 positions liquidatable, one Compound wBTC cut carrying $14.0M, and most of it by value is liquidated within 7 days; author check.] No learned component enters this number.
+**A frozen test finds the rules' effect and nothing else.** We fixed 30 Compound v2 events, four outcomes, pooled directional tests and Holm's correction before the panel existed (Appendix E). Liquidations move as the rules predict [TBD: candidate ($p = 0.0002$), g1_positions/g1_compound_confirmatory/g1_compound.md; author check]. Collateral ratios, borrow growth and utilization show no significant shift [TBD: candidate ($p = 0.023$ against Holm's threshold of 0.0167, 0.079 and 0.64), g1_positions/g1_compound_confirmatory/g1_compound.md; author check]. The test can see an average shift of about half a placebo standard deviation. Within that limit, what positions show after a rule change is the part the rules produce by themselves, which is what policy invariance predicts.
 
-**Is that what positions show?** The confirmatory test was frozen before the Compound v2 panel existed (Appendix E). It fixed 30 events, a 7-day window, four outcomes and pooled directional tests with Holm's correction, and it recorded two predictions from Aave v2.
+**Learned rules miss all of it.** Two learners get the most favorable training signal there is: every position in every earlier snapshot, labeled by its exact eligibility. One learns a single eligibility boundary. The other is a gradient-boosted classifier that reads each balance and each parameter, so it could respond to a change. Table 2 asks which borrowers each one moves from healthy to liquidatable at a rule change. The classifier has [TBD: candidate 97.6% accuracy, rq1_rule_learner/rule_learner.md; author check] under the old parameters and finds none of the borrowers the new ones affect. High accuracy in distribution says nothing here about the response to an intervention.
 
-- **Liquidations move as the rules predict.** [TBD: candidate pooled score +0.95, p 0.0002, rejected under Holm, g1_positions/g1_compound_confirmatory/g1_compound.md; author check.]
-- **Collateral ratios do not move detectably.** [TBD: candidate +0.39, p 0.0225, not rejected at Holm's 0.0167, g1_positions/g1_compound_confirmatory/g1_compound.md; author check.] The pooled test detects an average shift of about 0.5 placebo standard deviations.
-- **Borrow growth and utilization do not move.** [TBD: candidate p 0.079 and 0.64, g1_positions/g1_compound_confirmatory/g1_compound.md; author check.]
+**Table 2.** [TBD: author check. Candidate values from `rq1_rule_learner/rule_learner.md`.] Who becomes liquidatable at 55 real rule changes? The exact rules define the target, so their row is correct by construction. Learners train on all earlier exact labels.
 
-What is detectable in positions after an ordinary rule change is the part the rules produce by themselves. That is consistent with policy invariance, the assumption the agent layer rests on, but it does not establish it: the test cannot see shifts below its detection limit, and the behavioral split below is less clean.
+| | Borrowers moved | Correct | Missed debt |
+| --- | --- | --- | --- |
+| Exact rules (ours) | 504 | 504 | $0 |
+| Boosted classifier | 148 | 0 | $14.98M |
+| Learned boundary | 0 | 0 | $14.98M |
 
-**The behavioral split.** For each event we refit the model on data before the event's year, simulate the event window under the new rules, and compare the residual with 19 placebo windows (Section 4.2). The overlap diagnostic withholds any event whose simulated agent states sit off the training support.
-
-**Table 2.** [TBD: author check. Candidate values from `real_e1/e1.md`.] Governance events evaluated by the behavioral split. Detections are at the per-event placebo test; Benjamini-Hochberg runs across assessable events.
-
-| | Aave v2 | Compound v2 |
-| --- | --- | --- |
-| Events evaluated | 26 | 29 |
-| Withheld: off support | 14 | 12 |
-| Withheld: poor overlap | 1 | 2 |
-| Withheld: too few placebos | 1 | 5 |
-| Assessable | 10 | 10 |
-| Behavior change, single event | 4 | 1 |
-| Behavior change, after Benjamini-Hochberg (needs all 10 at the floor) | 0 | 0 |
-
-The diagnostic withholds most events from 2022 on, when borrower activity had drifted away from the pre-2022 training data. Of the assessable events, [TBD: candidate five single-event detections, four on Aave v2 and one on Compound v2; four through borrow volume, one of them also through liquidation volume, and the Compound v2 one through liquidation volume; each at the placebo floor p = 0.05, real_e1/e1.md and e1.json; author check].
-
-None survives Benjamini-Hochberg, but that null carries no information. With 19 placebos and two primary outcomes the smallest corrected p-value is 0.10, so at q = 0.10 every assessable event on a protocol would have to sit at the floor before any could be rejected [TBD: candidate 10 of 10 needed, 4 observed on Aave v2 and 1 on Compound v2, real_e1/bh_floor.md; author check]. The count of detections points the other way on Aave v2. If every null held and events were independent, four or more of ten would occur with probability [TBD: candidate 0.013, and five or more of twenty over both protocols 0.043, real_e1/bh_floor.md; author check]. That calculation is post hoc, and the events are not independent, since neighbours share placebo windows. The residual also contains model error. We therefore read the split as inconclusive: it neither supports policy invariance nor shows a behavioral response.
-
-The bound of Section 4.2 predicts that model error makes the residual grow with the overlap term; the residual does not detectably track it on either protocol [TBD: candidate Spearman −0.13, p 0.54 over 26 Aave v2 events and 0.15, p 0.42 over 29 Compound v2 events, real_e1/e1.md; author check]. [TBD: authors decide whether this diagnostic stays in the main text now that neither protocol shows the relation.]
-
-**Execute the rules or learn them?** We give two learners the most favorable training signal there is: every position in every earlier snapshot, labelled by its exact eligibility under the parameters then in force (protocol frozen before any fit, Appendix E). The first learns one eligibility boundary and never reads the parameters, as a learned protocol layer would. The second is a gradient-boosted classifier that reads each asset's balances and its parameter, so it can in principle respond to a change. At each event we ask which borrowers each learner moves from healthy to liquidatable when the new parameters replace the old.
-
-[TBD: candidate, `rq1_rule_learner/rule_learner.md`; author check.] The exact rules make 504 borrowers newly liquidatable over 55 events, $14.98M of debt. The frozen boundary predicts none, by construction. The parameter-reading classifier predicts 148, and none of them is in the exact set; its exposure error is $14.95M. It learned eligibility well in distribution, with 97.6% accuracy at the event snapshots under the old parameters against 82.6% for predicting every position healthy. What it did not learn is how eligibility responds to a parameter it has seen move only a few times. [TBD: authors decide whether one off-the-shelf classifier suffices here, or whether the sequence baselines also enter this comparison.]
+**The behavioral split reports its own limits.** For each event we also refit the agents on earlier data, simulate the window under the new rules, and compare the residual with 19 placebo windows. The overlap diagnostic of Section 4.2 decides which events can be judged at all. [TBD: candidate As frozen it admits four of 55, all on Aave v2, because a borrower who closes a position during a rollout counts as off support, real_e1/e1.md; author check]. On active positions only, a check we added afterwards, it admits [TBD: candidate twelve on Aave v2 and eight on Compound v2, real_e1/e1.json; author check]. At the 0.10 level, [TBD: candidate five of the twelve and none of the eight show a behavior change, real_e1/e1.json; author check], and none survives correction across events. The Aave v2 count is above chance, but events share placebo windows and model error can produce it too, so we read it as a lead and not a finding (Appendix F.11).
 
 ## 5.4 RQ2: regime shift
 
-We hold out each crisis in turn and compare three versions of the exogenous interface that share everything else: no inputs, all six inputs, and the sparse gate. Black Thursday predates the exchange and DEX series, so it enters the borrower rows only.
+We hold out each crisis and compare three versions of the exogenous interface that share everything else: no inputs, all six, and the sparse gate. The gate keeps log gas, the stablecoin peg and 7-day volatility for the price process, and nothing for the borrower.
 
-**Table 3.** [TBD: author check. Candidate values from `real_e2/e2.md` (likelihoods, deterministic) and `real_e2_seeds/seeds.md` (rollouts, five seeds).] Held-out crises. Price process: negative log-likelihood per day, lower is better. Rollouts: scaled CRPS of liquidations over the crisis windows, Aave v2 / Compound v2, mean over five seeds; the lowest mean per protocol and crisis is in bold, and the intervals are in Appendix F.
+**Table 3.** [TBD: author check. Candidate values from `real_e2/e2.md` (likelihoods) and `real_e2_seeds/seeds.md` (rollouts).] Held-out crises. Price process: negative log-likelihood per day. Rollouts: scaled CRPS of liquidations, mean over five seeds (intervals in Appendix F.1). Lower is better, best in bold.
 
-| Crisis | Price NLL none | dense | sparse | Rollout none | dense | sparse |
-| --- | --- | --- | --- | --- | --- | --- |
-| Terra | −1.475 | −1.497 | **−1.509** | 0.535 / 2.943 | 0.457 / 3.432 | **0.428** / **2.517** |
-| FTX | −1.175 | −1.340 | **−1.381** | 0.107 / 0.568 | **0.087** / **0.493** | 0.089 / 0.532 |
-| USDC depeg | −1.609 | **−1.661** | −1.567 | 0.193 / 0.455 | 0.165 / 0.488 | **0.147** / **0.402** |
-| Curve exploit | −1.812 | **−2.065** | −2.014 | **0.291** / 0.497 | 0.347 / 0.669 | 0.315 / **0.306** |
+| Crisis | Price NLL: none | all | sparse | Aave v2 CRPS: none | all | sparse | Compound v2 CRPS: none | all | sparse |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Terra | −1.47 | −1.50 | **−1.51** | 0.39 | **0.27** | 0.34 | 1.15 | 2.30 | **0.77** |
+| FTX | −1.17 | −1.34 | **−1.38** | 0.10 | 0.11 | **0.10** | 0.15 | **0.14** | 0.26 |
+| USDC depeg | −1.61 | **−1.66** | −1.57 | 0.15 | 0.16 | **0.15** | 0.12 | 0.08 | **0.08** |
+| Curve exploit | −1.81 | **−2.06** | −2.01 | **0.28** | 0.35 | 0.32 | 0.13 | 0.12 | **0.10** |
 
-The sparse gate keeps three of six inputs for the price process: log gas, the stablecoin peg and 7-day volatility. [TBD: candidate, real_e2/e2.md; author check. It beats no inputs on three of four crises and all inputs on two, Terra and FTX. On the USDC depeg it is worse than no inputs (−1.567 against −1.609). For the borrower it keeps no input, and its crisis likelihood is within 0.007 per borrower-day of the other arms.] The rollouts favor the sparse arm more on Compound v2 than on Aave v2. [TBD: candidate, real_e2_seeds/seeds.md; author check. On Compound v2 the sparse arm has the lowest mean on three of four crises, all inputs on FTX, and is lowest in 15 of 20 seed-crisis pairs; its interval is separated from the all-inputs arm on the Curve exploit only. On Aave v2 the sparse arm has the lowest mean on Terra and the USDC depeg, all inputs on FTX and no inputs on the Curve exploit, 10 of 20 pairs, and its interval overlaps both other arms on every crisis. Of the seed-0 sparse wins on Aave v2 (Terra, FTX and the USDC depeg, real_e2/e2.md), Terra and the USDC depeg hold over seeds and FTX does not.] Because the borrower's gate keeps nothing, the sparse and no-input arms differ in the rollouts only through the price process. [TBD: authors decide whether RQ2 adds the 2021-05-18 and 2022-06-10 cascades, the largest on both protocols, which fall outside the five crisis windows. A sensitivity on the 2022-06-10 window (Appendix F; real_e2_extra/seeds.md) scores every arm an order of magnitude worse than on the four crises, 7.0 to 7.3 on Aave v2 and 7.5 to 8.2 on Compound v2, with the sparse arm lowest on both and its interval separated from the no-input arm on Compound v2 only; the 2021-05-18 window lies inside the training period and needs refits.]
+For the price process the sparse gate beats no inputs on [TBD: candidate three of four crises, and all six inputs on two, real_e2/e2.md; author check], with half the inputs. In rollouts it has the lowest mean error on [TBD: candidate five of the eight protocol and crisis pairs, two on Aave v2 and three on Compound v2, real_e2_seeds/seeds.md; author check], with most intervals overlapping (Appendix F.1).
 
 ## 5.5 Ablations
 
-Each row of Table 4 swaps one component of the proposed design and keeps the rest. No row is tuned or selected. Every row is scored on the E3 windows with the metrics of Section 5.2, over five seeds. The full model is the proposed configuration (sparse gate, borrower history, latent types), not the validation pick, so it reproduces the world-model scores of Table 1 only in the seeds where validation picked that configuration [TBD: candidate four of five on Compound v2 and one of five on Aave v2, real_ablations/ablations_*.json against real_e3_seeds/seeds.md; author check]. Its five-seed CRPS therefore differs from Table 1's world-model row [TBD: candidate 3.76 against 3.62 on Aave v2 and 4.57 against 4.62 on Compound v2, with overlapping intervals on both, real_ablations/ablations.md against real_e3_seeds/seeds.md; author check]. The learned protocol layer keeps the true form of every rule and fits its constants and rate curve to the exact layer's behaviour on the training snapshots, so it is a best case for learning the rules.
+Each row of Table 4 swaps one component and keeps the rest, with no tuning. The learned rules keep the true form of every rule and fit only constants and the rate curve, so the row is a best case for learning them.
 
-**Table 4.** [TBD: author check. Candidate values from `real_ablations/ablations.md`.] Test scaled CRPS of the full model, then each row's paired difference from it (row minus full, positive is worse) with a 95% t-interval over five seeds, and the number of cascades per 30-day window as a ratio to the realised number (1 is exact; from `real_e3_seeds/exposure.md`).
+**Table 4.** [TBD: author check. Candidate values from `real_ablations/ablations.md` and `real_e3_seeds/exposure.md`.] Scaled CRPS of the full model, then each row's paired difference from it (positive is worse), with 95% half-widths over five seeds. Rate is cascades per window over the realized number (1 is exact).
 
-| Variant | Aave v2 CRPS | Cascades | Compound v2 CRPS | Cascades |
+| Variant | Aave v2: CRPS | Rate | Compound v2: CRPS | Rate |
 | --- | --- | --- | --- | --- |
-| Full model | 3.76 [3.62, 3.90] | 1.33 | 4.57 [4.34, 4.80] | 1.07 |
-| Exact rules → learned rules | +1.28 [0.89, 1.68] | 0.63 | +0.32 [−0.07, 0.71] | 0.54 |
-| Position book → one aggregate position | +0.71 [0.57, 0.85] | 0.00 | +1.88 [1.63, 2.14] | 0.01 |
-| Borrower history removed | −0.03 [−0.20, 0.14] | 1.47 | +0.32 [−0.07, 0.70] | 1.17 |
-| Sparse gate → no inputs | −0.04 [−0.08, −0.00] | 1.37 | +0.38 [0.21, 0.55] | 1.06 |
-| Sparse gate → all inputs | −0.16 [−0.31, −0.01] | 1.27 | +0.16 [−0.19, 0.51] | 0.95 |
-| Latent types → one pooled policy | −0.05 [−0.19, 0.09] | 1.34 | +0.14 [−0.13, 0.40] | 1.16 |
-| Learned liquidator → rule liquidator | −0.30 [−0.53, −0.06] | 1.40 | −0.50 [−0.90, −0.09] | 1.63 |
+| Full model | 3.71 ± 0.31 | 1.39 | 4.90 ± 0.36 | 1.20 |
+| Learned rules | +1.33 ± 0.32 | 0.64 | −0.33 ± 0.27 | 0.70 |
+| Aggregate borrower | +0.74 ± 0.32 | 0.00 | +1.62 ± 0.36 | 0.02 |
+| No borrower history | +0.03 ± 0.43 | 1.42 | +0.00 ± 0.43 | 1.32 |
+| No external inputs | +0.02 ± 0.34 | 1.43 | +0.22 ± 0.53 | 1.17 |
+| All external inputs | −0.02 ± 0.50 | 1.26 | −0.02 ± 0.48 | 1.14 |
+| One pooled policy | +0.11 ± 0.31 | 1.36 | −0.07 ± 0.48 | 1.24 |
+| Rule liquidator | −0.32 ± 0.27 | 1.45 | −0.42 ± 0.70 | 1.50 |
 
-[TBD: candidate findings from `real_ablations/ablations.md` and `real_ablations/tail_check.md`; author check.]
-
-**The exact rules and the position book carry the result.** Learned rules worsen CRPS on Aave v2, by 1.28 [0.89, 1.68], and on average on Compound v2, where the interval includes zero; on both protocols they halve the number of cascades, to about 0.6 and 0.5 of the realised rate where the full model is at 1.3 and 1.1. The cascades they do produce are too large. On seed 0 their median is $18M on Aave v2 and $26M on Compound v2, against $0.36M and $0.012M realised, and at most one realised cascade reaches the pooled 90% quantile, so the upper-tail KS is undefined on Compound v2 in every seed and on Aave v2 in three of five. In the two Aave v2 seeds where it is defined it is 0.85 [0.81, 0.90], and the Hill gap grows by 0.44 [0.23, 0.65] over all five. This is the tail-side counterpart of the rule-learner result in Section 5.3. Collapsing the book to one position removes almost every cascade, as Proposition 4 predicts.
-
-**The gate matters on Compound v2 and runs the other way on Aave v2; history and types show no CRPS effect.** Removing the history features leaves CRPS within noise on both protocols and adds cascades on Aave v2, about 0.5 more per 30-day window than the full model. Dropping every exogenous input worsens Compound v2 by 0.38 [0.21, 0.55] while bringing its upper-tail KS closer to the realised tail, by 0.06 [0.02, 0.09]. On Aave v2 both alternatives to the sparse gate score lower than it, −0.04 [−0.08, −0.00] with no inputs and −0.16 [−0.31, −0.01] with all inputs, and neither moves the Hill gap or the KS beyond noise. Latent types show no effect at this sample size.
-
-**The learned liquidator does not earn its place.** The ABM's profit-gate rule, run with its defaults and no calibration, scores better on both protocols, and produces more cascades than the full model, 1.40 and 1.63 times the realised rate against 1.33 and 1.07. On Compound v2 the learned liquidator carries the Aave v2 cost fit (Section 5.1), so that row tests the fallback as much as the learning. [TBD: authors decide whether the model keeps the learned liquidator or makes the rule liquidator the default.]
-
-The fits are fixed checkpoints, so the intervals measure rollout noise and not fit uncertainty. The borrower's type draws are also the same in every seed, as in Table 1. [TBD: authors decide whether Table 1 and Table 4 should redraw types per seed; the sensitivity in Appendix F, which redraws the types with the seed, says how much the world model's intervals widen.] The learned protocol layer row doubles as the "learn the rules" arm of RQ1, and Section 5.3 gives its event-level counterpart.
+**The position book and the exact rules matter most.** One aggregate borrower removes almost every cascade and worsens CRPS on both protocols. Learned rules worsen CRPS on Aave v2 by [TBD: candidate 1.33 [1.01, 1.65], real_ablations/ablations.md; author check]. On Compound v2 they lower it by [TBD: candidate 0.33 [0.06, 0.60], real_ablations/ablations.md; author check], but with too few cascades and a Hill index [TBD: candidate 0.54, real_ablations/ablations_compound_v2.json; author check] further from the realized one. The hand-coded liquidator scores better than the learned one, by [TBD: candidate 0.32 [0.05, 0.59], real_ablations/ablations.md; author check] on Aave v2 and within noise on Compound v2, so a simple profit rule is enough for liquidators here. History, types and the gate move CRPS by no more than seed noise (Appendix F.12).
