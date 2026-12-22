@@ -1,0 +1,33 @@
+{
+ "name": "refit uncertainty of the learned agents in E3",
+ "written": "2026-12-22, before any refit was run",
+ "status": "a sensitivity outside protocol v6; it changes no row of Table 1 or Table 3 and selects nothing",
+ "why": "The five-seed intervals of Tables 1 and 3 hold the fitted layers fixed, so they measure rollout noise only. This run asks how far the world-model row moves when the learned agents are fitted on another sample of addresses.",
+ "seen_before_writing": "All v6 test results, including those of the full model this run repeats. The result is reported whichever way it falls.",
+ "refits": 20,
+ "draw": "refit b resamples the training addresses with replacement, as many as there are, with numpy default_rng([20261222, b, protocol index]); an address drawn twice counts as two addresses",
+ "refitted_per_draw": {
+  "borrower": "the proposed arm (sparse gate, history features, K = 6) with the settings of run_w2_borrower_real.py; training seed 100 b, so network and EM initialisation vary with the draw",
+  "type_posterior": "recomputed under the refitted policy for every original training address, so the information about known addresses is the same in every refit",
+  "action_sizes": "run_w2_sizes_real.py's fit on the drawn addresses",
+  "size_calibration": "run_w2_calibration_real.py's fit on the drawn addresses",
+  "liquidator": "the Aave v2 primary slippage fit on eligible training rows with addresses resampled; Compound v2 keeps the frozen fallback to the Aave v2 costs. A draw whose signs contradict the profit gate is redrawn with the next sub-seed and counted"
+ },
+ "held_fixed": ["arbitrageur", "price process", "exact protocol layer", "K", "every hyperparameter", "test windows", "baselines"],
+ "rollouts": "score_row of run_real_ablations.py on the E3 windows, rollout seeds 0 to 4 for every refit; the value of a refit is its mean over the five seeds",
+ "checks": {
+  "driver": "the frozen checkpoint scored through this driver must equal the 'full' row of real_ablations exactly",
+  "pipeline": "refit 0 uses the original addresses once each and training seed 0; it is reported and kept out of the statistics"
+ },
+ "report": {
+  "metrics": ["test scaled CRPS", "Hill", "KS upper", "CVaR of cascade sizes", "cascades"],
+  "interval": "mean over refits, and the 2.5% to 97.5% percentile range of the refit values",
+  "spread": "standard deviation between refits after removing the rollout part, max(0, var(refit means) - mean(seed variance) / 5), beside the rollout standard deviation",
+  "questions": [
+   "in how many refits is the CRPS below the five-seed mean of each baseline of Table 1",
+   "in how many refits is KS below that of the ABM and of every other baseline with a KS",
+   "in how many refits is the CVaR below the realised value on Aave v2, and above it on Compound v2"
+  ]
+ },
+ "stop_rule": "all 20 refits per protocol; if the machine stops earlier, the first n complete refits in order, with n stated"
+}

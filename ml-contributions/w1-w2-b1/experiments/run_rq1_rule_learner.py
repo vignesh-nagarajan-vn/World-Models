@@ -144,8 +144,8 @@ def run(snap_dir: str) -> list:
 def pooled(rows: list) -> dict:
     out = {}
     for scope in ("aave_v2", "compound_v2", "both"):
-        rs = [r for r in rows if r.get("fittable") and (scope == "both" or r["protocol"] == scope)]
-        d = {"events": len(rs), "not_fittable": sum(1 for r in rows if not r.get("fittable") and (scope == "both" or r["protocol"] == scope)),
+        rs = [r for r in rows if r.get("fittable") and r["borrowers"] and (scope == "both" or r["protocol"] == scope)]
+        d = {"events": len(rs), "not_priced": sum(1 for r in rows if not r["borrowers"] and (scope == "both" or r["protocol"] == scope)), "not_fittable": sum(1 for r in rows if not r.get("fittable") and (scope == "both" or r["protocol"] == scope)),
              "exact_count": sum(r["exact"]["count"] for r in rs), "exact_exposure_usd": sum(r["exact"]["exposure_usd"] for r in rs)}
         for m in ("frozen_boundary", "parameter_conditioned_gbm"):
             tp = sum(r[m]["tp"] for r in rs); fp = sum(r[m]["fp"] for r in rs); fn = sum(r[m]["fn"] for r in rs)
@@ -170,6 +170,9 @@ def _md(rows: list, pool: dict) -> str:
         if not r.get("fittable"):
             L.append(f"| {r['protocol']} | {r['date']} | {r['exact']['count']} ({f(r['exact']['exposure_usd'])}) | not fittable | not fittable | | | {r['train_rows']} ({r['train_liquidatable']}) |")
             continue
+        if not r["borrowers"]:                                          # Compound v2's last oracle logs no price
+            L.append(f"| {r['protocol']} | {r['date']} | not priced | | | | | {r['train_rows']} ({r['train_liquidatable']}) |")
+            continue
         g, b = r["parameter_conditioned_gbm"], r["frozen_boundary"]
         L.append(f"| {r['protocol']} | {r['date']} | {r['exact']['count']} ({f(r['exact']['exposure_usd'])}) | {b['count']} ({f(b['exposure_usd'])}) | "
                  f"{g['count']} ({f(g['exposure_usd'])}) | {g['tp']} / {g['fp']} / {g['fn']} | {g['old_param_accuracy']:.4f} | {r['train_rows']} ({r['train_liquidatable']}) |")
@@ -180,15 +183,20 @@ def _md(rows: list, pool: dict) -> str:
             x = d[m]
             L.append(f"| {sc} | {d['events']} | {d['exact_count']} ({f(d['exact_exposure_usd'])}) | {m} | {x['predicted_count']} ({f(x['predicted_exposure_usd'])}) | "
                      f"{f(x['abs_exposure_error_usd'])} | {x['precision']:.2f} | {x['recall']:.2f} | {x['f1']:.2f} | {x['events_equal']} of {d['events']} |")
+    if pool["both"]["not_priced"]:
+        L += ["", "Compound v2's oracle logs nothing from 2024-09-17 on, so the change of 2024-10-28 has no priced borrower. It is left out of the pooled rows (since 2026-12-22)."]
     return "\n".join(L) + "\n"
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--snapshots", required=True)
+    ap.add_argument("--snapshots")
+    ap.add_argument("--render", action="store_true", help="pool and write the tables again from the saved rule_learner.json")
     ap.add_argument("--out", default=os.path.join(HERE, "results", "rq1_rule_learner"))
     a = ap.parse_args(argv)
-    rows = run(a.snapshots)
+    if not (a.render or a.snapshots):
+        ap.error("--snapshots is required unless --render is given")
+    rows = json.load(open(os.path.join(a.out, "rule_learner.json")))["events"] if a.render else run(a.snapshots)
     pool = pooled(rows)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "rule_learner.json"), "w") as fh:

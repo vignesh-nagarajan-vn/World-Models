@@ -26,6 +26,9 @@ Fixed on 2026-11-23, before any of these numbers was computed:
                       price part, re-priced minus execution the part position
                       changes explain (added 2026-11-23 after the first run,
                       which reported the two totals only)
+Compound v2's oracle logs nothing from block 20,768,392 (2024-09-17) on, so its one later event (2024-10-28)
+has no priced borrower. It is listed as not priced and left out of the counts (added 2026-12-22; until then it
+was counted as an event that moves nobody).
 Aave LTV changes do not enter: LTV limits new borrowing, not liquidation.
 
 This is descriptive and exploratory. It answers how much the rules move
@@ -150,18 +153,24 @@ def _md(rows: list) -> str:
          "| Protocol | Date | Changes | Newly liquidatable (at announcement) | Exposure (at announcement) | Liquidated in 7 days | Cured | Cured exposure |",
          "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for r in rows:
+        if not r["borrowers"]:
+            L.append(f"| {r['protocol']} | {r['date']} | {r['changes'][:67]}... | not priced | | | | |")
+            continue
         at_a = f" ({r['at_announcement_newly_liquidatable']})" if "at_announcement_newly_liquidatable" in r else ""
         ex_a = f" ({f(r['at_announcement_exposure_usd'])})" if "at_announcement_exposure_usd" in r else ""
         ch = r["changes"] if len(r["changes"]) < 70 else r["changes"][:67] + "..."
         L.append(f"| {r['protocol']} | {r['date']} | {ch} | {r['newly_liquidatable']}{at_a} | {f(r['exposure_usd'])}{ex_a} | {r['liquidated_within_7d']} | "
                  f"{r['cured']} | {f(r['cured_exposure_usd'])} |")
     for p in sorted({r["protocol"] for r in rows}):
-        rs = [r for r in rows if r["protocol"] == p]
+        rs = [r for r in rows if r["protocol"] == p and r["borrowers"]]
+        skipped = sum(1 for r in rows if r["protocol"] == p and not r["borrowers"])
         n, liq = sum(r["newly_liquidatable"] for r in rs), sum(r["liquidated_within_7d"] for r in rs)
         e, el = sum(r["exposure_usd"] for r in rs), sum(r["liquidated_exposure_usd"] for r in rs)
         L += ["", f"**{p}.** {len(rs)} events. {n} borrowers made liquidatable by the rules alone, {f(e)} of debt. "
                   f"{liq} of them ({liq / n:.0%} by count, {el / e:.0%} by exposure) were liquidated within 7 days." if n and e else
               f"**{p}.** {len(rs)} events, none of which made a borrower liquidatable by the rules alone."]
+        if skipped:
+            L[-1] += f" {skipped} more has no price for any asset at its block and is not counted."
         ra = [r for r in rs if "at_announcement_exposure_usd" in r]
         if ra:
             A, X = sum(r["at_announcement_exposure_usd"] for r in ra), sum(r["exposure_usd"] for r in ra)
@@ -175,11 +184,14 @@ def _md(rows: list) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--snapshots", required=True)
+    ap.add_argument("--snapshots")
+    ap.add_argument("--render", action="store_true", help="rewrite the table from the saved composition.json")
     ap.add_argument("--results", default=os.path.join(HERE, "results", "w1_real"))
     ap.add_argument("--out", default=os.path.join(HERE, "results", "composition"))
     a = ap.parse_args(argv)
-    rows = run(a.snapshots, a.results)
+    if not (a.render or a.snapshots):
+        ap.error("--snapshots is required unless --render is given")
+    rows = json.load(open(os.path.join(a.out, "composition.json"))) if a.render else run(a.snapshots, a.results)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "composition.json"), "w") as fh:
         json.dump(rows, fh, indent=1)

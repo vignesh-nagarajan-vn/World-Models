@@ -1,0 +1,104 @@
+{
+ "protocol_hash": "36c72683bb58f936b413fdb7204f91f06e2e1fc218c44dc402812bfb8b160ca5",
+ "pooled": {
+  "aave_v2/0": {
+   "events": 25,
+   "exact": 224,
+   "exact_usd": 377893.18186341,
+   "flagged": 234,
+   "tp": 174,
+   "found_usd": 249267.1485563675,
+   "accuracy_old": 0.9986933952870419,
+   "accuracy_new": 0.998417636933666,
+   "events_equal": 12
+  },
+  "aave_v2/1": {
+   "events": 25,
+   "exact": 224,
+   "exact_usd": 377893.18186341,
+   "flagged": 242,
+   "tp": 166,
+   "found_usd": 315907.147576122,
+   "accuracy_old": 0.9985909372567662,
+   "accuracy_new": 0.9982373243318515,
+   "events_equal": 12
+  },
+  "aave_v2/2": {
+   "events": 25,
+   "exact": 224,
+   "exact_usd": 377893.18186341,
+   "flagged": 211,
+   "tp": 163,
+   "found_usd": 242213.84307281,
+   "accuracy_old": 0.9985734611649935,
+   "accuracy_new": 0.9983258791360804,
+   "events_equal": 11
+  },
+  "compound_v2/0": {
+   "events": 29,
+   "exact": 280,
+   "exact_usd": 14602471.98140085,
+   "flagged": 285,
+   "tp": 234,
+   "found_usd": 14355585.8715679,
+   "accuracy_old": 0.9986426891514633,
+   "accuracy_new": 0.9980351115218098,
+   "events_equal": 13
+  },
+  "compound_v2/1": {
+   "events": 29,
+   "exact": 280,
+   "exact_usd": 14602471.98140085,
+   "flagged": 286,
+   "tp": 248,
+   "found_usd": 14350860.136171948,
+   "accuracy_old": 0.9988142869774094,
+   "accuracy_new": 0.9982448572706407,
+   "events_equal": 12
+  },
+  "compound_v2/2": {
+   "events": 29,
+   "exact": 280,
+   "exact_usd": 14602471.98140085,
+   "flagged": 284,
+   "tp": 241,
+   "found_usd": 14586568.756366953,
+   "accuracy_old": 0.9986905593401715,
+   "accuracy_new": 0.9980337872740228,
+   "events_equal": 13
+  },
+  "both/0": {
+   "events": 54,
+   "exact": 504,
+   "exact_usd": 14980365.16326426,
+   "flagged": 519,
+   "tp": 408,
+   "found_usd": 14604853.020124266,
+   "accuracy_old": 0.9986661642142314,
+   "accuracy_new": 0.9982122066198913,
+   "events_equal": 25
+  },
+  "both/1": {
+   "events": 54,
+   "exact": 504,
+   "exact_usd": 14980365.16326426,
+   "flagged": 528,
+   "tp": 414,
+   "found_usd": 14666767.28374807,
+   "accuracy_old": 0.9987108843289632,
+   "accuracy_new": 0.998241369798979,
+   "events_equal": 24
+  },
+  "both/2": {
+   "events": 54,
+   "exact": 504,
+   "exact_usd": 14980365.16326426,
+   "flagged": 495,
+   "tp": 404,
+   "found_usd": 14828782.599439764,
+   "accuracy_old": 0.9986363472220334,
+   "accuracy_new": 0.9981690149879383,
+   "events_equal": 24
+  }
+ }
+}

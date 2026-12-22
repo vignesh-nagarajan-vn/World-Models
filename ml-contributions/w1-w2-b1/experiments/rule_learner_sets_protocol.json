@@ -1,0 +1,10 @@
+{
+ "name": "RQ1 rule learner, third arm: a network that shares its weights across assets",
+ "written": "2026-12-22, before this learner was fitted on any event; the results of the first two learners had been seen",
+ "why": "The boosted classifier of rq1_rule_learner_protocol.json reads each asset's parameter as its own column, and a column that never moved in training cannot be learned from. A reviewer can fairly object that a better learner exists: assets differ in their thresholds, so a network with one set of weights for all assets sees the threshold vary in every snapshot. This arm is the strongest black-box rule learner we could think of that is not told the formula.",
+ "unchanged": "events, targets, training rows, labels, prediction rule, metrics and the 300,000-row cap of rq1_rule_learner_protocol.json",
+ "model": "permutation-invariant network (deep sets): each (position, asset) pair with a balance enters as (collateral value / total debt value, debt value / total debt value, threshold in force); phi is an MLP 3-64-64-32 with SiLU, summed over the pairs of a position; rho is an MLP 32-64-1 with SiLU giving the logit of being liquidatable. Values are divided by the position's debt, since eligibility does not depend on scale; the ratio is capped at 20",
+ "training": "Adam, learning rate 0.003 with cosine decay to 0.0001, batch 4096, 6000 steps, binary cross-entropy, seed 0. One tenth of the training rows, drawn by seed 0, is kept out to report accuracy only. Nothing is tuned on an event",
+ "seeds": "three seeds (0, 1, 2); the primary number is the pooled count over seeds' mean, and every seed is listed",
+ "reading": "Descriptive. If this learner finds a large part of the 504 borrowers, the paper's sentence that learned rules miss all of them is wrong as a general statement and is rewritten to say which learners miss them and which do not"
+}
