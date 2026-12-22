@@ -1,4 +1,4 @@
-"""Sizes of borrower actions for the real-data rollouts (protocol v5): net daily flows per action.
+"""Sizes of borrower actions for the real-data rollouts (protocol v5, debt sizes and limit of v6): net daily flows per action.
 
     python experiments/run_w2_sizes_real.py --actions ACT_DIR
 
@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
 from run_w2_borrower_real import _held_out, crisis_mask, OUT, TEST_START  # noqa: E402
-from wmcredit.agents.flow_sizes import DEBT_EDGES, FlowSizes, limit_scale  # noqa: E402
+from wmcredit.agents.flow_sizes import FlowSizes, limit_flows  # noqa: E402
 
 NAMES = ["nothing", "top up", "repay", "borrow", "withdraw"]
 COLS = ("user", "day", "z", "action", "frac", "n_kinds", "net_coll", "net_debt", "liquidated", "debt_eth")
@@ -70,7 +70,7 @@ def net_flows(r: dict, sizes: FlowSizes, rng) -> np.ndarray:
     z = r["z"].astype(float)
     dv = z[:, 4] / np.exp(z[:, 0]); ltv = z[:, 5] + dv
     f = sizes.draw(r["action"], r["debt_usd"], z[:, 0], rng)
-    f = f * limit_scale(dv, ltv, f[:, 0], f[:, 1])[:, None]
+    f = limit_flows(dv, ltv, f[:, 0], f[:, 1])
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.where(f[:, 1] <= -1, np.inf, np.log(np.maximum(1 + f[:, 0], 1e-6)) - np.log(np.maximum(1 + f[:, 1], 1e-6)))
 
@@ -105,7 +105,7 @@ def main(argv=None) -> int:
         moves = {"real": r["dlog"][m], "single action": single_action(h), "net flows": net_flows(h, s, np.random.default_rng(0))}
         tab = []
         for k in (0, 1, 2, 3, 4):
-            for lo in (0.0, DEBT_EDGES[1]):
+            for lo in (0.0, 1e6):
                 g = ((h["action"] == k) if k else np.ones(m.sum(), bool)) & (h["debt_usd"] >= lo)
                 if g.sum() < 30:
                     continue
@@ -117,7 +117,7 @@ def main(argv=None) -> int:
          "Held-out addresses before 2022, outside crisis windows. Each cell gives the share of acting positions that end the day "
          "with a health factor under 1.05, then the 10% quantile of the change in log health factor net of prices.", ""]
     for p, v in res.items():
-        L += [f"## {p}", "", "| Action | Debt from | Rows | Days with several kinds | Real | Single action (to v4) | Net flows (v5) |", "| --- |" + " --- |" * 6]
+        L += [f"## {p}", "", "| Action | Debt from | Rows | Days with several kinds | Real | Single action (to v4) | Net flows (v6 groups and limit) |", "| --- |" + " --- |" * 6]
         for t in v["held_out_check"]:
             c = " | ".join(f"{100 * t[n]['below_1.05']:.1f}%, {t[n]['p10']:+.2f}" for n in ("real", "single action", "net flows"))
             L.append(f"| {t['action']} | ${t['debt_from']:,.0f} | {t['rows']} | {100 * t['several_kinds']:.0f}% | {c} |")

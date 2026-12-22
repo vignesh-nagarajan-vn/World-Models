@@ -8,15 +8,19 @@ is lost. `FlowSizes` keeps the whole day. It holds the pairs
     net_coll = (deposits - withdrawals) / collateral,    net_debt = (borrows - repayments) / debt
 
 of the training days, grouped by action and debt size and ordered by health factor. An acting position draws one of the
-K_NEAREST training days of its group closest to it in log health factor. A group with fewer rows pools the debt sizes.
+K_NEAREST training days of its group closest to it in log health factor. A group with fewer rows adds the neighbouring
+debt sizes until it has enough. The debt sizes start at $100 (protocol v6): flows are multiples of the position, and with
+one group for all debts under $100k (v5) an account holding dust passed a deposit of 1,000 times its collateral to
+positions a thousand times larger.
 Fixed bins of the health factor do not work here: a withdrawal at a health factor of 10 is a large share of collateral,
 and a bin open at the top hands it to positions near 2, which then end at their limit.
 
 A day on which the address repays and is gone from the panel the day after closed its position. Accrued interest makes
 the recorded repayment 0.999 of the day-start debt, which would leave dust at the limit, so the fit sets it to 1.
 
-A drawn pair is scaled down, both legs together, when the position would end above its loan-to-value limit, the check
-the contracts make on a borrow or a withdrawal.
+When the position would end above its loan-to-value limit, the leg the contracts check is cut: the borrow of a day that
+also deposits, the withdrawal of a day that also repays, both of a day that borrows and withdraws. A deposit or a
+repayment is never cut. Up to v5 both legs shrank together, which cancelled deposits the contracts accept.
 """
 from __future__ import annotations
 
@@ -24,7 +28,7 @@ import json
 
 import numpy as np
 
-DEBT_EDGES = (1e5, 1e6, 1e7)                       # USD
+DEBT_EDGES = (1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8)   # USD
 K_NEAREST = 50
 N_DEBT = len(DEBT_EDGES) + 1
 
@@ -52,8 +56,12 @@ class FlowSizes:
         pairs, lhf, start, count, pos, pooled = [], [], [], [], 0, 0
         for c in range(4 * N_DEBT):
             m = g == c
-            if m.sum() < K_NEAREST:
-                m = action == c // N_DEBT + 1; pooled += 1
+            first, last = c - c % N_DEBT, c - c % N_DEBT + N_DEBT - 1        # the debt sizes of this action
+            lo = hi = c
+            while m.sum() < K_NEAREST and (lo > first or hi < last):
+                lo, hi = max(lo - 1, first), min(hi + 1, last)
+                m = (g >= lo) & (g <= hi)
+            pooled += lo != hi
             o = np.flatnonzero(m)[np.argsort(log_hf[m], kind="stable")]
             pairs.append(v[o]); lhf.append(log_hf[o]); start.append(pos); count.append(len(o)); pos += len(o)
         return cls(np.concatenate(pairs).astype(np.float32), np.concatenate(lhf).astype(np.float32), np.array(start), np.array(count),
@@ -81,15 +89,24 @@ class FlowSizes:
     @classmethod
     def load(cls, path: str) -> "FlowSizes":
         with np.load(path, allow_pickle=False) as a:
+            if len(a["start"]) != 4 * N_DEBT:
+                raise ValueError(f"{path} was fitted with other debt sizes: rerun experiments/run_w2_sizes_real.py")
             return cls(a["pairs"], a["log_hf"], a["start"], a["count"], json.loads(str(a["meta"])))
 
 
-def limit_scale(debt, capacity, net_coll, net_debt) -> np.ndarray:
-    """Largest s in [0, 1] with debt (1 + s net_debt) <= capacity (1 + s net_coll), capacity the LTV-weighted
-    collateral value. A flow that does not raise debt relative to capacity, or that closes the debt, is never cut."""
-    need = debt * net_debt - capacity * net_coll
+def limit_flows(debt, capacity, net_coll, net_debt) -> np.ndarray:
+    """[n, 2] flows after the loan-to-value check, capacity the LTV-weighted collateral value. A flow that does not raise
+    debt relative to capacity is left alone. Otherwise only the risky leg is cut (see the module text)."""
+    debt, capacity, nc, nd = (np.asarray(v, float) for v in (debt, capacity, net_coll, net_debt))
+    need = debt * nd - capacity * nc
     room = np.maximum(capacity - debt, 0.0)
-    return np.where((need <= 0) | (net_debt <= -1.0), 1.0, np.minimum(room / np.where(need > 0, need, 1.0), 1.0))
+    s = np.minimum(room / np.where(need > 0, need, 1.0), 1.0)                         # both legs risky: shrink both
+    borrow = np.clip(capacity * (1.0 + nc) / np.maximum(debt, 1e-300) - 1.0, 0.0, np.maximum(nd, 0.0))
+    withdraw = np.clip(debt * (1.0 + nd) / np.maximum(capacity, 1e-300) - 1.0, np.minimum(nc, 0.0), 0.0)
+    over = (debt * (1.0 + nd) > capacity * (1.0 + nc)) & (nd > nc)
+    out_c = np.where(over & (nc < 0), np.where(nd > 0, s * nc, withdraw), nc)
+    out_d = np.where(over & (nd > 0), np.where(nc < 0, s * nd, borrow), nd)
+    return np.stack([out_c, out_d], 1)
 
 
 def apply_flows(state, action: np.ndarray, sizes: FlowSizes, rng: np.random.Generator) -> None:
@@ -106,7 +123,7 @@ def apply_flows(state, action: np.ndarray, sizes: FlowSizes, rng: np.random.Gene
     w = (C[j] * price * p.lt).sum(1)
     cap = (C[j] * price * p.ltv).sum(1)
     f = sizes.draw(action[j], dv, np.log(np.maximum(w / dv, 1e-12)), rng)
-    f *= limit_scale(dv, cap, f[:, 0], f[:, 1])[:, None]
+    f = limit_flows(dv, cap, f[:, 0], f[:, 1])
     new = D[j, 1] * np.maximum(f[:, 1], 0.0)                 # USD column
     avail = max(state.lp_supply - D[:, 1].sum(), 0.0)
     if new.sum() > avail:

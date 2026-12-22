@@ -6,7 +6,7 @@ Last updated: 2026-12-21.
 
 ## What ICML needs from this work
 
-The target is the ICML 2027 main track: 8 pages, double-blind, full paper due about January 22, 2027. That sets the bar.
+The target is the ICML 2027 main track: 8 pages, double-blind, abstract due January 14 and full paper January 22, 2027 (AoE). That sets the bar.
 
 | Bar | What it means here |
 |---|---|
@@ -73,6 +73,7 @@ The synthetic results in `w1-w2-b1/experiments/` test the pipeline and estimator
 - **Which configuration is "ours" in Table 1 (2026-12-21).** Validation picks the input setting per seed and never picked sparse with history, the proposed one. The caption and Appendix F.12 say so, and every CRPS ranking holds for the proposed setting. Keep the validation pick (treated like the baselines), or report the proposed setting?
 - **More placebos for E1 (2026-12-21).** Surviving correction across 10 events needs a smaller p-value floor than 19 monthly placebos give: at least 199 placebos for a single event at q = 0.10. Weekly or daily snapshots would supply more windows, but they overlap. Extend the placebo set, or report the split as inconclusive, as the paper now does?
 - **The Compound v2 cascade sizes (2026-12-21).** One cause is fixed in v5 (the action size), which brings the CVaR from $110M to $82M against $35M realized. The rest is mostly large borrowers who defend a position in a crash, which training without crises cannot teach. Add a crisis-behavior model (it needs a new holdout), or keep the limitation the paper states?
+- **A utilization bug behind every real-data rollout (2026-12-21).** The simulator divides stablecoin debt by the supply of every asset, so borrowers see utilization about 0.45 too low and repay too often. Found on 2021 data while asking why the learned borrowers forecast the book badly ([diagnosis](w1-w2-b1/docs/M1_borrower_diagnosis.md)). Decided 2026-12-21 (Vignesh): fixed as protocol revision v6, and E1 to E3, the ablations and the forecast test are being rerun. Until those land, the paper and the live result folders hold the v5 numbers, and the paper still says the cause is unknown.
 - **How to treat large changes in E1.** On the synthetic world the placebo test alone flags a large threshold cut as a behavior change, with an exact model and fixed behavior. The overlap flags catch it but withhold 3 in 10 well-specified events. E1 should report wind-downs apart, as [G1 does](w1-w2-b1/docs/G1_position_check.md#wind-downs-and-ordinary-changes).
 
 ## Not in this paper

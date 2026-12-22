@@ -43,6 +43,7 @@ import torch
 from ..agents.arbitrageur import ArbitrageurPolicy, _trade_for_fraction
 from ..agents.borrower import BorrowerPolicy, EPS, N_ACTIONS
 from ..agents.exogate import SparseGate
+from ..agents.calibration import size_group
 from ..agents.flow_sizes import FlowSizes
 from ..agents.liquidator import LiquidatorPolicy, profit_inputs_for
 from ..agents.price_process import PriceProcess
@@ -172,7 +173,7 @@ class CollapsedBook:
     asset_class: Dict[str, str] = field(default_factory=dict)
 
 
-def world_state_from_snapshot(s: PositionSnapshot, protocol: str, eth_usd: float, eth_depth: float, supply_eth: float,
+def world_state_from_snapshot(s: PositionSnapshot, protocol: str, eth_usd: float, eth_depth: float, utilization: float,
                               ltv_by_asset: Optional[Dict[str, float]], rate_curve: dict, dust_eth: float = DUST_ETH) -> CollapsedBook:
     """The 2-asset WorldState of a snapshot (collapse convention in the module docstring). Positions kept: debt at least
     `dust_eth`, solvent, no unpriced or unsupported asset, as in the action panel."""
@@ -210,7 +211,9 @@ def world_state_from_snapshot(s: PositionSnapshot, protocol: str, eth_usd: float
     debt[:, 1] = dvp[:, ~vol].sum(1) * eth_usd                                    # stable debt, USD
     params = rate_params(protocol, lt_ref, ltv_ref, bonus_ref, rate_curve)
     dex = ConstantProductPool(float(eth_depth), float(eth_depth) * eth_usd)
-    lp_supply = max(float(supply_eth) * eth_usd, debt[:, 1].sum() * 1.05)
+    # the pool lends the stablecoin debt, so its supply is that debt over the utilization of the stablecoin markets. Until
+    # protocol v6 it was the supply of every asset, ETH collateral included, and utilization came out about 0.45 too low.
+    lp_supply = debt[:, 1].sum() / min(max(float(utilization), 1e-3), 1.0 / 1.05)
     state = WorldState(coll, debt, np.array([eth_usd, 1.0]), eth_usd, dex, params, lp_supply)
     wc_by_asset = wcv_pos.sum(0)
     wtot = {c: max(sum(v for a, v in zip(s.assets, wc_by_asset) if classes[a] == c), 1e-12) for c in ("stable", "volatile")}
@@ -335,7 +338,7 @@ class RealBorrower:
     protocol v5); without it the simulator applies the Beta size of the single action."""
 
     def __init__(self, pt_path: str, panel_npz: Optional[str] = None, resp: Optional[np.ndarray] = None, seed: int = 0,
-                 sizes_npz: Optional[str] = None):
+                 sizes_npz: Optional[str] = None, calib_npz: Optional[str] = None):
         ck = torch.load(pt_path, map_location="cpu", weights_only=False)
         self.K = int(ck["K"]); self.z_dim = int(ck.get("z_dim", 9)); self.x_names = list(ck["x_names"])
         self.history = bool(ck.get("history_features"))
@@ -345,6 +348,10 @@ class RealBorrower:
         self.policy.load_state_dict(ck["borrower"])
         self.gate = SparseGate(len(self.x_names), mode=ck.get("gate_mode", "sparse")); self.gate.load_state_dict(ck["gate"]); self.gate.hard = True
         self.sizes = FlowSizes.load(sizes_npz) if sizes_npz else None
+        self.offsets = None
+        if calib_npz:
+            with np.load(calib_npz, allow_pickle=False) as c:
+                self.offsets = c["offsets"]
         self.resp = ck.get("resp")
         self.cols = [X_REAL.index(n) for n in self.x_names]
         self.types: Optional[np.ndarray] = None
@@ -403,7 +410,8 @@ class RealBorrower:
             self.types = rng.choice(self.K, size=n, p=mix); self.dsa = np.full(n, -1, int); self.age = np.zeros(n, int)
         xb = np.clip((np.asarray(x, float)[self.cols] - self.x_mean) / self.x_std, -Z_CLIP, Z_CLIP).astype(np.float32)
         xb = self.gate.apply(xb, "borrower")
-        action, frac = self.policy.act(self._features(z).astype(np.float32), xb, rng, types=self.types)
+        off = None if self.offsets is None else self.offsets[size_group(z)]
+        action, frac = self.policy.act(self._features(z).astype(np.float32), xb, rng, types=self.types, offset=off)
         # history moves one day forward
         self.age += 1
         self.dsa = np.where(action > 0, 0, np.where(self.dsa >= 0, self.dsa + 1, -1))

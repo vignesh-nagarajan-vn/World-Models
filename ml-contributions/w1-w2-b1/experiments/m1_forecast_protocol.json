@@ -1,0 +1,42 @@
+{
+  "name": "M1 on a learned model's map error: does cascade forecast error follow map error and the distance to criticality?",
+  "frozen": "2026-12-21, after the driver was debugged on 2021 windows (--dev) and before any window from 2022 on was run",
+  "question": "Section 5.2 tests the cascade bounds on the error of collapsing assets. Here the error is a forecast's: the book a simulator predicts one month ahead against the book that was really there",
+  "windows": "Every pair of consecutive monthly snapshots (t0, t1) with t0 on or after 2022-01-01, both protocols, crisis months included. A pair is dropped only when the exchange-depth impact slope is undefined at t1 or either book is empty; drops are listed",
+  "forecast": "From the exact book at t0, simulate to t1 under the realized daily returns (no endogenous price feedback, since the realized returns already contain it) and read the liquidation map of the simulated book at t1. 10 rollouts, seeds 0 to 9, with the learned borrower types drawn afresh in each rollout",
+  "models": {
+    "learned": "The proposed world model, sparse gate with borrower history, fitted before 2022. No selection",
+    "frozen_borrowers": "The same simulator with borrowers that never act: rules, interest and the learned liquidator only",
+    "abm": "The hand-coded simulator of Table 1 with its seed-0 validation choice and its training calibration",
+    "aggregate": "The learned model on the book collapsed to one position"
+  },
+  "truth": "The exact multi-asset map at t1 of every open position (run_real_e3._true_eth_map), so positions opened after t0 count as model error. Secondary: the positions present at both dates only",
+  "quantities": {
+    "shocks": [
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "impact": "linear, slope L from exchange depth at t1, the same for both maps",
+    "error": "|D*(true) - D*(forecast)|, mean over rollouts",
+    "eta": "sup over D >= shock of |V_true - V_forecast|, mean over rollouts",
+    "lambda": "lambda_hat of the true map over [shock, max(D*(true), shock + 0.01)], bandwidth 0.01, so it never reads the forecast",
+    "bound": "Corollary 1, per rollout"
+  },
+  "primary": {
+    "A": "Theorem 1's scale: Spearman correlation, over windows, of error with L eta / (1 - lambda), learned model, cases with lambda < 1, computed within each shock and averaged over shocks and protocols",
+    "B": "Distance to criticality: the same average for error against lambda alone, all cases",
+    "test": "one-sided, circular shifts of the window order of the predictor against the error, applied jointly within a protocol and over all pairs of shifts of the two protocols, so that slow trends are kept. Holm over A and B at 0.05"
+  },
+  "secondary": {
+    "validity": "share of subcritical cases within the Corollary 1 bound. The bound is proved, so a violation would be a bug and the share is not evidence",
+    "amplification": "the same average correlation of error / (L eta) with lambda, which removes the size of the map error",
+    "models": "eta over the true map's total mass, and error, learned minus each other model, paired by window, mean over shocks, 95% block bootstrap over windows (blocks of 3)",
+    "cohort": "all of the above on positions present at both dates",
+    "crps": "CRPS of the forced-selling curve V(D), averaged over 400 drops from 0.05 to 1.0 in log price, over the true map's mass, learned minus each other model. Added 2026-12-21"
+  },
+  "reading": "Reported whatever the outcome. No model, window, shock or bandwidth is changed after the 2022 windows have run",
+  "outputs": "experiments/results/real_m1_forecast/{m1_forecast.json, m1_forecast.md}, written by experiments/run_real_m1_forecast.py",
+  "rerun": "First run 2026-12-21 under simulator protocol v5 (results/archive_2026-12-21_v5_utilization/real_m1_forecast; protocol file sha256 11533828dfc0ee11). Its poor map error led to simulator protocol v6, found on 2021 windows. The rerun changes the simulator only: same windows, models, shocks, primary tests. The CRPS was added before the rerun because the mean error over rollouts charges a forecast for its spread, which favors the model whose borrowers never act"
+}

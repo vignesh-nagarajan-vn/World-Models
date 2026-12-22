@@ -44,7 +44,7 @@ def snapshot_of_fixture():
 def test_collapse_keeps_health_factors_and_debt():
     s = snapshot_of_fixture()
     eth_usd = 2000.0 if not np.isfinite(s.eth_usd) else s.eth_usd
-    book = RW.world_state_from_snapshot(s, "aave_v2", eth_usd, eth_depth=50_000.0, supply_eth=1e6, ltv_by_asset=None, rate_curve=RATE_CURVE)
+    book = RW.world_state_from_snapshot(s, "aave_v2", eth_usd, eth_depth=50_000.0, utilization=0.8, ltv_by_asset=None, rate_curve=RATE_CURVE)
     st = book.state
     assert st.n == book.kept and book.kept > 0
     hf_model = fast.health_factor(st.collateral, st.debt, st.price, st.params.lt)
@@ -58,6 +58,7 @@ def test_collapse_keeps_health_factors_and_debt():
     assert np.allclose(st.debt[:, 1], dv[keep] * eth_usd, rtol=1e-9)
     assert st.params.lt[0] == pytest.approx(book.lt_ref) and 0 < book.ltv_ref <= book.lt_ref
     assert abs(sum(book.debt_share_by_asset.values()) - 1.0) < 1e-9
+    assert st.utilization() == pytest.approx(0.8)                                          # the stablecoin markets', not the whole protocol's
     assert st.dex.x == 50_000.0 and st.dex.price == pytest.approx(eth_usd)
 
 
@@ -65,7 +66,7 @@ def test_params_after_change_moves_the_reference_by_collateral_share():
     """A threshold change on one asset moves the collapsed threshold by that asset's share of the (threshold-weighted) collateral."""
     import pandas as pd
     s = snapshot_of_fixture()
-    book = RW.world_state_from_snapshot(s, "aave_v2", 2000.0, 50_000.0, 1e6, None, RATE_CURVE)
+    book = RW.world_state_from_snapshot(s, "aave_v2", 2000.0, 50_000.0, 0.8, None, RATE_CURVE)
     assert abs(sum(book.coll_share_by_asset.values()) - 1.0) < 1e-6
     asset = max(book.coll_share_by_asset, key=book.coll_share_by_asset.get)
     j = s.assets.index(asset)
@@ -110,7 +111,7 @@ def test_collapse_splits_assets_by_class():
     """Stable collateral and debt go to the USD column, volatile ones to the ETH column, so a position's health factor
     moves with the ETH price only through its volatile legs; the health factor at the snapshot is unchanged."""
     s = snapshot_of_fixture()
-    book = RW.world_state_from_snapshot(s, "aave_v2", 2000.0, 50_000.0, 1e6, None, RATE_CURVE)
+    book = RW.world_state_from_snapshot(s, "aave_v2", 2000.0, 50_000.0, 0.8, None, RATE_CURVE)
     st = book.state
     assert book.asset_class == {"WETH": "volatile", "LINK": "volatile", "DAI": "stable"}
     assert st.debt[:, 0].sum() == 0.0 and st.collateral[:, 1].sum() == 0.0      # the fixture borrows DAI against WETH and LINK
@@ -162,3 +163,15 @@ def test_in_kind_liquidation_of_eth_debt_sells_nothing():
     assert log.liquidated[0] and st.debt[0, 0] == pytest.approx(8.5 * 0.5) and st.collateral[0, 0] == pytest.approx(10 - 4.25 * 1.05)
     assert dex.x == x0                                                             # no forced sale
     assert log.liq_volume == pytest.approx(4.25 * st.price[0])
+
+
+def test_compound_rate_curve_is_the_contract_curve():
+    """The simulator evaluates one curve in Aave's form, whose second slope is the whole rise from the kink to full use."""
+    import os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments"))
+    from protocol_config import CONFIG
+    p = RW.rate_params("compound_v2", 0.8, 0.75, 0.05, CONFIG["real"]["world_state"]["rate_curve"])
+    u = np.linspace(0, 1, 21)
+    borrow, supply = fast.aave_rates(u, p)
+    b2, s2 = fast.compound_rates(u, 0.0, 0.05, 1.09, 0.8, 0.075)
+    assert np.allclose(borrow, b2) and np.allclose(supply, s2)

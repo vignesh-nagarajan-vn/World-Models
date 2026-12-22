@@ -80,11 +80,16 @@ class BorrowerPolicy(nn.Module):
         return lp_act + has_size * lp_frac
 
     @torch.no_grad()
-    def act(self, z: np.ndarray, x: np.ndarray, rng: np.random.Generator, types: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
+    def act(self, z: np.ndarray, x: np.ndarray, rng: np.random.Generator, types: Optional[np.ndarray] = None,
+            offset: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
+        """offset [n, 5] is added to every type's logits (the size calibration of agents/calibration.py)."""
         n = z.shape[0]
         zt = torch.tensor(z, dtype=torch.float32)
         xt = torch.tensor(np.broadcast_to(x, (n, self.x_dim)) if x.size else np.zeros((n, self.x_dim)), dtype=torch.float32)
-        probs = F.softmax(self.logits(zt, xt), -1).numpy()           # [n, K, 5]
+        lg = self.logits(zt, xt)
+        if offset is not None:
+            lg = lg + torch.tensor(offset, dtype=torch.float32)[:, None, :]
+        probs = F.softmax(lg, -1).numpy()           # [n, K, 5]
         if types is None:
             mix = F.softmax(self.log_mix, 0).numpy()
             types = rng.choice(self.K, size=n, p=mix)

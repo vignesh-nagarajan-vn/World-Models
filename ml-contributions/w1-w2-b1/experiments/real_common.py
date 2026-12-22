@@ -74,6 +74,7 @@ class ProtocolData:
     actions_npz: Optional[str]
     cascades: dict
     liq_csv: str
+    stable_util: pd.Series               # debt over supply of the stablecoin markets, by day
     day_index: Dict[str, int] = field(default_factory=dict)
 
     def t(self, day: str) -> int:
@@ -86,6 +87,9 @@ def load_protocol_data(protocol: str, snap_dir: str, prices_dir: str, actions_di
     days = market["date"].tolist()
     assets = pd.read_csv(os.path.join(RESULTS, "g1_positions", f"{protocol}_daily_assets.csv.gz"))
     ltv_by_day = {d: dict(zip(g.asset, g.ltv_bps / 1e4)) for d, g in assets.groupby("date")}
+    st = assets[assets.asset.map(RW.asset_class) == "stable"].fillna(0.0)
+    owed = ((st.borrowed_variable + st.borrowed_stable) * st.price_eth).groupby(st.date).sum()
+    stable_util = (owed / (st.supplied * st.price_eth).groupby(st.date).sum()).replace([np.inf, -np.inf], np.nan).dropna().sort_index()
     X, extras = RW.daily_exogenous(days, prices_dir, GAS_CSV, DEX_DAILY, oracle_eth_usd=market["eth_usd"].to_numpy(float),
                                    gas_price_csv=None if IMPUTED_GAS else GAS_PRICE_CSV)
     depth = RW.eth_depth_by_day(DEX_DAILY)
@@ -102,7 +106,7 @@ def load_protocol_data(protocol: str, snap_dir: str, prices_dir: str, actions_di
     liq_csv = os.path.join(RESULTS, "w1_real", f"{protocol}_liquidations.csv.gz")
     act = os.path.join(actions_dir, f"{protocol}_actions.npz") if actions_dir else None
     return ProtocolData(protocol, days, market, ltv_by_day, X, extras, depth, snaps, snap_dir, flow, w2_dir,
-                        act if act and os.path.exists(act) else None, casc, liq_csv, {d: i for i, d in enumerate(days)})
+                        act if act and os.path.exists(act) else None, casc, liq_csv, stable_util, {d: i for i, d in enumerate(days)})
 
 
 def _bonus_frac(bonus_bps: np.ndarray) -> np.ndarray:
@@ -129,14 +133,21 @@ def params_by_day(data: ProtocolData) -> np.ndarray:
     return out
 
 
+def stable_utilization(data: ProtocolData, day: str) -> float:
+    """Debt over supply of the stablecoin markets at the close of the day before `day` (the snapshot is the state at the
+    day's first block and the panel rows are day ends)."""
+    s = data.stable_util
+    at = int(np.searchsorted(s.index.to_numpy(), day)) - 1
+    return float(s.iloc[max(at, 0)])
+
+
 def snapshot_state(data: ProtocolData, entry: dict) -> RW.CollapsedBook:
     s = PositionSnapshot.load(os.path.join(data.snap_dir, entry["file"]))
     day = entry["date"]
     t = data.t(day) if day in data.day_index else None
     eth_usd = float(data.extras["eth_usd"][t]) if t is not None and np.isfinite(data.extras["eth_usd"][t]) else float(s.eth_usd)
     depth = data.eth_depth.get(day) or np.median(list(data.eth_depth.values()))
-    supply = float(data.market.iloc[t]["total_supply_eth"]) if t is not None else float(s.collateral.sum() * 1.5)
-    return RW.world_state_from_snapshot(s, data.protocol, eth_usd, depth, supply, data.ltv_by_day.get(day), REAL["world_state"]["rate_curve"])
+    return RW.world_state_from_snapshot(s, data.protocol, eth_usd, depth, stable_utilization(data, day), data.ltv_by_day.get(day), REAL["world_state"]["rate_curve"])
 
 
 def innovations(data: ProtocolData, t0: int, H: int, psi: float, X0: float) -> np.ndarray:
@@ -226,7 +237,10 @@ def real_borrower(data: ProtocolData, kb: str, seed: int = 0) -> RW.RealBorrower
     path = os.path.join(data.w2_dir, f"sizes_{data.protocol}_before{m.group(1) if m else REAL['train_end'][:4]}.npz")
     if not os.path.exists(path):
         raise FileNotFoundError(f"{path}: run experiments/run_w2_sizes_real.py first")
-    return RW.RealBorrower(kb, data.actions_npz, seed=seed, sizes_npz=path)
+    calib = os.path.join(data.w2_dir, "calib_" + os.path.basename(kb)[:-3] + ".npz")
+    if not os.path.exists(calib):
+        raise FileNotFoundError(f"{calib}: run experiments/run_w2_calibration_real.py first")
+    return RW.RealBorrower(kb, data.actions_npz, seed=seed, sizes_npz=path, calib_npz=calib)
 
 
 def _borrower_checkpoint(data: ProtocolData, gate: str, history: bool, before_year: Optional[int] = None) -> str:

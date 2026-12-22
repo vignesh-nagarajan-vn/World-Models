@@ -1,0 +1,6236 @@
+{
+ "aave_v2": {
+  "protocol": "aave_v2",
+  "n_events_with_snapshot": 26,
+  "n_evaluated": 26,
+  "events": [
+   {
+    "date": "2021-09-13",
+    "block": 13219713,
+    "proposal": "Aave gov v2 on-chain proposal id 33",
+    "assets": [
+     "AAVE",
+     "BAL",
+     "ENJ",
+     "KNC",
+     "MKR",
+     "SNX",
+     "TUSD",
+     "UNI",
+     "USDC",
+     "WETH",
+     "YFI",
+     "ZRX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "AAVE ltv 50.0->60.0",
+     "AAVE liquidation_threshold 65.0->70.0",
+     "BAL ltv 55.0->65.0",
+     "BAL liquidation_threshold 60.0->70.0",
+     "ENJ ltv 55.0->50.0",
+     "KNC liquidation_threshold 65.0->70.0",
+     "MKR ltv 60.0->65.0",
+     "MKR liquidation_threshold 65.0->70.0",
+     "SNX ltv 15.0->20.0",
+     "SNX liquidation_threshold 40.0->45.0",
+     "xSUSHI ltv 25.0->35.0",
+     "xSUSHI liquidation_threshold 45.0->60.0",
+     "TUSD ltv 75.0->80.0",
+     "TUSD liquidation_threshold 80.0->82.5",
+     "UNI liquidation_threshold 65.0->70.0",
+     "USDC ltv 80.0->82.5",
+     "WETH liquidation_threshold 82.5->85.0",
+     "YFI ltv 40.0->45.0",
+     "YFI liquidation_threshold 55.0->60.0",
+     "ZRX liquidation_threshold 65.0->70.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8009392911681191,
+     0.8009392911681191
+    ],
+    "lt_ref_new": [
+     0.8232963591728425,
+     0.8013057540439986
+    ],
+    "bonus_ref_old": [
+     0.05489381004123514,
+     0.05489381004123514
+    ],
+    "bonus_ref_new": [
+     0.05489381004123514,
+     0.05489381004123514
+    ],
+    "n_placebos": 19,
+    "positions": 7425,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 30,
+    "composition": [
+     -10379371.601605974,
+     -8.918134281460027,
+     0.027697532481159137,
+     2781145681.200553,
+     -12.0,
+     -0.0027619783154402555
+    ],
+    "composition_se": [
+     10193716.73327087,
+     5.7459095970431795,
+     0.0629215030274008,
+     2438578385.9329853,
+     10.314691325621776,
+     0.0030455550175353748
+    ],
+    "residual": [
+     -16626246.69706763,
+     5586.316838212098,
+     0.01694003324204596,
+     767091884.0120772,
+     -30.75,
+     -0.01711815044515111
+    ],
+    "behavioral": [
+     -3461425.554377109,
+     21876.616003689254,
+     -0.033354792950410016,
+     955643440.7656296,
+     -77.42105263157895,
+     -0.004354222860286075
+    ],
+    "mu_old": [
+     27622737.78335338,
+     235.26116874399176,
+     0.3902099942767949,
+     -3378553500.0734396,
+     71.75,
+     0.09891472294549913
+    ],
+    "mu_new": [
+     17243366.181747407,
+     226.34303446253173,
+     0.41790752675795406,
+     -597407818.8728865,
+     59.75,
+     0.09615274463005888
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.7,
+     "utilization": 0.85,
+     "borrow_volume": 0.55,
+     "n_liq": 0.4,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.921038961038961,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.00075,
+     "off_support_share_all": 0.073
+    }
+   },
+   {
+    "date": "2021-10-09",
+    "block": 13381378,
+    "proposal": "Aave gov v2 on-chain proposal id 39",
+    "assets": [
+     "CRV",
+     "ENJ",
+     "MANA",
+     "UNI",
+     "WETH",
+     "YFI",
+     "ZRX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "CRV ltv 40.0->35.0",
+     "ENJ ltv 50.0->55.0",
+     "ENJ liquidation_threshold 60.0->65.0",
+     "MANA ltv 60.0->65.0",
+     "MANA liquidation_threshold 65.0->70.0",
+     "xSUSHI ltv 35.0->30.0",
+     "UNI ltv 60.0->50.0",
+     "WETH ltv 80.0->82.5",
+     "YFI ltv 45.0->50.0",
+     "YFI liquidation_threshold 60.0->65.0",
+     "ZRX ltv 60.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.811190902279102,
+     0.811190902279102
+    ],
+    "lt_ref_new": [
+     0.8115242815637255,
+     0.811190902279102
+    ],
+    "bonus_ref_old": [
+     0.05344340280472397,
+     0.05344340280472397
+    ],
+    "bonus_ref_new": [
+     0.05344340280472397,
+     0.05344340280472397
+    ],
+    "n_placebos": 19,
+    "positions": 7479,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 31,
+    "composition": [
+     6574041.171371397,
+     -3.079239599522211,
+     -0.0010484888319465258,
+     -519475190.4231957,
+     17.625,
+     0.0
+    ],
+    "composition_se": [
+     2487829.4708502535,
+     2.1879796510326455,
+     0.08129937844400531,
+     1992846176.4273648,
+     2.5350225414607825,
+     0.0
+    ],
+    "residual": [
+     -8095267.8102364335,
+     -9057.228795264291,
+     0.04254399536523712,
+     869939949.959478,
+     -15.0,
+     0.002846247737689267
+    ],
+    "behavioral": [
+     4827680.119541395,
+     7415.634117508562,
+     -0.014263539974122608,
+     1158044528.2915285,
+     -62.375,
+     0.016194674448694962
+    ],
+    "mu_old": [
+     2749094.7373044793,
+     95.49263018910287,
+     0.3706975877524237,
+     -441908335.61454844,
+     11.375,
+     0.04207909116049291
+    ],
+    "mu_new": [
+     9323135.908675876,
+     92.41339058958066,
+     0.36964909892047715,
+     -961383526.0377442,
+     29.0,
+     0.04207909116049291
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.6,
+     "utilization": 0.65,
+     "borrow_volume": 0.45,
+     "n_liq": 0.65,
+     "max_drawdown": 0.65
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.946297251351403,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.05325
+    }
+   },
+   {
+    "date": "2021-10-16",
+    "block": 13426219,
+    "proposal": "Aave gov v2 on-chain proposal id 40",
+    "assets": [
+     "BAT",
+     "DPI",
+     "MANA",
+     "REN",
+     "SNX",
+     "UNI",
+     "ZRX"
+    ],
+    "changes": [
+     "BAT liquidation_threshold 75.0->80.0",
+     "DPI ltv 60.0->55.0",
+     "MANA liquidation_threshold 70.0->75.0",
+     "REN ltv 55.0->50.0",
+     "SNX ltv 20.0->30.0",
+     "SNX liquidation_threshold 45.0->55.0",
+     "UNI ltv 50.0->55.0",
+     "ZRX liquidation_threshold 70.0->75.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8137384483384803,
+     0.8137384483384803
+    ],
+    "lt_ref_new": [
+     0.8138571063838116,
+     0.8137384483384803
+    ],
+    "bonus_ref_old": [
+     0.05052867381607806,
+     0.05052867381607806
+    ],
+    "bonus_ref_new": [
+     0.05052867381607806,
+     0.05052867381607806
+    ],
+    "n_placebos": 19,
+    "positions": 7503,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 31,
+    "composition": [
+     -26528859.455388404,
+     -29.487157837950747,
+     -0.05886546043879659,
+     816365158.1069909,
+     -1.75,
+     0.005680006084271688
+    ],
+    "composition_se": [
+     20256434.963825095,
+     31.814364580504954,
+     0.020486852560240586,
+     1098912815.6380465,
+     7.291751700184452,
+     0.007661028917051398
+    ],
+    "residual": [
+     -9153185.455827892,
+     -3275.9974148308133,
+     0.07559242747452238,
+     825506420.8689831,
+     -17.125,
+     -0.02293659064187137
+    ],
+    "behavioral": [
+     9544101.003554277,
+     13095.870398397547,
+     0.041944747603915165,
+     1372808992.9831684,
+     -63.75657894736842,
+     -0.008806451964109306
+    ],
+    "mu_old": [
+     37032265.48367977,
+     89.06704798861685,
+     0.3546633686785599,
+     -1441520928.320261,
+     27.875,
+     0.06285560419494593
+    ],
+    "mu_new": [
+     10503406.028291369,
+     59.5798901506661,
+     0.2957979082397633,
+     -625155770.2132701,
+     26.125,
+     0.06853561027921762
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.8,
+     "utilization": 0.2,
+     "borrow_volume": 0.45,
+     "n_liq": 0.5,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.931256069000971,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.00075,
+     "off_support_share_all": 0.0615
+    }
+   },
+   {
+    "date": "2021-10-23",
+    "block": 13474128,
+    "proposal": "Aave gov v2 on-chain proposal id 42",
+    "assets": [
+     "CRV",
+     "REN",
+     "UNI",
+     "xSUSHI"
+    ],
+    "changes": [
+     "CRV ltv 35.0->45.0",
+     "CRV liquidation_threshold 55.0->60.0",
+     "REN ltv 50.0->55.0",
+     "xSUSHI ltv 30.0->45.0",
+     "UNI ltv 55.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8141576327836393,
+     0.8141576327836393
+    ],
+    "lt_ref_new": [
+     0.8142412291236629,
+     0.8141576327836393
+    ],
+    "bonus_ref_old": [
+     0.05088505333369048,
+     0.05088505333369048
+    ],
+    "bonus_ref_new": [
+     0.05088505333369048,
+     0.05088505333369048
+    ],
+    "n_placebos": 19,
+    "positions": 7542,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 32,
+    "composition": [
+     -3785203.9169445336,
+     -22.616165721540675,
+     0.05435331773533286,
+     2180769348.6625676,
+     -16.625,
+     0.0013529537453403906
+    ],
+    "composition_se": [
+     37819380.5271506,
+     23.85601721814834,
+     0.06004346139535461,
+     1995582707.7591155,
+     6.742555418491461,
+     0.0014138366413459333
+    ],
+    "residual": [
+     -52754040.4737752,
+     -1657.824483253402,
+     -0.04071102769690682,
+     -2772549777.171094,
+     -37.125,
+     -0.009309995537146842
+    ],
+    "behavioral": [
+     -41022941.665429816,
+     14416.114402793915,
+     -0.08162408098024682,
+     -2655810925.27181,
+     -83.51315789473685,
+     0.0035995304417394576
+    ],
+    "mu_old": [
+     57638201.405598275,
+     70.78817232722922,
+     0.34050613853300254,
+     -1665683285.312043,
+     72.75,
+     0.07753947176832487
+    ],
+    "mu_new": [
+     53852997.48865374,
+     48.172006605688544,
+     0.3948594562683354,
+     515086063.35052466,
+     56.125,
+     0.07889242551366527
+    ],
+    "placebo_p": {
+     "liq_volume": 0.15,
+     "bad_debt": 0.85,
+     "utilization": 0.6,
+     "borrow_volume": 0.05,
+     "n_liq": 0.35,
+     "max_drawdown": 0.35
+    },
+    "p_bonferroni": 0.1,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9289786718187673,
+     "flags": [],
+     "verdict": "behavior change detected",
+     "off_support_share": 0.0005,
+     "off_support_share_all": 0.0695
+    }
+   },
+   {
+    "date": "2021-10-30",
+    "block": 13518027,
+    "proposal": "Aave gov v2 on-chain proposal id 43",
+    "assets": [
+     "DPI",
+     "ZRX"
+    ],
+    "changes": [
+     "DPI ltv 55.0->65.0",
+     "ZRX ltv 65.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8144168188991638,
+     0.8144168188991638
+    ],
+    "lt_ref_new": [
+     0.8144168188991638,
+     0.8144168188991638
+    ],
+    "bonus_ref_old": [
+     0.05068991164844538,
+     0.05068991164844538
+    ],
+    "bonus_ref_new": [
+     0.05068991164844538,
+     0.05068991164844538
+    ],
+    "n_placebos": 19,
+    "positions": 7394,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 31,
+    "composition": [
+     3089160.5601482634,
+     24.01642419827136,
+     0.07901390567676692,
+     602343726.739341,
+     0.125,
+     -0.0028314334898640187
+    ],
+    "composition_se": [
+     15266413.376008524,
+     27.74523633531043,
+     0.06731346897063654,
+     874565552.0390683,
+     5.303090406276595,
+     0.004592464691456647
+    ],
+    "residual": [
+     -10576031.368512273,
+     145900.32221526682,
+     -0.00967550922626198,
+     1170645634.3961418,
+     107.125,
+     -0.03462704797113879
+    ],
+    "behavioral": [
+     4951284.247816566,
+     161759.9314355929,
+     -0.061216983323608115,
+     1436497991.3867297,
+     64.15789473684211,
+     -0.020660050514643286
+    ],
+    "mu_old": [
+     13611852.565794013,
+     41.354376671009284,
+     0.30789307212092365,
+     -766308012.2020674,
+     18.75,
+     0.06492256687731898
+    ],
+    "mu_new": [
+     16701013.125942277,
+     65.37080086928064,
+     0.38690697779769057,
+     -163964285.4627264,
+     18.875,
+     0.062091133387454964
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.1,
+     "utilization": 0.95,
+     "borrow_volume": 0.4,
+     "n_liq": 0.15,
+     "max_drawdown": 0.2
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support",
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9246686502569651,
+     "flags": [
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.00025,
+     "off_support_share_all": 0.0655
+    }
+   },
+   {
+    "date": "2021-12-25",
+    "block": 13877253,
+    "proposal": "Aave gov v2 on-chain proposal id 53",
+    "assets": [
+     "BAT",
+     "REN",
+     "SNX",
+     "ZRX"
+    ],
+    "changes": [
+     "BAT ltv 70.0->75.0",
+     "REN ltv 55.0->60.0",
+     "REN liquidation_threshold 60.0->65.0",
+     "SNX ltv 30.0->40.0",
+     "SNX liquidation_threshold 55.0->60.0",
+     "ZRX ltv 60.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8181263784269255,
+     0.8181263784269255
+    ],
+    "lt_ref_new": [
+     0.8182268808560529,
+     0.8181263784269255
+    ],
+    "bonus_ref_old": [
+     0.048977036121791856,
+     0.048977036121791856
+    ],
+    "bonus_ref_new": [
+     0.048977036121791856,
+     0.048977036121791856
+    ],
+    "n_placebos": 19,
+    "positions": 7483,
+    "model": "borrower_aave_v2_K6_history_dense_before2021.pt",
+    "seconds": 31,
+    "composition": [
+     98124554.98308042,
+     -83067.82396842937,
+     0.06217026598283448,
+     1386599815.514079,
+     16.25,
+     0.012833948433381204
+    ],
+    "composition_se": [
+     143771410.95203826,
+     91955.0689127101,
+     0.06108093440566957,
+     2193552660.61519,
+     58.87843104955449,
+     0.0118387835269866
+    ],
+    "residual": [
+     -314100826.2917213,
+     29068.45048969863,
+     -0.04617753067366792,
+     -951469564.7699094,
+     -340.5,
+     -0.08124762431362381
+    ],
+    "behavioral": [
+     -301043921.42115,
+     45571.232960082576,
+     -0.09595567654426368,
+     -913288772.3719897,
+     -388.0394736842105,
+     -0.06894492878485127
+    ],
+    "mu_old": [
+     218058643.51272652,
+     92190.64160284864,
+     0.392555363262262,
+     -226765494.96218157,
+     363.25,
+     0.18223802275785106
+    ],
+    "mu_new": [
+     316183198.49580693,
+     9122.817634419273,
+     0.45472562924509646,
+     1159834320.5518975,
+     379.5,
+     0.19507197119123226
+    ],
+    "placebo_p": {
+     "liq_volume": 0.05,
+     "bad_debt": 0.25,
+     "utilization": 0.6,
+     "borrow_volume": 0.3,
+     "n_liq": 0.1,
+     "max_drawdown": 0.1
+    },
+    "p_bonferroni": 0.1,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9432714152078043,
+     "flags": [],
+     "verdict": "behavior change detected",
+     "off_support_share": 0.0005,
+     "off_support_share_all": 0.05575
+    }
+   },
+   {
+    "date": "2022-01-23",
+    "block": 14059558,
+    "proposal": "Aave gov v2 on-chain proposal id 55",
+    "assets": [
+     "ENJ"
+    ],
+    "changes": [
+     "ENJ ltv 60.0->50.0",
+     "ENJ liquidation_threshold 70.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8082960368570997,
+     0.8082960368570997
+    ],
+    "lt_ref_new": [
+     0.8080490227693689,
+     0.8082960368570997
+    ],
+    "bonus_ref_old": [
+     0.04988245974504946,
+     0.04988245974504946
+    ],
+    "bonus_ref_new": [
+     0.04988245974504946,
+     0.04988245974504946
+    ],
+    "n_placebos": 19,
+    "positions": 7088,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 41,
+    "composition": [
+     9535.238617985975,
+     11.947121656916806,
+     -0.005967761108646108,
+     -37166867.745483756,
+     3.375,
+     0.0003287164630519229
+    ],
+    "composition_se": [
+     9453.04193111777,
+     17.974002656124785,
+     0.006189190892450395,
+     75806573.0827203,
+     2.993668914798123,
+     0.00034778630633858725
+    ],
+    "residual": [
+     20571281.377455495,
+     -442566.5897670222,
+     0.0331003452636468,
+     420797765.5918927,
+     594.0,
+     0.012917037787879435
+    ],
+    "behavioral": [
+     20918235.256945394,
+     -438483.7786679802,
+     -0.0798479434723896,
+     747666317.8140558,
+     513.3618421052631,
+     0.023573876983927378
+    ],
+    "mu_old": [
+     256489.99004558282,
+     2859.1558796146746,
+     0.3542621487021421,
+     -418888824.42368996,
+     45.625,
+     0.03195296493489305
+    ],
+    "mu_new": [
+     266025.2286635688,
+     2871.1030012715914,
+     0.348294387593496,
+     -456055692.1691737,
+     49.0,
+     0.032281681397944975
+    ],
+    "placebo_p": {
+     "liq_volume": 0.05,
+     "bad_debt": 0.05,
+     "utilization": 1.0,
+     "borrow_volume": 0.4,
+     "n_liq": 0.1,
+     "max_drawdown": 0.35
+    },
+    "p_bonferroni": 0.1,
+    "flags": [],
+    "verdict": "behavior change detected",
+    "assessable": true,
+    "warnings": [],
+    "active": {
+     "share": 0.991676072234763,
+     "flags": [],
+     "verdict": "behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.00925
+    }
+   },
+   {
+    "date": "2022-01-30",
+    "block": 14109970,
+    "proposal": "Aave gov v2 on-chain proposal id 57",
+    "assets": [
+     "ENJ"
+    ],
+    "changes": [
+     "ENJ ltv 50.0->60.0",
+     "ENJ liquidation_threshold 60.0->70.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8095223600351004,
+     0.8095223600351004
+    ],
+    "lt_ref_new": [
+     0.8097411971440664,
+     0.8095223600351004
+    ],
+    "bonus_ref_old": [
+     0.04968246539695301,
+     0.04968246539695301
+    ],
+    "bonus_ref_new": [
+     0.04968246539695301,
+     0.04968246539695301
+    ],
+    "n_placebos": 19,
+    "positions": 7069,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 32,
+    "composition": [
+     -3183892.0174447023,
+     -9.75233724746522,
+     0.0068942552992588,
+     142457016.21221024,
+     -0.5,
+     -8.88050481453323e-05
+    ],
+    "composition_se": [
+     3091397.7586259115,
+     7.8302101683309475,
+     0.010701863603211991,
+     161869247.77249864,
+     2.0701966780270626,
+     0.0033981791673857805
+    ],
+    "residual": [
+     1422096.3839336943,
+     -268940.97483591846,
+     0.01921013596373905,
+     40918619.14166367,
+     72.125,
+     -0.029473672088792188
+    ],
+    "behavioral": [
+     2070217.4298758288,
+     -265569.84188147506,
+     -0.09456807016593688,
+     372554834.11222446,
+     -8.90789473684211,
+     -0.019494865305906862
+    ],
+    "mu_old": [
+     3313147.705105252,
+     2056.808875396897,
+     0.342296061594145,
+     -297816167.4138314,
+     25.375,
+     0.06779398296889252
+    ],
+    "mu_new": [
+     129255.6876605496,
+     2047.0565381494316,
+     0.3491903168934038,
+     -155359151.20162117,
+     24.875,
+     0.06770517792074719
+    ],
+    "placebo_p": {
+     "liq_volume": 0.35,
+     "bad_debt": 0.05,
+     "utilization": 1.0,
+     "borrow_volume": 1.0,
+     "n_liq": 0.35,
+     "max_drawdown": 0.15
+    },
+    "p_bonferroni": 0.7,
+    "flags": [],
+    "verdict": "no behavior change detected",
+    "assessable": true,
+    "warnings": [],
+    "active": {
+     "share": 0.9931996847402138,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.00675
+    }
+   },
+   {
+    "date": "2022-02-20",
+    "block": 14246054,
+    "proposal": "Aave gov v2 on-chain proposal id 58",
+    "assets": [
+     "CRV",
+     "FEI",
+     "SNX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "CRV ltv 45.0->55.0",
+     "CRV liquidation_threshold 60.0->65.0",
+     "FEI ltv 50.0->60.0",
+     "FEI liquidation_threshold 60.0->70.0",
+     "SNX ltv 40.0->45.0",
+     "SNX liquidation_threshold 60.0->65.0",
+     "xSUSHI ltv 45.0->50.0",
+     "xSUSHI liquidation_threshold 60.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8109769159212682,
+     0.8109769159212682
+    ],
+    "lt_ref_new": [
+     0.81141635003155,
+     0.8114926160925783
+    ],
+    "bonus_ref_old": [
+     0.04965315426347436,
+     0.04965315426347436
+    ],
+    "bonus_ref_new": [
+     0.04965315426347436,
+     0.04965315426347436
+    ],
+    "n_placebos": 19,
+    "positions": 7119,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 32,
+    "composition": [
+     -977013.583218257,
+     -223.88590026358816,
+     0.003603550596582461,
+     191226307.04718363,
+     -21.75,
+     -0.005878413799840332
+    ],
+    "composition_se": [
+     1017165.9481196377,
+     138.0965458026172,
+     0.01016266100421004,
+     148523446.90505418,
+     11.50426939382568,
+     0.0029603411997356738
+    ],
+    "residual": [
+     3620611.445873686,
+     -43649.41347166101,
+     0.0006209978518233461,
+     -970197338.0957088,
+     336.5,
+     -0.020780178237654046
+    ],
+    "behavioral": [
+     3966127.0388303604,
+     -40267.79278516167,
+     -0.11485157085416585,
+     -658644498.8470755,
+     254.4736842105263,
+     -0.01124675903196101
+    ],
+    "mu_old": [
+     8759136.074592208,
+     5740.814688877533,
+     0.3285269186944514,
+     -454574074.65158045,
+     176.25,
+     0.04812057080310822
+    ],
+    "mu_new": [
+     7782122.491373952,
+     5516.928788613945,
+     0.33213046929103385,
+     -263347767.60439682,
+     154.5,
+     0.04224215700326789
+    ],
+    "placebo_p": {
+     "liq_volume": 0.3,
+     "bad_debt": 0.45,
+     "utilization": 1.0,
+     "borrow_volume": 0.05,
+     "n_liq": 0.15,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.1,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9821804828125941,
+     "flags": [],
+     "verdict": "behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.023
+    }
+   },
+   {
+    "date": "2022-03-27",
+    "block": 14470645,
+    "proposal": "Aave gov v2 on-chain proposal id 67",
+    "assets": [
+     "AAVE",
+     "FEI",
+     "MANA"
+    ],
+    "changes": [
+     "AAVE ltv 60.0->62.5",
+     "FEI ltv 60.0->65.0",
+     "FEI liquidation_threshold 70.0->75.0",
+     "MANA ltv 65.0->61.5"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7933400494037324,
+     0.7933400494037324
+    ],
+    "lt_ref_new": [
+     0.7933400494037324,
+     0.7934784188048288
+    ],
+    "bonus_ref_old": [
+     0.05641402286501899,
+     0.05641402286501899
+    ],
+    "bonus_ref_new": [
+     0.05641402286501899,
+     0.05641402286501899
+    ],
+    "n_placebos": 19,
+    "positions": 7542,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 41,
+    "composition": [
+     6767.511185612064,
+     -0.2700657943231306,
+     0.0007200256189345833,
+     -95244357.2654432,
+     0.875,
+     0.0004375948463995055
+    ],
+    "composition_se": [
+     10696.942861860582,
+     2.972371969754374,
+     0.004542630919210181,
+     187030531.25093058,
+     0.8543481224218348,
+     0.003688345354470258
+    ],
+    "residual": [
+     177832.39269000303,
+     -51157.27170094788,
+     0.08391232534134246,
+     55381462.390545845,
+     4.75,
+     -0.014683627620986961
+    ],
+    "behavioral": [
+     822690.8487120142,
+     -47791.91991088866,
+     -0.03190707121121095,
+     359370144.51897794,
+     -76.1907894736842,
+     -0.0036841392544194936
+    ],
+    "mu_old": [
+     350093.49316331954,
+     222.06260721261526,
+     0.2611304290397229,
+     849139125.6500019,
+     7.375,
+     0.04933723586074122
+    ],
+    "mu_new": [
+     356861.0043489316,
+     221.79254141829213,
+     0.26185045465865747,
+     753894768.3845587,
+     8.25,
+     0.04977483070714073
+    ],
+    "placebo_p": {
+     "liq_volume": 0.6,
+     "bad_debt": 0.4,
+     "utilization": 0.85,
+     "borrow_volume": 0.95,
+     "n_liq": 0.9,
+     "max_drawdown": 0.35
+    },
+    "p_bonferroni": 1.0,
+    "flags": [],
+    "verdict": "no behavior change detected",
+    "assessable": true,
+    "warnings": [],
+    "active": {
+     "share": 0.9964389892790847,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.00325
+    }
+   },
+   {
+    "date": "2022-08-14",
+    "block": 15338584,
+    "proposal": "Aave gov v2 on-chain proposal id 92",
+    "assets": [
+     "DAI",
+     "ENJ",
+     "LINK"
+    ],
+    "changes": [
+     "DAI liquidation_threshold 80.0->85.0",
+     "ENJ liquidation_threshold 70.0->67.0",
+     "LINK liquidation_threshold 78.0->83.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.810356448482905,
+     0.810356448482905
+    ],
+    "lt_ref_new": [
+     0.8114393209215617,
+     0.8147538908397224
+    ],
+    "bonus_ref_old": [
+     0.06320056737630722,
+     0.06320056737630722
+    ],
+    "bonus_ref_new": [
+     0.06320056737630722,
+     0.06320056737630722
+    ],
+    "n_placebos": 19,
+    "positions": 7684,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 33,
+    "composition": [
+     992207.2727422249,
+     333.0314080441635,
+     0.011416098452888657,
+     145096923.7084087,
+     11.875,
+     0.010460748532699182
+    ],
+    "composition_se": [
+     2438001.4802939673,
+     240.5608275200366,
+     0.010238820040586174,
+     163188203.08535835,
+     9.113250752926438,
+     0.0063710530888857
+    ],
+    "residual": [
+     -9339487.099490425,
+     114191.56680235914,
+     0.16318363308449227,
+     -1199781735.9984002,
+     135.625,
+     -0.0642185382187449
+    ],
+    "behavioral": [
+     -8643242.64048054,
+     117540.01053400757,
+     0.05139936261847397,
+     -864842215.411379,
+     54.10526315789474,
+     -0.054029103829928635
+    ],
+    "mu_old": [
+     8976938.04904235,
+     3609.86548216466,
+     0.11693353560547623,
+     728776030.4797573,
+     128.5,
+     0.23971480814900703
+    ],
+    "mu_new": [
+     9969145.321784575,
+     3942.8968902088236,
+     0.1283496340583649,
+     873872954.188166,
+     140.375,
+     0.2501755566817062
+    ],
+    "placebo_p": {
+     "liq_volume": 0.05,
+     "bad_debt": 0.15,
+     "utilization": 0.1,
+     "borrow_volume": 0.05,
+     "n_liq": 0.25,
+     "max_drawdown": 0.05
+    },
+    "p_bonferroni": 0.1,
+    "flags": [
+     "off_support",
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9796608909050346,
+     "flags": [],
+     "verdict": "behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02675
+    }
+   },
+   {
+    "date": "2022-08-28",
+    "block": 15429050,
+    "proposal": "Aave gov v2 on-chain proposal id 94",
+    "assets": [
+     "CRV",
+     "DAI",
+     "WBTC"
+    ],
+    "changes": [
+     "CRV liquidation_threshold 64.0->61.0",
+     "DAI liquidation_threshold 85.0->90.0",
+     "WBTC liquidation_threshold 75.0->80.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8151745014814027,
+     0.8151745014814027
+    ],
+    "lt_ref_new": [
+     0.824267049961541,
+     0.8198189094043968
+    ],
+    "bonus_ref_old": [
+     0.061413982530875516,
+     0.061413982530875516
+    ],
+    "bonus_ref_new": [
+     0.061413982530875516,
+     0.061413982530875516
+    ],
+    "n_placebos": 19,
+    "positions": 7916,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 41,
+    "composition": [
+     -15906.38228230099,
+     -95.72146785237555,
+     0.0017215036169214992,
+     -3735637.6502360106,
+     -8.375,
+     0.00043255404185336965
+    ],
+    "composition_se": [
+     565.1086153076519,
+     298.44043698276,
+     0.001179877396254069,
+     27633102.63488322,
+     1.9994418864130203,
+     0.0027435850324432887
+    ],
+    "residual": [
+     75836.72773956714,
+     -33650.87054091047,
+     0.1704577976165089,
+     -666161354.3798602,
+     66.75,
+     -0.007761033211061863
+    ],
+    "behavioral": [
+     911378.0561696949,
+     -30270.77687529822,
+     0.056496459781373534,
+     -349701437.97528464,
+     -14.256578947368425,
+     0.0032014531381830153
+    ],
+    "mu_old": [
+     41467.19042830118,
+     2287.1461177130486,
+     0.1351303059094267,
+     872382725.8307804,
+     40.625,
+     0.025353757589741302
+    ],
+    "mu_new": [
+     25560.808146000192,
+     2191.424649860673,
+     0.1368518095263482,
+     868647088.1805444,
+     32.25,
+     0.02578631163159467
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8,
+     "bad_debt": 0.55,
+     "utilization": 0.05,
+     "borrow_volume": 0.1,
+     "n_liq": 0.35,
+     "max_drawdown": 0.45
+    },
+    "p_bonferroni": 0.2,
+    "flags": [],
+    "verdict": "no behavior change detected",
+    "assessable": true,
+    "warnings": [],
+    "active": {
+     "share": 0.9878636396448423,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.01025
+    }
+   },
+   {
+    "date": "2022-10-01",
+    "block": 15655918,
+    "proposal": "Aave gov v2 on-chain proposal id 102",
+    "assets": [
+     "AAVE",
+     "UNI"
+    ],
+    "changes": [
+     "AAVE ltv 62.5->66.0",
+     "AAVE liquidation_threshold 70.0->73.0",
+     "UNI ltv 60.0->65.0",
+     "UNI liquidation_threshold 75.0->77.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8162511747048615,
+     0.8162511747048615
+    ],
+    "lt_ref_new": [
+     0.817442559829595,
+     0.8162511747048615
+    ],
+    "bonus_ref_old": [
+     0.06096901665956388,
+     0.06096901665956388
+    ],
+    "bonus_ref_new": [
+     0.06096901665956388,
+     0.06096901665956388
+    ],
+    "n_placebos": 19,
+    "positions": 8042,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 38,
+    "composition": [
+     -68628.42419322231,
+     -132.6368647373872,
+     -0.00040386602665570814,
+     -79885334.58761203,
+     2.875,
+     -0.003667104535365423
+    ],
+    "composition_se": [
+     33589.67356446837,
+     143.42460898789798,
+     0.0008658616000000161,
+     56560724.54296681,
+     0.766194212604462,
+     0.004171453720896837
+    ],
+    "residual": [
+     -22283.562905920076,
+     -10203.838233191495,
+     0.1491051293717311,
+     -577817952.733018,
+     154.375,
+     -0.01654405978057255
+    ],
+    "behavioral": [
+     507661.4391949881,
+     -6666.950251820737,
+     0.03687143428678784,
+     -249231900.2069564,
+     74.97368421052632,
+     -0.005964580313135343
+    ],
+    "mu_old": [
+     105170.32486925411,
+     1956.4957937898278,
+     0.1356778480834961,
+     729956700.0453985,
+     36.75,
+     0.04697482318511473
+    ],
+    "mu_new": [
+     36541.9006760318,
+     1823.8589290524405,
+     0.13527398205684038,
+     650071365.4577864,
+     39.625,
+     0.043307718649749305
+    ],
+    "placebo_p": {
+     "liq_volume": 0.85,
+     "bad_debt": 0.9,
+     "utilization": 0.1,
+     "borrow_volume": 0.25,
+     "n_liq": 0.25,
+     "max_drawdown": 0.3
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: poor overlap",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9888798095711798,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.00875
+    }
+   },
+   {
+    "date": "2022-12-25",
+    "block": 16261880,
+    "proposal": "Aave gov v2 on-chain proposal id 137",
+    "assets": [
+     "DAI",
+     "USDC"
+    ],
+    "changes": [
+     "USDC ltv 87.0->80.0",
+     "DAI ltv 77.0->75.0",
+     "DAI liquidation_threshold 90.0->87.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8382198510901244,
+     0.8382198510901244
+    ],
+    "lt_ref_new": [
+     0.8382198510901244,
+     0.8351075703055226
+    ],
+    "bonus_ref_old": [
+     0.058160822218825736,
+     0.058160822218825736
+    ],
+    "bonus_ref_new": [
+     0.058160822218825736,
+     0.058160822218825736
+    ],
+    "n_placebos": 19,
+    "positions": 8668,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 34,
+    "composition": [
+     15454.290050637217,
+     78.24545444868,
+     0.0017277537931374432,
+     -16426576.443999767,
+     4.875,
+     0.004825185197601861
+    ],
+    "composition_se": [
+     14921.471680878212,
+     112.50350997728619,
+     0.001994125423772318,
+     20160027.20308513,
+     2.9425298881841697,
+     0.0030410089283241406
+    ],
+    "residual": [
+     821392.757591779,
+     55247.0180870532,
+     0.15492218586945067,
+     -593435838.7175132,
+     0.625,
+     -0.0202528837360679
+    ],
+    "behavioral": [
+     1209504.1640874997,
+     58645.54128890718,
+     0.042509887422174375,
+     -257230273.63503432,
+     -80.07236842105263,
+     -0.009608966867442045
+    ],
+    "mu_old": [
+     58205.84459580262,
+     2236.0239631612567,
+     0.1799253060516976,
+     586560213.8351725,
+     62.5,
+     0.04662776728091156
+    ],
+    "mu_new": [
+     73660.13464643984,
+     2314.2694176099367,
+     0.18165305984483504,
+     570133637.3911728,
+     67.375,
+     0.05145295247851342
+    ],
+    "placebo_p": {
+     "liq_volume": 0.3,
+     "bad_debt": 0.4,
+     "utilization": 0.1,
+     "borrow_volume": 0.25,
+     "n_liq": 1.0,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9885374777506757,
+     "flags": [
+      "off_support",
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 1.0,
+     "off_support_share_all": 1.0
+    }
+   },
+   {
+    "date": "2022-12-25",
+    "block": 16262291,
+    "proposal": "Aave gov v2 on-chain proposal id 136",
+    "assets": [
+     "CRV",
+     "ENS",
+     "MKR",
+     "SNX"
+    ],
+    "changes": [
+     "ENS ltv 50.0->47.0",
+     "ENS liquidation_threshold 60.0->57.0",
+     "MKR ltv 65.0->62.0",
+     "MKR liquidation_threshold 70.0->67.0",
+     "SNX ltv 49.0->46.0",
+     "SNX liquidation_threshold 65.0->62.0",
+     "CRV ltv 55.0->52.0",
+     "CRV liquidation_threshold 61.0->58.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8354203483646929,
+     0.8354203483646929
+    ],
+    "lt_ref_new": [
+     0.8347909461334125,
+     0.8354203483646929
+    ],
+    "bonus_ref_old": [
+     0.058139359534122935,
+     0.058139359534122935
+    ],
+    "bonus_ref_new": [
+     0.058139359534122935,
+     0.058139359534122935
+    ],
+    "n_placebos": 19,
+    "positions": 8668,
+    "model": "borrower_aave_v2_K6_history_dense_before2022.pt",
+    "seconds": 35,
+    "composition": [
+     -7619.6018726085385,
+     -157.16160517275603,
+     0.002947355049416317,
+     26199942.363646507,
+     -5.625,
+     -0.004412611369249211
+    ],
+    "composition_se": [
+     18554.443012218115,
+     148.68137941721005,
+     0.0016592681094834084,
+     9201577.692607054,
+     3.8542068852470432,
+     0.004234499233209308
+    ],
+    "residual": [
+     831095.8119929438,
+     55535.58935718907,
+     0.15442424632342167,
+     -630274456.471374,
+     3.25,
+     -0.016649564197926056
+    ],
+    "behavioral": [
+     1728652.0246856906,
+     58847.6777943287,
+     0.03937737695723971,
+     -313928270.7633599,
+     -77.9407894736842,
+     -0.006432885105625341
+    ],
+    "mu_old": [
+     71576.68211788364,
+     2182.859752646823,
+     0.17920364434144773,
+     580772312.7813871,
+     70.375,
+     0.05226224430962079
+    ],
+    "mu_new": [
+     63957.0802452751,
+     2025.698147474067,
+     0.18215099939086404,
+     606972255.1450336,
+     64.75,
+     0.047849632940371575
+    ],
+    "placebo_p": {
+     "liq_volume": 0.35,
+     "bad_debt": 0.4,
+     "utilization": 0.1,
+     "borrow_volume": 0.15,
+     "n_liq": 1.0,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.3,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9890154261981673,
+     "flags": [
+      "off_support",
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 1.0,
+     "off_support_share_all": 1.0
+    }
+   },
+   {
+    "date": "2023-09-11",
+    "block": 18112000,
+    "proposal": "Aave gov v2 on-chain proposal id 315",
+    "assets": [
+     "BAL",
+     "BAT",
+     "CVX",
+     "ENJ",
+     "ENS",
+     "MANA",
+     "MKR",
+     "ONE_INCH",
+     "REN",
+     "SNX",
+     "UNI",
+     "YFI",
+     "ZRX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "BAL liquidation_threshold 55.0->35.0",
+     "BAT liquidation_threshold 52.0->40.0",
+     "CVX liquidation_threshold 40.0->35.0",
+     "ENJ liquidation_threshold 60.0->52.0",
+     "MANA liquidation_threshold 62.0->54.0",
+     "REN liquidation_threshold 40.0->32.0",
+     "xSUSHI liquidation_threshold 60.0->57.0",
+     "YFI liquidation_threshold 55.0->50.0",
+     "ZRX liquidation_threshold 45.0->42.0",
+     "ONE_INCH ltv 40.0->30.0",
+     "ONE_INCH liquidation_threshold 50.0->40.0",
+     "UNI ltv 65.0->58.0",
+     "UNI liquidation_threshold 77.0->70.0",
+     "SNX ltv 46.0->36.0",
+     "SNX liquidation_threshold 59.0->49.0",
+     "MKR ltv 59.0->45.0",
+     "MKR liquidation_threshold 64.0->50.0",
+     "ENS ltv 47.0->42.0",
+     "ENS liquidation_threshold 57.0->52.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8290875817979295,
+     0.8290875817979295
+    ],
+    "lt_ref_new": [
+     0.8284837995686932,
+     0.8290875817979295
+    ],
+    "bonus_ref_old": [
+     0.058359166073065676,
+     0.058359166073065676
+    ],
+    "bonus_ref_new": [
+     0.058359166073065676,
+     0.058359166073065676
+    ],
+    "n_placebos": 16,
+    "positions": 6759,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 29,
+    "composition": [
+     1790.0414336640388,
+     205.3144859321369,
+     -0.0019708981214168753,
+     -16580737.98775661,
+     0.0,
+     0.0008289876922207007
+    ],
+    "composition_se": [
+     5623.1512846969645,
+     222.03875323476285,
+     0.0016260850360254047,
+     28379847.20938377,
+     2.3375811674219387,
+     0.0018371379719257165
+    ],
+    "residual": [
+     -1654548.985106443,
+     1059.479844967871,
+     0.1414207324464982,
+     -280672624.7373754,
+     17.0,
+     -0.010028031994742587
+    ],
+    "behavioral": [
+     -1543538.8792229989,
+     -6697.119161671972,
+     0.022654984547585105,
+     94761344.26625288,
+     -22.453125,
+     -0.0012003413231276606
+    ],
+    "mu_old": [
+     7311385.50700139,
+     2477.199455918505,
+     0.19706729281777582,
+     343639990.9647057,
+     100.0,
+     0.0204519402384154
+    ],
+    "mu_new": [
+     7313175.548435054,
+     2682.513941850642,
+     0.19509639469635895,
+     327059252.9769491,
+     100.0,
+     0.0212809279306361
+    ],
+    "placebo_p": {
+     "liq_volume": 0.35294117647058826,
+     "bad_debt": 1.0,
+     "utilization": 0.11764705882352941,
+     "borrow_volume": 0.5882352941176471,
+     "n_liq": 0.5294117647058824,
+     "max_drawdown": 0.4117647058823529
+    },
+    "p_bonferroni": 0.7058823529411765,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9786210977955319,
+     "flags": [
+      "off_support",
+      "poor_overlap",
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 0.504,
+     "off_support_share_all": 0.516
+    }
+   },
+   {
+    "date": "2023-09-27",
+    "block": 18226281,
+    "proposal": "Aave gov v2 on-chain proposal id 326",
+    "assets": [
+     "CRV"
+    ],
+    "changes": [
+     "CRV liquidation_threshold 47.0->45.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8347002490226559,
+     0.8347002490226559
+    ],
+    "lt_ref_new": [
+     0.8346727578933658,
+     0.8347002490226559
+    ],
+    "bonus_ref_old": [
+     0.05816454272165207,
+     0.05816454272165207
+    ],
+    "bonus_ref_new": [
+     0.05816454272165207,
+     0.05816454272165207
+    ],
+    "n_placebos": 16,
+    "positions": 6635,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 28,
+    "composition": [
+     -0.18459772540018093,
+     -1.0085766787278772,
+     0.0006070012036510086,
+     66726198.11716324,
+     -0.875,
+     -0.0004654597130256122
+    ],
+    "composition_se": [
+     177.85203963788194,
+     0.8330000774704834,
+     0.001570932913378173,
+     65740189.30632101,
+     0.479490056503484,
+     0.0008930197075382022
+    ],
+    "residual": [
+     140782.3771816581,
+     -22070.31350794972,
+     0.13172581017424945,
+     -422147934.36963964,
+     -2.5,
+     -0.022594929355114743
+    ],
+    "behavioral": [
+     122834.16654026882,
+     -29926.842715029343,
+     0.01881756845328708,
+     -54999283.31735504,
+     -42.0,
+     -0.014852112857942731
+    ],
+    "mu_old": [
+     2124.619313598962,
+     2924.387358557026,
+     0.19987103719352808,
+     345443438.2238957,
+     48.375,
+     0.06726693659448647
+    ],
+    "mu_new": [
+     2124.434715873562,
+     2923.378781878298,
+     0.2004780383971791,
+     412169636.34105897,
+     47.5,
+     0.06680147688146086
+    ],
+    "placebo_p": {
+     "liq_volume": 0.6470588235294118,
+     "bad_debt": 0.5882352941176471,
+     "utilization": 0.35294117647058826,
+     "borrow_volume": 0.35294117647058826,
+     "n_liq": 1.0,
+     "max_drawdown": 0.17647058823529413
+    },
+    "p_bonferroni": 0.7058823529411765,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9863063838949295,
+     "flags": [
+      "off_support",
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 1.0,
+     "off_support_share_all": 1.0
+    }
+   },
+   {
+    "date": "2023-10-10",
+    "block": 18318811,
+    "proposal": "Aave gov v2 on-chain proposal id 336",
+    "assets": [
+     "TUSD"
+    ],
+    "changes": [
+     "TUSD liquidation_threshold 75.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8338726520098322,
+     0.8338726520098322
+    ],
+    "lt_ref_new": [
+     0.8338726520098322,
+     0.8334847038622547
+    ],
+    "bonus_ref_old": [
+     0.05849839122944649,
+     0.05849839122944649
+    ],
+    "bonus_ref_new": [
+     0.05849839122944649,
+     0.05849839122944649
+    ],
+    "n_placebos": 16,
+    "positions": 6534,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 27,
+    "composition": [
+     22937.725874593016,
+     1.3686345087603513,
+     0.00013289025609244942,
+     59660132.702782154,
+     1.125,
+     0.004206978023525501
+    ],
+    "composition_se": [
+     20440.46626048589,
+     2.7931947924641984,
+     0.0019379182863624074,
+     18474915.03917567,
+     1.2738790590722722,
+     0.0022658087886896112
+    ],
+    "residual": [
+     33869.67864551928,
+     -3062.8952337688434,
+     0.14775395641747038,
+     -347338751.55910844,
+     -5.5,
+     -0.005695086308918851
+    ],
+    "behavioral": [
+     -182309.52795413925,
+     -10916.344762397897,
+     0.028950638984237165,
+     -9575197.019504428,
+     -45.234375,
+     0.0030070847281031335
+    ],
+    "mu_old": [
+     194246.28450686747,
+     3020.691441292832,
+     0.19482507904072288,
+     318406131.6897585,
+     77.375,
+     0.019735416897032718
+    ],
+    "mu_new": [
+     217184.01038146048,
+     3022.0600758015926,
+     0.19495796929681533,
+     378066264.39254063,
+     78.5,
+     0.02394239492055822
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8235294117647058,
+     "bad_debt": 0.9411764705882353,
+     "utilization": 0.11764705882352941,
+     "borrow_volume": 0.5294117647058824,
+     "n_liq": 0.8823529411764706,
+     "max_drawdown": 0.7058823529411765
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9784205693296603,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02325
+    }
+   },
+   {
+    "date": "2023-10-16",
+    "block": 18359547,
+    "proposal": "Aave gov v2 on-chain proposal id 341",
+    "assets": [
+     "BAL",
+     "BAT",
+     "CRV",
+     "CVX",
+     "DPI",
+     "ENJ",
+     "ENS",
+     "LINK",
+     "MANA",
+     "MKR",
+     "ONE_INCH",
+     "REN",
+     "SNX",
+     "UNI",
+     "YFI",
+     "ZRX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "ONE_INCH ltv 30.0->0.0",
+     "ONE_INCH liquidation_threshold 40.0->24.0",
+     "BAL liquidation_threshold 35.0->25.0",
+     "BAT liquidation_threshold 40.0->1.0",
+     "CRV liquidation_threshold 45.0->42.0",
+     "CVX liquidation_threshold 35.0->33.0",
+     "DPI liquidation_threshold 42.0->16.0",
+     "ENJ liquidation_threshold 52.0->50.0",
+     "LINK ltv 70.0->0.0",
+     "MANA liquidation_threshold 54.0->48.0",
+     "MKR ltv 45.0->0.0",
+     "MKR liquidation_threshold 50.0->35.0",
+     "REN liquidation_threshold 32.0->27.0",
+     "SNX ltv 36.0->0.0",
+     "SNX liquidation_threshold 49.0->43.0",
+     "YFI liquidation_threshold 50.0->45.0",
+     "ZRX liquidation_threshold 42.0->37.0",
+     "xSUSHI liquidation_threshold 57.0->28.0",
+     "ENS ltv 42.0->0.0",
+     "ENS liquidation_threshold 52.0->50.0",
+     "UNI ltv 58.0->0.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8335355889501183,
+     0.8335355889501183
+    ],
+    "lt_ref_new": [
+     0.8329782851828796,
+     0.8335355889501183
+    ],
+    "bonus_ref_old": [
+     0.058561473464154155,
+     0.058561473464154155
+    ],
+    "bonus_ref_new": [
+     0.058561473464154155,
+     0.058561473464154155
+    ],
+    "n_placebos": 16,
+    "positions": 6593,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 28,
+    "composition": [
+     242.84064348661354,
+     -419.2297678934683,
+     0.002535663195400134,
+     83000198.57326221,
+     -0.5,
+     0.0004138808296380997
+    ],
+    "composition_se": [
+     249.51745352847152,
+     263.9211099337818,
+     0.002948885238544218,
+     28375854.826323133,
+     1.349603116263656,
+     0.0013064586641696333
+    ],
+    "residual": [
+     197996.10983719633,
+     -31232.350473493345,
+     0.14001770942804687,
+     -448957529.28618884,
+     -0.75,
+     -0.008914260556512427
+    ],
+    "behavioral": [
+     247825.78458345908,
+     -39013.691106375496,
+     0.02221267441965802,
+     -83194993.0247795,
+     -39.7265625,
+     0.0003071099385662211
+    ],
+    "mu_old": [
+     1968.5937345427494,
+     3634.5442608997664,
+     0.19744514166226737,
+     380351258.91431797,
+     60.25,
+     0.03122076152118612
+    ],
+    "mu_new": [
+     2211.434378029363,
+     3215.314493006298,
+     0.1999808048576675,
+     463351457.4875802,
+     59.75,
+     0.03163464235082422
+    ],
+    "placebo_p": {
+     "liq_volume": 0.47058823529411764,
+     "bad_debt": 0.5294117647058824,
+     "utilization": 0.17647058823529413,
+     "borrow_volume": 0.23529411764705882,
+     "n_liq": 1.0,
+     "max_drawdown": 0.4117647058823529
+    },
+    "p_bonferroni": 0.47058823529411764,
+    "flags": [
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: too few placebos",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9856991181122836,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.01775
+    }
+   },
+   {
+    "date": "2023-11-13",
+    "block": 18563039,
+    "proposal": "Aave gov v3 payload #2 (mainnet PayloadsController)",
+    "assets": [
+     "BAL",
+     "CRV",
+     "CVX",
+     "DPI",
+     "ENS",
+     "MANA",
+     "MKR",
+     "ONE_INCH",
+     "REN",
+     "SNX",
+     "UNI",
+     "YFI",
+     "ZRX",
+     "xSUSHI"
+    ],
+    "changes": [
+     "ONE_INCH liquidation_threshold 24.0->1.0",
+     "BAL liquidation_threshold 25.0->21.0",
+     "CRV liquidation_threshold 42.0->38.0",
+     "CVX liquidation_threshold 33.0->30.0",
+     "DPI liquidation_threshold 16.0->14.0",
+     "ENS liquidation_threshold 50.0->47.0",
+     "MANA liquidation_threshold 48.0->37.0",
+     "MKR liquidation_threshold 35.0->30.0",
+     "REN liquidation_threshold 27.0->25.0",
+     "SNX liquidation_threshold 43.0->41.0",
+     "UNI liquidation_threshold 70.0->64.0",
+     "xSUSHI liquidation_threshold 28.0->1.0",
+     "YFI liquidation_threshold 45.0->43.0",
+     "ZRX liquidation_threshold 37.0->34.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8324748515809662,
+     0.8324748515809662
+    ],
+    "lt_ref_new": [
+     0.8320332741481586,
+     0.8324748515809662
+    ],
+    "bonus_ref_old": [
+     0.05827308374538324,
+     0.05827308374538324
+    ],
+    "bonus_ref_new": [
+     0.05827308374538324,
+     0.05827308374538324
+    ],
+    "n_placebos": 16,
+    "positions": 6457,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 25,
+    "composition": [
+     189.32628718803971,
+     -6.884674709313458,
+     0.0019341408384157543,
+     988220.4591305852,
+     0.25,
+     -0.0016637301557579642
+    ],
+    "composition_se": [
+     246.82180198189974,
+     4.973878414707313,
+     0.0020400291293028333,
+     10540159.38198196,
+     1.191487665543734,
+     0.0012847156766704587
+    ],
+    "residual": [
+     212720.08875951348,
+     10642.072292495648,
+     0.1299752224555251,
+     -592827902.4890428,
+     -11.625,
+     -0.024018391708746978
+    ],
+    "behavioral": [
+     103609.99703918936,
+     2884.240441715632,
+     0.015755375655010617,
+     -231739627.07715148,
+     -50.890625,
+     -0.01519584719496897
+    ],
+    "mu_old": [
+     9693.2570297559,
+     3574.2227418952093,
+     0.1798439638489163,
+     484536073.75241125,
+     44.375,
+     0.07326770164147636
+    ],
+    "mu_new": [
+     9882.58331694394,
+     3567.338067185896,
+     0.18177810468733205,
+     485524294.21154183,
+     44.625,
+     0.0716039714857184
+    ],
+    "placebo_p": {
+     "liq_volume": 0.47058823529411764,
+     "bad_debt": 0.8823529411764706,
+     "utilization": 0.5294117647058824,
+     "borrow_volume": 0.23529411764705882,
+     "n_liq": 0.7058823529411765,
+     "max_drawdown": 0.17647058823529413
+    },
+    "p_bonferroni": 0.47058823529411764,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9771897608354168,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.027
+    }
+   },
+   {
+    "date": "2023-11-28",
+    "block": 18671265,
+    "proposal": "Aave gov v3 payload #23 (mainnet PayloadsController)",
+    "assets": [
+     "BAL",
+     "CRV",
+     "CVX",
+     "DPI",
+     "ENJ",
+     "ENS",
+     "MANA",
+     "MKR",
+     "REN",
+     "SNX",
+     "UNI",
+     "YFI",
+     "ZRX"
+    ],
+    "changes": [
+     "BAL liquidation_threshold 21.0->1.0",
+     "CRV liquidation_threshold 38.0->30.0",
+     "CVX liquidation_threshold 30.0->24.0",
+     "DPI liquidation_threshold 14.0->5.0",
+     "ENJ liquidation_threshold 50.0->44.0",
+     "ENS liquidation_threshold 47.0->38.0",
+     "MANA liquidation_threshold 37.0->29.0",
+     "MKR liquidation_threshold 30.0->28.0",
+     "REN liquidation_threshold 25.0->18.0",
+     "SNX liquidation_threshold 41.0->30.0",
+     "UNI liquidation_threshold 64.0->55.0",
+     "YFI liquidation_threshold 43.0->32.0",
+     "ZRX liquidation_threshold 34.0->24.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8323740124538843,
+     0.8323740124538843
+    ],
+    "lt_ref_new": [
+     0.8316164506467112,
+     0.8323740124538843
+    ],
+    "bonus_ref_old": [
+     0.05772808226804112,
+     0.05772808226804112
+    ],
+    "bonus_ref_new": [
+     0.05772808226804112,
+     0.05772808226804112
+    ],
+    "n_placebos": 16,
+    "positions": 6285,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 27,
+    "composition": [
+     13449.457652369983,
+     -0.1395854649344983,
+     -0.007264695936400056,
+     -29560657.236515284,
+     5.0,
+     0.0
+    ],
+    "composition_se": [
+     140.50908168583246,
+     3.4126558232688904,
+     0.004855479303763601,
+     41607932.70573772,
+     1.3093073414159542,
+     0.0
+    ],
+    "residual": [
+     231378.78673902008,
+     -55271.01386378701,
+     0.13172456814416147,
+     -487239186.0257187,
+     -19.375,
+     0.009675459386114138
+    ],
+    "behavioral": [
+     55063.77712736814,
+     -63101.516681343644,
+     0.013187011924267258,
+     -140012359.63379467,
+     -58.5390625,
+     0.01807759966764084
+    ],
+    "mu_old": [
+     4159.473876546665,
+     3418.4774628728746,
+     0.18121162779223857,
+     497763971.8028927,
+     33.375,
+     0.0
+    ],
+    "mu_new": [
+     17608.931528916648,
+     3418.33787740794,
+     0.1739469318558385,
+     468203314.5663774,
+     38.375,
+     0.0
+    ],
+    "placebo_p": {
+     "liq_volume": 0.47058823529411764,
+     "bad_debt": 0.35294117647058826,
+     "utilization": 0.35294117647058826,
+     "borrow_volume": 0.29411764705882354,
+     "n_liq": 0.5294117647058824,
+     "max_drawdown": 0.4117647058823529
+    },
+    "p_bonferroni": 0.5882352941176471,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9817365609728378,
+     "flags": [
+      "off_support",
+      "poor_overlap",
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 0.49525,
+     "off_support_share_all": 0.5035
+    }
+   },
+   {
+    "date": "2023-12-19",
+    "block": 18823337,
+    "proposal": "Aave gov v3 payload #36 (mainnet PayloadsController)",
+    "assets": [
+     "LINK"
+    ],
+    "changes": [
+     "LINK liquidation_threshold 80.0->75.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8308645205654299,
+     0.8308645205654299
+    ],
+    "lt_ref_new": [
+     0.8292529973033839,
+     0.8308645205654299
+    ],
+    "bonus_ref_old": [
+     0.057624147411982685,
+     0.057624147411982685
+    ],
+    "bonus_ref_new": [
+     0.057624147411982685,
+     0.057624147411982685
+    ],
+    "n_placebos": 16,
+    "positions": 5837,
+    "model": "borrower_aave_v2_K6_history_dense_before2023.pt",
+    "seconds": 32,
+    "composition": [
+     14869.126309007537,
+     166.70165257854842,
+     -0.061441963368108254,
+     -340759690.35276085,
+     4.0,
+     0.003194702041640851
+    ],
+    "composition_se": [
+     5200.092564571981,
+     111.89964851655677,
+     0.059057173429004704,
+     325730501.7897904,
+     0.7791937224739796,
+     0.004887905214307888
+    ],
+    "residual": [
+     9069923.775657395,
+     1555.0550502191154,
+     0.132885145840775,
+     -402957594.5995348,
+     44.375,
+     -0.023553392268739884
+    ],
+    "behavioral": [
+     9142129.154368898,
+     -6067.314872836013,
+     0.012175889123535732,
+     -20041240.33225125,
+     5.8359375,
+     -0.015252217820156937
+    ],
+    "mu_old": [
+     6592.21529532461,
+     4682.3789977125925,
+     0.22556152038447613,
+     722446676.5799277,
+     25.625,
+     0.046536761114498684
+    ],
+    "mu_new": [
+     21461.34160433215,
+     4849.080650291141,
+     0.16411955701636788,
+     381686986.22716683,
+     29.625,
+     0.049731463156139535
+    ],
+    "placebo_p": {
+     "liq_volume": 0.058823529411764705,
+     "bad_debt": 0.9411764705882353,
+     "utilization": 0.35294117647058826,
+     "borrow_volume": 0.35294117647058826,
+     "n_liq": 0.4117647058823529,
+     "max_drawdown": 0.11764705882352941
+    },
+    "p_bonferroni": 0.11764705882352941,
+    "flags": [
+     "off_support",
+     "poor_overlap",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9773489316919161,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02175
+    }
+   },
+   {
+    "date": "2024-01-17",
+    "block": 19028986,
+    "proposal": "Aave gov v3 payload #45 (mainnet PayloadsController)",
+    "assets": [
+     "CRV",
+     "ENS",
+     "MKR",
+     "UNI",
+     "ZRX"
+    ],
+    "changes": [
+     "CRV liquidation_threshold 25.0->18.0",
+     "MKR liquidation_threshold 26.0->18.0",
+     "UNI liquidation_threshold 40.0->20.0",
+     "ZRX liquidation_threshold 18.0->12.0",
+     "ENS liquidation_threshold 30.0->24.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.830820442901198,
+     0.830820442901198
+    ],
+    "lt_ref_new": [
+     0.8304877950704007,
+     0.830820442901198
+    ],
+    "bonus_ref_old": [
+     0.058209175183512624,
+     0.058209175183512624
+    ],
+    "bonus_ref_new": [
+     0.058209175183512624,
+     0.058209175183512624
+    ],
+    "n_placebos": 11,
+    "positions": 5459,
+    "model": "borrower_aave_v2_K6_history_dense_before2024.pt",
+    "seconds": 22,
+    "composition": [
+     784105.4337844504,
+     57.347465985694726,
+     0.002671637244108044,
+     30957978.61917597,
+     2.0,
+     0.0007792361347734311
+    ],
+    "composition_se": [
+     1000939.113415249,
+     47.7855376812966,
+     0.0018400702500262268,
+     27046593.46795095,
+     1.4880476182856899,
+     0.0014374888382200695
+    ],
+    "residual": [
+     -2202067.593928499,
+     67760.38300879025,
+     0.13527668533226045,
+     -438074163.86909026,
+     4.625,
+     -0.01701027291136392
+    ],
+    "behavioral": [
+     -2078363.3936768014,
+     57636.08124999159,
+     0.02521977545294138,
+     -206113680.39380568,
+     -71.10227272727273,
+     -0.00868898140937889
+    ],
+    "mu_old": [
+     2649550.1967775095,
+     13539.650680638682,
+     0.1587199674236315,
+     241375001.64919102,
+     63.375,
+     0.12975248599998573
+    ],
+    "mu_new": [
+     3433655.63056196,
+     13596.998146624377,
+     0.16139160466773955,
+     272332980.268367,
+     65.375,
+     0.13053172213475916
+    ],
+    "placebo_p": {
+     "liq_volume": 0.4166666666666667,
+     "bad_debt": 0.4166666666666667,
+     "utilization": 0.08333333333333333,
+     "borrow_volume": 0.16666666666666666,
+     "n_liq": 0.8333333333333334,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.3333333333333333,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9673409572658519,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.03
+    }
+   },
+   {
+    "date": "2024-02-10",
+    "block": 19198535,
+    "proposal": "Aave gov v3 payload #59 (mainnet PayloadsController)",
+    "assets": [
+     "CRV",
+     "ENS",
+     "LINK",
+     "MKR",
+     "UNI",
+     "ZRX"
+    ],
+    "changes": [
+     "CRV liquidation_threshold 18.0->14.0",
+     "ENS liquidation_threshold 24.0->0.05",
+     "LINK liquidation_threshold 74.0->72.0",
+     "MKR liquidation_threshold 18.0->14.0",
+     "UNI liquidation_threshold 20.0->14.0",
+     "ZRX liquidation_threshold 12.0->8.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8322090862482213,
+     0.8322090862482213
+    ],
+    "lt_ref_new": [
+     0.8314088670438055,
+     0.8322090862482213
+    ],
+    "bonus_ref_old": [
+     0.05700873184552718,
+     0.05700873184552718
+    ],
+    "bonus_ref_new": [
+     0.05700873184552718,
+     0.05700873184552718
+    ],
+    "n_placebos": 11,
+    "positions": 5314,
+    "model": "borrower_aave_v2_K6_history_dense_before2024.pt",
+    "seconds": 19,
+    "composition": [
+     -444.14579509412215,
+     43.22535229551795,
+     -0.009890545090779579,
+     -35813731.92433393,
+     -1.0,
+     0.00514875655437777
+    ],
+    "composition_se": [
+     426.00207055904673,
+     41.34776490658373,
+     0.005162448162883125,
+     21997094.693353925,
+     1.6146649364939023,
+     0.002493928872219645
+    ],
+    "residual": [
+     190313.53775606237,
+     -75550.63506462882,
+     0.1089743050234401,
+     -288849675.38687056,
+     8.375,
+     -0.01833564581348629
+    ],
+    "behavioral": [
+     -702369.4834977101,
+     -86148.6599059347,
+     0.001436229233980152,
+     -30533309.20358047,
+     -70.22727272727273,
+     -0.011797727048836484
+    ],
+    "mu_old": [
+     17880.349568982492,
+     14119.012175684618,
+     0.1777231557816252,
+     362792019.3261724,
+     16.625,
+     0.020929277811410213
+    ],
+    "mu_new": [
+     17436.20377388837,
+     14162.237527980136,
+     0.16783261069084562,
+     326978287.4018385,
+     15.625,
+     0.026078034365787983
+    ],
+    "placebo_p": {
+     "liq_volume": 0.5833333333333334,
+     "bad_debt": 0.4166666666666667,
+     "utilization": 0.5833333333333334,
+     "borrow_volume": 0.4166666666666667,
+     "n_liq": 0.75,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.8333333333333334,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9686407871390935,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.03675
+    }
+   },
+   {
+    "date": "2024-04-24",
+    "block": 19723503,
+    "proposal": "Aave gov v3 payload #108 (mainnet PayloadsController)",
+    "assets": [
+     "CRV",
+     "MKR",
+     "UNI",
+     "ZRX"
+    ],
+    "changes": [
+     "CRV liquidation_threshold 14.0->0.01",
+     "MKR liquidation_threshold 14.0->10.0",
+     "UNI liquidation_threshold 14.0->0.01",
+     "ZRX liquidation_threshold 8.0->5.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8326461463855815,
+     0.8326461463855815
+    ],
+    "lt_ref_new": [
+     0.8325668112357616,
+     0.8326461463855815
+    ],
+    "bonus_ref_old": [
+     0.057111460907818455,
+     0.057111460907818455
+    ],
+    "bonus_ref_new": [
+     0.057111460907818455,
+     0.057111460907818455
+    ],
+    "n_placebos": 11,
+    "positions": 4830,
+    "model": "borrower_aave_v2_K6_history_dense_before2024.pt",
+    "seconds": 19,
+    "composition": [
+     -64.34968498725357,
+     3.8234773642579967,
+     0.0003516360650315242,
+     10261251.04903239,
+     -0.125,
+     -0.0015261563316443238
+    ],
+    "composition_se": [
+     244.17000320850423,
+     20.5620761775529,
+     0.0023389627975407413,
+     13648177.308256084,
+     0.8543481224218348,
+     0.0016415862930185422
+    ],
+    "residual": [
+     230721.32403781958,
+     22896.172423765536,
+     0.10933775568032345,
+     -244114679.07721967,
+     47.25,
+     -0.017994675405022892
+    ],
+    "behavioral": [
+     -193865.91291138792,
+     12255.39807881664,
+     -0.0020953083265060624,
+     -17901284.612385273,
+     -31.431818181818187,
+     -0.011079784740814516
+    ],
+    "mu_old": [
+     3969.3887838678666,
+     14166.223114476032,
+     0.15565399682607362,
+     200957417.21417952,
+     34.875,
+     0.09650655195687877
+    ],
+    "mu_new": [
+     3905.039098880613,
+     14170.04659184029,
+     0.15600563289110514,
+     211218668.2632119,
+     34.75,
+     0.09498039562523444
+    ],
+    "placebo_p": {
+     "liq_volume": 0.5833333333333334,
+     "bad_debt": 0.75,
+     "utilization": 0.6666666666666666,
+     "borrow_volume": 0.4166666666666667,
+     "n_liq": 0.3333333333333333,
+     "max_drawdown": 0.25
+    },
+    "p_bonferroni": 0.8333333333333334,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9611949127477077,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0415
+    }
+   },
+   {
+    "date": "2024-05-20",
+    "block": 19911731,
+    "proposal": "Aave gov v3 payload #127 (mainnet PayloadsController)",
+    "assets": [
+     "LINK",
+     "ZRX"
+    ],
+    "changes": [
+     "LINK liquidation_threshold 68.0->65.0",
+     "ZRX liquidation_threshold 5.0->0.01"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.8318051178250233,
+     0.8318051178250233
+    ],
+    "lt_ref_new": [
+     0.8312256248171592,
+     0.8318051178250233
+    ],
+    "bonus_ref_old": [
+     0.05692348023825178,
+     0.05692348023825178
+    ],
+    "bonus_ref_new": [
+     0.05692348023825178,
+     0.05692348023825178
+    ],
+    "n_placebos": 11,
+    "positions": 4678,
+    "model": "borrower_aave_v2_K6_history_dense_before2024.pt",
+    "seconds": 17,
+    "composition": [
+     -30405.63703958108,
+     -11.389258881619753,
+     0.008529932512264915,
+     -660537387.8756502,
+     0.0,
+     -0.0027266257356661355
+    ],
+    "composition_se": [
+     30455.9672169746,
+     13.23883533444663,
+     0.005210423475180194,
+     691466562.897427,
+     0.8017837257372732,
+     0.003766940823260618
+    ],
+    "residual": [
+     -59139.10759576378,
+     -192042.4030047441,
+     0.06055599295683223,
+     -337044251.3186661,
+     13.25,
+     -0.08617443102116444
+    ],
+    "behavioral": [
+     -536717.0338361994,
+     -201312.86496966754,
+     -0.04551840000559153,
+     -92555060.18154547,
+     -63.79545454545455,
+     -0.07959999839378848
+    ],
+    "mu_old": [
+     263840.6709213003,
+     17521.521133286144,
+     0.17624990024518858,
+     991197676.2383927,
+     11.75,
+     0.10512154507330995
+    ],
+    "mu_new": [
+     233435.03388171922,
+     17510.131874404524,
+     0.1847798327574535,
+     330660288.36274254,
+     11.75,
+     0.10239491933764382
+    ],
+    "placebo_p": {
+     "liq_volume": 0.75,
+     "bad_debt": 0.08333333333333333,
+     "utilization": 0.9166666666666666,
+     "borrow_volume": 0.4166666666666667,
+     "n_liq": 0.6666666666666666,
+     "max_drawdown": 0.08333333333333333
+    },
+    "p_bonferroni": 0.8333333333333334,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9607280278507299,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.04275
+    }
+   }
+  ],
+  "skipped": [],
+  "arm": "dense+history",
+  "liquidator_costs": "aave_v2 primary slippage fit",
+  "across_events": {
+   "n_events": 26,
+   "n_assessable": 4,
+   "n_detected_single": 1,
+   "n_detected_bh": 0,
+   "bh_reject": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "verdicts": {
+    "behavior change detected": 1,
+    "no behavior change detected": 3,
+    "not assessable: off support": 20,
+    "not assessable: poor overlap": 1,
+    "not assessable: too few placebos": 1
+   },
+   "residual_vs_overlap_spearman": {
+    "rho": -0.22891368512409144,
+    "p": 0.2606541802059441,
+    "n": 26
+   }
+  }
+ },
+ "compound_v2": {
+  "protocol": "compound_v2",
+  "n_events_with_snapshot": 30,
+  "n_evaluated": 29,
+  "events": [
+   {
+    "date": "2020-01-21",
+    "block": 9323007,
+    "proposal": "nan",
+    "assets": [
+     "cREP"
+    ],
+    "changes": [
+     "cREP ltv 50.0->40.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7043860529646316,
+     0.7043860529646316
+    ],
+    "lt_ref_new": [
+     0.6872165231112454,
+     0.7043860529646316
+    ],
+    "bonus_ref_old": [
+     0.050000000000000044,
+     0.050000000000000044
+    ],
+    "bonus_ref_new": [
+     0.050000000000000044,
+     0.050000000000000044
+    ],
+    "n_placebos": 19,
+    "positions": 874,
+    "model": "borrower_compound_v2_K6_history_none_before2020.pt",
+    "seconds": 20,
+    "composition": [
+     763029.5374670579,
+     0.0,
+     0.005915756391638938,
+     7077789.954170311,
+     0.625,
+     0.0036357919704681635
+    ],
+    "composition_se": [
+     653667.9391937872,
+     0.0,
+     0.017439762120057878,
+     5133388.516008573,
+     0.7544510776527718,
+     0.0038773071118250457
+    ],
+    "residual": [
+     -648186.2086329926,
+     0.0,
+     0.025162856558572005,
+     -2051470.2719124919,
+     25.375,
+     0.002528017143910072
+    ],
+    "behavioral": [
+     9237507.837601092,
+     6976.285606211447,
+     -0.013402042352647033,
+     284299440.26544917,
+     13.953947368421053,
+     0.018056024904475776
+    ],
+    "mu_old": [
+     483134.1246877195,
+     0.0,
+     0.1967500813355033,
+     -3759494.898244745,
+     2.0,
+     0.047921231019812896
+    ],
+    "mu_new": [
+     1246163.6621547774,
+     0.0,
+     0.20266583772714225,
+     3318295.055925566,
+     2.625,
+     0.05155702299028106
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8,
+     "bad_debt": 1.0,
+     "utilization": 0.65,
+     "borrow_volume": 0.95,
+     "n_liq": 0.45,
+     "max_drawdown": 0.75
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9728669499836547,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02745995423340961
+    }
+   },
+   {
+    "date": "2020-05-27",
+    "block": 10149088,
+    "proposal": "Compound proposal #4",
+    "assets": [
+     "cSAI"
+    ],
+    "changes": [
+     "cSAI ltv 65.0->55.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7311398281013873,
+     0.7311398281013873
+    ],
+    "lt_ref_new": [
+     0.7311398281013873,
+     0.7306581209528156
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 19,
+    "positions": 1020,
+    "model": "borrower_compound_v2_K6_history_none_before2020.pt",
+    "seconds": 21,
+    "composition": [
+     -263.6286938305311,
+     0.0,
+     -0.011587251999070042,
+     -3347583.9222924663,
+     -0.125,
+     2.0401003799547235e-05
+    ],
+    "composition_se": [
+     4280.395025215348,
+     0.0,
+     0.006145839702595803,
+     2432080.4670228595,
+     0.6664806288043401,
+     0.0001483974208275325
+    ],
+    "residual": [
+     101161.0040014447,
+     0.0,
+     0.02114852362216607,
+     5120958.202987404,
+     16.75,
+     0.00021636091847455907
+    ],
+    "behavioral": [
+     14053868.222683707,
+     5068.195790462999,
+     -0.023334282330946983,
+     -100151368.02506875,
+     5.052631578947368,
+     0.01677681602412511
+    ],
+    "mu_old": [
+     4357.3379088551765,
+     0.0,
+     0.14645112123404683,
+     2152954.9239522335,
+     1.375,
+     0.04919782290523751
+    ],
+    "mu_new": [
+     4093.7092150246453,
+     0.0,
+     0.13486386923497679,
+     -1194628.998340233,
+     1.25,
+     0.04921822390903706
+    ],
+    "placebo_p": {
+     "liq_volume": 0.9,
+     "bad_debt": 1.0,
+     "utilization": 0.65,
+     "borrow_volume": 0.85,
+     "n_liq": 0.65,
+     "max_drawdown": 0.95
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: poor overlap",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9871148459383754,
+     "flags": [
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.01475
+    }
+   },
+   {
+    "date": "2020-07-13",
+    "block": 10451297,
+    "proposal": "Compound proposal #15",
+    "assets": [
+     "cSAI"
+    ],
+    "changes": [
+     "cSAI ltv 35.0->0.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.7424466529446495,
+     0.7424466529446495
+    ],
+    "lt_ref_new": [
+     0.7424466529446495,
+     0.7424435875486137
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 3105,
+    "model": "borrower_compound_v2_K6_history_none_before2020.pt",
+    "seconds": 22,
+    "composition": [
+     -3314.8533736738027,
+     0.0,
+     -0.030914368686744242,
+     -123710178.45963414,
+     0.0,
+     -2.3872280951783842e-05
+    ],
+    "composition_se": [
+     37677.09370331928,
+     0.0,
+     0.02979270202500238,
+     119167108.95937534,
+     0.6267831705280087,
+     3.322360417808879e-05
+    ],
+    "residual": [
+     40002.891503746505,
+     -4.285688386382505,
+     0.05261677582350299,
+     -75525473.55870615,
+     62.0,
+     -0.0013762492165198953
+    ],
+    "behavioral": [
+     9529174.500778023,
+     6509.856728169209,
+     0.011523004803687453,
+     -54696427.8498757,
+     49.60526315789474,
+     0.01458752309685761
+    ],
+    "mu_old": [
+     310365.57427711284,
+     4.285688386382505,
+     0.5669043600060983,
+     79533379.33157116,
+     7.0,
+     0.034035336448360515
+    ],
+    "mu_new": [
+     307050.72090343904,
+     4.285688386382505,
+     0.5359899913193541,
+     -44176799.12806298,
+     7.0,
+     0.03401146416740873
+    ],
+    "placebo_p": {
+     "liq_volume": 0.95,
+     "bad_debt": 0.8,
+     "utilization": 0.2,
+     "borrow_volume": 0.7,
+     "n_liq": 0.3,
+     "max_drawdown": 0.85
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9812744421440074,
+     "flags": [
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0215
+    }
+   },
+   {
+    "date": "2020-10-01",
+    "block": 10972683,
+    "proposal": "Compound proposal #24",
+    "assets": [
+     "cWBTC"
+    ],
+    "changes": [
+     "cWBTC ltv 40.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7434702412320632,
+     0.7434702412320632
+    ],
+    "lt_ref_new": [
+     0.7515098350476024,
+     0.7434702412320632
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 3334,
+    "model": "borrower_compound_v2_K6_history_none_before2020.pt",
+    "seconds": 23,
+    "composition": [
+     -2113439.140613273,
+     -0.7251624460305948,
+     -0.003021363242249109,
+     -11548803.275730476,
+     -5.0,
+     0.0027506502427977475
+    ],
+    "composition_se": [
+     690471.2030058756,
+     1.4249586018010747,
+     0.0066199277716286805,
+     33142849.223551273,
+     2.9154759474226504,
+     0.0026844758341335374
+    ],
+    "residual": [
+     -893746.719078944,
+     -906.7730362561963,
+     0.050068223171710224,
+     52115956.22708942,
+     0.0,
+     -0.06232941324829326
+    ],
+    "behavioral": [
+     8529306.029353574,
+     36204.68944387289,
+     0.01869474695742998,
+     -11874572.045266315,
+     -8.967105263157896,
+     -0.0457463874080375
+    ],
+    "mu_old": [
+     3094076.600891214,
+     849.6647361168733,
+     0.5270203800705389,
+     -16857046.05944732,
+     35.0,
+     0.09617260452211111
+    ],
+    "mu_new": [
+     980637.4602779413,
+     848.9395736708427,
+     0.5239990168282898,
+     -28405849.335177794,
+     30.0,
+     0.09892325476490886
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8,
+     "bad_debt": 0.65,
+     "utilization": 0.3,
+     "borrow_volume": 0.75,
+     "n_liq": 1.0,
+     "max_drawdown": 0.1
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9616291027508784,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0405
+    }
+   },
+   {
+    "date": "2021-02-06",
+    "block": 11804197,
+    "proposal": "Compound proposal #36",
+    "assets": [
+     "cWBTC"
+    ],
+    "changes": [
+     "cWBTC ltv 60.0->75.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7220016160538824,
+     0.7220016160538824
+    ],
+    "lt_ref_new": [
+     0.7648914536210295,
+     0.7220016160538824
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4254,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 24,
+    "composition": [
+     -1131007.306045249,
+     19.11005249992536,
+     0.008445737793070673,
+     315243331.7308839,
+     -3.375,
+     0.0011607199844114041
+    ],
+    "composition_se": [
+     5542347.634086255,
+     33.81857048479719,
+     0.048032681161958586,
+     625241851.6233807,
+     1.7519122205668378,
+     0.0003454505072753158
+    ],
+    "residual": [
+     -10321108.049105732,
+     1501.8538031084295,
+     0.056934818819147304,
+     7955312.05343914,
+     24.125,
+     -0.004500281857602109
+    ],
+    "behavioral": [
+     20041288.456319295,
+     10697.808682395967,
+     0.054618113744326506,
+     688386391.9476666,
+     2.907894736842106,
+     0.011198436643438073
+    ],
+    "mu_old": [
+     12129516.136221934,
+     1116.2849308203706,
+     0.3731622876734963,
+     448132403.7420575,
+     12.25,
+     0.042075648441578156
+    ],
+    "mu_new": [
+     10998508.830176685,
+     1135.394983320296,
+     0.38160802546656697,
+     763375735.4729414,
+     8.875,
+     0.04323636842598956
+    ],
+    "placebo_p": {
+     "liq_volume": 0.65,
+     "bad_debt": 0.8,
+     "utilization": 0.25,
+     "borrow_volume": 1.0,
+     "n_liq": 0.3,
+     "max_drawdown": 0.7
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9720599100006716,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.03325
+    }
+   },
+   {
+    "date": "2021-03-07",
+    "block": 11994144,
+    "proposal": "Compound proposal #39",
+    "assets": [
+     "cBAT",
+     "cWBTC",
+     "cZRX"
+    ],
+    "changes": [
+     "cBAT ltv 60.0->65.0",
+     "cZRX ltv 60.0->65.0",
+     "cWBTC ltv 75.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.74518511130391,
+     0.74518511130391
+    ],
+    "lt_ref_new": [
+     0.7072582742447496,
+     0.74518511130391
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4470,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 24,
+    "composition": [
+     21599731.676876545,
+     -19.020223955915526,
+     0.02066414681501194,
+     379747873.4299334,
+     10.0,
+     0.0013657061815457033
+    ],
+    "composition_se": [
+     3045202.527928202,
+     33.63995387995256,
+     0.015362005619643218,
+     241168412.6216439,
+     1.3363062095621219,
+     0.0016996767868676435
+    ],
+    "residual": [
+     -24402801.503413074,
+     4719.652466036907,
+     0.05688074932096654,
+     32567436.987205625,
+     -0.75,
+     -0.007081177701186506
+    ],
+    "behavioral": [
+     -200974.15714066476,
+     13648.127381094157,
+     0.048404837225054745,
+     414794716.11650443,
+     -22.05921052631579,
+     0.00636478456343002
+    ],
+    "mu_old": [
+     6476636.892323576,
+     1386.1423155718812,
+     0.3740886781497358,
+     8494318.20958805,
+     12.75,
+     0.06203895628591294
+    ],
+    "mu_new": [
+     28076368.56920012,
+     1367.1220916159657,
+     0.39475282496474773,
+     388242191.6395215,
+     22.75,
+     0.06340466246745864
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.4,
+     "utilization": 0.25,
+     "borrow_volume": 0.8,
+     "n_liq": 0.95,
+     "max_drawdown": 0.6
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support",
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.967050175775008,
+     "flags": [
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0355
+    }
+   },
+   {
+    "date": "2021-05-05",
+    "block": 12370865,
+    "proposal": "Compound proposal #44",
+    "assets": [
+     "cREP"
+    ],
+    "changes": [
+     "cREP ltv 40.0->0.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.7339811863051873,
+     0.7339811863051873
+    ],
+    "lt_ref_new": [
+     0.7339775858215285,
+     0.7339811863051873
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4827,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 24,
+    "composition": [
+     2837074.0143720005,
+     11.878726621289388,
+     0.01487021203146488,
+     293886724.7177336,
+     -0.875,
+     0.0005336332729612564
+    ],
+    "composition_se": [
+     5444886.560630767,
+     12.11883832613438,
+     0.012236339640343187,
+     346997195.39480466,
+     0.8543481224218348,
+     0.00029365523041877784
+    ],
+    "residual": [
+     -7484478.413309528,
+     -836.0408532365989,
+     0.042179994737908344,
+     1545877653.7114289,
+     27.25,
+     0.0021166865315666583
+    ],
+    "behavioral": [
+     21853486.608583987,
+     9608.41679598768,
+     0.03823367315553461,
+     1663461382.946583,
+     5.243421052631579,
+     0.017232473807418117
+    ],
+    "mu_old": [
+     8473466.09907162,
+     2708.425289473887,
+     0.3840040503734839,
+     -566832831.6404395,
+     12.625,
+     0.010238911550920923
+    ],
+    "mu_new": [
+     11310540.11344362,
+     2720.3040160951764,
+     0.3988742624049488,
+     -272946106.9227059,
+     11.75,
+     0.01077254482388218
+    ],
+    "placebo_p": {
+     "liq_volume": 0.65,
+     "bad_debt": 0.85,
+     "utilization": 0.3,
+     "borrow_volume": 0.1,
+     "n_liq": 0.3,
+     "max_drawdown": 0.9
+    },
+    "p_bonferroni": 0.2,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9649146171831069,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0445
+    }
+   },
+   {
+    "date": "2021-11-09",
+    "block": 13583937,
+    "proposal": "Compound proposal #66",
+    "assets": [
+     "cAAVE",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cUSDC",
+     "cYFI"
+    ],
+    "changes": [
+     "cAAVE ltv 50.0->60.0",
+     "cLINK ltv 50.0->60.0",
+     "cMKR ltv 35.0->45.0",
+     "cSUSHI ltv 40.0->45.0",
+     "cUSDC ltv 75.0->80.0",
+     "cYFI ltv 35.0->55.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.736693899989669,
+     0.736693899989669
+    ],
+    "lt_ref_new": [
+     0.7369052491979268,
+     0.7566742182235526
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4786,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 23,
+    "composition": [
+     18187315.60841135,
+     -85.03889849216375,
+     -0.0024574629631157197,
+     -1330434577.3080897,
+     2.25,
+     0.003554857201112399
+    ],
+    "composition_se": [
+     18739993.921396524,
+     36.68755600064018,
+     0.018703479711116328,
+     1834898479.906629,
+     2.0155644370746373,
+     0.0026158334771686142
+    ],
+    "residual": [
+     -32442945.12347201,
+     -4277.667445637682,
+     0.041436816970413015,
+     66348422.816420555,
+     -14.75,
+     -0.03438163482825925
+    ],
+    "behavioral": [
+     -516832.325685665,
+     5915.613718683095,
+     0.026912104495351523,
+     104212027.98259953,
+     -36.625,
+     -0.01972461654330529
+    ],
+    "mu_old": [
+     14322926.226888182,
+     3494.716383652828,
+     0.34936424456413134,
+     1141804421.6605735,
+     16.5,
+     0.06644348229482637
+    ],
+    "mu_new": [
+     32510241.83529953,
+     3409.677485160664,
+     0.3469067816010156,
+     -188630155.64751625,
+     18.75,
+     0.06999833949593877
+    ],
+    "placebo_p": {
+     "liq_volume": 0.3,
+     "bad_debt": 0.4,
+     "utilization": 0.25,
+     "borrow_volume": 0.6,
+     "n_liq": 0.45,
+     "max_drawdown": 0.15
+    },
+    "p_bonferroni": 0.6,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9728523670228643,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.00025,
+     "off_support_share_all": 0.02925
+    }
+   },
+   {
+    "date": "2021-11-17",
+    "block": 13635170,
+    "proposal": "Compound proposal #69",
+    "assets": [
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI"
+    ],
+    "changes": [
+     "cLINK ltv 60.0->65.0",
+     "cMKR ltv 45.0->55.0",
+     "cSUSHI ltv 45.0->55.0",
+     "cYFI ltv 55.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7472563904389942,
+     0.7472563904389942
+    ],
+    "lt_ref_new": [
+     0.7473784496993513,
+     0.7472563904389942
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 19,
+    "positions": 4786,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 26,
+    "composition": [
+     69173699.64321804,
+     4.582255981588787,
+     0.013427516957976893,
+     1095486572.1899745,
+     -0.375,
+     0.004658558302885724
+    ],
+    "composition_se": [
+     37307197.65057773,
+     6.229549445826794,
+     0.015469068408181368,
+     951749171.4550245,
+     3.620070539959921,
+     0.0029101642062633933
+    ],
+    "residual": [
+     -120276013.41039592,
+     -2243.0273382272158,
+     0.04078261408053402,
+     -421809311.8220686,
+     -33.375,
+     -0.03554651705496406
+    ],
+    "behavioral": [
+     -96443965.35951318,
+     6783.151796281843,
+     0.028095457408351458,
+     119660811.40177608,
+     -54.76315789473684,
+     -0.022904565508948573
+    ],
+    "mu_old": [
+     52116190.38428154,
+     3286.3267734080578,
+     0.3363859403900605,
+     -764515324.6815981,
+     54.75,
+     0.10500488062651475
+    ],
+    "mu_new": [
+     121289890.02749959,
+     3290.9090293896465,
+     0.34981345734803737,
+     330971247.5083765,
+     54.375,
+     0.10966343892940048
+    ],
+    "placebo_p": {
+     "liq_volume": 0.1,
+     "bad_debt": 0.65,
+     "utilization": 0.35,
+     "borrow_volume": 0.4,
+     "n_liq": 0.3,
+     "max_drawdown": 0.15
+    },
+    "p_bonferroni": 0.2,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9668676496925557,
+     "flags": [
+      "poor_overlap"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.0005,
+     "off_support_share_all": 0.042
+    }
+   },
+   {
+    "date": "2021-11-28",
+    "block": 13699346,
+    "proposal": "Compound proposal #71",
+    "assets": [
+     "cBAT",
+     "cDAI",
+     "cETH",
+     "cZRX"
+    ],
+    "changes": [
+     "cZRX ltv 65.0->60.0",
+     "cBAT ltv 65.0->60.0",
+     "cDAI ltv 75.0->80.0",
+     "cETH ltv 75.0->80.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.747913255618054,
+     0.747913255618054
+    ],
+    "lt_ref_new": [
+     0.7834485032263497,
+     0.7763510300258096
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4783,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 32,
+    "composition": [
+     -105625515.4467375,
+     -894.641777358046,
+     0.04314112927995273,
+     1450036184.721486,
+     -17.625,
+     -0.024291983896457092
+    ],
+    "composition_se": [
+     76006156.87741412,
+     872.1368785839985,
+     0.07666311512955559,
+     1927971956.7572596,
+     8.744258320259561,
+     0.011660164050939857
+    ],
+    "residual": [
+     -38349605.22065507,
+     -6958.638731228353,
+     0.005157919199436478,
+     -719313928.9756452,
+     30.375,
+     -0.07735862344684186
+    ],
+    "behavioral": [
+     -3203263.9473803714,
+     37918.4180124537,
+     -0.020814220750824775,
+     -881449363.2448153,
+     8.611842105263158,
+     -0.0632140711721596
+    ],
+    "mu_old": [
+     161189653.26761547,
+     4557.659762234124,
+     0.354036898663468,
+     -634491655.5340135,
+     60.25,
+     0.2120014344207271
+    ],
+    "mu_new": [
+     55564137.82087797,
+     3663.017984876078,
+     0.3971780279434207,
+     815544529.1874725,
+     42.625,
+     0.18770945052427002
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.3,
+     "utilization": 0.9,
+     "borrow_volume": 0.25,
+     "n_liq": 0.25,
+     "max_drawdown": 0.05
+    },
+    "p_bonferroni": 0.5,
+    "flags": [
+     "off_support"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9719691765478928,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.00025,
+     "off_support_share_all": 0.0305
+    }
+   },
+   {
+    "date": "2021-12-08",
+    "block": 13765755,
+    "proposal": "Compound proposal #72",
+    "assets": [
+     "cCOMP",
+     "cUNI",
+     "cWBTC"
+    ],
+    "changes": [
+     "cCOMP ltv 60.0->65.0",
+     "cUNI ltv 60.0->70.0",
+     "cWBTC ltv 65.0->70.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7840878169124524,
+     0.7840878169124524
+    ],
+    "lt_ref_new": [
+     0.7854934612091389,
+     0.7840878169124524
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 19,
+    "positions": 4689,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 24,
+    "composition": [
+     -11880581.837568998,
+     57.79295972119462,
+     -0.02902704497643749,
+     -2928003220.9589925,
+     8.375,
+     0.00021913199500461777
+    ],
+    "composition_se": [
+     20843292.532815285,
+     56.47888707460743,
+     0.026374885162724692,
+     1976181964.4723704,
+     7.873866131522865,
+     0.004713193855223264
+    ],
+    "residual": [
+     -83606134.90526186,
+     -4497.719350277608,
+     0.05331292368509832,
+     215862967.71423972,
+     -73.25,
+     -0.03423277674993963
+    ],
+    "behavioral": [
+     -62328406.76690833,
+     6096.099889843868,
+     0.04572492611030914,
+     409152321.1041318,
+     -96.05263157894737,
+     -0.020642610982644208
+    ],
+    "mu_old": [
+     96209367.69860922,
+     3948.6387456630546,
+     0.392410134148482,
+     2225397707.7810574,
+     99.875,
+     0.18197504395605552
+    ],
+    "mu_new": [
+     84328785.86104022,
+     4006.431705384249,
+     0.36338308917204454,
+     -702605513.1779352,
+     108.25,
+     0.18219417595106013
+    ],
+    "placebo_p": {
+     "liq_volume": 0.1,
+     "bad_debt": 0.4,
+     "utilization": 0.2,
+     "borrow_volume": 0.5,
+     "n_liq": 0.15,
+     "max_drawdown": 0.15
+    },
+    "p_bonferroni": 0.2,
+    "flags": [
+     "off_support",
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9628004752764829,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0005,
+     "off_support_share_all": 0.039
+    }
+   },
+   {
+    "date": "2021-12-20",
+    "block": 13841132,
+    "proposal": "Compound proposal #74",
+    "assets": [
+     "cBAT",
+     "cLINK",
+     "cWBTC2"
+    ],
+    "changes": [
+     "cBAT ltv 60.0->65.0",
+     "cLINK ltv 65.0->70.0",
+     "cWBTC2 ltv 65.0->70.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7838089364264734,
+     0.7838089364264734
+    ],
+    "lt_ref_new": [
+     0.7933877045067512,
+     0.7838089364264734
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 19,
+    "positions": 4636,
+    "model": "borrower_compound_v2_K6_history_none_before2021.pt",
+    "seconds": 26,
+    "composition": [
+     16139425.268210556,
+     -27.268178643645115,
+     -0.03940922324359336,
+     124724698.88811469,
+     -1.75,
+     0.0008195852175678087
+    ],
+    "composition_se": [
+     16030936.772280244,
+     40.88719691450739,
+     0.04996329740047571,
+     1578415174.388025,
+     1.0815002806947658,
+     0.0033385550470109468
+    ],
+    "residual": [
+     -28307371.98030916,
+     -6903.788611023075,
+     -0.006485010612707287,
+     -1571156098.33668,
+     -2.25,
+     -0.004457303183808686
+    ],
+    "behavioral": [
+     2461729.204810571,
+     3398.3217652997764,
+     -0.017054644828025895,
+     -1358838436.223007,
+     -24.81578947368421,
+     0.010456262755906444
+    ],
+    "mu_old": [
+     12638464.602733884,
+     3660.2922682485005,
+     0.4548253738563007,
+     1171024917.64408,
+     13.0,
+     0.01936116218359804
+    ],
+    "mu_new": [
+     28777889.87094444,
+     3633.0240896048554,
+     0.4154161506127073,
+     1295749616.5321946,
+     11.25,
+     0.02018074740116585
+    ],
+    "placebo_p": {
+     "liq_volume": 0.25,
+     "bad_debt": 0.25,
+     "utilization": 0.7,
+     "borrow_volume": 0.1,
+     "n_liq": 0.75,
+     "max_drawdown": 0.85
+    },
+    "p_bonferroni": 0.2,
+    "flags": [
+     "off_support",
+     "poor_overlap"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9708954763959078,
+     "flags": [],
+     "verdict": "no behavior change detected",
+     "off_support_share": 0.0005,
+     "off_support_share_all": 0.0295
+    }
+   },
+   {
+    "date": "2022-01-18",
+    "block": 14030172,
+    "proposal": "Compound proposal #81",
+    "assets": [
+     "cETH"
+    ],
+    "changes": [
+     "cETH ltv 80.0->82.5"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7843481342097663,
+     0.7843481342097663
+    ],
+    "lt_ref_new": [
+     0.8021127272019228,
+     0.7843481342097663
+    ],
+    "bonus_ref_old": [
+     0.08000000000000006,
+     0.08000000000000006
+    ],
+    "bonus_ref_new": [
+     0.08000000000000006,
+     0.08000000000000006
+    ],
+    "n_placebos": 17,
+    "positions": 4629,
+    "model": "borrower_compound_v2_K6_history_none_before2022.pt",
+    "seconds": 24,
+    "composition": [
+     -169774026.73491824,
+     2094199.9152717507,
+     -0.015078307150815262,
+     515000701.56453335,
+     -60.875,
+     -0.023086988366841588
+    ],
+    "composition_se": [
+     93250156.97952114,
+     1727787.847483326,
+     0.06861958176925043,
+     1521419310.6590414,
+     67.05020440471667,
+     0.014188707502013868
+    ],
+    "residual": [
+     -282820166.0445432,
+     -2548176.6398222554,
+     0.02205111946247662,
+     -1556049799.2528467,
+     -231.25,
+     -0.025526872363215047
+    ],
+    "behavioral": [
+     -277580809.81550694,
+     -2547757.158373596,
+     0.0060267272464045694,
+     -1510982663.7444243,
+     -260.8602941176471,
+     -0.015159454560791482
+    ],
+    "mu_old": [
+     545487118.8265438,
+     508644.5489205271,
+     0.4057246405454815,
+     -370150323.9164355,
+     988.125,
+     0.28530583840504214
+    ],
+    "mu_new": [
+     375713092.0916256,
+     2602844.4641922778,
+     0.39064633339466626,
+     144850377.64809787,
+     927.25,
+     0.26221885003820056
+    ],
+    "placebo_p": {
+     "liq_volume": 0.05555555555555555,
+     "bad_debt": 0.05555555555555555,
+     "utilization": 0.2777777777777778,
+     "borrow_volume": 0.05555555555555555,
+     "n_liq": 0.1111111111111111,
+     "max_drawdown": 0.16666666666666666
+    },
+    "p_bonferroni": 0.1111111111111111,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9610684195907786,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.06225
+    }
+   },
+   {
+    "date": "2022-02-28",
+    "block": 14292829,
+    "proposal": "Compound proposal #85",
+    "assets": [
+     "cAAVE",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cUNI",
+     "cYFI"
+    ],
+    "changes": [
+     "cAAVE ltv 60.0->65.0",
+     "cLINK ltv 70.0->75.0",
+     "cMKR ltv 55.0->60.0",
+     "cSUSHI ltv 55.0->60.0",
+     "cUNI ltv 70.0->75.0",
+     "cYFI ltv 60.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7907502967451835,
+     0.7907502967451835
+    ],
+    "lt_ref_new": [
+     0.7915863405164187,
+     0.7907502967451835
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 17,
+    "positions": 4368,
+    "model": "borrower_compound_v2_K6_history_none_before2022.pt",
+    "seconds": 27,
+    "composition": [
+     21668134.2813919,
+     15.199951474761747,
+     -0.005385065003273237,
+     -157240764.6359024,
+     -0.375,
+     0.0027030961005353737
+    ],
+    "composition_se": [
+     30999270.586516004,
+     72.8898057483404,
+     0.008227208552842303,
+     193680370.65703908,
+     7.848879583372757,
+     0.011494091572971465
+    ],
+    "residual": [
+     -32919304.235803477,
+     -5165.658146839555,
+     0.021458998858426948,
+     500550383.2933679,
+     1.75,
+     -0.05156299825467578
+    ],
+    "behavioral": [
+     -25618108.572317988,
+     -4743.819710671582,
+     0.012051257761737334,
+     570624927.323116,
+     -25.022058823529413,
+     -0.04004812084363352
+    ],
+    "mu_old": [
+     11310862.80397582,
+     3136.9344238108656,
+     0.3357045032877034,
+     -112871606.77888066,
+     55.625,
+     0.1920093533228621
+    ],
+    "mu_new": [
+     32978997.08536772,
+     3152.1343752856274,
+     0.33031943828443017,
+     -270112371.41478306,
+     55.25,
+     0.19471244942339747
+    ],
+    "placebo_p": {
+     "liq_volume": 0.1111111111111111,
+     "bad_debt": 0.5,
+     "utilization": 0.4444444444444444,
+     "borrow_volume": 0.1111111111111111,
+     "n_liq": 0.9444444444444444,
+     "max_drawdown": 0.1111111111111111
+    },
+    "p_bonferroni": 0.2222222222222222,
+    "flags": [
+     "off_support",
+     "poor_overlap",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9789540816326531,
+     "flags": [
+      "poor_overlap",
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: poor overlap",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02325
+    }
+   },
+   {
+    "date": "2022-03-21",
+    "block": 14430843,
+    "proposal": "Compound proposal #90",
+    "assets": [
+     "cMKR",
+     "cSUSHI",
+     "cZRX"
+    ],
+    "changes": [
+     "cZRX ltv 60.0->65.0",
+     "cMKR ltv 60.0->65.0",
+     "cSUSHI ltv 60.0->65.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7901720072819542,
+     0.7901720072819542
+    ],
+    "lt_ref_new": [
+     0.7908077739690513,
+     0.7901720072819542
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 17,
+    "positions": 4311,
+    "model": "borrower_compound_v2_K6_history_none_before2022.pt",
+    "seconds": 21,
+    "composition": [
+     -14284683.599464413,
+     0.928356324431661,
+     -0.0015394699229969167,
+     13380147.079691172,
+     -1.625,
+     -0.012213881573377133
+    ],
+    "composition_se": [
+     13266658.214600068,
+     12.22392411880683,
+     0.007400160104845979,
+     135574087.56849605,
+     0.9808432960613899,
+     0.007198376561421363
+    ],
+    "residual": [
+     -159276.90597342025,
+     -12869.101834229396,
+     0.032401850689850076,
+     67211664.94008613,
+     -1.0,
+     -0.004343240246461932
+    ],
+    "behavioral": [
+     7015288.2641117135,
+     -12449.573893623485,
+     0.03148864716260956,
+     221335120.5243051,
+     -30.455882352941178,
+     0.0065832415842890565
+    ],
+    "mu_old": [
+     14451155.963646773,
+     2202.1679448202594,
+     0.32769159923314684,
+     -26635332.282001972,
+     14.625,
+     0.01922846581165641
+    ],
+    "mu_new": [
+     166472.36418235954,
+     2203.096301144691,
+     0.3261521293101499,
+     -13255185.2023108,
+     13.0,
+     0.007014584238279276
+    ],
+    "placebo_p": {
+     "liq_volume": 0.7222222222222222,
+     "bad_debt": 0.3333333333333333,
+     "utilization": 0.2222222222222222,
+     "borrow_volume": 0.5,
+     "n_liq": 1.0,
+     "max_drawdown": 0.8888888888888888
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9786923816151374,
+     "flags": [
+      "off_support",
+      "poor_overlap",
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: off support",
+     "off_support_share": 0.50375,
+     "off_support_share_all": 0.5125
+    }
+   },
+   {
+    "date": "2022-06-14",
+    "block": 14959593,
+    "proposal": "Compound proposal #108",
+    "assets": [
+     "cAAVE",
+     "cLINK",
+     "cSUSHI",
+     "cYFI"
+    ],
+    "changes": [
+     "cLINK ltv 77.0->79.0",
+     "cSUSHI ltv 70.0->73.0",
+     "cAAVE ltv 70.0->73.0",
+     "cYFI ltv 73.0->75.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7742298275309638,
+     0.7742298275309638
+    ],
+    "lt_ref_new": [
+     0.7743752712317935,
+     0.7742298275309638
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 17,
+    "positions": 3662,
+    "model": "borrower_compound_v2_K6_history_none_before2022.pt",
+    "seconds": 22,
+    "composition": [
+     -1808609.8700847626,
+     4118778.85989621,
+     0.029311622038602186,
+     160598432.81044567,
+     -57.0,
+     -0.005261903462256079
+    ],
+    "composition_se": [
+     11246849.860627387,
+     4734095.352261748,
+     0.0176257821971941,
+     115040514.98381557,
+     101.57878715558677,
+     0.008770106087970934
+    ],
+    "residual": [
+     -68579035.49699241,
+     -4638363.286045565,
+     0.003152638858185952,
+     -118653214.7613607,
+     521.625,
+     -0.06924575505518132
+    ],
+    "behavioral": [
+     -58775108.58042538,
+     -4635641.371590787,
+     -0.009037385912206437,
+     -53375895.39312955,
+     493.69117647058823,
+     -0.056883081107765826
+    ],
+    "mu_old": [
+     168330936.5102299,
+     528979.6651661533,
+     0.219319236246069,
+     -227735779.02329987,
+     951.375,
+     0.27063283675560684
+    ],
+    "mu_new": [
+     166522326.64014512,
+     4647758.525062364,
+     0.24863085828467119,
+     -67137346.2128542,
+     894.375,
+     0.26537093329335076
+    ],
+    "placebo_p": {
+     "liq_volume": 0.1111111111111111,
+     "bad_debt": 0.05555555555555555,
+     "utilization": 0.7222222222222222,
+     "borrow_volume": 0.2222222222222222,
+     "n_liq": 0.05555555555555555,
+     "max_drawdown": 0.05555555555555555
+    },
+    "p_bonferroni": 0.2222222222222222,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9171217913708356,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.122
+    }
+   },
+   {
+    "date": "2023-01-02",
+    "block": 16319290,
+    "proposal": "Compound proposal #141",
+    "assets": [
+     "cBAT",
+     "cCOMP",
+     "cSUSHI"
+    ],
+    "changes": [
+     "cBAT ltv 65.0->62.0",
+     "cCOMP ltv 65.0->62.0",
+     "cSUSHI ltv 70.0->67.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7939988282935042,
+     0.7939988282935042
+    ],
+    "lt_ref_new": [
+     0.7923988677228302,
+     0.7939988282935042
+    ],
+    "bonus_ref_old": [
+     0.0800000000000001,
+     0.0800000000000001
+    ],
+    "bonus_ref_new": [
+     0.0800000000000001,
+     0.0800000000000001
+    ],
+    "n_placebos": 10,
+    "positions": 3194,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 18,
+    "composition": [
+     200606.7624987039,
+     -7.548268349560999,
+     0.007040889837749642,
+     -2090405731.7782054,
+     1.0,
+     0.0014495749861861695
+    ],
+    "composition_se": [
+     137397.92929500627,
+     5.824958834681723,
+     0.006933971031753036,
+     2136998782.5743659,
+     1.3627702877384937,
+     0.007958791621436017
+    ],
+    "residual": [
+     -230479.4807456259,
+     -7385.518655740146,
+     0.015826184636705487,
+     -7400374.078511864,
+     -25.0,
+     -0.025061810837316303
+    ],
+    "behavioral": [
+     -492160.63570228533,
+     -16802.613995404045,
+     0.003596559902630544,
+     2733407.849016344,
+     -36.025,
+     -0.016939761869509348
+    ],
+    "mu_old": [
+     30269.442392811772,
+     707.3408005372377,
+     0.26856503409697347,
+     2102981094.4861865,
+     26.0,
+     0.02820500100382449
+    ],
+    "mu_new": [
+     230876.20489151566,
+     699.7925321876767,
+     0.2756059239347231,
+     12575362.70798102,
+     27.0,
+     0.02965457599001066
+    ],
+    "placebo_p": {
+     "liq_volume": 1.0,
+     "bad_debt": 0.5454545454545454,
+     "utilization": 0.7272727272727273,
+     "borrow_volume": 0.7272727272727273,
+     "n_liq": 0.2727272727272727,
+     "max_drawdown": 0.09090909090909091
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9792244386796672,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0235
+    }
+   },
+   {
+    "date": "2023-02-06",
+    "block": 16569936,
+    "proposal": "Compound proposal #147",
+    "assets": [
+     "cBAT",
+     "cCOMP"
+    ],
+    "changes": [
+     "cBAT ltv 62.0->60.0",
+     "cCOMP ltv 62.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.8066588583904368,
+     0.8066588583904368
+    ],
+    "lt_ref_new": [
+     0.8054020622984822,
+     0.8066588583904368
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 10,
+    "positions": 3145,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 17,
+    "composition": [
+     -3701359.3571407176,
+     -3.988775586743486,
+     -0.07203272409589095,
+     -375934810.501176,
+     1.125,
+     0.0005489892183120626
+    ],
+    "composition_se": [
+     4758604.277488299,
+     4.827810131148829,
+     0.06732321723109431,
+     238810208.90755275,
+     1.1407625895488884,
+     0.0026501113924864944
+    ],
+    "residual": [
+     -1915711.4173379797,
+     4429.27803430217,
+     0.05367009758492308,
+     111299928.66299838,
+     -15.75,
+     -0.0602390774787917
+    ],
+    "behavioral": [
+     -1264484.8338023534,
+     -4984.928632890199,
+     0.03327791060339496,
+     101758136.29234102,
+     -27.1875,
+     -0.0512275300996641
+    ],
+    "mu_old": [
+     5692832.425762213,
+     1111.554964933361,
+     0.34482468936811067,
+     261381249.12905318,
+     24.625,
+     0.15417027170359746
+    ],
+    "mu_new": [
+     1991473.0686214953,
+     1107.5661893466174,
+     0.2727919652722197,
+     -114553561.37212282,
+     25.75,
+     0.15471926092190952
+    ],
+    "placebo_p": {
+     "liq_volume": 0.45454545454545453,
+     "bad_debt": 0.5454545454545454,
+     "utilization": 0.09090909090909091,
+     "borrow_volume": 0.09090909090909091,
+     "n_liq": 0.45454545454545453,
+     "max_drawdown": 0.09090909090909091
+    },
+    "p_bonferroni": 0.18181818181818182,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9737678855325914,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0265
+    }
+   },
+   {
+    "date": "2023-10-19",
+    "block": 18385597,
+    "proposal": "Compound proposal #186",
+    "assets": [
+     "cAAVE",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 73.0->68.0",
+     "cCOMP ltv 60.0->55.0",
+     "cLINK ltv 79.0->74.0",
+     "cMKR ltv 73.0->68.0",
+     "cSUSHI ltv 67.0->62.0",
+     "cYFI ltv 75.0->70.0",
+     "cZRX ltv 65.0->60.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7689786805465397,
+     0.7689786805465397
+    ],
+    "lt_ref_new": [
+     0.7685399769452123,
+     0.7689786805465397
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 10,
+    "positions": 2781,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 14,
+    "composition": [
+     -24783.161525967742,
+     -2.3290718506112853,
+     -0.04856569051430737,
+     -96204279.75969458,
+     2.75,
+     -0.0035169754247897783
+    ],
+    "composition_se": [
+     20412.662652706436,
+     3.0158461755471557,
+     0.06465157207587469,
+     154834970.0784488,
+     1.1140338543201587,
+     0.007060675110324822
+    ],
+    "residual": [
+     149940.91350622472,
+     -12234.24644140586,
+     -0.024934092415168807,
+     -47036249.01259027,
+     -5.125,
+     -0.023827714709971082
+    ],
+    "behavioral": [
+     400713.4731251044,
+     -21651.442697323488,
+     -0.044202638743842636,
+     -52682247.63489173,
+     -16.0625,
+     -0.015824555246627032
+    ],
+    "mu_old": [
+     33571.87378435021,
+     937.9209724300373,
+     0.37934772150090473,
+     145583316.6493757,
+     19.375,
+     0.02734469013476086
+    ],
+    "mu_new": [
+     8788.712258382466,
+     935.591900579426,
+     0.33078203098659736,
+     49379036.88968114,
+     22.125,
+     0.023827714709971082
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8181818181818182,
+     "bad_debt": 0.36363636363636365,
+     "utilization": 0.36363636363636365,
+     "borrow_volume": 0.09090909090909091,
+     "n_liq": 0.8181818181818182,
+     "max_drawdown": 0.18181818181818182
+    },
+    "p_bonferroni": 0.18181818181818182,
+    "flags": [
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: too few placebos",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.980762315713772,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0185
+    }
+   },
+   {
+    "date": "2023-11-07",
+    "block": 18519451,
+    "proposal": "Compound proposal #190",
+    "assets": [
+     "cAAVE",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 68.0->63.0",
+     "cCOMP ltv 55.0->50.0",
+     "cLINK ltv 74.0->69.0",
+     "cMKR ltv 68.0->63.0",
+     "cSUSHI ltv 62.0->57.0",
+     "cYFI ltv 70.0->65.0",
+     "cZRX ltv 60.0->55.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7720119367355067,
+     0.7720119367355067
+    ],
+    "lt_ref_new": [
+     0.7716407365095652,
+     0.7720119367355067
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 10,
+    "positions": 2776,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 19,
+    "composition": [
+     532565.9209482434,
+     -2.1258842907639064,
+     -0.0016906584173265182,
+     6285947.812144831,
+     -1.125,
+     -0.0012617615238436214
+    ],
+    "composition_se": [
+     646901.9801513628,
+     3.9300524991662877,
+     0.009018161994748194,
+     32244355.78763352,
+     1.3553794935104233,
+     0.008590004291136358
+    ],
+    "residual": [
+     -641175.1627591767,
+     -5457.614900037357,
+     -0.0007207826224874814,
+     -14989829.401538737,
+     -6.0,
+     -0.03701950022457057
+    ],
+    "behavioral": [
+     501423.3936852743,
+     -14878.527805423384,
+     -0.018025691920467785,
+     -17061067.89617663,
+     -17.175,
+     -0.028852227811292777
+    ],
+    "mu_old": [
+     158792.38640278357,
+     1200.8323940928174,
+     0.28739061961124257,
+     -12166960.405861087,
+     20.125,
+     0.07394709336374207
+    ],
+    "mu_new": [
+     691358.3073510269,
+     1198.7065098020535,
+     0.28569996119391605,
+     -5881012.593716256,
+     19.0,
+     0.07268533183989845
+    ],
+    "placebo_p": {
+     "liq_volume": 0.7272727272727273,
+     "bad_debt": 0.5454545454545454,
+     "utilization": 1.0,
+     "borrow_volume": 0.5454545454545454,
+     "n_liq": 0.8181818181818182,
+     "max_drawdown": 0.09090909090909091
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9791580897488679,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02425
+    }
+   },
+   {
+    "date": "2023-11-20",
+    "block": 18612241,
+    "proposal": "Compound proposal #193",
+    "assets": [
+     "cAAVE",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 63.0->58.0",
+     "cCOMP ltv 50.0->45.0",
+     "cLINK ltv 69.0->64.0",
+     "cMKR ltv 63.0->58.0",
+     "cSUSHI ltv 57.0->52.0",
+     "cYFI ltv 65.0->60.0",
+     "cZRX ltv 55.0->50.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7729854068458917,
+     0.7729854068458917
+    ],
+    "lt_ref_new": [
+     0.77262599709184,
+     0.7729854068458917
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 10,
+    "positions": 2741,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 17,
+    "composition": [
+     -1003016.5053723683,
+     -0.06096558901390381,
+     0.05789166410418384,
+     128743858.00165668,
+     -0.125,
+     0.0
+    ],
+    "composition_se": [
+     671851.061850671,
+     0.9509426759534702,
+     0.06484768989744812,
+     142816921.21923742,
+     1.231107225224513,
+     0.0
+    ],
+    "residual": [
+     -2627901.771200718,
+     -3951.772892919928,
+     -0.03910672496856604,
+     -124259882.63543649,
+     -19.25,
+     -0.009931197282020285
+    ],
+    "behavioral": [
+     -2260652.1583293853,
+     -13372.40960580046,
+     -0.05551075107396054,
+     -111092773.81895536,
+     -30.45,
+     -0.0013418807770979486
+    ],
+    "mu_old": [
+     3630918.276573086,
+     1262.7592848545373,
+     0.26571451657866785,
+     -19804577.68835116,
+     19.375,
+     0.05399278182737009
+    ],
+    "mu_new": [
+     2627901.771200718,
+     1262.6983192655234,
+     0.3236061806828517,
+     108939280.31330551,
+     19.25,
+     0.05399278182737009
+    ],
+    "placebo_p": {
+     "liq_volume": 0.36363636363636365,
+     "bad_debt": 0.5454545454545454,
+     "utilization": 0.09090909090909091,
+     "borrow_volume": 0.18181818181818182,
+     "n_liq": 0.45454545454545453,
+     "max_drawdown": 0.45454545454545453
+    },
+    "p_bonferroni": 0.36363636363636365,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9785531870537343,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.02025
+    }
+   },
+   {
+    "date": "2023-12-11",
+    "block": 18762889,
+    "proposal": "Compound proposal #200",
+    "assets": [
+     "cAAVE",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 58.0->53.0",
+     "cCOMP ltv 45.0->40.0",
+     "cLINK ltv 64.0->59.0",
+     "cMKR ltv 58.0->53.0",
+     "cSUSHI ltv 52.0->47.0",
+     "cYFI ltv 60.0->55.0",
+     "cZRX ltv 50.0->45.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7793484675394065,
+     0.7793484675394065
+    ],
+    "lt_ref_new": [
+     0.7790653771824284,
+     0.7793484675394065
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 10,
+    "positions": 2669,
+    "model": "borrower_compound_v2_K6_history_none_before2023.pt",
+    "seconds": 15,
+    "composition": [
+     760227.6290168513,
+     1.3098460609894573,
+     -0.012199075981416008,
+     -55740627.70249133,
+     -1.0,
+     -0.004300067602487273
+    ],
+    "composition_se": [
+     2796267.585436308,
+     0.7357543719090244,
+     0.013268213775080095,
+     68084562.53146793,
+     1.2955969390869324,
+     0.001999530318983908
+    ],
+    "residual": [
+     -2220832.0480592865,
+     1528.9514006029574,
+     0.026725241096379804,
+     22499632.55667074,
+     -11.125,
+     -0.0171692874205243
+    ],
+    "behavioral": [
+     -1704305.8850400508,
+     -7892.1401050225895,
+     0.005333569641688206,
+     17491547.666512664,
+     -22.4625,
+     -0.00935804540949412
+    ],
+    "mu_old": [
+     1619216.1580651633,
+     1526.8866894241303,
+     0.27587495202789336,
+     44234891.46843341,
+     22.125,
+     0.0738041676568912
+    ],
+    "mu_new": [
+     2379443.7870820146,
+     1528.1965354851197,
+     0.26367587604647735,
+     -11505736.234057918,
+     21.125,
+     0.06950410005440393
+    ],
+    "placebo_p": {
+     "liq_volume": 0.36363636363636365,
+     "bad_debt": 0.7272727272727273,
+     "utilization": 0.5454545454545454,
+     "borrow_volume": 0.5454545454545454,
+     "n_liq": 0.6363636363636364,
+     "max_drawdown": 0.18181818181818182
+    },
+    "p_bonferroni": 0.7272727272727273,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9667077021891559,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.028
+    }
+   },
+   {
+    "date": "2024-01-22",
+    "block": 19062517,
+    "proposal": "Compound proposal #213",
+    "assets": [
+     "cAAVE",
+     "cBAT",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 53.0->48.0",
+     "cBAT ltv 60.0->55.0",
+     "cCOMP ltv 40.0->35.0",
+     "cLINK ltv 59.0->54.0",
+     "cMKR ltv 53.0->48.0",
+     "cSUSHI ltv 47.0->42.0",
+     "cYFI ltv 55.0->50.0",
+     "cZRX ltv 45.0->40.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.772057315980396,
+     0.772057315980396
+    ],
+    "lt_ref_new": [
+     0.7704946314445864,
+     0.772057315980396
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 5,
+    "positions": 2574,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 10,
+    "composition": [
+     250778.0239330912,
+     11.929101176260247,
+     -0.00603045365523569,
+     -8620659.423678942,
+     0.125,
+     0.0025744368374286813
+    ],
+    "composition_se": [
+     534585.331261982,
+     10.673793076562761,
+     0.003782793171708341,
+     10885601.993125528,
+     1.1090133968017313,
+     0.001332014288283675
+    ],
+    "residual": [
+     -1237256.4001344778,
+     4321.895961922565,
+     0.039788601307056415,
+     15820414.504867174,
+     -23.625,
+     -0.01399149843920866
+    ],
+    "behavioral": [
+     -3473209.172103597,
+     -16104.036624201108,
+     0.029850921138116403,
+     42051447.46339321,
+     -51.05,
+     -0.003538204566081688
+    ],
+    "mu_old": [
+     1116778.1109907748,
+     1930.179812962026,
+     0.24481915949103644,
+     -9195582.26076135,
+     37.5,
+     0.05212444676134649
+    ],
+    "mu_new": [
+     1367556.134923866,
+     1942.1089141382863,
+     0.23878870583580075,
+     -17816241.684440292,
+     37.625,
+     0.05469888359877517
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8333333333333334,
+     "bad_debt": 0.8333333333333334,
+     "utilization": 0.16666666666666666,
+     "borrow_volume": 0.5,
+     "n_liq": 0.5,
+     "max_drawdown": 0.3333333333333333
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "poor_overlap",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9632589632589632,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0345
+    }
+   },
+   {
+    "date": "2024-02-05",
+    "block": 19161536,
+    "proposal": "Compound proposal #214",
+    "assets": [
+     "cAAVE",
+     "cBAT",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 48.0->43.0",
+     "cBAT ltv 55.0->50.0",
+     "cCOMP ltv 35.0->30.0",
+     "cLINK ltv 54.0->49.0",
+     "cMKR ltv 48.0->43.0",
+     "cSUSHI ltv 42.0->37.0",
+     "cYFI ltv 50.0->45.0",
+     "cZRX ltv 40.0->35.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7728540315454429,
+     0.7728540315454429
+    ],
+    "lt_ref_new": [
+     0.7720620901945562,
+     0.7728540315454429
+    ],
+    "bonus_ref_old": [
+     0.08000000000000006,
+     0.08000000000000006
+    ],
+    "bonus_ref_new": [
+     0.08000000000000006,
+     0.08000000000000006
+    ],
+    "n_placebos": 5,
+    "positions": 2550,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 10,
+    "composition": [
+     -339101.49909332715,
+     -1.8555053995132766,
+     -0.0043482545273680895,
+     -11685308.381286927,
+     1.0,
+     0.0013798217331533191
+    ],
+    "composition_se": [
+     364810.8582771838,
+     1.3678497092168687,
+     0.005447769810490349,
+     10767499.773125164,
+     0.823754471047914,
+     0.0022348778605124787
+    ],
+    "residual": [
+     -44202.929236435324,
+     -7707.793164083491,
+     -0.006830499436293713,
+     7662988.790169284,
+     -15.5,
+     -0.008352857953766682
+    ],
+    "behavioral": [
+     -291757.3102635889,
+     -28132.058586414667,
+     -0.024646004160899564,
+     10263127.388524717,
+     -42.675,
+     0.0032600553958154893
+    ],
+    "mu_old": [
+     391073.29166101833,
+     2099.778712192696,
+     0.27478673967794753,
+     1179947.5101508722,
+     21.5,
+     0.008852449939043952
+    ],
+    "mu_new": [
+     51971.7925676912,
+     2097.9232067931825,
+     0.27043848515057944,
+     -10505360.871136054,
+     22.5,
+     0.010232271672197271
+    ],
+    "placebo_p": {
+     "liq_volume": 1.0,
+     "bad_debt": 0.8333333333333334,
+     "utilization": 1.0,
+     "borrow_volume": 0.5,
+     "n_liq": 0.8333333333333334,
+     "max_drawdown": 0.5
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.969859943977591,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.03025
+    }
+   },
+   {
+    "date": "2024-02-19",
+    "block": 19262734,
+    "proposal": "Compound proposal #217",
+    "assets": [
+     "cAAVE",
+     "cBAT",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 43.0->38.0",
+     "cBAT ltv 50.0->45.0",
+     "cCOMP ltv 30.0->25.0",
+     "cLINK ltv 49.0->44.0",
+     "cMKR ltv 43.0->38.0",
+     "cSUSHI ltv 37.0->32.0",
+     "cYFI ltv 45.0->40.0",
+     "cZRX ltv 35.0->30.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7630456488619605,
+     0.7630456488619605
+    ],
+    "lt_ref_new": [
+     0.76148471724061,
+     0.7630456488619605
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 5,
+    "positions": 2465,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 12,
+    "composition": [
+     -9263.275488191051,
+     0.5909244366039275,
+     -0.010983753062401902,
+     -19805618.9758576,
+     -0.625,
+     0.0006525676370678635
+    ],
+    "composition_se": [
+     193577.90649969867,
+     0.6143847001967752,
+     0.010911212526956652,
+     24178552.854914047,
+     0.5649747149841562,
+     0.0008106233647338
+    ],
+    "residual": [
+     4228305.432766437,
+     606897.1409603569,
+     0.02630905770838704,
+     -31594436.142430536,
+     2.5,
+     -0.00899099744585001
+    ],
+    "behavioral": [
+     3803776.984621273,
+     586471.3511584707,
+     0.025491908174421013,
+     -5378155.512452353,
+     -26.075,
+     -0.0009313002922712362
+    ],
+    "mu_old": [
+     239630.35294933908,
+     2995.41800371764,
+     0.241624282496872,
+     23975113.71397666,
+     22.125,
+     0.03937301336766537
+    ],
+    "mu_new": [
+     230367.07746114803,
+     2996.008928154244,
+     0.2306405294344701,
+     4169494.7381190583,
+     21.5,
+     0.04002558100473323
+    ],
+    "placebo_p": {
+     "liq_volume": 0.3333333333333333,
+     "bad_debt": 0.16666666666666666,
+     "utilization": 0.5,
+     "borrow_volume": 0.3333333333333333,
+     "n_liq": 1.0,
+     "max_drawdown": 0.5
+    },
+    "p_bonferroni": 0.6666666666666666,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9676035931614025,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0315
+    }
+   },
+   {
+    "date": "2024-04-29",
+    "block": 19760928,
+    "proposal": "Compound proposal #243",
+    "assets": [
+     "cAAVE",
+     "cBAT",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cUNI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 38.0->33.0",
+     "cBAT ltv 45.0->40.0",
+     "cCOMP ltv 25.0->20.0",
+     "cLINK ltv 44.0->39.0",
+     "cMKR ltv 38.0->33.0",
+     "cSUSHI ltv 32.0->27.0",
+     "cUNI ltv 75.0->70.0",
+     "cYFI ltv 40.0->35.0",
+     "cZRX ltv 30.0->25.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7675697839073978,
+     0.7675697839073978
+    ],
+    "lt_ref_new": [
+     0.7666019019261484,
+     0.7675697839073978
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 5,
+    "positions": 2256,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 11,
+    "composition": [
+     764913.5778902033,
+     -1.6181235142194055,
+     0.005327554235843052,
+     11296381.883770552,
+     -0.375,
+     0.0002559337548638102
+    ],
+    "composition_se": [
+     2166073.6899587237,
+     4.259856573654968,
+     0.006169553544610089,
+     13157194.707247097,
+     2.625,
+     0.00360129647656133
+    ],
+    "residual": [
+     -3635768.17247775,
+     3372.681200814971,
+     0.03545239136417458,
+     6775095.859061394,
+     -2.75,
+     -0.025442516436991566
+    ],
+    "behavioral": [
+     -4058176.7055596337,
+     -17054.66562688513,
+     0.026488035479240706,
+     40110356.87301673,
+     -30.2,
+     -0.015146831715406772
+    ],
+    "mu_old": [
+     3787728.465494182,
+     4196.18860490256,
+     0.2090843329714109,
+     -5126935.307781696,
+     47.125,
+     0.10214077243314174
+    ],
+    "mu_new": [
+     4552642.043384385,
+     4194.57048138834,
+     0.21441188720725396,
+     6169446.575988855,
+     46.75,
+     0.10239670618800555
+    ],
+    "placebo_p": {
+     "liq_volume": 0.3333333333333333,
+     "bad_debt": 0.8333333333333334,
+     "utilization": 0.3333333333333333,
+     "borrow_volume": 0.6666666666666666,
+     "n_liq": 1.0,
+     "max_drawdown": 0.16666666666666666
+    },
+    "p_bonferroni": 0.6666666666666666,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9462069402228976,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.0455
+    }
+   },
+   {
+    "date": "2024-05-27",
+    "block": 19960052,
+    "proposal": "Compound proposal #252",
+    "assets": [
+     "cAAVE",
+     "cCOMP",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cUNI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 33.0->28.0",
+     "cCOMP ltv 20.0->15.0",
+     "cLINK ltv 39.0->34.0",
+     "cMKR ltv 33.0->28.0",
+     "cSUSHI ltv 27.0->22.0",
+     "cUNI ltv 70.0->60.0",
+     "cYFI ltv 35.0->30.0",
+     "cZRX ltv 25.0->20.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7719425947090598,
+     0.7719425947090598
+    ],
+    "lt_ref_new": [
+     0.7714724807546158,
+     0.7719425947090598
+    ],
+    "bonus_ref_old": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "bonus_ref_new": [
+     0.08000000000000007,
+     0.08000000000000007
+    ],
+    "n_placebos": 5,
+    "positions": 2145,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 10,
+    "composition": [
+     1043007.1241040403,
+     -0.6427828928244708,
+     0.0029769130036914337,
+     6590684.0596145615,
+     0.875,
+     -0.0019044588167435456
+    ],
+    "composition_se": [
+     1133924.7667738087,
+     1.280134094945806,
+     0.004571581482035283,
+     8900318.782784352,
+     0.7180703308172536,
+     0.0014266377984567917
+    ],
+    "residual": [
+     -1164504.7348463715,
+     -93344.59664441574,
+     0.021210280456692127,
+     -5567946.095355388,
+     -17.25,
+     -0.02199636009780924
+    ],
+    "behavioral": [
+     -716819.9477825493,
+     -113744.24924596216,
+     0.0061394704393066095,
+     17832158.253388207,
+     -44.75,
+     -0.01244100708829926
+    ],
+    "mu_old": [
+     130785.5075853352,
+     4646.035914914924,
+     0.2138036036824736,
+     -9495360.836309936,
+     24.375,
+     0.060990281211483005
+    ],
+    "mu_new": [
+     1173792.6316893755,
+     4645.3931320221,
+     0.21678051668616502,
+     -2904676.7766953744,
+     25.25,
+     0.05908582239473946
+    ],
+    "placebo_p": {
+     "liq_volume": 0.6666666666666666,
+     "bad_debt": 0.3333333333333333,
+     "utilization": 0.3333333333333333,
+     "borrow_volume": 1.0,
+     "n_liq": 0.8333333333333334,
+     "max_drawdown": 0.3333333333333333
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.955044955044955,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.04425
+    }
+   },
+   {
+    "date": "2024-08-06",
+    "block": 20470106,
+    "proposal": "Compound proposal #295",
+    "assets": [
+     "cCOMP"
+    ],
+    "changes": [
+     "cCOMP ltv 15.0->0.0"
+    ],
+    "stratum": "wind-down",
+    "lt_ref_old": [
+     0.7538309239371948,
+     0.7538309239371948
+    ],
+    "lt_ref_new": [
+     0.753792312695942,
+     0.7538309239371948
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 5,
+    "positions": 2180,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 10,
+    "composition": [
+     1457630.540814292,
+     -0.097485372529718,
+     0.002684457865596984,
+     2673027.6643563174,
+     -0.25,
+     0.0017681574735652905
+    ],
+    "composition_se": [
+     1317484.580389254,
+     0.39319617740843366,
+     0.004099918479600872,
+     5009439.6540655615,
+     1.3855117672336303,
+     0.0011225254036482933
+    ],
+    "residual": [
+     -1456383.4048034567,
+     -4545.850673901543,
+     0.007293320292533989,
+     -1957202.3770204447,
+     214.125,
+     -0.00041182760756208747
+    ],
+    "behavioral": [
+     -988582.7023266011,
+     -24959.17933077835,
+     -0.004053211589300238,
+     23720001.855799314,
+     187.075,
+     0.008220547637394484
+    ],
+    "mu_old": [
+     61134.016682223606,
+     3069.938450272959,
+     0.2170591389847262,
+     -402940.4874984324,
+     26.125,
+     0.0470574635062162
+    ],
+    "mu_new": [
+     1518764.5574965156,
+     3069.8409649004293,
+     0.2197435968503232,
+     2270087.176857885,
+     25.875,
+     0.04882562097978149
+    ],
+    "placebo_p": {
+     "liq_volume": 0.5,
+     "bad_debt": 0.8333333333333334,
+     "utilization": 1.0,
+     "borrow_volume": 1.0,
+     "n_liq": 0.16666666666666666,
+     "max_drawdown": 1.0
+    },
+    "p_bonferroni": 1.0,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9461009174311926,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.05225
+    }
+   },
+   {
+    "date": "2024-08-13",
+    "block": 20519734,
+    "proposal": "Compound proposal #301",
+    "assets": [
+     "cAAVE",
+     "cBAT",
+     "cLINK",
+     "cMKR",
+     "cSUSHI",
+     "cUNI",
+     "cYFI",
+     "cZRX"
+    ],
+    "changes": [
+     "cAAVE ltv 28.0->18.0",
+     "cBAT ltv 40.0->35.0",
+     "cLINK ltv 34.0->28.0",
+     "cMKR ltv 28.0->23.0",
+     "cSUSHI ltv 22.0->17.0",
+     "cUNI ltv 60.0->50.0",
+     "cYFI ltv 30.0->20.0",
+     "cZRX ltv 20.0->10.0"
+    ],
+    "stratum": "ordinary",
+    "lt_ref_old": [
+     0.7573560316079047,
+     0.7573560316079047
+    ],
+    "lt_ref_new": [
+     0.7563642203249408,
+     0.7573560316079047
+    ],
+    "bonus_ref_old": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "bonus_ref_new": [
+     0.08000000000000008,
+     0.08000000000000008
+    ],
+    "n_placebos": 5,
+    "positions": 2154,
+    "model": "borrower_compound_v2_K6_history_none_before2024.pt",
+    "seconds": 9,
+    "composition": [
+     -1954295.2489296307,
+     -2.236229077930602,
+     0.02953017279083492,
+     102137860.56084575,
+     -0.25,
+     -0.000801633188367748
+    ],
+    "composition_se": [
+     1738088.6665386723,
+     2.044079604205906,
+     0.016442017859302768,
+     76974208.86137076,
+     1.4110533046527436,
+     0.0008518744226993798
+    ],
+    "residual": [
+     -290124.4565293422,
+     5689.999745649759,
+     -0.011411935211090851,
+     -94319077.91368628,
+     69.375,
+     -0.005196783371565553
+    ],
+    "behavioral": [
+     -1994246.1547751636,
+     -14723.001827004995,
+     -0.0012740027981482764,
+     -48220125.33067908,
+     41.7,
+     0.002928298588922653
+    ],
+    "mu_old": [
+     2265107.4265379393,
+     3816.855281372896,
+     0.21239249242025596,
+     -5153422.979239237,
+     28.875,
+     0.05517027070076477
+    ],
+    "mu_new": [
+     310812.1776083087,
+     3814.6190522949655,
+     0.24192266521109088,
+     96984437.5816065,
+     28.625,
+     0.054368637512397025
+    ],
+    "placebo_p": {
+     "liq_volume": 0.8333333333333334,
+     "bad_debt": 0.8333333333333334,
+     "utilization": 0.6666666666666666,
+     "borrow_volume": 0.3333333333333333,
+     "n_liq": 0.3333333333333333,
+     "max_drawdown": 0.5
+    },
+    "p_bonferroni": 0.6666666666666666,
+    "flags": [
+     "off_support",
+     "too_few_placebos"
+    ],
+    "verdict": "not assessable: off support",
+    "assessable": false,
+    "warnings": [],
+    "active": {
+     "share": 0.9432948666931954,
+     "flags": [
+      "too_few_placebos"
+     ],
+     "verdict": "not assessable: too few placebos",
+     "off_support_share": 0.0,
+     "off_support_share_all": 0.05525
+    }
+   }
+  ],
+  "skipped": [],
+  "arm": "none+history",
+  "liquidator_costs": "compound_v2 costs not identified (fit contradicts the profit gate); aave_v2 primary slippage fit used",
+  "across_events": {
+   "n_events": 29,
+   "n_assessable": 0,
+   "n_detected_single": 0,
+   "n_detected_bh": 0,
+   "bh_reject": [],
+   "verdicts": {
+    "not assessable: off support": 27,
+    "not assessable: poor overlap": 1,
+    "not assessable: too few placebos": 1
+   },
+   "residual_vs_overlap_spearman": {
+    "rho": 0.27430799795328786,
+    "p": 0.14986537054862598,
+    "n": 29
+   }
+  }
+ }
+}

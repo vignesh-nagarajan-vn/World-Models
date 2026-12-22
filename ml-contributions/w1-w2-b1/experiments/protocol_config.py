@@ -123,11 +123,16 @@ CONFIG = {
                       "those runs are archived in results/archive_2026-12-06_imputed_gas",
         "action_sizes": {"rule": "an acting position moves the net flows of a training day drawn from the 50 nearest in health factor "
                                  "with the same action and debt size (wmcredit/agents/flow_sizes.py): net deposits over collateral and net borrows "
-                                 "over debt, both legs together, scaled down to the loan-to-value limit",
-                         "debt_edges_usd": [1e5, 1e6, 1e7], "k_nearest": 50,
+                                 "over debt, both legs together; when the position would end above its loan-to-value limit only the leg the "
+                                 "contracts check is cut (the borrow of a deposit day, the withdrawal of a repayment day, both otherwise)",
+                         "debt_edges_usd": [1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8], "k_nearest": 50,
+                         "thin_groups": "a size with fewer than k_nearest rows adds the neighbouring sizes of the same action until it has them",
                          "fit_rows": "the rows of the borrower fit it serves (before its cutoff, outside crisis windows, without the "
                                      "held-out fifth of addresses), days with an action and no liquidation; results/w2_real/sizes_*.npz",
-                         "adopted": "2026-12-21 (v5); up to v4 the simulator applied the day's largest action alone at its Beta size"},
+                         "adopted": "2026-12-21 (v5; debt sizes and limit rule v6); up to v4 the simulator applied the day's largest action alone at its Beta size"},
+        "action_calibration": "one logit offset per action and debt size (the edges above) on top of every fitted borrower policy, fitted so the "
+                              "expected number of each action equals the recorded one on that policy's own training rows, 5 pseudo-actions "
+                              "(wmcredit/agents/calibration.py; results/w2_real/calib_*.npz); v6",
         "borrower_types": "a position whose address is in the training data draws its type from that address's posterior, any other from "
                           "the mixing weights; up to v4 the address lookup never matched and every type came from the mixing weights",
         "H_days": 7,                              # outcome horizon, as in the G1 position check
@@ -172,9 +177,10 @@ CONFIG = {
                                     "becomes ETH collateral and stable collateral USD collateral, each scaled by its own threshold-weighted "
                                     "LT over the market's debt-weighted LT; stable debt becomes USD debt and volatile debt ETH debt, repaid "
                                     "in kind when it is the only debt; the pool is the day's WETH/stable depth; the rate curve is the "
-                                    "protocol's stablecoin curve",
+                                    "protocol's stablecoin curve; the pool's supply is the stablecoin debt over the utilization of the stablecoin "
+                                    "markets at the close of the day before (v6)",
                         "rate_curve": {"aave_v2": {"optimal_u": 0.9, "base": 0.0, "slope1": 0.04, "slope2": 0.6, "reserve_factor": 0.1},
-                                       "compound_v2": {"optimal_u": 0.8, "base": 0.0, "slope1": 0.04, "slope2": 1.09, "reserve_factor": 0.075}}},
+                                       "compound_v2": {"optimal_u": 0.8, "base": 0.0, "slope1": 0.04, "slope2": 0.218, "reserve_factor": 0.075}}},
         "exogenous": ["log_gas", "peg", "vol_7d", "congestion", "eth_ret", "dex_volume_share"],
     },
 
@@ -283,6 +289,20 @@ REVISIONS = [
     "a table keyed by panel index, so known addresses were treated as new. The test windows were used to find these errors, and versions of "
     "the size rule had been run on them on seed 0 before this entry was written, so v5 is not blind to the test data. No fit, "
     "threshold, split, window, grid or metric changed; the v4 runs are kept in results/archive_2026-12-20_v4_single_action.",
+    "2026-12-21 v6, after the v5 results had been seen and before any window from 2022 on ran under it: real.world_state, "
+    "real.action_sizes and real.action_calibration. The month-ahead forecast test (m1_forecast_protocol.json) found that the v5 "
+    "borrowers miss more of the liquidation map than borrowers who never act. The cause was looked for on 2021 data only "
+    "(docs/M1_borrower_diagnosis.md). Four errors were fixed. (1) The simulated pool's supply counted every asset while its debt is "
+    "stablecoin debt, so utilization came out about 0.45 too low and borrowers repaid too often. (2) The Compound v2 curve had the "
+    "contract's jump multiplier (1.09 per unit of utilization) where the formula takes the rise from the kink to full use (0.218); it had "
+    "no effect while utilization never reached the kink. (3) All debts under $100,000 shared one group of action sizes and all "
+    "over $10 million another, so deposits of dust accounts reached positions a thousand times larger; the groups now go by powers of ten "
+    "from $100 to $100 million. (4) The limit check shrank deposits together with the borrow it rejects. The policies also repaid and "
+    "withdrew too often for large positions on their own training rows; action_calibration corrects the rates, and the held-out addresses "
+    "before 2022 check it. The first edges stopped at $10 million; $100 million was added after the 12 windows of 2021 showed that 64% of the "
+    "Aave v2 dollars sit above it. Letting borrowers who closed come back was tried on the same windows and left out. No policy was refitted, and no "
+    "threshold, split, window, grid or metric changed. The month-ahead test is rerun under its frozen protocol, with an energy score added as a "
+    "secondary measure before the rerun. The v5 runs are kept in results/archive_2026-12-21_v5_utilization.",
 ]
 
 
