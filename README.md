@@ -37,7 +37,7 @@ World-Models/
 ├── README.md                      project overview, RQs, this roadmap
 ├── methodology/                   chosen experimental design, novelty boundaries, rules for future work
 ├── literature-review/
-│   ├── vignesh-literature/        15 selected papers (PDFs), writeup, BibTeX, prior-art boundaries
+│   ├── vignesh-literature/        15 selected papers, writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
 │   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices

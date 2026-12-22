@@ -1,6 +1,6 @@
 # Literature Review (Vignesh)
 
-A first-pass review of 30 sources for the world-models-for-credit project, narrowed to 15 that we plan to cite. Later novelty checks added 33 prior-art references that bound what the paper can claim (see [Novelty-boundary references](#novelty-boundary-references)). The PDFs of the 15 are in [`papers/`](papers/). A short note on each paper and how it ties to RQ1 to RQ3 is in [`writeup.md`](writeup.md). BibTeX entries in one shared format are in [`references.bib`](references.bib). The chosen experimental design is in [`methodology/`](../../methodology/README.md).
+A first-pass review of 30 sources for the world-models-for-credit project, narrowed to 15 that we plan to cite. Later novelty checks added 33 prior-art references that bound what the paper can claim (see [Novelty-boundary references](#novelty-boundary-references)). The PDFs are copyrighted and not tracked here; every BibTeX entry links to its source. A short note on each paper and how it ties to RQ1 to RQ3 is in [`writeup.md`](writeup.md). BibTeX entries in one shared format are in [`references.bib`](references.bib). The chosen experimental design is in [`methodology/`](../../methodology/README.md).
 
 Research questions (from the top-level [README](../../README.md)):
 
@@ -97,4 +97,4 @@ Open items:
 - DreamerV3's Nature title is *Mastering diverse control tasks through world models*. The PDF here is the arXiv version, *Mastering Diverse Domains through World Models*.
 - The Lehar and Parlour PDF is marked "Preliminary". Check for a newer version before quoting numbers.
 - Todd and Wolpin (AER 2006) and Cifuentes, Ferrucci, and Shin (JEEA 2005) are not on arXiv. Their venues are from memory and a working-paper listing, so confirm the journal versions before citing.
-- The PDFs are for private reference in this repository only. Do not redistribute them.
+- The PDFs are copyrighted, so they are kept locally and not tracked in this repository. Do not redistribute them.

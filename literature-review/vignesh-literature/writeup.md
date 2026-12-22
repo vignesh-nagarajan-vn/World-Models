@@ -1,6 +1,6 @@
 # Writeup: Selected Literature and Ties to the RQs
 
-Each entry gives the citation, what the paper does, and how it connects to our research questions. Entries are kept to similar length so no source is over-represented. PDFs are in [`papers/`](papers/), numbered to match.
+Each entry gives the citation, what the paper does, and how it connects to our research questions. Entries are kept to similar length so no source is over-represented. Links to every paper are in [`references.bib`](references.bib). The PDFs are not in the repository.
 
 ## World models
 

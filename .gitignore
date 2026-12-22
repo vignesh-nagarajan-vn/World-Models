@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Copyrighted copies of the 15 selected papers: kept locally, never tracked
+literature-review/vignesh-literature/papers/
