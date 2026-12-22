@@ -2,25 +2,25 @@
 
 The ICML 2027 main-track submission, drafted section by section in Markdown. The plan it follows is in [`methodology/`](../methodology/README.md), and the page budget comes from the [ML tracker](../ml-contributions/README.md#budget). The Markdown files are the source; [`latex/`](latex/) holds the ICML build made from them (see [below](#latex-build)).
 
-Last updated: 2026-12-21.
+Last updated: 2026-12-22.
 
 ## Sections
 
 | # | Section | Pages | Source | Status |
 |---|---|---|---|---|
-| 0 | Abstract | 0.25 | [`0-abstract.md`](0-abstract.md) | Drafted 2026-12-20, rewritten 2026-12-21 to one paragraph, now with the v6 results, opening in plain language. Working title open to the authors |
+| 0 | Abstract | 0.25 | [`0-abstract.md`](0-abstract.md) | Drafted 2026-12-20, rewritten 2026-12-21 to one paragraph, now with the v6 results, opening in plain language. Title decided 2026-12-22 |
 | 1 | Introduction | 1.25 | [`1-introduction.md`](1-introduction.md) | Rewritten RQ3-first 2026-12-13 from [`proposal-rq3-lead.md`](proposal-rq3-lead.md), trimmed 2026-12-21, then given a plain-language opening. Figure 1 is the model overview |
 | 2 | Related work | 0.5 | [`2-related-work.md`](2-related-work.md) | Drafted 2026-11-13, trimmed 2026-12-21 with every citation kept |
 | 3 | Model | 1.25 | [`3-model.md`](3-model.md) | Drafted 2026-12-20 from Shriraghav's [`paper_text.md`](../ml-contributions/w1-w2-b1/docs/paper_text.md) (2026-11-06), updated to the real-data fits and the daily rollout order. Trimmed 2026-12-21; the full specification is in Appendix B.4 |
 | 4 | Theory | 1.5 | [`4-theory.md`](4-theory.md) | Drafted 2026-11-13, trimmed 2026-12-21 with every result kept; the smoothing constant is only in Appendix B. Figure 2 draws the cascade map |
-| 5 | Experiments | 3 | [`5-experiments.md`](5-experiments.md) | Rewritten 2026-12-21 for the page limit, numbers from protocol revision v6: RQ3, RQ1, RQ2, ablations, three tables and Figure 3 (the rule-learner table is now Table F.8). The detail it dropped is in Appendices F.10 to F.12. Numbers added on 2026-12-21 after the author check are `[TBD: candidate ...]` |
+| 5 | Experiments | 3 | [`5-experiments.md`](5-experiments.md) | Rewritten 2026-12-21 for the page limit, numbers from protocol revision v6: RQ3, RQ1, RQ2, ablations, three tables and Figure 3 (the rule-learner table is now Table F.8). The detail it dropped is in Appendices F.10 to F.12. Every v6 number is `[CHECKED: ...]` since 2026-12-22; the checks added that day (test states, refits, the third rule learner) are `[TBD: ...]` until an author checks them |
 | 6 | Limitations and conclusion | 0.5 | [`6-conclusion.md`](6-conclusion.md) | Rewritten 2026-12-21, with the reproducibility, impact and AI disclosure statements |
 | A | Exact protocol layer | Appendix | [`appendix-A-protocol-layer.md`](appendix-A-protocol-layer.md) | Drafted 2026-12-20 from `paper_text.md` with the replay statistics of [W1 replay](../ml-contributions/w1-w2-b1/docs/W1_real_replay.md) merged in as placeholders |
 | B | Smoothing tolerance and price impact | Appendix | [`appendix-B-model-layer.md`](appendix-B-model-layer.md) | Drafted 2026-12-20 from `paper_text.md` Appendix B and [M3](../math-derivations/model-layer-guarantees.md), with the fitted constants as placeholders |
 | C | Proofs | Appendix | [`appendix-C-proofs.md`](appendix-C-proofs.md) | Condensed 2026-12-20 from [M1](../math-derivations/cascade-amplification.md) and [M2](../math-derivations/intervention-evaluation.md); symbol collisions of the derivation files resolved |
 | D | Data | Appendix | [`appendix-D-data.md`](appendix-D-data.md) | Drafted 2026-12-20: sources, snapshots and panels, splits, fitted constants and fallbacks, the gas series |
 | E | Frozen protocols, baselines, seeds, compute | Appendix | [`appendix-E-protocols.md`](appendix-E-protocols.md) | Drafted 2026-12-20 with the freeze table and hashes; records revisions v4 (gas series), v5 (action sizes) and v6 (utilization and four smaller fixes), all made after results had been seen, in E.1 |
-| F | Additional results and sensitivities | Appendix | [`appendix-F-additional-results.md`](appendix-F-additional-results.md) | Drafted 2026-12-20: Table 2 intervals, sequence-baseline tails, type redraw, the June 2022 window, the gas series, ablation cascade sizes. Added 2026-12-21: matched exposure (F.7), the v5 and v6 corrections with the results before each (F.8), rule learners (F.9), the bounds and the pre-cascade comparison (F.10), the behavioral split (F.11), undefined statistics and ablation detail (F.12) |
+| F | Additional results and sensitivities | Appendix | [`appendix-F-additional-results.md`](appendix-F-additional-results.md) | Drafted 2026-12-20: Table 2 intervals, sequence-baseline tails, type redraw, the June 2022 window, the gas series, ablation cascade sizes. Added 2026-12-21: matched exposure (F.7), the v5 and v6 corrections with the results before each (F.8), rule learners (F.9), the bounds and the pre-cascade comparison (F.10), the behavioral split (F.11), undefined statistics and ablation detail (F.12). Added 2026-12-22: a third rule learner (F.9), the no-cascade null (F.10), scores by test state and refitted agents (F.12) |
 
 ## Conventions
 
@@ -70,14 +70,36 @@ Vignesh checked the numbers and Claude compared them with their result files the
 - **Table D.2 and Appendix E.6.** Daily volatility is 5.9% and the action panel takes 36 minutes.
 - **Appendix F.8.** The $98 billion example came from a run whose output was not saved, so the numbers are gone.
 
+## Number check, 2026-12-22 (v6)
+
+Vignesh asked Claude to do this check. Claude compared all 62 open values with their result files and recomputed the derived ones from the saved JSON; no author has reread them one by one. They are now `[CHECKED: ...]`. It changed these:
+
+- **Forecast claim narrowed.** The abstract, introduction and Section 5.2 now say the relation holds in ranks and that on Compound v2 the mean error does not rise with $\lambda$. Only Appendix F.10 said so before.
+- **Tail sizes.** The abstract and Section 6.1 say 28% too small and 64% too large (they said "about a quarter" and 60%).
+- **Two roundings.** Appendix F.10's Aave v2 map-error difference is 0.08, not 0.07. Appendix F.12's KS interval ends at 0.12, not 0.11.
+- **Forecast protocol hash.** Table E.1 gave the hash of the Windows line-ending copy. It now gives the one the driver computes and the result files store.
+
+## Claims qualified, 2026-12-22
+
+Checks run after the number check, on what the main results rest on. New numbers are `[TBD: candidate ...]` until an author reads them.
+
+- **Rule changes counted (Section 5.3, abstract, Table F.8).** 54, not 55. Compound v2's oracle logs no price from 2024-09-17 on, so the change of 2024-10-28 had been counted as exposing nobody. The 504 borrowers and $14.98M are unchanged.
+- **Learned rules.** The paper said learned rules miss all 504. A third learner, fixed in advance to be a fairer opponent, finds 409 of them, so the text now says learned rules can miss all of it.
+- **The Compound v2 lead (Appendix F.12).** It comes from six pre-cascade states. In the eight crisis-month states the hand-coded simulator is ahead, and with states grouped by crisis the lead has p = 0.25.
+- **The ranking under refits (Table F.13).** It holds in all 20 refits on each protocol, in both directions: ahead on Compound v2, behind on Aave v2.
+- **The forecast test (Appendix F.10).** Forecasting no cascade at all beats every model on average error, since most months are far from criticality.
+
 ## Before submission
 
+- Options for the title, contribution type, statements, license and reviewer, with the ICML dates and rules, are in [`submission-options.md`](submission-options.md).
 - Any number added from here on starts as `[TBD: candidate ...]` and prints in red in `main-check.tex` until an author has checked it.
-- Decide whether Table 1 adopts the type redraw of Appendix F.3.
-- Decide the remaining fallbacks and sensitivities listed under [decisions](../ml-contributions/README.md#decisions-needed), then rerun and refreeze if any changes.
-- Decide the wording of the impact statement and the AI disclosure in `6-conclusion.md`. ICML 2027 requires both, and they do not count toward the 8 pages.
+- The open modeling choices were settled on 2026-12-22 with no rerun ([decisions](../ml-contributions/README.md#decisions-needed)).
+- Decided by Vignesh on 2026-12-22: the title, contribution type General, CC BY 4.0 for the data and MIT for the code (Appendix D.5), and the impact statement. Neither author qualifies as reciprocal reviewer.
+- **Open: the AI disclosure in `6-conclusion.md`.** ICML requires it to be complete, and it does not count toward the 8 pages. Both authors settle and confirm the wording.
+- **Author review before January 22.** One author reads the full paper, spot-checks each table and works through the Appendix C proofs. The disclosure says the authors reviewed the work.
+- Ask before adding the two rule-executing world models (Lehrach et al., Ki et al.) to the boundary table in `methodology/README.md`. They are cited in Section 2 and listed in the literature review's table.
 - Upload `paper/supplement/supplement.zip`, built by `python paper/supplement/build_supplement.py --checked` (2026-12-21). It leaves out wallet addresses and the transaction hashes and log indices of liquidations, decided at Vignesh's request on 2026-12-21, because the supplement becomes public on acceptance.
 - **Claims narrowed (2026-12-21).** Five passages claimed more than the results show. The bounds are proved, so holding on real books is no longer called evidence for them. The Aave v2 rank correlation (0.25, p = 0.11) is stated as not significant. RQ1 no longer says that nothing else moved, since a secondary test finds movement in borrow growth (p = 0.015). The introduction counts four held-out crises, not five. The sparse gate, not the borrower policy, has the lowest mean rollout error in Section 5.4.
 - **Same liquidator (2026-12-21).** Section 5.2 adds a comparison with the ABM's liquidator in both simulators. It was chosen after both runs had been seen, and borrowers, arbitrage and prices still differ, so the text credits none of them alone. The original Aave v2 result (8% behind, 7% under v6) stays in Table 1, Section 5.2, the introduction and the limitations.
 - **Forecast test (2026-12-21).** The limitations no longer say the bounds were never tested on a learned map. Section 5.2 and Appendix F.10 report the test, and also that the learned borrowers forecast the book worse than borrowers who never act.
-- **Simulator corrected and rerun (2026-12-21, protocol v6).** The learned borrowers lost the first forecast test because of errors in the simulator, found on 2021 data. The paper reports both runs. Every number v6 changed is `[TBD: candidate ...]` again, because the author check covered the v5 values. The type redraw now helps on Aave v2 (Appendix F.3), and the crisis rollouts are slightly worse in most cells (Appendix F.8).
+- **Simulator corrected and rerun (2026-12-21, protocol v6).** The learned borrowers lost the first forecast test because of errors in the simulator, found on 2021 data. The paper reports both runs. Every number v6 changed was compared with its file on 2026-12-22 (above). The type redraw now helps on Aave v2 (Appendix F.3), and the crisis rollouts are slightly worse in most cells (Appendix F.8).

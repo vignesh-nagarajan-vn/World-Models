@@ -56,7 +56,7 @@ Every learned layer trains before 2022-01-01 with the five crisis windows (30 da
 | Reference reserve $X_0$; volatility $\sigma_0$ | 558,565 ETH; 5.9% per day (sparse arm) | Training median WETH/stable depth; Gaussian likelihood, inputs clipped at ±5 s.d. |
 | Sparse gate, price process | [CHECKED: candidate log gas, the USDC peg and 7-day volatility, three of six inputs at the daily step, `w2_real/w2_arb_price_real.md`; author check] | Invariance penalty across half-years; the archived imputed-gas fit kept the peg and 7-day volatility only, `archive_2026-12-06_imputed_gas/w2_real/w2_arb_price_real.md`; the borrower keeps none |
 
-Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table 3) tests that row. [TBD: authors decide whether each fallback stays.]
+Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table 3) tests that row. We keep all three. The data do not identify a replacement, and choosing another value now would mean choosing it after the test results.
 
 ## D.5 The rule-change benchmark card
 
@@ -74,4 +74,4 @@ Each fallback errs in a known direction: the Kyle bound overstates impact, so $\
 
 **Limits.** Most changes follow risk-vendor recommendations posted earlier, so timing is not random and the announcement is the first treatment date. Tests read a multi-asset proposal through one asset. Compound v2 reserve-factor and rate-model logs are incomplete (the collateral tier is complete), and most Aave v3 changes since 2025 executed outside votes.
 
-**License.** The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. [TBD: authors decide the license of the event table, snapshots and panels.]
+**License.** The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. On acceptance we release the event table, snapshots and panels under CC BY 4.0 and the code under the MIT license.

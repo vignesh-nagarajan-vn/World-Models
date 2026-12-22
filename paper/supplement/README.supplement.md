@@ -1,6 +1,6 @@
 # Supplementary material: code, data and results
 
-Code and data for "World Models for Systems with Known Rules and Strategic Agents". Everything runs on a CPU. Paths below that start with `experiments/`, `wmcredit/`, `tests/` or `docs/` are inside `ml-contributions/w1-w2-b1/`.
+Code and data for "World Models with Exact Rules and Learned Strategic Agents". Everything runs on a CPU. Paths below that start with `experiments/`, `wmcredit/`, `tests/` or `docs/` are inside `ml-contributions/w1-w2-b1/`.
 
 ## What is here
 
@@ -51,11 +51,15 @@ Result files are under `experiments/results/`.
 | Section 5.3, the rules alone | `experiments/run_composition.py` | `experiments/results/composition/composition.md` |
 | Section 5.3, the frozen test | `experiments/run_g1_compound.py`, frozen in `experiments/g1_confirmatory_protocol.json` | `experiments/results/g1_positions/g1_compound_confirmatory/g1_compound.md` |
 | Table F.8 | `experiments/run_rq1_rule_learner.py`, frozen in `experiments/rq1_rule_learner_protocol.json` | `experiments/results/rq1_rule_learner/rule_learner.md` |
+| Table F.8, the shared-weight learner | `experiments/run_rq1_rule_learner_sets.py`, fixed in `experiments/rule_learner_sets_protocol.json` | `experiments/results/rq1_rule_learner_sets/sets.md` |
 | Section 5.3 and F.11, the behavioral split | `experiments/run_real_e1.py` | `experiments/results/real_e1/e1.md` |
 | Table 2 (likelihoods), Table F.1 (rollouts) | `experiments/run_real_e2.py`, `experiments/aggregate_real_e2_seeds.py` | `experiments/results/real_e2/e2.md`, `experiments/results/real_e2_seeds/seeds.md` |
 | Table 3, Appendix F.6 | `experiments/run_real_ablations.py`, `experiments/real_ablation_tail_check.py` | `experiments/results/real_ablations/ablations.md`, `experiments/results/real_ablations/tail_check.md` |
 | Section 5.2 and Appendix F.12, same liquidator | `experiments/check_real_e3_same_liquidator.py` | `experiments/results/real_e3_seeds/same_liquidator.md` |
+| Section 5.2 and Table F.12, which test states carry the comparison | `experiments/check_real_e3_windows.py` | `experiments/results/real_e3_windows/windows.md` |
+| Appendix F.12, agents refitted on resampled addresses | `experiments/run_real_e3_refits.py`, fixed in `experiments/refit_protocol.json` | `experiments/results/real_e3_refits/refits.md` |
 | Appendix F.10, one-month forecasts | `experiments/run_real_m1_forecast.py`, fixed in `experiments/m1_forecast_protocol.json` | `experiments/results/real_m1_forecast/m1_forecast.md` |
+| Appendix F.10, against forecasting no cascade | `experiments/check_real_m1_null.py` | `experiments/results/real_m1_forecast/null_forecast.md` |
 | Table F.3 | `experiments/run_real_e3_types.py` | `experiments/results/real_e3_types/types.md` |
 | Appendix F.4 | `experiments/run_real_e2.py --extra-crisis` | `experiments/results/real_e2_extra/seeds.md` |
 | Appendix F.5 | the same scripts on the earlier gas series | `experiments/results/archive_2026-12-06_imputed_gas/` |

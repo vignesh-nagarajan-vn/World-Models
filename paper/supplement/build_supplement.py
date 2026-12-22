@@ -39,7 +39,7 @@ INCLUDE = [
     W + "docs/data_schema.md", W + "docs/experiment_methods.md", W + "docs/W1_protocol_layer.md", W + "docs/M1_borrower_diagnosis.md",
     W + "experiments/diagnose_borrowers_2021/*",
     *(R + d + "/*" for d in ("w1_real", "g1_positions", "d1_aws", "d1_gas", "d1_prices", "dex_panel", "real_cascades", "real_maps",
-                             "composition", "position_snapshots", "action_panel", "w2_real", "real_e*", "real_m1_forecast", "rq1_rule_learner",
+                             "composition", "position_snapshots", "action_panel", "w2_real", "real_e*", "real_m1_forecast", "rq1_rule_learner*",
                              "real_ablations", "archive_*")),
 ]
 EXCLUDE = ["*.log", "*.gitkeep", G + "raw/defillama/*", G + "scripts/outcomes_llama.py", G + "out/outcome_check*",   # an early pilot, not in the paper

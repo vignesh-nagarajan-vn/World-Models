@@ -25,12 +25,12 @@ The model has three layers. An exact protocol layer executes the contracts with 
 
 \begin{enumerate}
 \item \textbf{A world model for rule-governed multi-agent systems.} Exact rules with agent policies learned from per-address data, tested against a hand-coded simulator and learned sequence models.
-\item \textbf{A theory of cascade prediction error, measured on real books.} Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past criticality, and gives aggregate models an error floor. We estimate $\lambda$ on exact liquidation maps and find that the largest of 2,976 real cascades start near criticality. \cand{In a test fixed in advance, forecast error grows with map error and $\lambda$ as the theory predicts}.
+\item \textbf{A theory of cascade prediction error, measured on real books.} Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past criticality, and gives aggregate models an error floor. We estimate $\lambda$ on exact liquidation maps and find that the largest of 2,976 real cascades start near criticality. In a test fixed in advance, forecast errors rank across months as the theory predicts on both protocols, though on Compound v2 their mean does not rise with $\lambda$.
 \item \textbf{A benchmark of real rule changes.} 77 governance proposals on four protocols, with exact rules before and after, per-position outcomes on two of them, and a confirmatory sample frozen before its outcomes existed.
 \item \textbf{Evidence on all three questions.}
 \begin{itemize}
-\item RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. \cand{With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 25\% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 7\% on Aave v2.}
-\item RQ1: \cand{In pooled tests frozen before their data existed, liquidations respond to rule changes as the rules predict, and three other outcomes show no significant shift. A classifier trained on exact labels finds none of the 504 borrowers affected.}
+\item RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 25\% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 7\% on Aave v2.
+\item RQ1: In pooled tests frozen before their data existed, liquidations respond to rule changes as the rules predict, and three other outcomes show no significant shift. A classifier trained on exact labels finds none of the 504 borrowers affected. \cand{A network that shares its weights across assets finds 81\% of them and flags 105 others}
 \item RQ2: The sparse interface keeps three of six inputs and improves the price process over no inputs on three of four held-out crises.
 \end{itemize}
 \end{enumerate}

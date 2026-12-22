@@ -40,9 +40,9 @@ The code says what each participant may do, not what they will do. That part we 
 
 Outside forces such as market volatility also matter, and a model that reads too many of them can latch onto patterns that fail in the next crisis. The interface therefore has to choose. The exchange log return on day $t$ is a heteroskedastic Gaussian,
 
-$$r_t = \mu + \psi\, \frac{q_{t-1}}{X_0} + \exp\big(s_0 + w^{\top}\tilde x_t\big)\,\varepsilon_t,$$
+$$r_t = a_0 + \psi\, \frac{q_{t-1}}{X_0} + \exp\big(s_0 + w^{\top}\tilde x_t\big)\,\varepsilon_t,$$
 
-where $\varepsilon_t$ is standard normal, $q_{t-1}$ is the previous day's arbitrage flow, $\psi$ the permanent impact per unit of flow over the reference reserve $X_0$, and $\tilde x_t$ the gated inputs. Six lagged inputs are candidates: the gas price, the stablecoin peg, 7-day volatility, block congestion, the ETH return and the DEX share of volume. The gate is one sigmoid per consumer and input, trained with its consumer under an L1 penalty and a variance-of-risk penalty across half-years (Krueger et al., 2021). [CHECKED: candidate: it keeps three of the six inputs for the price process, gas, the peg and volatility (w2_arb_price_real.md, daily table), and nothing for the borrower, whose panel carries four of the six (w2_borrower_real_history.md); author check.] RQ2 compares this gate with all inputs open and all closed.
+where $a_0$ and $s_0$ are intercepts, $\varepsilon_t$ is standard normal, $q_{t-1}$ is the previous day's arbitrage flow, $\psi$ the permanent impact per unit of flow over the reference reserve $X_0$, and $\tilde x_t$ the gated inputs. Six lagged inputs are candidates: the gas price, the stablecoin peg, 7-day volatility, block congestion, the ETH return and the DEX share of volume. The gate is one sigmoid per consumer and input, trained with its consumer under an L1 penalty and a variance-of-risk penalty across half-years (Krueger et al., 2021). [CHECKED: candidate: it keeps three of the six inputs for the price process, gas, the peg and volatility (w2_arb_price_real.md, daily table), and nothing for the borrower, whose panel carries four of the six (w2_borrower_real_history.md); author check.] RQ2 compares this gate with all inputs open and all closed.
 
 ## 3.5 Fitting
 

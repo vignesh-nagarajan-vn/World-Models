@@ -66,7 +66,7 @@ Sparse gate, price process & log gas, the USDC peg and 7-day volatility, three o
 \end{tabular}
 \end{table}
 
-Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table~\ref{tab:3}) tests that row.
+Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table~\ref{tab:3}) tests that row. We keep all three. The data do not identify a replacement, and choosing another value now would mean choosing it after the test results.
 
 \subsection{The Rule-change Benchmark Card}\label{app:D.5}
 
@@ -84,4 +84,4 @@ Each fallback errs in a known direction: the Kyle bound overstates impact, so $\
 
 \textbf{Limits.} Most changes follow risk-vendor recommendations posted earlier, so timing is not random and the announcement is the first treatment date. Tests read a multi-asset proposal through one asset. Compound v2 reserve-factor and rate-model logs are incomplete (the collateral tier is complete), and most Aave v3 changes since 2025 executed outside votes.
 
-\textbf{License.} The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed.
+\textbf{License.} The chain data are public, the exchange price dump may be redistributed, and the address-book files are MIT licensed. On acceptance we release the event table, snapshots and panels under CC BY 4.0 and the code under the MIT license.
