@@ -41,9 +41,9 @@ ordered by (block, log_index). Types and fields:
 
 Where the chain data comes from is a D1 decision (archive node, Dune, The
 Graph, BigQuery). `docs/W1_protocol_layer.md` lists the exact fields each
-source must provide. In this session no chain host was reachable, so the
-harness is validated on engine-generated histories (`tests/test_replay.py`)
-and the real replay remains to be run once data access exists.
+source must provide. The harness is validated on engine-generated histories
+(`tests/test_replay.py`), and `experiments/run_w1_real_replay.py` runs the
+real mainnet replay.
 """
 from __future__ import annotations
 

@@ -27,7 +27,7 @@ ARMS = ("none", "dense", "sparse")
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--runs", nargs="*", default=sorted(glob.glob(os.path.join(HERE, "results", "real_e2_seed*"))))
+    ap.add_argument("--runs", nargs="*", default=sorted(glob.glob(os.path.join(HERE, "results", "real_e2_seed[0-9]*"))))
     ap.add_argument("--out", default=os.path.join(HERE, "results", "real_e2_seeds"))
     a = ap.parse_args(argv)
     runs = [json.load(open(os.path.join(r, "e2.json"), encoding="utf-8")) for r in a.runs if os.path.exists(os.path.join(r, "e2.json"))]

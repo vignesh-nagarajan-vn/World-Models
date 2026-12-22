@@ -32,8 +32,8 @@ The step is one UTC day, the outcome horizon 7 days, the sequence context and ta
 
 \begin{itemize}
 \item \textbf{Training.} Days before 2022-01-01, minus 30 days either side of the five crises: 2020-03-12, 2022-05-09, 2022-11-08, 2023-03-11 and 2023-07-30.
-\item \textbf{Validation.} The last four monthly snapshot windows ending before 2022-01-01, outside crises \cand{2021-09-01 to 2021-12-01 on both protocols}. The sequence baselines train before the first and stop early on the days from it.
-\item \textbf{Test states (RQ3).} Monthly snapshots from 2022 on whose window overlaps a held-out crisis, plus the saved pre-cascade snapshots from 2022 on \cand{13 Aave v2 and 14 Compound v2}.
+\item \textbf{Validation.} The last four monthly snapshot windows ending before 2022-01-01, outside crises 2021-09-01 to 2021-12-01 on both protocols. The sequence baselines train before the first and stop early on the days from it.
+\item \textbf{Test states (RQ3).} Monthly snapshots from 2022 on whose window overlaps a held-out crisis, plus the saved pre-cascade snapshots from 2022 on 13 Aave v2 and 14 Compound v2.
 \item \textbf{Held-out crises (RQ2).} Leave-one-out over Terra, FTX, the USDC depeg and the Curve exploit, all after the training end, so one set of fits serves every fold. Black Thursday lies inside the training period, masked from every fit, on Compound v2 only.
 \item \textbf{Events (RQ1).} Each clean, large collateral-parameter change with a snapshot at its block, the model refitted on data before the event's year, and the 19 nearest monthly placebos outside crises and over 7 days from any event. Wind-downs (threshold or LTV at 1\% or less) form a separate stratum.
 \end{itemize}
@@ -69,7 +69,7 @@ The sequence models see the aggregate protocol state, the six exogenous inputs a
 \item \textbf{Cascade.} Consecutive days with at least one liquidation, size the summed USD debt repaid; realized cascades are counted once over the covered days. Descriptive statistics use a 6-hour quiet gap.
 \item \textbf{Hill index.} On the largest 10\% of cascade sizes, at least 5, with a 400-draw bootstrap interval; degenerate when every cascade has one size.
 \item \textbf{CVaR.} At the highest level the realized sample supports with 10 tail points, capped at 0.99.
-\item \textbf{Upper-tail KS.} Distance between model and realized cascade sizes above the realized 90\% quantile, with a 999-draw permutation p and a Fisher test on how often each reaches the tail.
+\item \textbf{Upper-tail KS.} Distance between model and realized cascade sizes above the 90\% quantile of the two samples pooled, with a 999-draw permutation p and a Fisher test on how often each reaches the tail.
 \item \textbf{Placebo p (RQ1).} Rank of the event residual among 19 placebos \citep{abadie2010synthetic}, floor 0.05; Bonferroni over liquidated and borrowed volume at 0.10, then Benjamini-Hochberg at q = 0.10 across assessable events.
 \item \textbf{Overlap verdicts (RQ1).} Off support when over 2\% of simulated agent observations fall outside the training range widened by 5\%; poor overlap when $\sqrt{1+\chi^2}$, from a classifier density ratio \citep{bickel2009covariate}, exceeds twice the placebo median; or too few placebos.
 \end{itemize}
@@ -89,7 +89,7 @@ The borrower, liquidator, arbitrageur and price-process checkpoints are fixed, a
 Everything runs on CPU. The learned layers are fitted once, so the sequence baselines dominate the cost of the cascade experiment.
 
 \begin{itemize}
-\item \textbf{Cascade tails, one protocol and seed.} It takes \cand{8 to 12 minutes}. The RSSM takes most of it, \cand{338 to 421 seconds over four candidates}, against \cand{38 to 46 for the transformer and under a minute for each of the others}.
-\item \textbf{Data and agent fits, once.} The log extract takes \cand{3 hours, the exact replay 15 minutes and the exchange prices 50 minutes}. The action panel takes \cand{14 minutes, the borrower fits an hour, and the arbitrageur and price process 10 minutes}.
+\item \textbf{Cascade tails, one protocol and seed.} It takes 8 to 12 minutes. The RSSM takes most of it, 338 to 421 seconds over four candidates, against 38 to 46 for the transformer and under a minute for each of the others.
+\item \textbf{Data and agent fits, once.} The log extract takes 3 hours, the exact replay 15 minutes and the exchange prices 50 minutes. The action panel takes 36 minutes, the borrower fits an hour, and the arbitrageur and price process 10 minutes.
 \item \textbf{The behavioral split, the rule learner and the ablations.} Each takes under a minute per event, or per row and seed.
 \end{itemize}

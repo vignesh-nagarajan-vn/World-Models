@@ -59,10 +59,21 @@ Paper-only citations, checked on 2026-12-21: Lucas (1976), Engle and Hendry (199
 - **Learned against hand-coded agents (2026-12-21).** The abstract no longer says the two match on Aave v2: the hand-coded simulator is ahead there in all five seeds.
 - **Which configuration Table 1 scores (2026-12-21).** Validation picks our model's input setting per seed and never picked the proposed one (sparse gate with history). The caption and Appendix F.12 now say so, with the proposed setting scored on its own; every CRPS ranking holds.
 
+## Number check, 2026-12-21
+
+Vignesh checked the numbers and Claude compared them with their result files the same day. A checked value is written `[CHECKED: candidate ..., file; author check]`, which prints in black and keeps its source. The comparison changed these:
+
+- **Section 5.3, the rules alone.** The debt counts are at the execution block. The text said the announcement block, where they are $0.97M and $20.29M.
+- **Section 5.3 and Appendix F.9, the frozen test.** Its second primary analysis, the per-event rule, did not pass. The paper now says so and gives the secondary tests.
+- **Section 5.4 and Appendix F.1.** The borrower's held-out likelihood is 1% to 8% worse under the sparse gate, now stated.
+- **Appendix E.4.** The upper-tail KS uses the 90% quantile of the pooled samples, as the code and Appendix F.12 have it.
+- **Table D.2 and Appendix E.6.** Daily volatility is 5.9% and the action panel takes 36 minutes.
+- **Appendix F.8.** The $98 billion example came from a run whose output was not saved, so the numbers are gone.
+
 ## Before submission
 
-- Author check of every `[TBD: candidate ...]` placeholder against its file; build `main-check.tex` to see them in red.
+- Any number added from here on starts as `[TBD: candidate ...]` and prints in red in `main-check.tex` until an author has checked it.
 - Decide whether Table 1 adopts the type redraw of Appendix F.3.
 - Decide the remaining fallbacks and sensitivities listed under [decisions](../ml-contributions/README.md#decisions-needed), then rerun and refreeze if any changes.
 - Decide the wording of the impact statement and the AI disclosure in `6-conclusion.md`. ICML 2027 requires both, and they do not count toward the 8 pages.
-- Assemble the anonymized supplementary material that the reproducibility statement promises.
+- Upload `paper/supplement/supplement.zip`, built by `python paper/supplement/build_supplement.py --checked` (2026-12-21). It leaves out wallet addresses and the transaction hashes and log indices of liquidations, decided at Vignesh's request on 2026-12-21, because the supplement becomes public on acceptance.

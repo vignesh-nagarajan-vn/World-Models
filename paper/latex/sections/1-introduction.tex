@@ -4,7 +4,7 @@ A world model is a learned simulator of how an environment responds to actions \
 
 Many systems have a structure that games and robots lack: the rules are known code, and the agents are strategic. Payment networks, auctions, exchanges and lending protocols all compute each participant's options from a published rulebook. A world model can then execute the rules exactly and learn only the agents. This paper asks what that buys, for tails and for rule changes.
 
-We build such a model for on-chain lending. DeFi is the testbed, not the subject: it is a strategic multi-agent system whose rules, actions and interventions are all fully observed. Lending protocols such as Aave and Compound are public smart contracts, and every deposit, borrow, repayment and liquidation is attributed to an address. We reproduce at least \cand{99.6\%} of the \cand{53,000} liquidations we can price on Aave v2 and Compound v2 from 2019 to 2024 to the smallest token unit. Between 2020 and 2026 governance made 77 clean changes to loan-to-value ratios or liquidation thresholds, outside every crisis window. Five dated crises provide regime shifts.
+We build such a model for on-chain lending. DeFi is the testbed, not the subject: it is a strategic multi-agent system whose rules, actions and interventions are all fully observed. Lending protocols such as Aave and Compound are public smart contracts, and every deposit, borrow, repayment and liquidation is attributed to an address. We reproduce at least 99.6\% of the 53,000 liquidations we can price on Aave v2 and Compound v2 from 2019 to 2024 to the smallest token unit. Between 2020 and 2026 governance made 77 clean changes to loan-to-value ratios or liquidation thresholds, outside every crisis window. Five dated crises provide regime shifts.
 
 The model has three layers. An exact protocol layer executes the contracts with no learned parameters. Learned policies for borrowers, liquidators and arbitrageurs see the market only through what the protocol computes for each agent, such as its health factor. A sparse interface learns which external inputs, such as volatility and gas prices, enter. We ask three questions:
 
@@ -23,13 +23,13 @@ The model has three layers. An exact protocol layer executes the contracts with 
 
 \begin{enumerate}
 \item \textbf{A world model for rule-governed multi-agent systems.} Exact rules with agent policies learned from per-address data, tested against a hand-coded simulator and learned sequence models.
-\item \textbf{A theory of cascade prediction error, tested on real cascades.} Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past criticality, and gives aggregate models an error floor. We test it on exact liquidation maps and \cand{2,976} real cascades.
+\item \textbf{A theory of cascade prediction error, tested on real cascades.} Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past criticality, and gives aggregate models an error floor. We test it on exact liquidation maps and 2,976 real cascades.
 \item \textbf{A benchmark of real rule changes.} 77 governance proposals on four protocols, with exact rules before and after, per-position outcomes on two of them, and a confirmatory sample frozen before its outcomes existed.
 \item \textbf{Evidence on all three questions.}
 \begin{itemize}
-\item RQ3: \cand{Real markets run close to criticality before their largest cascades, and the theory's bounds hold on every held-out book. Models with the full position map have the lowest forecast error, and learned agents beat hand-coded ones on Compound v2 and trail them by 8\% on Aave v2.}
-\item RQ1: \cand{In a test frozen before its data existed, positions respond to rule changes where the rules move them and nowhere we can detect otherwise. A classifier trained on exact labels finds none of the 504 borrowers affected.}
-\item RQ2: \cand{The sparse interface keeps three of six inputs and improves the price process over no inputs on three of four held-out crises.}
+\item RQ3: Real markets run close to criticality before their largest cascades, and the theory's bounds hold on every held-out book. Models with the full position map have the lowest forecast error, and learned agents beat hand-coded ones on Compound v2 and trail them by 8\% on Aave v2.
+\item RQ1: In pooled tests frozen before their data existed, positions respond to rule changes where the rules move them and nowhere we can detect otherwise. A classifier trained on exact labels finds none of the 504 borrowers affected.
+\item RQ2: The sparse interface keeps three of six inputs and improves the price process over no inputs on three of four held-out crises.
 \end{itemize}
 \end{enumerate}
 

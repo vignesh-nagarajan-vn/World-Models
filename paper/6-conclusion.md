@@ -7,7 +7,7 @@ until an author has checked it; nothing comes from the synthetic results. Earlie
 
 ## 6.1 Limitations
 
-**Tail size.** Simulated tail losses are about half the realized ones on Aave v2 and more than twice them on Compound v2 [TBD: author check, Table 1]. Training excludes every crisis, so the agents do not learn how large borrowers defend a position in a crash. **Fitted constants.** Three constants take stated values (Appendix D), so every $\hat\lambda$ is an upper bound and the Compound v2 liquidator row of Table 4 tests a fallback as much as the learning. **Order of events.** Two simulator inputs were corrected after test results had been seen, one of them through a diagnosis on the test windows; Appendices F.5 and F.8 report the runs they replaced. **Behavior after rule changes.** With 19 placebo windows per event the behavioral split cannot rule a response in or out, and five of twelve Aave v2 events hint at one [TBD: author check, Section 5.3]. **Scope.** A daily step hides intraday cascades and oracle timing, the data cover one chain and two protocols, and the theory treats a cascade as a static fixed point with no agent response inside it. The bounds are tested on the measured error of a two-asset map, not on a learned map.
+**Tail size.** Simulated tail losses are about half the realized ones on Aave v2 and more than twice them on Compound v2 [CHECKED: author check, Table 1]. Training excludes every crisis, so the agents do not learn how large borrowers defend a position in a crash. **Fitted constants.** Three constants take stated values (Appendix D), so every $\hat\lambda$ is an upper bound and the Compound v2 liquidator row of Table 4 tests a fallback as much as the learning. **Order of events.** Two simulator inputs were corrected after test results had been seen, one of them through a diagnosis on the test windows; Appendices F.5 and F.8 report the runs they replaced. **Behavior after rule changes.** With 19 placebo windows per event the behavioral split cannot rule a response in or out, and five of twelve Aave v2 events hint at one [CHECKED: author check, Section 5.3]. **Scope.** A daily step hides intraday cascades and oracle timing, the data cover one chain and two protocols, and the theory treats a cascade as a static fixed point with no agent response inside it. The bounds are tested on the measured error of a two-asset map, not on a learned map.
 
 ## 6.2 Conclusion
 
@@ -19,7 +19,7 @@ Appendix E gives the code, the keyless extraction of every protocol log from a p
 
 ## Impact Statement
 
-This paper studies how lending markets behave under stress and under rule changes. Better cascade prediction can help the people who set risk parameters, and the same map of liquidation thresholds could help someone trigger or front-run liquidations. All data are public chain records keyed by pseudonymous address. We report aggregates only, and we make no attempt to identify any address. [TBD: authors decide on this wording.]
+This paper studies how lending markets behave under stress and under rule changes. Better cascade prediction can help the people who set risk parameters, and the same map of liquidation thresholds could help someone trigger or front-run liquidations. All data are public chain records keyed by pseudonymous address. The paper reports aggregates only, the supplementary material carries numbers in place of wallet addresses, and we make no attempt to identify any address. [TBD: authors decide on this wording.]
 
 ## AI Disclosure Statement
 

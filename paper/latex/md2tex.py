@@ -7,7 +7,8 @@ The Markdown files stay the source: edit them, never sections/*.tex. What it doe
   citations     "(Lucas, 1976)" and "Todd and Wolpin (2006)" become \\citep and \\citet, matched on the authors and year of
                 the .bib entries; one that matches nothing stops the build
   references    "Section 4.1", "Appendix F.7", "Table 3" and "Figure 1" become \\ref links
-  placeholders  "[TBD: candidate 13, real_e3/e3.md; author check]" prints the value in red (\\cand) without its source file;
+  placeholders  "[TBD: candidate 13, real_e3/e3.md; author check]" prints the value in red (\\cand) without its source file, and
+                "[CHECKED: ...]", the same once an author has checked it, in black;
                 an open author decision prints nothing. Both are listed in build_report.txt, so nothing disappears unseen
 """
 from __future__ import annotations
@@ -71,11 +72,12 @@ def clean(s: str) -> str:
 def placeholders(s: str, where: str) -> str:
     out, i = "", 0
     while True:
-        j = s.find("[TBD", i)
+        j = min((x for x in (s.find("[TBD", i), s.find("[CHECKED:", i)) if x >= 0), default=-1)
         if j < 0:
             return out + s[i:]
         k = balanced(s, j)
-        raw = re.sub(r"^\[TBD:?\s*", "", s[j:k - 1])
+        done = s.startswith("[CHECKED:", j)                          # an author has checked the value: printed in black
+        raw = re.sub(r"^\[(?:TBD|CHECKED):?\s*", "", s[j:k - 1])
         if raw.startswith("pending"):
             val = ""; report.append(f"PENDING {where}: {raw[:300]}")
         elif "authors decide" in raw and "candidate" not in raw:
@@ -85,7 +87,7 @@ def placeholders(s: str, where: str) -> str:
                 val = "@@C" + clean(head) + "@@E"
         else:
             val = clean(raw)
-            report.append(f"VALUE   {where}: {raw[:200]!r} -> {val[:200]!r}")
+            report.append(f"{'CHECKED' if done else 'VALUE  '} {where}: {raw[:200]!r} -> {val[:200]!r}")
             if val and len(val) > 60 and val[-1] not in ".:" and re.match(r"\s+[A-Z*\[]|\s*$|\n(?:\n|- |\d)", s[k: k + 3]) and re.search(r"(?:^|[.*:]\s*)$", s[i:j]):
                 val += "."                                          # the placeholder was a whole sentence
             if val and val[0].islower() and re.search(r"(?:^|\. |RQ\d: |\n\n)$", s[i:j]) and " " in val:
@@ -98,6 +100,8 @@ def placeholders(s: str, where: str) -> str:
             val = val[:-4] + "@@E"
         if not val:
             out = out.rstrip(" ") + (" " if nxt not in ("", ".", ",", ";", ")", "\n") else "")
+        if j >= 0 and s.startswith("[CHECKED:", j):
+            val = val.replace("@@C", "").replace("@@E", "")
         out += val
         i = k
 
