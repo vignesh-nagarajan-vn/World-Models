@@ -1,23 +1,23 @@
 {
  "aave_v2": {
-  "assessable": 4,
+  "assessable": 7,
   "floor": 0.1,
   "floor_max": 0.1,
-  "needed": 4,
+  "needed": 7,
   "detections": 1,
-  "expected": 0.4,
-  "binomial_p": 0.34390000000000004
+  "expected": 0.7000000000000001,
+  "binomial_p": 0.5217031000000001
  },
  "compound_v2": {
   "assessable": 0
  },
  "both (pooled)": {
-  "assessable": 4,
+  "assessable": 7,
   "floor": 0.1,
   "floor_max": 0.1,
-  "needed": 4,
+  "needed": 7,
   "detections": 1,
-  "expected": 0.4,
-  "binomial_p": 0.34390000000000004
+  "expected": 0.7000000000000001,
+  "binomial_p": 0.5217031000000001
  }
 }

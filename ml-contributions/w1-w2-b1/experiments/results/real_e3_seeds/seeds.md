@@ -8,9 +8,9 @@ Seeds: [0, 1, 2, 3, 4]. Realised cascades over the test days: 40, Hill 0.77.
 
 | Model | Test scaled CRPS | Hill | KS upper | Cascades | Selected configurations |
 | --- | --- | --- | --- | --- | --- |
-| world_model | 3.68 [3.50, 3.85] | 0.87 [0.66, 1.09] | 0.36 [0.22, 0.50] | 424 [391, 457] | {"arm": "dense+history"} x2; {"arm": "sparse"} x2; {"arm": "none+history"} x1 |
-| abm | 3.42 [3.18, 3.67] | 1.06 [0.82, 1.30] | 0.40 [0.32, 0.48] | 332 [317, 346] | {"repay_frac": 0.3, "topup_frac": 0.5} x4; {"repay_frac": 0.5, "topup_frac": 0.25} x1 |
-| aggregate_borrower | 4.45 [4.41, 4.49] | n/a | n/a | 0 [-0, 1] | {"arm": "sparse+history"} x5 |
+| world_model | 3.65 [3.51, 3.79] | 0.85 [0.66, 1.03] | 0.27 [0.17, 0.37] | 395 [374, 416] | {"arm": "sparse+history"} x2; {"arm": "dense+history"} x2; {"arm": "sparse"} x1 |
+| abm | 3.42 [3.18, 3.67] | 1.06 [0.79, 1.32] | 0.40 [0.30, 0.50] | 332 [319, 346] | {"repay_frac": 0.3, "topup_frac": 0.5} x4; {"repay_frac": 0.5, "topup_frac": 0.25} x1 |
+| aggregate_borrower | 4.46 [4.46, 4.46] | 1.27 (1 seed) | n/a | 1 [-2, 4] | {"arm": "sparse+history"} x5 |
 | rssm | 3.87 [3.56, 4.19] | n/a | n/a | n/a | {"lr": 0.0003, "width": 128} x1; {"lr": 0.001, "width": 64} x2; {"lr": 0.001, "width": 128} x1; {"lr": 0.0003, "width": 64} x1 |
 | transformer | 4.25 [3.27, 5.22] | n/a | n/a | n/a | {"lr": 0.0002, "width": 32} x2; {"lr": 0.0005, "width": 32} x2; {"lr": 0.0005, "width": 64} x1 |
 | hawkes | 4.44 [4.37, 4.50] | 6.07 (1 seed) (degenerate in 3) | 1.00 (1 seed) | 52 [-9, 113] | {"window": "all_pre_2022"} x2; {"window": "last_180"} x3 |
@@ -22,9 +22,9 @@ Seeds: [0, 1, 2, 3, 4]. Realised cascades over the test days: 53, Hill 0.49.
 
 | Model | Test scaled CRPS | Hill | KS upper | Cascades | Selected configurations |
 | --- | --- | --- | --- | --- | --- |
-| world_model | 4.97 [4.71, 5.23] | 1.04 [0.99, 1.08] | 0.31 [0.20, 0.42] | 508 [456, 561] | {"arm": "none+history"} x1; {"arm": "dense+history"} x1; {"arm": "sparse"} x3 |
-| abm | 5.73 [5.39, 6.08] | 0.80 [0.71, 0.89] | 0.59 [0.52, 0.67] | 217 [194, 239] | {"repay_frac": 0.1, "topup_frac": 0.1} x3; {"repay_frac": 0.3, "topup_frac": 0.5} x2 |
-| aggregate_borrower | 6.55 [6.49, 6.60] | 1.80 [1.69, 1.91] | 1.00 (1 seed) | 6 [-0, 12] | {"arm": "sparse+history"} x3; {"arm": "dense+history"} x2 |
+| world_model | 4.96 [4.64, 5.27] | 1.09 [0.83, 1.34] | 0.32 [0.23, 0.41] | 475 [455, 494] | {"arm": "sparse"} x2; {"arm": "none+history"} x1; {"arm": "sparse+history"} x1; {"arm": "dense+history"} x1 |
+| abm | 5.73 [5.39, 6.07] | 0.81 [0.70, 0.91] | 0.58 [0.47, 0.68] | 217 [194, 240] | {"repay_frac": 0.1, "topup_frac": 0.1} x3; {"repay_frac": 0.3, "topup_frac": 0.5} x2 |
+| aggregate_borrower | 6.58 [6.58, 6.58] | 0.90 (1 seed) | 0.50 [-1.62, 2.62] | 3 [-1, 6] | {"arm": "sparse+history"} x5 |
 | rssm | 6.08 [5.81, 6.34] | n/a | n/a | n/a | {"lr": 0.001, "width": 64} x4; {"lr": 0.001, "width": 128} x1 |
 | transformer | 6.28 [5.65, 6.90] | n/a | n/a | n/a | {"lr": 0.0002, "width": 32} x2; {"lr": 0.0005, "width": 32} x2; {"lr": 0.0005, "width": 64} x1 |
 | hawkes | 6.57 [6.55, 6.58] | 0.56 (1 seed) (degenerate in 4) | 1.00 [1.00, 1.00] | 92 [29, 156] | {"window": "all_pre_2022"} x3; {"window": "last_180"} x1; {"window": "2021"} x1 |

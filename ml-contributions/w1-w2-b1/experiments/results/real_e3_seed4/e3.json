@@ -31,33 +31,33 @@
   "harness": {
    "world_model": {
     "selected_config": {
-     "arm": "none+history"
+     "arm": "dense+history"
     },
     "validation": {
-     "selection_metric": 1.0476885318132014,
+     "selection_metric": 0.9055887929485094,
      "crps": {
-      "liq_volume": 13187025.127098847,
-      "n_liq": 109.435
+      "liq_volume": 10176127.703671131,
+      "n_liq": 111.60499999999999
      },
      "scaled_crps": {
-      "liq_volume": 1.3127001798460705,
-      "n_liq": 0.782676883780332
+      "liq_volume": 1.01298090645896,
+      "n_liq": 0.7981966794380586
      },
      "n_windows": 4
     },
     "test": {
-     "selection_metric": 3.620827283733462,
+     "selection_metric": 3.5993422847236527,
      "crps": {
-      "liq_volume": 23052993.72326892,
-      "n_liq": 691.6753846153845
+      "liq_volume": 22622710.605842896,
+      "n_liq": 691.6561538461539
      },
      "scaled_crps": {
-      "liq_volume": 2.2948063505497416,
-      "n_liq": 4.946848216917183
+      "liq_volume": 2.251973890598698,
+      "n_liq": 4.946710678848609
      },
      "n_windows": 13
     },
-    "validation_spread": 0.10501072164237191
+    "validation_spread": 0.1895337165114741
    },
    "aggregate_borrower": {
     "selected_config": {
@@ -157,30 +157,30 @@
      "repay_frac": 0.3
     },
     "validation": {
-     "selection_metric": 0.9146028010623368,
+     "selection_metric": 0.9144694116929137,
      "crps": {
-      "liq_volume": 12277518.09448488,
-      "n_liq": 84.8775
+      "liq_volume": 12278071.215539876,
+      "n_liq": 84.8325
      },
      "scaled_crps": {
-      "liq_volume": 1.222163456530804,
-      "n_liq": 0.6070421455938697
+      "liq_volume": 1.2222185168724176,
+      "n_liq": 0.6067203065134099
      },
      "n_windows": 4
     },
     "test": {
-     "selection_metric": 3.4988902807946243,
+     "selection_metric": 3.4964611758395687,
      "crps": {
-      "liq_volume": 24532957.787700456,
-      "n_liq": 636.9776923076922
+      "liq_volume": 24504933.857704476,
+      "n_liq": 636.6884615384616
      },
      "scaled_crps": {
-      "liq_volume": 2.4421291223516035,
-      "n_liq": 4.555651439237646
+      "liq_volume": 2.4393394849928236,
+      "n_liq": 4.553582866686314
      },
      "n_windows": 13
     },
-    "validation_spread": 0.020725661343045654
+    "validation_spread": 0.02065471001928665
    },
    "hawkes": {
     "selected_config": {
@@ -244,18 +244,18 @@
    }
   },
   "ledger_fit_seconds": {
-   "world_model": 0.9910285472869873,
-   "aggregate_borrower": 0.21638083457946777,
+   "world_model": 0.877539873123169,
+   "aggregate_borrower": 0.17697381973266602,
    "rssm": 338.7917091846466,
    "transformer": 43.40783095359802,
-   "abm": 30.286282777786255,
-   "hawkes": 0.9972879886627197,
-   "garch": 0.6400928497314453
+   "abm": 23.089934587478638,
+   "hawkes": 0.7796094417572021,
+   "garch": 0.5075898170471191
   },
   "sequence_rows_from": "real_e3_seed4",
   "selected": {
    "world_model": {
-    "arm": "none+history"
+    "arm": "dense+history"
    },
    "aggregate_borrower": {
     "arm": "sparse+history"
@@ -299,19 +299,19 @@
     ],
     "jump_freq_real": 0.05,
     "n_real": 40,
-    "n_model": 429,
-    "hill_model": 1.0411628231157621,
-    "cvar_model": 9534949.36776116,
+    "n_model": 381,
+    "hill_model": 0.8018251717955773,
+    "cvar_model": 34635587.80987158,
     "hill_model_ci": [
-     0.7419604279265674,
-     1.3773786172432618
+     0.6420220120252812,
+     1.136589316186108
     ],
     "cvar_model_ci": [
-     6102741.164353033,
-     13835725.386565857
+     22394690.996624798,
+     50914940.57395781
     ],
-    "ks_upper": 0.5224358974358975,
-    "jump_freq_model": 0.002331002331002331
+    "ks_upper": 0.17857142857142855,
+    "jump_freq_model": 0.026246719160104987
    },
    "aggregate_borrower": {
     "cvar_level": 0.75,
@@ -355,19 +355,19 @@
     ],
     "jump_freq_real": 0.05,
     "n_real": 40,
-    "n_model": 344,
-    "hill_model": 0.9403989939499703,
-    "cvar_model": 54643352.43815533,
+    "n_model": 346,
+    "hill_model": 0.9379611355139255,
+    "cvar_model": 54084028.9257603,
     "hill_model_ci": [
-     0.767869985465968,
-     1.3822803264577157
+     0.7695724761782624,
+     1.3953582348501106
     ],
     "cvar_model_ci": [
-     38734218.97038826,
-     73920856.16634966
+     37624706.74981465,
+     71239577.22840552
     ],
-    "ks_upper": 0.4,
-    "jump_freq_model": 0.040697674418604654
+    "ks_upper": 0.37142857142857144,
+    "jump_freq_model": 0.04046242774566474
    },
    "hawkes": {
     "cvar_level": 0.75,
@@ -435,11 +435,11 @@
     "run_length_max": 36
    },
    "world_model": {
-    "day_share_with_liquidation": 0.7153846153846154,
-    "runs": 429,
-    "run_length_median": 2.0,
-    "run_length_p90": 8.0,
-    "run_length_max": 27
+    "day_share_with_liquidation": 0.7803418803418803,
+    "runs": 381,
+    "run_length_median": 3.0,
+    "run_length_p90": 11.0,
+    "run_length_max": 30
    },
    "aggregate_borrower": {
     "day_share_with_liquidation": 0.0,
@@ -449,8 +449,8 @@
     "run_length_max": null
    },
    "abm": {
-    "day_share_with_liquidation": 0.297008547008547,
-    "runs": 344,
+    "day_share_with_liquidation": 0.29957264957264956,
+    "runs": 346,
     "run_length_median": 1.0,
     "run_length_p90": 4.0,
     "run_length_max": 10
@@ -1466,7 +1466,7 @@
    "breach_error_over_L_eta_max": 0.34920883943356296
   },
   "seed": 4,
-  "seconds": 717
+  "seconds": 458
  },
  "compound_v2": {
   "protocol": "compound_v2",
@@ -1504,60 +1504,60 @@
      "arm": "sparse"
     },
     "validation": {
-     "selection_metric": 0.6605936554316967,
+     "selection_metric": 0.6423612162125947,
      "crps": {
-      "liq_volume": 4931227.312462515,
-      "n_liq": 20.78
+      "liq_volume": 4402386.837646989,
+      "n_liq": 25.307499999999997
      },
      "scaled_crps": {
-      "liq_volume": 0.9975433059190175,
-      "n_liq": 0.3236440049443758
+      "liq_volume": 0.890563594353496,
+      "n_liq": 0.39415883807169344
      },
      "n_windows": 4
     },
     "test": {
-     "selection_metric": 4.818930564090727,
+     "selection_metric": 4.943955079782373,
      "crps": {
-      "liq_volume": 17115618.7386704,
-      "n_liq": 396.5078571428571
+      "liq_volume": 21062865.366555385,
+      "n_liq": 361.2942857142857
      },
      "scaled_crps": {
-      "liq_volume": 3.4623370243495626,
-      "n_liq": 6.175524103831891
+      "liq_volume": 4.260829813458442,
+      "n_liq": 5.627080346106304
      },
      "n_windows": 14
     },
-    "validation_spread": 0.4063593703141992
+    "validation_spread": 0.27593747104903477
    },
    "aggregate_borrower": {
     "selected_config": {
-     "arm": "dense+history"
+     "arm": "sparse+history"
     },
     "validation": {
-     "selection_metric": 0.8433072033071649,
+     "selection_metric": 0.8612496327315387,
      "crps": {
-      "liq_volume": 5935220.723107138,
-      "n_liq": 31.2025
+      "liq_volume": 6108955.800163819,
+      "n_liq": 31.25
      },
      "scaled_crps": {
-      "liq_volume": 1.2006422187280505,
-      "n_liq": 0.4859721878862794
+      "liq_volume": 1.2357872753518286,
+      "n_liq": 0.48671199011124844
      },
      "n_windows": 4
     },
     "test": {
-     "selection_metric": 6.544384150393703,
+     "selection_metric": 6.57812667928291,
      "crps": {
-      "liq_volume": 29131048.192635383,
-      "n_liq": 462.0171428571429
+      "liq_volume": 29460472.352332857,
+      "n_liq": 462.07142857142856
      },
      "scaled_crps": {
-      "liq_volume": 5.8929512426909865,
-      "n_liq": 7.195817058096416
+      "liq_volume": 5.959590812212293,
+      "n_liq": 7.196662546353522
      },
      "n_windows": 14
     },
-    "validation_spread": 0.01794242942437374
+    "validation_spread": 0.0
    },
    "rssm": {
     "selected_config": {
@@ -1627,30 +1627,30 @@
      "repay_frac": 0.1
     },
     "validation": {
-     "selection_metric": 0.7432516134460215,
+     "selection_metric": 0.7433961270709697,
      "crps": {
-      "liq_volume": 5309783.724550785,
-      "n_liq": 26.4775
+      "liq_volume": 5313907.211720053,
+      "n_liq": 26.442500000000003
      },
      "scaled_crps": {
-      "liq_volume": 1.0741218919105844,
-      "n_liq": 0.4123813349814587
+      "liq_volume": 1.0749560365894053,
+      "n_liq": 0.4118362175525341
      },
      "n_windows": 4
     },
     "test": {
-     "selection_metric": 5.398716124969826,
+     "selection_metric": 5.397355614148111,
      "crps": {
-      "liq_volume": 23862123.637225833,
-      "n_liq": 383.3335714285714
+      "liq_volume": 23860716.35580016,
+      "n_liq": 383.1771428571428
      },
      "scaled_crps": {
-      "liq_volume": 4.827094796293175,
-      "n_liq": 5.9703374536464775
+      "liq_volume": 4.8268101158116705,
+      "n_liq": 5.967901112484548
      },
      "n_windows": 14
     },
-    "validation_spread": 0.0027973891673030993
+    "validation_spread": 0.0027968427008144836
    },
    "hawkes": {
     "selected_config": {
@@ -1714,13 +1714,13 @@
    }
   },
   "ledger_fit_seconds": {
-   "world_model": 0.7023012638092041,
-   "aggregate_borrower": 0.23410749435424805,
+   "world_model": 0.5971784591674805,
+   "aggregate_borrower": 0.19920659065246582,
    "rssm": 339.6278033256531,
    "transformer": 40.61681509017944,
-   "abm": 17.874465703964233,
-   "hawkes": 1.5400152206420898,
-   "garch": 1.0918381214141846
+   "abm": 14.094486474990845,
+   "hawkes": 1.21335768699646,
+   "garch": 0.9028630256652832
   },
   "sequence_rows_from": "real_e3_seed4",
   "selected": {
@@ -1728,7 +1728,7 @@
     "arm": "sparse"
    },
    "aggregate_borrower": {
-    "arm": "dense+history"
+    "arm": "sparse+history"
    },
    "rssm": {
     "lr": 0.001,
@@ -1769,19 +1769,19 @@
     ],
     "jump_freq_real": 0.05660377358490566,
     "n_real": 53,
-    "n_model": 542,
-    "hill_model": 1.0392235148742954,
-    "cvar_model": 111690389.74046919,
+    "n_model": 474,
+    "hill_model": 1.1593308163801435,
+    "cvar_model": 58686747.02690034,
     "hill_model_ci": [
-     0.6750100734283585,
-     1.2561279639631286
+     0.8701741079477924,
+     1.407677766057069
     ],
     "cvar_model_ci": [
-     75416221.55890626,
-     149805806.33244172
+     41052129.010660246,
+     82553800.47027795
     ],
-    "ks_upper": 0.38596491228070173,
-    "jump_freq_model": 0.11254612546125461
+    "ks_upper": 0.2857142857142857,
+    "jump_freq_model": 0.06540084388185655
    },
    "aggregate_borrower": {
     "cvar_level": 0.8113207547169812,
@@ -1797,9 +1797,11 @@
     ],
     "jump_freq_real": 0.05660377358490566,
     "n_real": 53,
-    "n_model": 2,
+    "n_model": 0,
     "hill_model": NaN,
-    "cvar_model": 229211207.04490235,
+    "cvar_model": 0.0,
+    "ks_upper": NaN,
+    "jump_freq_model": 0.0,
     "hill_model_ci": [
      NaN,
      NaN
@@ -1807,9 +1809,7 @@
     "cvar_model_ci": [
      NaN,
      NaN
-    ],
-    "ks_upper": 1.0,
-    "jump_freq_model": 1.0
+    ]
    },
    "abm": {
     "cvar_level": 0.8113207547169812,
@@ -1825,19 +1825,19 @@
     ],
     "jump_freq_real": 0.05660377358490566,
     "n_real": 53,
-    "n_model": 227,
-    "hill_model": 0.7288809927760639,
-    "cvar_model": 8393785.174017146,
+    "n_model": 226,
+    "hill_model": 0.7262752386068255,
+    "cvar_model": 8490253.041617408,
     "hill_model_ci": [
-     0.5204389944129295,
-     1.5330001713577106
+     0.5044302068882017,
+     1.6619926363745285
     ],
     "cvar_model_ci": [
-     4768285.926047492,
-     12293386.978335442
+     4453698.222885618,
+     13216987.347271917
     ],
     "ks_upper": 0.5238095238095237,
-    "jump_freq_model": 0.004405286343612335
+    "jump_freq_model": 0.004424778761061947
    },
    "hawkes": {
     "cvar_level": 0.8113207547169812,
@@ -1905,22 +1905,22 @@
     "run_length_max": 30
    },
    "world_model": {
-    "day_share_with_liquidation": 0.6853174603174603,
-    "runs": 542,
-    "run_length_median": 2.0,
-    "run_length_p90": 7.0,
+    "day_share_with_liquidation": 0.7583333333333333,
+    "runs": 474,
+    "run_length_median": 3.0,
+    "run_length_p90": 8.0,
     "run_length_max": 30
    },
    "aggregate_borrower": {
-    "day_share_with_liquidation": 0.002380952380952381,
-    "runs": 2,
-    "run_length_median": 3.0,
-    "run_length_p90": 3.8,
-    "run_length_max": 4
+    "day_share_with_liquidation": 0.0,
+    "runs": 0,
+    "run_length_median": null,
+    "run_length_p90": null,
+    "run_length_max": null
    },
    "abm": {
     "day_share_with_liquidation": 0.15476190476190477,
-    "runs": 227,
+    "runs": 226,
     "run_length_median": 1.0,
     "run_length_p90": 3.0,
     "run_length_max": 6
@@ -3020,6 +3020,6 @@
    "breach_error_over_L_eta_max": 0.03394082487214891
   },
   "seed": 4,
-  "seconds": 213
+  "seconds": 174
  }
 }

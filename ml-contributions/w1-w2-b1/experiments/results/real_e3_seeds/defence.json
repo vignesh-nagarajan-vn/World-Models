@@ -1,3128 +1,3140 @@
 {
  "aave_v2": {
-  "n": 335,
-  "addresses": 161,
-  "total_musd": 1964.695629453483,
-  "liquidated": 728.400869977328,
-  "defended": 803.398152284634,
-  "neither": 432.896607191521,
+  "n": 338,
+  "addresses": 163,
+  "total_musd": 2018.639946380743,
+  "liquidated": 785.2007336920988,
+  "defended": 815.7107768973239,
+  "neither": 417.7284357913202,
   "rows": [
    {
     "window": "2022-05-01",
     "address": "0x01d1f55d94a53a9517c07f793f35320faa0d2dcf",
-    "usd": 2011402.9954344262,
+    "usd": 2012873.8505122531,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x063c5dd85a821a72438ae07b77734e2883606e88",
-    "usd": 1194875.6731215657,
+    "usd": 1195749.4358410076,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x0a6077c72e2d68d820906ba577783de7654fca54",
-    "usd": 1142649.31536727,
+    "usd": 1143270.890522552,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x128e47ed45fb70d8e9b7fec81121eefdcab14326",
-    "usd": 1220710.6305379907,
+    "usd": 1221603.2852837385,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x1346827b86df1c7ba7a0f282ad657192dd2a4046",
-    "usd": 3102296.682368502,
+    "usd": 3104713.0373534737,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x13c9d9b81513fe8ef119408f916b74118478cb03",
-    "usd": 1389626.3202791319,
+    "usd": 1390388.9718088675,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x15ae76920e6c3570e13e443677a0503e6e95bf79",
-    "usd": 1734673.385738989,
+    "usd": 1735748.1223612854,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1749ad951fb612b42dc105944da86c362a783487",
-    "usd": 1039506.7727749045,
+    "usd": 1040077.272497642,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1a8c730c2ad5faab9fe0d7ee5bfd750e044a111d",
-    "usd": 1604080.3490404042,
+    "usd": 1604776.4498322604,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 11114721.294820089,
+    "usd": 11120018.428699616,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1cd14801537a3d1550b7e30a9ed59bf68d8cbc84",
-    "usd": 4746246.292551955,
+    "usd": 4751911.205026061,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1cdde20fd300c95427819be44a4fdc8c537361f1",
-    "usd": 2708446.2447784217,
+    "usd": 2711678.9280341505,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1e5d21a1aeae688d145b370e0bc78cf2c94db08d",
-    "usd": 1089313.3210561937,
+    "usd": 1090109.890432523,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1f244e040713b4139b4d98890db0d2d7d6468de4",
-    "usd": 18765699.010779973,
+    "usd": 18788096.930284973,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1f2c2c21786f3e0bfa90e9e8246d3b34debde972",
-    "usd": 5467600.18801656,
+    "usd": 5471776.073158348,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x2091b12446f0e79cc5ea6657ed52a9dee5ee91a8",
-    "usd": 1087865.6774869133,
+    "usd": 1088471.6339793007,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x21a826daf4585b81703bbe27292fa9baedf917cf",
-    "usd": 2083987.9093138443,
+    "usd": 2085647.4184772477,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x21b9c3cc0a80ef376b27bdff23b252367404ae56",
-    "usd": 1902777.0074501624,
+    "usd": 1903729.3937310064,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x251acec7536e28cc43268f92f1d554e64f421420",
-    "usd": 3892116.7937196125,
+    "usd": 3895148.333504331,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x279a7dbfae376427ffac52fcb0883147d42165ff",
-    "usd": 5578911.613536609,
+    "usd": 5581393.102026367,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x28a98f260d1096290a54b45e3a15e53a5b39acc2",
-    "usd": 1036113.0849989832,
+    "usd": 1037349.7443668301,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x2d1d3476dcb3c0ffa488122ffeca75d532ebe3b6",
-    "usd": 1332882.3800897046,
+    "usd": 1334473.2503387542,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x2fe09e93acbb8b0da86c394335b8a92d3f5e273e",
-    "usd": 1421584.0141477662,
+    "usd": 1422180.2583408665,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x326481a3b0c792cc7df1df0c8e76490b5ccd7031",
-    "usd": 2991057.817009459,
+    "usd": 3206313.778652837,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x328321df891349b2b3b56d4be0e8745f4ad25655",
-    "usd": 1210110.2795651671,
+    "usd": 1211034.5025080657,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x36cc7b13029b5dee4034745fb4f24034f3f2ffc6",
-    "usd": 13228829.1910702,
+    "usd": 13233921.210291337,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x3712532160ed5ea149840a5fdbe64833675694e4",
-    "usd": 1017027.0309540106,
+    "usd": 1018342.0842244806,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x388e72eaf4689a7a698360b8e86bf71326107d7d",
-    "usd": 42100190.97497221,
+    "usd": 42119160.738369495,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x3bcf3db69897125aa61496fc8a8b55a5e3f245d5",
-    "usd": 3907058.5321922386,
+    "usd": 3911333.74692722,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x3e83cea690285bfad672fbc999a46ec9461491ba",
-    "usd": 1578859.388153465,
+    "usd": 1579725.8941414717,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x3ee505ba316879d246a8fd2b3d7ee63b51b44fab",
-    "usd": 2267383.603340277,
+    "usd": 2268682.589587857,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x4125caf9dd93ec6ad7a4c668ec55102f8f18203a",
-    "usd": 6386152.695029854,
+    "usd": 6389657.262591825,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x41339d9825963515e5705df8d3b0ea98105ebb1c",
-    "usd": 2695116.6647731545,
+    "usd": 2698455.972633536,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x455d7eb74860d0937423b9184f9e8461aa354ebb",
-    "usd": 1195270.0553654039,
+    "usd": 1196182.944072146,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x462b57fb754723c9692c3f42ebba211be16c93a1",
-    "usd": 1484510.701486471,
+    "usd": 1485741.2405131694,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x4797660f153a38343fe739b1df908e620dd3171c",
-    "usd": 1729597.2849151776,
+    "usd": 1730536.1275590044,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x4a90e18f3e90074a820532a3da62b347ea86711b",
-    "usd": 2038829.5398183693,
+    "usd": 2039936.2368120393,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x4ae958b4de0e6f21d51e73625fb9d5e0c3b0985f",
-    "usd": 4300257.40395168,
+    "usd": 4305390.003548913,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x4e95c70321055fa370767e230f30aca620bc0de0",
-    "usd": 5293332.786413736,
+    "usd": 5297203.5797978565,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x500e33141299cd38ee14f2813e88bb18f081f0f6",
-    "usd": 1921533.5465555573,
+    "usd": 1922938.6838555322,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x510f3c959ab647681acde24c09b39e252b799dcb",
-    "usd": 1359025.6382170771,
+    "usd": 1359615.395970472,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x525db04853486c32c1df5b1daf2dffb9ba7c2517",
-    "usd": 15346694.37937643,
+    "usd": 15354617.945269234,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x53f6310141b5c17fe914047447239883ac3432c5",
-    "usd": 1187230.5838747646,
+    "usd": 1187891.5670695542,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x54973508ccfba18072db8ac133ab4a4f91eebdd2",
-    "usd": 1527300.997914645,
+    "usd": 1528467.4755876479,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x55a0fdc312aa89d712cf6338d2f985a38f5d9ac1",
-    "usd": 2040643.2424756489,
+    "usd": 2041664.0097069424,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x579652a3afd9511a81ae8c97202d3a39b4887849",
-    "usd": 1810257.4649469687,
+    "usd": 1812500.4131135617,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x5b613c8e3ca1e40d8c216158f0cfca8899e744c5",
-    "usd": 1762130.2496597636,
+    "usd": 1762924.2411628217,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x5e5a953a496bfeeb5620968a7083fc060196c3fa",
-    "usd": 1805134.9148215903,
+    "usd": 1806540.9204995008,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x5ea145d91058f8b9fd6b02d30db9959eb4c0af2c",
-    "usd": 2740539.4322023108,
+    "usd": 2742543.4743306115,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x60a956935850cf80e54eb9ddb10f136337510d84",
-    "usd": 1218716.9190801668,
+    "usd": 1219346.147992549,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x698beaab72c1656bf5c40fada744ecff9877222f",
-    "usd": 1216913.7878044823,
+    "usd": 1218366.2430020266,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x6e3aa85db95bba36276a37ed93b12b7ab0782afb",
-    "usd": 5381129.158708839,
+    "usd": 5383690.064314172,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x7446129e39fb87cd2064da041ad6df0a47e57fde",
-    "usd": 16960871.623603266,
+    "usd": 16961405.592934817,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x78e96be52e38b3fc3445a2ed34a6e586ffab9631",
-    "usd": 16911160.00538522,
+    "usd": 16925099.140042182,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-    "usd": 3924798.571293993,
+    "usd": 3929483.03961157,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x7a6b837a5bbfa9acbbf809bc5b52ad1b077abe95",
-    "usd": 2905483.071055124,
+    "usd": 2906762.8349808306,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x7e6f41d5618533d1ebffeb11dd312742c91e7f55",
-    "usd": 1338429.0351568556,
+    "usd": 1339451.2616783737,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x7e8b062d0693ee611ca197f3a5ca412559f4a2f5",
-    "usd": 2536668.7606964544,
+    "usd": 2537786.7909294986,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x83e3e8c045db446203d967e092172da7185e4bd8",
-    "usd": 9841765.45463789,
+    "usd": 9846846.801483892,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x850e70b110012cffa946464a4e4471f362d9457d",
-    "usd": 4667639.274449779,
+    "usd": 4669476.907833356,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x8552aa9db5bcaa56d41411a4800309d7d0d35e36",
-    "usd": 1048256.2213548238,
+    "usd": 1048826.4488112265,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x868c20050bdd1b0fa90c17b6329051a45f0031bc",
-    "usd": 2311499.242301528,
+    "usd": 2312655.496678867,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x89261103fa88a913c8d0debd00574fd16895407d",
-    "usd": 4145999.9555416787,
+    "usd": 4150948.4401794528,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x915cc2d85b8ad41b37793241e310646031712cd7",
-    "usd": 1227340.799345539,
+    "usd": 1227974.4808052804,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x925677bece558d3b48d4608878bb5215f8e6b152",
-    "usd": 1779127.0808768435,
+    "usd": 1780117.598740708,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x930d81f7312199fa61df53a7b95479ff60b8c8c9",
-    "usd": 2457148.4181213784,
+    "usd": 2458132.588523835,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x95932c90daace35b01a2db2dab9610b5ab190830",
-    "usd": 1147792.0390994395,
+    "usd": 1148415.0720574288,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x9a90bf6376f9d52ed4866482a435c54fa310607a",
-    "usd": 2455358.919170722,
+    "usd": 2456706.463620931,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x9bce3f63ab3d390b3e221a3fb343408b7ea75c73",
-    "usd": 1102651.2052815976,
+    "usd": 1103457.5280960917,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x9cd9f38caf08999e660af70d11bb9ce08f16bc42",
-    "usd": 6715766.847759058,
+    "usd": 6268511.689240942,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0xa0f75491720835b36edc92d06ddc468d201e9b73",
-    "usd": 2434496.8792761266,
+    "usd": 2437513.273583392,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xa25a9b7c73158b3b34215925796ce6aa8100c13a",
-    "usd": 1320711.0262748608,
+    "usd": 1321257.737281496,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xa937f63ba1d69fd7e022fd50628b6d8fcfbde52d",
-    "usd": 7465710.8032549145,
+    "usd": 7469074.749219306,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xa976ea51b9ba3232706af125a92e32788dc08ddc",
-    "usd": 34874178.61186733,
+    "usd": 34899240.53124914,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xaa9e7169cb8b65d62875a061ea6bd603d91254aa",
-    "usd": 1443325.9842387792,
+    "usd": 1443976.3269520097,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
-    "usd": 3056896.2461884073,
+    "usd": 3060683.8067777827,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xaf297dec752c909092a117a932a8ca4aaaff9795",
-    "usd": 1615491.9064988683,
+    "usd": 1616325.9920845968,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xbba4c8eb57df16c4cfabe4e9a3ab697a3e0c65d8",
-    "usd": 3100244.8272568164,
+    "usd": 3104086.097676044,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xbebcf4b70935f029697f39f66f4e5cea315128c3",
-    "usd": 18723276.481255855,
+    "usd": 18738796.559618905,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xc105a696ecc97ab7d6655bf0e16d03f8ba9fb536",
-    "usd": 1755212.339727704,
+    "usd": 1756579.4610964917,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xc3b2fc58a3a54739e303b5e7c53bd6021d1d56dd",
-    "usd": 1384955.4498286473,
+    "usd": 1386034.1809584503,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xc48b8e56d0cc0334a9a9d532b3da3471455d5b6c",
-    "usd": 1025941.6909419191,
+    "usd": 1026691.9192895461,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xcc3817ebb1b0ae753deceb0d0bf1664c857c1ec6",
-    "usd": 9912042.122957198,
+    "usd": 9917434.047705129,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0xd0ed2d0b2b136f0dfeefc1387dc52ef5d2293dae",
-    "usd": 9192679.730025565,
+    "usd": 9200299.716298753,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xd4bce9c082e315b8e3d0a79bfb5c6daa36e9531b",
-    "usd": 1230185.9371830772,
+    "usd": 1230935.9734520265,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xd67cce92218517b4963ee843b3a454d382691f6e",
-    "usd": 2246832.6610294357,
+    "usd": 2408594.209355375,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xd8610cd3c0103cfd5233f8645ab7c66ef29a71d8",
-    "usd": 1617188.7901356088,
+    "usd": 1617838.03566664,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xdb0dc97a43c195016075ddcbe3b04158431bd166",
-    "usd": 1202449.5778221954,
+    "usd": 1203367.9498964339,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xde464c0307b1e35264b70aac3797ceeff3966cc8",
-    "usd": 1624715.541582875,
+    "usd": 1625722.1525724176,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xe094a22330b1eb7d69bb6342a63c59c07c1a5b4c",
-    "usd": 3107511.585617875,
+    "usd": 3111361.8597079394,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xeb43b5597e3bde0b0c03ee6731ba7c0247e1581e",
-    "usd": 7052776.231705211,
+    "usd": 7058622.411453859,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xeb7ae9d125442a5b4ed57fe7c4cbc87512b02ada",
-    "usd": 1010468.5758143642,
+    "usd": 1011240.322205264,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xee2826453a4fd5afeb7ceffeef3ffa2320081268",
-    "usd": 15104653.47196034,
+    "usd": 15111148.514455896,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xf368d43f148e1803ec793670183b0ca6a07d3898",
-    "usd": 6094707.733142272,
+    "usd": 6098052.616661061,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xf540749583763711aa2ef25a43adbb27947efd11",
-    "usd": 3771580.3784830235,
+    "usd": 3773155.6504380885,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xf711d397c4143a9bff04471a9d3f5ff26e697324",
-    "usd": 1026988.5863900059,
+    "usd": 1027451.3332337695,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xf79d4d09d45ace417e7075bdf1816d198e57f186",
-    "usd": 1151091.0038343614,
+    "usd": 1151638.8136558738,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xfa89d49a69ac1bde8f4cbac48aa50870fe47341e",
-    "usd": 1738609.5504764235,
+    "usd": 1740684.6789722932,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0xfad32859e65dd2d0007d093468d1578278041d18",
-    "usd": 1757520.4055651037,
+    "usd": 1759618.1052324392,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x01d1f55d94a53a9517c07f793f35320faa0d2dcf",
-    "usd": 3915848.581972365,
+    "usd": 4231356.335882355,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x05f65845a202aadabce5475b6495f54fb2073b04",
-    "usd": 1885248.2492286393,
+    "usd": 1886345.6522608672,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x063c5dd85a821a72438ae07b77734e2883606e88",
-    "usd": 1078056.6047026492,
+    "usd": 1078606.5937541183,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x13c9d9b81513fe8ef119408f916b74118478cb03",
-    "usd": 2885128.1843740917,
+    "usd": 2887003.1584160747,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x1749ad951fb612b42dc105944da86c362a783487",
-    "usd": 1862366.6912090334,
+    "usd": 1863343.0448814076,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 3754141.920736569,
+    "usd": 3756412.022405669,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x1cd14801537a3d1550b7e30a9ed59bf68d8cbc84",
-    "usd": 4544056.063629519,
+    "usd": 4546198.660123724,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x1cdde20fd300c95427819be44a4fdc8c537361f1",
-    "usd": 1983172.3199606135,
+    "usd": 1984461.1350090536,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x1f244e040713b4139b4d98890db0d2d7d6468de4",
-    "usd": 7248589.759768665,
+    "usd": 7252809.163969147,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x21a826daf4585b81703bbe27292fa9baedf917cf",
-    "usd": 5431782.957989506,
+    "usd": 5446277.203211165,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x279a7dbfae376427ffac52fcb0883147d42165ff",
-    "usd": 4174938.3230279703,
+    "usd": 4177267.4825073266,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x28a98f260d1096290a54b45e3a15e53a5b39acc2",
-    "usd": 1826537.614064209,
+    "usd": 1827361.638603331,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 1845370.5489835273,
+    "usd": 1978135.3828095188,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x2d1d3476dcb3c0ffa488122ffeca75d532ebe3b6",
-    "usd": 2198808.6275891215,
+    "usd": 2273096.509660481,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x2f8d4e7b1d771932e1367ee46f4c7be11cd94ac3",
-    "usd": 12179477.890725674,
+    "usd": 12184752.315832116,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x34dcbf871d4dc035a0ecf1e534ffdf21f0f83572",
-    "usd": 1642065.3655208985,
+    "usd": 1642886.7068148174,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x36cc7b13029b5dee4034745fb4f24034f3f2ffc6",
-    "usd": 2373746.354861203,
+    "usd": 2375181.741603313,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x3846e7a1a5dea3f43104ed89ff0e6ffd1cc74b6e",
-    "usd": 1358010.3023697815,
+    "usd": 1358831.4810889545,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x388e72eaf4689a7a698360b8e86bf71326107d7d",
-    "usd": 39490526.55776484,
+    "usd": 41876170.598231204,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x3a15b16444472736e9990462a207d471dc221e24",
-    "usd": 4301345.694356529,
+    "usd": 4303191.715135201,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x3e83cea690285bfad672fbc999a46ec9461491ba",
-    "usd": 1414081.6821707962,
+    "usd": 1414971.5377810192,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x3f3b9b0f14def5817a61437ccb25ccbbd4853ffd",
-    "usd": 1029630.2086644758,
+    "usd": 1030216.2117108413,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x4093fbe60ab50ab79a5bd32fa2adec255372f80e",
-    "usd": 187512011.92259994,
+    "usd": 209686132.20405906,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x41339d9825963515e5705df8d3b0ea98105ebb1c",
-    "usd": 2773951.1799001843,
+    "usd": 1849980.7276940725,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x47ab2ba28c381011fa1f25417c4c2b2c0d5b4781",
-    "usd": 3796573.519472922,
+    "usd": 2531979.6156438817,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x4a2c544fc56cc7e024a336ecb829e39b91d28f51",
-    "usd": 1029516.3097906599,
+    "usd": 1029931.7191325895,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x525db04853486c32c1df5b1daf2dffb9ba7c2517",
-    "usd": 12099804.527599355,
+    "usd": 12104908.963344906,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x569dc59033712942db4f907c51b5e9403f12c817",
-    "usd": 2266895.355801966,
+    "usd": 2267843.4847091194,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
-    "address": "0x5e5a953a496bfeeb5620968a7083fc060196c3fa",
-    "usd": 1358194.0926098921,
-    "outcome": "neither"
-   },
-   {
-    "window": "2022-06-01",
     "address": "0x5ea145d91058f8b9fd6b02d30db9959eb4c0af2c",
-    "usd": 2494356.6278492426,
+    "usd": 1663515.8264332248,
     "outcome": "neither"
-   },
-   {
-    "window": "2022-06-01",
-    "address": "0x62b8e137ee87ab3caeb2fea3b88d04abea7c5579",
-    "usd": 1435693.2724734198,
-    "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x6e3aa85db95bba36276a37ed93b12b7ab0782afb",
-    "usd": 3411707.999229828,
+    "usd": 3413134.945987012,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-    "usd": 7572182.472561681,
+    "usd": 5049977.714938019,
     "outcome": "defended"
-   },
-   {
-    "window": "2022-06-01",
-    "address": "0x7ba7f4773fa7890bad57879f0a1faa0edffb3520",
-    "usd": 1679073.6970537042,
-    "outcome": "defended"
-   },
-   {
-    "window": "2022-06-01",
-    "address": "0x7e6f41d5618533d1ebffeb11dd312742c91e7f55",
-    "usd": 1216634.0008009495,
-    "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x7f67f6a09bcb2159b094b64b4acc53d5193aea2e",
-    "usd": 5630441.438649349,
+    "usd": 3755007.739640964,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x83e3e8c045db446203d967e092172da7185e4bd8",
-    "usd": 3841357.915547858,
+    "usd": 3843079.5356113696,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xa507b355d6288a232ac692dad36af80ff1eba062",
-    "usd": 4976513.172623666,
+    "usd": 4268073.090545228,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0xa976ea51b9ba3232706af125a92e32788dc08ddc",
-    "usd": 44268678.49500495,
+    "usd": 44282469.019096084,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0xb8ec7c6483444572a486e22dd8f875bb26e14472",
-    "usd": 1128157.582859274,
+    "usd": 1128692.3035902274,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xbce3e29641b2083716e023f0bb56635d3062c8c3",
-    "usd": 2890997.839132566,
+    "usd": 2892368.1055751382,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xc94a3ff0bac12eeb9ff0cc4e08511e1ffad6ba94",
-    "usd": 2650831.8778529963,
+    "usd": 2652088.3111570803,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xd730cd62cda9cfdc109be2d819b0337fafdca959",
-    "usd": 7742127.922428281,
+    "usd": 7744602.9030083595,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xe2c8f362154aace6144cb9d96f45b9568e0ea721",
-    "usd": 1640769.177082606,
+    "usd": 1641418.596612677,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xee2826453a4fd5afeb7ceffeef3ffa2320081268",
-    "usd": 8763839.264270488,
+    "usd": 8768003.528737385,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xffca6e998c756e828e8be46d2e31ccffd0c36e27",
-    "usd": 1404572.3403912815,
+    "usd": 1405091.198735828,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0x01d1f55d94a53a9517c07f793f35320faa0d2dcf",
-    "usd": 3251614.004966803,
+    "usd": 3252607.4249017453,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0x06e4cb4f3ba9a2916b6384acbdeaa74daaf91550",
-    "usd": 3219617.918912867,
+    "usd": 3220877.786366112,
     "outcome": "neither"
    },
    {
     "window": "2022-11-01",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 9438796.529564884,
+    "usd": 9443628.16455757,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0x279a7dbfae376427ffac52fcb0883147d42165ff",
-    "usd": 1008260.5693258181,
+    "usd": 1008655.11138257,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0x2f8d4e7b1d771932e1367ee46f4c7be11cd94ac3",
-    "usd": 3150052.0399141656,
+    "usd": 3151664.523202386,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0x47415c9e7a0900695e1ca0d110864505567ce0a3",
-    "usd": 1020523.658148729,
+    "usd": 1020922.9988700663,
     "outcome": "neither"
    },
    {
     "window": "2022-11-01",
     "address": "0x7974b46e7940de2c4d6458c053bdbac0bf111683",
-    "usd": 2154253.922935877,
+    "usd": 2155465.556967324,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0x847b970b7bb86619d0e540d8f5ca11e1d21ce7b7",
-    "usd": 1263568.2082009378,
+    "usd": 1264278.8868430578,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0xa507b355d6288a232ac692dad36af80ff1eba062",
-    "usd": 2968278.039898698,
+    "usd": 2969576.9427132793,
     "outcome": "neither"
    },
    {
     "window": "2022-11-01",
     "address": "0xaecdde1672f3f121b3a6c43a2e0b5dfc28f6224c",
-    "usd": 1451796.3327540008,
+    "usd": 1452491.159850675,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0xb2ce19ecd11b457959c2c61e556833c991f03b70",
-    "usd": 1238214.4747752317,
+    "usd": 1238658.6113124478,
     "outcome": "defended"
    },
    {
     "window": "2023-03-01",
     "address": "0xa1175a219dac539f2291377f77afd786d20e5882",
-    "usd": 3663183.8476129277,
+    "usd": 3664950.571650659,
     "outcome": "defended"
+   },
+   {
+    "window": "2023-08-01",
+    "address": "0x47ab2ba28c381011fa1f25417c4c2b2c0d5b4781",
+    "usd": 8564997.719505653,
+    "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x09558bfc6cfc58138a9e2e613c510ca3ffee5212",
-    "usd": 1346076.6252959399,
+    "usd": 1346138.6587195548,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x1a8c730c2ad5faab9fe0d7ee5bfd750e044a111d",
-    "usd": 1591606.676197177,
+    "usd": 1591704.4575785114,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 10680739.829039,
+    "usd": 10681723.977254763,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x1d8e3d2df6720f636e32b86f426250705f273d79",
-    "usd": 1348143.636421397,
+    "usd": 1348226.4604940638,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x22866c5c7f2b5475cff41465c53aa813b4c22b13",
-    "usd": 1446105.857563305,
+    "usd": 1446143.937226702,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x2fe09e93acbb8b0da86c394335b8a92d3f5e273e",
-    "usd": 1232809.077811054,
+    "usd": 1232841.5408250657,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x388e72eaf4689a7a698360b8e86bf71326107d7d",
-    "usd": 27422281.32263384,
+    "usd": 27423525.692023717,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x38d172c5756033c0ba2bd05a0622f26a47a8a19c",
-    "usd": 1509102.4211350416,
+    "usd": 1509221.1499107445,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x3f1d074b3978291551e8bf204af97582bb2d09c5",
-    "usd": 1183558.8778474599,
+    "usd": 1183675.71631856,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x48d74d69a293c32b9fec25be57eb4dd01e060430",
-    "usd": 1290226.1506586538,
+    "usd": 1290327.2162811786,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x499cab25994e3e7ba837630547c7a579b2397551",
-    "usd": 1720270.1201234683,
+    "usd": 1720312.2874549262,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x4a90e18f3e90074a820532a3da62b347ea86711b",
-    "usd": 1062358.5182408504,
+    "usd": 1062407.4766246113,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x4b7d2ca4cd3f8ffed3560db4d3eb54c27c95cd06",
-    "usd": 1457397.747020839,
+    "usd": 1457516.2929867734,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x525db04853486c32c1df5b1daf2dffb9ba7c2517",
-    "usd": 14539004.987712342,
+    "usd": 14539898.200848594,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x56f08f2947cc582dc3c7235118d0413fce4bb27a",
-    "usd": 1145214.6317671647,
+    "usd": 1145320.1545075888,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x5e5a953a496bfeeb5620968a7083fc060196c3fa",
-    "usd": 1016321.4351366691,
+    "usd": 1016415.0813580959,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x6249099e4a2aacb70621c432d537fe6bbdb5251c",
-    "usd": 1087092.5759029454,
+    "usd": 1087159.3621355619,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x70e1b384fe335222529f5e685b371ff2e658cbd7",
-    "usd": 2835594.5118650724,
+    "usd": 2835768.718440366,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x7e8b062d0693ee611ca197f3a5ca412559f4a2f5",
-    "usd": 1733805.7292977974,
+    "usd": 1733965.48619126,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x83e3e8c045db446203d967e092172da7185e4bd8",
-    "usd": 14410737.400789304,
+    "usd": 14412065.239658877,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x850e70b110012cffa946464a4e4471f362d9457d",
-    "usd": 3526064.0028303764,
+    "usd": 3526388.9025707124,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x8877889ff4a0fa0415d7572cbc871ede200e2f78",
-    "usd": 1120237.2550799663,
+    "usd": 1120347.8425721498,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
-    "usd": 2083244.8791062047,
+    "usd": 2383515.8881393634,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xae610306fb8941b30b2eede1ea4042bab745e063",
-    "usd": 3538966.712516616,
+    "usd": 3539290.259839353,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xaf218b106e9e9dccdbb5fab32bd23b529f29137b",
-    "usd": 2301037.044545013,
+    "usd": 2301143.086952298,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0xaf297dec752c909092a117a932a8ca4aaaff9795",
-    "usd": 16721542.049880402,
+    "usd": 12904182.731109258,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xc7fcabc3f140002e9295c51af565b80a409f09ef",
-    "usd": 4809154.253179805,
+    "usd": 4809828.45421886,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xc8ddbbd6a6b846c1753290b62e18f9f51c6fbb53",
-    "usd": 1200098.1140143385,
+    "usd": 1161515.8618476908,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xcebdb3bcee6b1e52136418e2c6ba82a201be3664",
-    "usd": 1086847.456764045,
+    "usd": 1087267.7063986622,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xd2c69cd5d740bc735eb30188d3b406e2774a1d21",
-    "usd": 2282513.387536712,
+    "usd": 2282877.712445314,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xd8610cd3c0103cfd5233f8645ab7c66ef29a71d8",
-    "usd": 3057302.9971765243,
+    "usd": 3057790.990649463,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0xdb8209e646e527ee9af6e9c0c2236f595f999645",
-    "usd": 5989207.053170488,
+    "usd": 6360161.42105943,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xee2826453a4fd5afeb7ceffeef3ffa2320081268",
-    "usd": 7279254.4079772895,
+    "usd": 7956171.080809014,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xf540749583763711aa2ef25a43adbb27947efd11",
-    "usd": 2019348.8669876065,
+    "usd": 2088797.3201884928,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xf91d4cf33a08abc1227cfd69fc92c2b1df9fd23c",
-    "usd": 1334489.4763450345,
+    "usd": 1334910.183073177,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xfad32859e65dd2d0007d093468d1578278041d18",
-    "usd": 2103514.4038200635,
+    "usd": 2104177.5507973307,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x01d1f55d94a53a9517c07f793f35320faa0d2dcf",
-    "usd": 1932612.837345767,
+    "usd": 1933446.5808819544,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x063c5dd85a821a72438ae07b77734e2883606e88",
-    "usd": 1331065.5993397236,
+    "usd": 1331425.6540368584,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x0a6077c72e2d68d820906ba577783de7654fca54",
-    "usd": 1280828.161857979,
+    "usd": 1281164.492979172,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x128e47ed45fb70d8e9b7fec81121eefdcab14326",
-    "usd": 1165805.4605915216,
+    "usd": 1166308.397728457,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x1346827b86df1c7ba7a0f282ad657192dd2a4046",
-    "usd": 2957810.8822227856,
+    "usd": 2959229.1028968217,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x13c9d9b81513fe8ef119408f916b74118478cb03",
-    "usd": 1618197.1547349952,
+    "usd": 1619647.4101635339,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1a8c730c2ad5faab9fe0d7ee5bfd750e044a111d",
-    "usd": 1306418.7905897335,
+    "usd": 1306734.9170195586,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 8553619.736874606,
+    "usd": 8555461.781632727,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1cd14801537a3d1550b7e30a9ed59bf68d8cbc84",
-    "usd": 4729307.793611305,
+    "usd": 4731807.018337738,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1cdde20fd300c95427819be44a4fdc8c537361f1",
-    "usd": 2578992.5831296416,
+    "usd": 2581303.919534419,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1e5d21a1aeae688d145b370e0bc78cf2c94db08d",
-    "usd": 1047211.0925296026,
+    "usd": 1047698.2095383765,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1f244e040713b4139b4d98890db0d2d7d6468de4",
-    "usd": 17891389.612040542,
+    "usd": 17907424.17546383,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x1f2c2c21786f3e0bfa90e9e8246d3b34debde972",
-    "usd": 3178269.0085717975,
+    "usd": 4771588.138501575,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x21a826daf4585b81703bbe27292fa9baedf917cf",
-    "usd": 1975369.8131307634,
+    "usd": 1976566.9644810697,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x21b9c3cc0a80ef376b27bdff23b252367404ae56",
-    "usd": 1666735.683580621,
+    "usd": 1667068.0602447684,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x251acec7536e28cc43268f92f1d554e64f421420",
-    "usd": 3716344.301335576,
+    "usd": 3718194.8334887875,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x279a7dbfae376427ffac52fcb0883147d42165ff",
-    "usd": 3539615.5514049176,
+    "usd": 3541469.7849350534,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 1112546.0948415112,
+    "usd": 1113594.2452796896,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x2d1d3476dcb3c0ffa488122ffeca75d532ebe3b6",
-    "usd": 1272665.1691177525,
+    "usd": 1273805.7529859333,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x2f8d4e7b1d771932e1367ee46f4c7be11cd94ac3",
-    "usd": 2682174.8934457195,
+    "usd": 2684701.8204673226,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x326481a3b0c792cc7df1df0c8e76490b5ccd7031",
-    "usd": 2102435.3430343303,
+    "usd": 2102749.4071089793,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x328321df891349b2b3b56d4be0e8745f4ad25655",
-    "usd": 1163376.947229394,
+    "usd": 1163916.983340837,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x36cc7b13029b5dee4034745fb4f24034f3f2ffc6",
-    "usd": 12675000.76354611,
+    "usd": 12679712.18537991,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x388e72eaf4689a7a698360b8e86bf71326107d7d",
-    "usd": 40369096.078309804,
+    "usd": 40386511.6062762,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x3bcf3db69897125aa61496fc8a8b55a5e3f245d5",
-    "usd": 3817864.5685053477,
+    "usd": 3820789.097120529,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x3dbf7daa0fac766f2f54075c6308cad1bcd116eb",
-    "usd": 1904210.1790416667,
+    "usd": 1904473.6673410446,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x3ee505ba316879d246a8fd2b3d7ee63b51b44fab",
-    "usd": 1858399.0670673596,
+    "usd": 1858655.4421298197,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x4125caf9dd93ec6ad7a4c668ec55102f8f18203a",
-    "usd": 9209580.825117836,
+    "usd": 9213996.240014091,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x41339d9825963515e5705df8d3b0ea98105ebb1c",
-    "usd": 2569544.249025128,
+    "usd": 2571965.0646147206,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x455d7eb74860d0937423b9184f9e8461aa354ebb",
-    "usd": 1527130.2632454876,
+    "usd": 1527617.7008472516,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x462b57fb754723c9692c3f42ebba211be16c93a1",
-    "usd": 1729694.5492133647,
+    "usd": 1730497.468267731,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x4797660f153a38343fe739b1df908e620dd3171c",
-    "usd": 1649059.8719746512,
+    "usd": 1649458.910486383,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x4a90e18f3e90074a820532a3da62b347ea86711b",
-    "usd": 1951596.563704214,
+    "usd": 1951839.4781712252,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x4e95c70321055fa370767e230f30aca620bc0de0",
-    "usd": 3268872.5263365917,
+    "usd": 3269522.854372801,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x500e33141299cd38ee14f2813e88bb18f081f0f6",
-    "usd": 1833784.0667933705,
+    "usd": 1834350.3472794038,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x510f3c959ab647681acde24c09b39e252b799dcb",
-    "usd": 1396453.4298601036,
+    "usd": 1396657.5802970757,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x525db04853486c32c1df5b1daf2dffb9ba7c2517",
-    "usd": 13894582.858575003,
+    "usd": 13900577.084848627,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x53f6310141b5c17fe914047447239883ac3432c5",
-    "usd": 1131905.1347336909,
+    "usd": 1132179.0324544841,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x54973508ccfba18072db8ac133ab4a4f91eebdd2",
-    "usd": 1457522.7104073814,
+    "usd": 1458200.6865174302,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x55a0fdc312aa89d712cf6338d2f985a38f5d9ac1",
-    "usd": 2010493.5489291227,
+    "usd": 2010894.4770100815,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x5b613c8e3ca1e40d8c216158f0cfca8899e744c5",
-    "usd": 1965185.2519697887,
+    "usd": 1965701.2875933242,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x5e5a953a496bfeeb5620968a7083fc060196c3fa",
-    "usd": 1723561.3761412583,
+    "usd": 1724361.4481949648,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x5ffd15c7f03da81b0fef7df67d05f429da3e4015",
-    "usd": 1356121.3911330567,
+    "usd": 1357399.018403449,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x698beaab72c1656bf5c40fada744ecff9877222f",
-    "usd": 1155651.575184831,
+    "usd": 1156687.2895077164,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x6e3aa85db95bba36276a37ed93b12b7ab0782afb",
-    "usd": 4777358.879310742,
+    "usd": 4778582.075284335,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x7446129e39fb87cd2064da041ad6df0a47e57fde",
-    "usd": 16412284.10712082,
+    "usd": 16412515.545721663,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x78e96be52e38b3fc3445a2ed34a6e586ffab9631",
-    "usd": 16102075.951756582,
+    "usd": 16112069.69708911,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x7a6b837a5bbfa9acbbf809bc5b52ad1b077abe95",
-    "usd": 2202576.9956338303,
+    "usd": 2203028.4418662335,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x7e6f41d5618533d1ebffeb11dd312742c91e7f55",
-    "usd": 1277763.4713454258,
+    "usd": 1278314.7079999817,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x7e8b062d0693ee611ca197f3a5ca412559f4a2f5",
-    "usd": 2438781.583470172,
+    "usd": 2439138.114032022,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x83e3e8c045db446203d967e092172da7185e4bd8",
-    "usd": 10977393.36502074,
+    "usd": 10980897.188122313,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x850e70b110012cffa946464a4e4471f362d9457d",
-    "usd": 2605620.9458670365,
+    "usd": 2792291.153588132,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x8552aa9db5bcaa56d41411a4800309d7d0d35e36",
-    "usd": 1004423.634433821,
+    "usd": 1004573.6202504266,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0x89261103fa88a913c8d0debd00574fd16895407d",
-    "usd": 3958691.189410527,
+    "usd": 3962239.034844908,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x915cc2d85b8ad41b37793241e310646031712cd7",
-    "usd": 1365243.5325935155,
+    "usd": 1365679.2983231116,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x930d81f7312199fa61df53a7b95479ff60b8c8c9",
-    "usd": 1911634.3063886906,
+    "usd": 1912123.761639099,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x9a90bf6376f9d52ed4866482a435c54fa310607a",
-    "usd": 3511555.6859850744,
+    "usd": 3513239.417998446,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0x9bce3f63ab3d390b3e221a3fb343408b7ea75c73",
-    "usd": 1051298.5404780956,
+    "usd": 1051752.0784789764,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0x9cd9f38caf08999e660af70d11bb9ce08f16bc42",
-    "usd": 5891737.425106212,
+    "usd": 5892685.815112266,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0xa0f75491720835b36edc92d06ddc468d201e9b73",
-    "usd": 2301775.836484164,
+    "usd": 2303944.382455232,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xa25a9b7c73158b3b34215925796ce6aa8100c13a",
-    "usd": 2472584.674930081,
+    "usd": 2472887.7343483483,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0xa937f63ba1d69fd7e022fd50628b6d8fcfbde52d",
-    "usd": 4016571.3545839493,
+    "usd": 4018693.930420188,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xa976ea51b9ba3232706af125a92e32788dc08ddc",
-    "usd": 58414455.73026832,
+    "usd": 58435588.68308549,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
-    "usd": 3013198.3018469606,
+    "usd": 3015898.78069883,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xaf297dec752c909092a117a932a8ca4aaaff9795",
-    "usd": 1558801.25383552,
+    "usd": 1559034.022235946,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xbba4c8eb57df16c4cfabe4e9a3ab697a3e0c65d8",
-    "usd": 2956095.556634936,
+    "usd": 2958744.8590488876,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xbebcf4b70935f029697f39f66f4e5cea315128c3",
-    "usd": 17851209.74857449,
+    "usd": 17860643.303493604,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xc105a696ecc97ab7d6655bf0e16d03f8ba9fb536",
-    "usd": 1682621.3981251633,
+    "usd": 1683428.1868443945,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xcc3817ebb1b0ae753deceb0d0bf1664c857c1ec6",
-    "usd": 8564915.160897488,
+    "usd": 8569021.89396334,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xd0ed2d0b2b136f0dfeefc1387dc52ef5d2293dae",
-    "usd": 8313016.328011508,
+    "usd": 8320466.592660633,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xd4bce9c082e315b8e3d0a79bfb5c6daa36e9531b",
-    "usd": 1168616.2124215043,
+    "usd": 1168977.0861845282,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0xd67cce92218517b4963ee843b3a454d382691f6e",
-    "usd": 2178835.0697190366,
+    "usd": 2179269.049371235,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0xd730cd62cda9cfdc109be2d819b0337fafdca959",
-    "usd": 1423384.781298478,
+    "usd": 1424268.0284191032,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xd8610cd3c0103cfd5233f8645ab7c66ef29a71d8",
-    "usd": 2024231.3937625051,
+    "usd": 2025001.9395183127,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0xdb0dc97a43c195016075ddcbe3b04158431bd166",
-    "usd": 1147592.869593829,
+    "usd": 1148125.5787834784,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xe094a22330b1eb7d69bb6342a63c59c07c1a5b4c",
-    "usd": 5477391.606716879,
+    "usd": 5480017.92405959,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xeb43b5597e3bde0b0c03ee6731ba7c0247e1581e",
-    "usd": 8588145.877001435,
+    "usd": 8592132.468720451,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-05-07",
+    "address": "0xee2826453a4fd5afeb7ceffeef3ffa2320081268",
+    "usd": 8639908.228479395,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xf368d43f148e1803ec793670183b0ca6a07d3898",
-    "usd": 8789124.641449418,
+    "usd": 8793338.879198056,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xf540749583763711aa2ef25a43adbb27947efd11",
-    "usd": 2315006.165908198,
+    "usd": 2315428.092235447,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-07",
     "address": "0xf79d4d09d45ace417e7075bdf1816d198e57f186",
-    "usd": 1097210.2045828572,
+    "usd": 1097417.7059930314,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xf9138f184a1433c3a28a91cb27146550f477ca3e",
-    "usd": 1173514.8527321478,
+    "usd": 1174620.442974927,
     "outcome": "defended"
    },
    {
     "window": "2022-05-07",
     "address": "0xfa89d49a69ac1bde8f4cbac48aa50870fe47341e",
-    "usd": 1663571.3000098672,
+    "usd": 1664450.4220100858,
     "outcome": "neither"
    },
    {
     "window": "2022-05-07",
     "address": "0xfad32859e65dd2d0007d093468d1578278041d18",
-    "usd": 2632484.4550156556,
+    "usd": 2633746.687128136,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x05f65845a202aadabce5475b6495f54fb2073b04",
-    "usd": 1882994.728559439,
+    "usd": 1883433.2684433763,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x06185ca50a8ab43726b08d8e65c6f2173fb2b236",
-    "usd": 5844249.245978801,
+    "usd": 5846019.637625701,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x13c9d9b81513fe8ef119408f916b74118478cb03",
-    "usd": 2881692.4931645454,
+    "usd": 2882565.4409297933,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x1749ad951fb612b42dc105944da86c362a783487",
-    "usd": 1860129.0120330804,
+    "usd": 1771824.5117944526,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x1c631824b0551fd0540a1f198c893b379d5cf3c3",
-    "usd": 4686516.045601616,
+    "usd": 4844375.317453952,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x1cd14801537a3d1550b7e30a9ed59bf68d8cbc84",
-    "usd": 4648211.757522619,
+    "usd": 4611875.736943792,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x1cdde20fd300c95427819be44a4fdc8c537361f1",
-    "usd": 1982590.3744738528,
+    "usd": 1983190.9582769144,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x1f244e040713b4139b4d98890db0d2d7d6468de4",
-    "usd": 7239925.199622339,
+    "usd": 7241611.341335112,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x21a826daf4585b81703bbe27292fa9baedf917cf",
-    "usd": 6108994.227293556,
+    "usd": 6809787.710391627,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x279a7dbfae376427ffac52fcb0883147d42165ff",
-    "usd": 4172515.994026167,
+    "usd": 4244115.808763013,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x28a98f260d1096290a54b45e3a15e53a5b39acc2",
-    "usd": 1765507.43265094,
+    "usd": 1765705.7906858395,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 1842897.9573535211,
+    "usd": 1843170.9623637365,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x2d1d3476dcb3c0ffa488122ffeca75d532ebe3b6",
-    "usd": 2197883.389724399,
+    "usd": 2198082.910362418,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x2f8d4e7b1d771932e1367ee46f4c7be11cd94ac3",
-    "usd": 13008206.318563528,
+    "usd": 12702136.387001485,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x34dcbf871d4dc035a0ecf1e534ffdf21f0f83572",
-    "usd": 1640097.6383376932,
+    "usd": 1640340.6007169834,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x36cc7b13029b5dee4034745fb4f24034f3f2ffc6",
-    "usd": 2370577.761051963,
+    "usd": 2371185.198683773,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x3846e7a1a5dea3f43104ed89ff0e6ffd1cc74b6e",
-    "usd": 1356388.037355519,
+    "usd": 1356735.5986774794,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x388e72eaf4689a7a698360b8e86bf71326107d7d",
-    "usd": 46356515.19677308,
+    "usd": 45158764.40177703,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x3e83cea690285bfad672fbc999a46ec9461491ba",
-    "usd": 1210567.0328036966,
+    "usd": 1210877.2289029364,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x3ee505ba316879d246a8fd2b3d7ee63b51b44fab",
-    "usd": 1388030.660837789,
+    "usd": 1388207.8984548724,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x4093fbe60ab50ab79a5bd32fa2adec255372f80e",
-    "usd": 196815639.32666528,
+    "usd": 217911530.15847042,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x41339d9825963515e5705df8d3b0ea98105ebb1c",
-    "usd": 2770643.2111993125,
-    "outcome": "defended"
-   },
-   {
-    "window": "2022-06-10",
-    "address": "0x41b7fd0d6783b96f9e0a4f0d49946d77c98ff50c",
-    "usd": 1057558.0223335312,
+    "usd": 2771443.5458209575,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x47ab2ba28c381011fa1f25417c4c2b2c0d5b4781",
-    "usd": 4691990.004657625,
+    "usd": 4023917.4833574444,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x4a2c544fc56cc7e024a336ecb829e39b91d28f51",
-    "usd": 1270419.668750569,
+    "usd": 1229562.664017848,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x525db04853486c32c1df5b1daf2dffb9ba7c2517",
-    "usd": 12591415.520973725,
+    "usd": 11992934.087367836,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x569dc59033712942db4f907c51b5e9403f12c817",
-    "usd": 2426301.4543697345,
+    "usd": 2426471.4406995117,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x5e5a953a496bfeeb5620968a7083fc060196c3fa",
-    "usd": 1579201.9116794579,
+    "usd": 1579524.9217229125,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x5ea145d91058f8b9fd6b02d30db9959eb4c0af2c",
-    "usd": 2491382.035395024,
+    "usd": 2492101.70196581,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x6e3aa85db95bba36276a37ed93b12b7ab0782afb",
-    "usd": 3690775.4275194407,
+    "usd": 3691034.002713313,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x7a16ff8270133f063aab6c9977183d9e72835428",
-    "usd": 9218355.597894717,
+    "usd": 9221027.167504586,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x7ba7f4773fa7890bad57879f0a1faa0edffb3520",
-    "usd": 1676856.5574388432,
+    "usd": 1677904.093686866,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x7e6f41d5618533d1ebffeb11dd312742c91e7f55",
-    "usd": 1212812.1607704572,
+    "usd": 1213163.6455962253,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x7f67f6a09bcb2159b094b64b4acc53d5193aea2e",
-    "usd": 6561149.75450273,
-    "outcome": "defended"
-   },
-   {
-    "window": "2022-06-10",
-    "address": "0x82d5d7c66e0fd623ceca1d7ea34fdb8132002523",
-    "usd": 1150360.6024107616,
+    "usd": 6563439.755055705,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x83e3e8c045db446203d967e092172da7185e4bd8",
-    "usd": 4958109.6962390235,
+    "usd": 4958887.740270252,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x8552aa9db5bcaa56d41411a4800309d7d0d35e36",
-    "usd": 1123738.412518214,
+    "usd": 1123829.0170117912,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xa507b355d6288a232ac692dad36af80ff1eba062",
-    "usd": 4982465.498418287,
+    "usd": 4984007.068159001,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0xa937f63ba1d69fd7e022fd50628b6d8fcfbde52d",
-    "usd": 4318313.687925631,
+    "usd": 4362185.324947522,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xa976ea51b9ba3232706af125a92e32788dc08ddc",
-    "usd": 74578307.69820017,
+    "usd": 62533393.8254314,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
+    "address": "0xabbd5b2b0b034781e58434736728b9d0673de7f1",
+    "usd": 2173699.579781649,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-06-10",
     "address": "0xb8ec7c6483444572a486e22dd8f875bb26e14472",
-    "usd": 1126804.5145248827,
+    "usd": 1126940.7287617915,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xbce3e29641b2083716e023f0bb56635d3062c8c3",
-    "usd": 2887322.5583634377,
+    "usd": 2887671.5935633555,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xbebcf4b70935f029697f39f66f4e5cea315128c3",
-    "usd": 6901820.714666169,
+    "usd": 5628223.400503735,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-06-10",
+    "address": "0xc94a3ff0bac12eeb9ff0cc4e08511e1ffad6ba94",
+    "usd": 2649829.8397123474,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xcc3817ebb1b0ae753deceb0d0bf1664c857c1ec6",
-    "usd": 2171339.72104624,
+    "usd": 3258653.6629847717,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0xd0ed2d0b2b136f0dfeefc1387dc52ef5d2293dae",
-    "usd": 5653785.219828087,
+    "usd": 8487138.891883565,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-06-10",
+    "address": "0xd2342aebf162b5852aadab82d6299fd5f57ad111",
+    "usd": 1086184.469817251,
+    "outcome": "liquidated"
+   },
+   {
+    "window": "2022-06-10",
+    "address": "0xd553294b42bdfeb49d8f5a64e8b2d3a65fc673a9",
+    "usd": 2426812.129329089,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xd730cd62cda9cfdc109be2d819b0337fafdca959",
-    "usd": 5730257.247756562,
+    "usd": 7558032.094332244,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
+    "address": "0xe6395145c839dac68d4f4c006101f88614d359f0",
+    "usd": 1268575.1753552188,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-06-10",
     "address": "0xe787c110406921e703f749aa7c2770d8dd94d820",
-    "usd": 2027966.1872745252,
+    "usd": 4968474.968077458,
+    "outcome": "defended"
+   },
+   {
+    "window": "2022-06-10",
+    "address": "0xe7a6d81a4b543c1bf2bd10ceb74a72689dc2e4b1",
+    "usd": 2210830.6407028264,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xee2826453a4fd5afeb7ceffeef3ffa2320081268",
-    "usd": 7249348.776469192,
+    "usd": 7250116.505133133,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
+    "address": "0xf3d9b8f6af674e82943b4685728b00d13a62fc9e",
+    "usd": 1492144.3100521748,
+    "outcome": "liquidated"
+   },
+   {
+    "window": "2022-06-10",
     "address": "0xfa89d49a69ac1bde8f4cbac48aa50870fe47341e",
-    "usd": 1580742.5174110846,
+    "usd": 1580933.6061340906,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x0084ee6c8893c01e252198b56ec127443dc27464",
-    "usd": 2193024.628375835,
+    "usd": 2193572.4422443,
     "outcome": "defended"
    },
    {
     "window": "2024-08-02",
     "address": "0x1cd14801537a3d1550b7e30a9ed59bf68d8cbc84",
-    "usd": 4857044.569712605,
+    "usd": 4859024.198420902,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x32ec8541bb748d7e23d3ec2f24cd06054c13a4ec",
-    "usd": 1035099.9211362401,
+    "usd": 1035337.0693096105,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x3846e7a1a5dea3f43104ed89ff0e6ffd1cc74b6e",
-    "usd": 2131786.998872949,
+    "usd": 2132655.8701963164,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x47ab2ba28c381011fa1f25417c4c2b2c0d5b4781",
-    "usd": 5313731.584757172,
+    "usd": 5314868.522009699,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x8579e8ae97113d3e3973348c4f50fe9f400faf46",
-    "usd": 2669211.3135608216,
+    "usd": 2670018.4541199314,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x8e1493554901ae0e5cfd17bfb5a860e6a21a1901",
-    "usd": 1703208.7167314638,
+    "usd": 1703680.1215023785,
     "outcome": "defended"
    },
    {
     "window": "2024-08-02",
     "address": "0xbcaf5e757ca1ef5f35fc2dabadcb71dc7418a40d",
-    "usd": 1058502.8206083288,
+    "usd": 1058934.2439855312,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0xbed4dbd30fd3aed29c2d133fddb611f8aa517c6b",
-    "usd": 1609705.300195217,
+    "usd": 1610018.3885753038,
     "outcome": "defended"
    },
    {
     "window": "2024-08-02",
     "address": "0xfb6f987bea53a71e0b629bff3dcfcf59b69f77ab",
-    "usd": 1337377.2157160582,
+    "usd": 1337599.6629164626,
     "outcome": "liquidated"
    }
   ]
  },
  "compound_v2": {
-  "n": 192,
+  "n": 191,
   "addresses": 86,
-  "total_musd": 1732.5075712020187,
-  "liquidated": 552.939411892418,
-  "defended": 1041.3814328553867,
-  "neither": 138.18672645421393,
+  "total_musd": 1693.276655119839,
+  "liquidated": 546.0775496769536,
+  "defended": 1007.0216020882809,
+  "neither": 140.17750335460443,
   "rows": [
    {
     "window": "2022-05-01",
     "address": "0x0893265ff15cf31bf034e89f386fe909bb2cd993",
-    "usd": 3038740.209233749,
+    "usd": 3040376.1396513167,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x099758cfe84edc6284911eac7c8461485e28377f",
-    "usd": 2000049.2399280341,
+    "usd": 1715226.564997879,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x0aff497bd016000185b1c8302fa98a88ff4a4178",
-    "usd": 1953065.9387018955,
+    "usd": 1954057.953108864,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x0b498ff89709d3838a063f1dfa463091f9801c2b",
-    "usd": 5978147.405992915,
+    "usd": 5982141.045423081,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x0c85d3c58443f5773c09579a71cea7ab36839eb2",
-    "usd": 1874921.5380215058,
+    "usd": 1875946.3958428758,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x0e124fb703bae79cbc11a6cfda5c40a766d20394",
-    "usd": 6550062.2478469135,
+    "usd": 6552969.4494668245,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x12d47c61f1ad25afbdd97eb00e673a7fe9dccbc8",
-    "usd": 12565560.775944214,
+    "usd": 12578609.799102591,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x1c959c97e346028334ef3aa9c3e9949b401bf271",
-    "usd": 5226507.927346121,
+    "usd": 5228767.52218316,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x1f84ca2c0a406b32e083e4e41032fd148364df48",
-    "usd": 8282683.244174121,
+    "usd": 5526075.387149592,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x241e1aac00ef9b5f8f22a9bd63c8e6b05bc709ba",
-    "usd": 2952741.3352068085,
+    "usd": 2954751.053475931,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x285306442cd985cab2c30515cfdab106fca7bc44",
-    "usd": 2322656.5865748934,
+    "usd": 2324208.2132406365,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x2f8e3f9814fc8d8d77a581738955ad22ae50e0be",
-    "usd": 1097552.3232145752,
+    "usd": 1098299.347997607,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x36f1f21636352be086fcf1ddace86b2d5a0a4319",
-    "usd": 1062790.6910753779,
+    "usd": 1063921.1540656849,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x378791a4cc2144521e7c225ae6085753273eb427",
-    "usd": 2359790.688855582,
+    "usd": 2362300.7372226086,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x388b93c535b5c3ccdb14770516d7caf5590ed009",
-    "usd": 7661187.967285442,
+    "usd": 7666725.769232344,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x3ad8d7465e88d826de82ea49984d8d6f0ee71db4",
-    "usd": 1642865.1185476684,
+    "usd": 1643749.5682980046,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x3d35d2a99a2471d87947075bc9e525633a63ed13",
-    "usd": 1060910.6826137507,
+    "usd": 1061481.832477348,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x4115a99854e3f2c37a44441332c003a1a6d4fc44",
-    "usd": 1642473.6512614237,
+    "usd": 1643523.834550603,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x41b7fd0d6783b96f9e0a4f0d49946d77c98ff50c",
-    "usd": 1558910.5151516427,
+    "usd": 1559951.9291681608,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x53fb0162bc8d5eec2fb1532923c4f8997bace111",
-    "usd": 6486391.02149652,
+    "usd": 6493045.260388185,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x57ed22fbe00d4fc2828a51a5db95e7bcd297d345",
-    "usd": 1183069.3980529956,
+    "usd": 1183656.96059622,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x59bb9d4a00e5f6bf2cd1286f93afa0cf0326325f",
-    "usd": 2412749.792325334,
+    "usd": 2414361.6048236517,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x5ff910c34db2ae9eeee29cf6902197cbc7b6812d",
-    "usd": 1118666.8706434565,
+    "usd": 1119216.4151858771,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0x68201220bb401a77edb80d918f85e925f8f9b3a6",
-    "usd": 1501261.0444874556,
+    "usd": 1501901.4790081559,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x6906041503264a221b8735186056ad89f7a4f04c",
-    "usd": 1063372.274170197,
+    "usd": 1064463.1632516067,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x785b9940eaf44be2b832c61816ff873b97a8ad63",
-    "usd": 7810620.905734487,
+    "usd": 7816266.723568868,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x7c636eca650ff2d827229e08c97fae08af1b9760",
-    "usd": 1920556.8204314474,
+    "usd": 1921864.0050747083,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x889abdd2bc0f3a884e607279ba132501698fbcd5",
-    "usd": 4075613.855708282,
+    "usd": 4076838.441703477,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x88e79b6419a97160d72e0888e14868aa5de87a89",
-    "usd": 3489687.9405643744,
+    "usd": 3491398.8830721998,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x930af7923b8b5f8d3461ad1999ceeb8a62884b19",
-    "usd": 26738854.292739138,
+    "usd": 26749746.519330267,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 10035575.775414485,
+    "usd": 10040353.44165282,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x99fd1378ca799ed6772fe7bcdc9b30b389518962",
-    "usd": 138954217.838568,
+    "usd": 139048793.96239978,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0x9dfac9bbe1119da5dcdd7b095db40920cde878ef",
-    "usd": 1225400.2970641337,
+    "usd": 1226657.406955837,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xa0b8f5d6623d0d857392a6a1810f4e767e43ab58",
-    "usd": 1483551.521772779,
+    "usd": 1484288.3165090575,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xa0c34bbaa764b2d5e40fbbbcbdb91475167cec82",
-    "usd": 1822693.2596333683,
+    "usd": 2127692.3307399377,
     "outcome": "neither"
    },
    {
     "window": "2022-05-01",
     "address": "0xa1bed88e5333bbf6e9617974d9e8286e56b88f68",
-    "usd": 1325052.4378021103,
+    "usd": 1325787.8472691467,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xa3ba242f405fc8e93a00d50af162f723d7328631",
-    "usd": 1055523.3425417617,
+    "usd": 1056047.5602931438,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xa5d223c176daab154a3134369d1c0478c5e6fecf",
-    "usd": 8307459.799825488,
+    "usd": 8315982.23116022,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xaa6e8127831c9de45ae56bb1b0d4d4da6e5665bd",
-    "usd": 40328215.34913709,
+    "usd": 40369587.13479082,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xad4e0fb2440a39ab367cacf49c927aa02d63034d",
-    "usd": 1423162.170581088,
+    "usd": 1423928.3414689156,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xb4f0b58efec04c57351732ae3f00254b56461989",
-    "usd": 4675200.074302827,
+    "usd": 4677194.503939006,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xb8f53b15e4e0d75890c0e9be74706eef00aa6800",
-    "usd": 1910499.5378428414,
+    "usd": 1912459.4752387044,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xc1cfee70628e97c160c1bcbe391a459a939d9cfa",
-    "usd": 5232384.834366757,
+    "usd": 5235730.375472631,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xc26b5977c42c4fa2dd41750f8658f6bd2b67869c",
-    "usd": 48448113.12645742,
+    "usd": 48468462.32063148,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 29607646.5914864,
+    "usd": 29619556.489816863,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-01",
     "address": "0xd711193c2068575bcfadf3d51b98a0f573cc6492",
-    "usd": 1014877.9003680275,
+    "usd": 1015526.8037988434,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xd74f186194ab9219fafac5c2fe4b3270169666db",
-    "usd": 5659412.32794356,
+    "usd": 5663503.16930417,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xe7da19d08df73c9371080a14b8e6fdca9243e16e",
-    "usd": 2611141.1012911033,
+    "usd": 2612658.7144356184,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xe84a061897afc2e7ff5fb7e3686717c528617487",
-    "usd": 66013889.040504634,
+    "usd": 66056097.74386545,
     "outcome": "defended"
    },
    {
     "window": "2022-05-01",
     "address": "0xef0d838ba98a22a64a6241cfb0237dafdd7cf4b2",
-    "usd": 2490487.316009811,
+    "usd": 2492151.0602553245,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x05ac2c01661eb6aba0f88a78dc306c84af90bf69",
-    "usd": 1719957.0191482157,
+    "usd": 1720773.3649029722,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x0893265ff15cf31bf034e89f386fe909bb2cd993",
-    "usd": 2918063.4891610486,
+    "usd": 2919286.772518466,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x0aff497bd016000185b1c8302fa98a88ff4a4178",
-    "usd": 1811845.8023183192,
+    "usd": 1812668.0766981102,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x0b498ff89709d3838a063f1dfa463091f9801c2b",
-    "usd": 3455509.3413667143,
+    "usd": 3457130.909716597,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x0e23c93a4b6b93f3c4eea3b42ae672e1c540a91a",
-    "usd": 1225569.2893795834,
+    "usd": 1226065.2765865512,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x241e1aac00ef9b5f8f22a9bd63c8e6b05bc709ba",
-    "usd": 2952041.569281473,
+    "usd": 2953178.1832179534,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 3317617.7074775826,
+    "usd": 3319119.412386334,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x36f1f21636352be086fcf1ddace86b2d5a0a4319",
-    "usd": 1440260.8097918374,
+    "usd": 1440919.4895626605,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x388b93c535b5c3ccdb14770516d7caf5590ed009",
-    "usd": 12172494.863808664,
+    "usd": 12745024.07505562,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x4115a99854e3f2c37a44441332c003a1a6d4fc44",
-    "usd": 1440962.7252659223,
+    "usd": 1441666.853919874,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x53fb0162bc8d5eec2fb1532923c4f8997bace111",
-    "usd": 7946195.901553751,
+    "usd": 7949967.416317482,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x6897625c2da7e985e9c22e0d7b27a960fc81d1d2",
-    "usd": 2775524.8168136524,
+    "usd": 2777130.2265290073,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x6906041503264a221b8735186056ad89f7a4f04c",
-    "usd": 1170975.9366827228,
+    "usd": 1171488.887632388,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x716034c25d9fb4b38c837afe417b7f2b9af3e9ae",
-    "usd": 33718443.63194486,
+    "usd": 33735997.45708082,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x71a91c9202c8091c62c630ca2de44b333ddcd0d7",
-    "usd": 9077045.11203691,
+    "usd": 9082133.658601405,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x762c5affae421f46ad43d5e5ec23d4860c7906e8",
-    "usd": 1509878.1362900122,
+    "usd": 1510594.7719925544,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x785b9940eaf44be2b832c61816ff873b97a8ad63",
-    "usd": 9606659.472380104,
+    "usd": 9611845.848579075,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x7c636eca650ff2d827229e08c97fae08af1b9760",
-    "usd": 1084503.154931741,
+    "usd": 1084969.3011431408,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x8607d5a78e2dd044b29b6d182ed32eb2e9605af5",
-    "usd": 6524002.49945656,
+    "usd": 6527524.6323459875,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x8662d9e497d69beced7185ba22c0958ee36814d0",
-    "usd": 5693006.890095722,
+    "usd": 5695788.786676513,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0x88e79b6419a97160d72e0888e14868aa5de87a89",
-    "usd": 1129593.0956644032,
+    "usd": 1130202.9324929817,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x8aceab8167c80cb8b3de7fa6228b889bb1130ee8",
-    "usd": 136782002.8924238,
+    "usd": 108963885.23852125,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0x930af7923b8b5f8d3461ad1999ceeb8a62884b19",
-    "usd": 12291331.788333163,
+    "usd": 13349575.526736833,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 11813425.126965737,
+    "usd": 11818917.104124485,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xa4bce756033c95042c5778c565d322d55c3165ee",
-    "usd": 1753652.1597050058,
+    "usd": 1754487.29310118,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xaa6e8127831c9de45ae56bb1b0d4d4da6e5665bd",
-    "usd": 13578659.907066239,
+    "usd": 13590069.590323342,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xb4f0b58efec04c57351732ae3f00254b56461989",
-    "usd": 1832009.5551636643,
+    "usd": 1832861.2433509114,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xb8f53b15e4e0d75890c0e9be74706eef00aa6800",
-    "usd": 3282626.7242937493,
+    "usd": 3284024.1463732063,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xc1cfee70628e97c160c1bcbe391a459a939d9cfa",
-    "usd": 2496853.399399394,
+    "usd": 2498887.0995429675,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xca16c63fcae7517e26d205c1741389bb6873dae2",
-    "usd": 1159856.144513826,
+    "usd": 1160408.596962826,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0xcb1096e77d6eab734ffceced1fcd2d35ee6b8d15",
-    "usd": 10579259.692320852,
+    "usd": 10621618.412729636,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 25491439.559444916,
+    "usd": 25502453.971536808,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xcf6ce1174b7ad8b57876b1fc1f2979a63af76aca",
-    "usd": 1519870.1829688707,
+    "usd": 1520639.192430335,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xd711193c2068575bcfadf3d51b98a0f573cc6492",
-    "usd": 1175881.5442860995,
+    "usd": 1176434.1537265908,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xd74f186194ab9219fafac5c2fe4b3270169666db",
-    "usd": 5110086.000881572,
+    "usd": 5114379.83128057,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xe84a061897afc2e7ff5fb7e3686717c528617487",
-    "usd": 29666747.926901035,
+    "usd": 29679377.13273547,
     "outcome": "neither"
    },
    {
     "window": "2022-06-01",
     "address": "0xedd54cc255ac1fe407f4113ec22a1d82fd5a2f71",
-    "usd": 10099166.437487906,
+    "usd": 10104161.874831812,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xef0d838ba98a22a64a6241cfb0237dafdd7cf4b2",
-    "usd": 1467684.5865301006,
+    "usd": 1468265.4721009135,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xefb77e835ff52b121cc3292fba918d017722d8ca",
-    "usd": 2805107.042921984,
+    "usd": 2807464.07837917,
     "outcome": "defended"
    },
    {
     "window": "2022-06-01",
     "address": "0xf6aaada76ea7f044ffa028565b028740dce5389f",
-    "usd": 1205600.5492964692,
+    "usd": 1206174.6866905878,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-01",
     "address": "0xf725ac115365d09fd17e26c3ffe62e82b5d79ed6",
-    "usd": 1676399.3029396676,
+    "usd": 1677228.5147100685,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0x1b622ca9c74185a7e21351ae9ac5ea74b9e8a75b",
-    "usd": 1151235.5592458856,
+    "usd": 1151432.1741193398,
     "outcome": "neither"
    },
    {
     "window": "2022-11-01",
     "address": "0x39a18ad49d61e983b09be188f602aef9be882c72",
-    "usd": 1966049.199174591,
+    "usd": 1966530.8578973552,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0x6897625c2da7e985e9c22e0d7b27a960fc81d1d2",
-    "usd": 3826142.3211944182,
+    "usd": 3826795.772594749,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 11196480.29081343,
+    "usd": 11198392.49248044,
     "outcome": "neither"
    },
    {
     "window": "2022-11-01",
     "address": "0xa937f63ba1d69fd7e022fd50628b6d8fcfbde52d",
-    "usd": 3116588.165162118,
+    "usd": 3117283.304774216,
     "outcome": "defended"
    },
    {
     "window": "2022-11-01",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 8246823.421847249,
+    "usd": 8248355.607888267,
     "outcome": "liquidated"
    },
    {
     "window": "2022-11-01",
     "address": "0xedd54cc255ac1fe407f4113ec22a1d82fd5a2f71",
-    "usd": 5237669.897471984,
+    "usd": 5238564.417968521,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x18744edacc3d4255f8c97809444f38c6a2d6a686",
-    "usd": 1671053.1339978175,
+    "usd": 1671178.6072508837,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 1768401.5249809949,
+    "usd": 1768570.6987302152,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x388b93c535b5c3ccdb14770516d7caf5590ed009",
-    "usd": 53947293.20499623,
+    "usd": 53950733.64660659,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x3c338c4049bf841413d268456188e2b67f045b7e",
-    "usd": 15924051.217338469,
+    "usd": 15925515.246749397,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0x5924495f7118ee588acc19e773c7d17c869b6ef4",
-    "usd": 5778351.759553843,
+    "usd": 5778904.544324535,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x7d1faeb1cbde3764b38702d127f163141ec301b7",
-    "usd": 1017310.4709091095,
+    "usd": 1017375.3489978295,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0x889abdd2bc0f3a884e607279ba132501698fbcd5",
-    "usd": 2935975.086941738,
+    "usd": 2935834.6619887017,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0x88e79b6419a97160d72e0888e14868aa5de87a89",
-    "usd": 1988224.3787909395,
+    "usd": 1988414.2326718976,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xa1bed88e5333bbf6e9617974d9e8286e56b88f68",
-    "usd": 1337126.0517195994,
+    "usd": 1337253.9675939945,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0xb4f0b58efec04c57351732ae3f00254b56461989",
-    "usd": 2224287.1110643195,
+    "usd": 2224499.8970094826,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0xc4257dc90180684f68457a94f3aaf3192505d0ed",
-    "usd": 4764157.082981588,
+    "usd": 4764460.912947705,
     "outcome": "neither"
    },
    {
     "window": "2022-01-20",
     "address": "0xd60c419e408f0a80b5d7139c5741b1ca00d57456",
-    "usd": 1613815.8668997898,
+    "usd": 1613957.3665795329,
     "outcome": "liquidated"
    },
    {
     "window": "2022-01-20",
     "address": "0xd711193c2068575bcfadf3d51b98a0f573cc6492",
-    "usd": 1261334.18962502,
+    "usd": 1261454.8548365817,
     "outcome": "defended"
    },
    {
     "window": "2022-01-20",
     "address": "0xde0c947cea3a28dc40635722bf2d11d5179ac17e",
-    "usd": 1448907.8965447308,
+    "usd": 1449000.299383144,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x0893265ff15cf31bf034e89f386fe909bb2cd993",
-    "usd": 1923793.6682338,
+    "usd": 1924839.0029058899,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x0b498ff89709d3838a063f1dfa463091f9801c2b",
-    "usd": 2257682.2733047158,
+    "usd": 2258990.302104246,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0x0e124fb703bae79cbc11a6cfda5c40a766d20394",
-    "usd": 2445089.253378152,
+    "usd": 2445297.3459799876,
     "outcome": "neither"
    },
    {
     "window": "2022-05-11",
     "address": "0x1c959c97e346028334ef3aa9c3e9949b401bf271",
-    "usd": 2913610.830621012,
+    "usd": 2914211.1236005286,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0x241e1aac00ef9b5f8f22a9bd63c8e6b05bc709ba",
-    "usd": 1585038.8567875347,
+    "usd": 1585443.4093132897,
     "outcome": "neither"
    },
    {
     "window": "2022-05-11",
     "address": "0x388b93c535b5c3ccdb14770516d7caf5590ed009",
-    "usd": 6450216.161916268,
+    "usd": 6451862.463032983,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0x3ad8d7465e88d826de82ea49984d8d6f0ee71db4",
-    "usd": 1310415.0079406295,
+    "usd": 1310652.4285235703,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x53fb0162bc8d5eec2fb1532923c4f8997bace111",
-    "usd": 5460942.945539191,
+    "usd": 5463910.266358224,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0x6906041503264a221b8735186056ad89f7a4f04c",
-    "usd": 1447451.4865191097,
+    "usd": 1448255.3569740003,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x7c636eca650ff2d827229e08c97fae08af1b9760",
-    "usd": 1616992.444745887,
+    "usd": 1617344.9789143142,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x930af7923b8b5f8d3461ad1999ceeb8a62884b19",
-    "usd": 9424759.86101917,
+    "usd": 9429435.900932759,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 6093229.2934515765,
+    "usd": 6096759.515348707,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0xa0c34bbaa764b2d5e40fbbbcbdb91475167cec82",
-    "usd": 1453621.3029820446,
+    "usd": 1453920.7934504498,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0xb4f0b58efec04c57351732ae3f00254b56461989",
-    "usd": 2621316.5998420296,
+    "usd": 2621791.529167041,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0xc1cfee70628e97c160c1bcbe391a459a939d9cfa",
-    "usd": 2967046.158122875,
+    "usd": 2968658.3664766033,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0xc26b5977c42c4fa2dd41750f8658f6bd2b67869c",
-    "usd": 14857643.516809493,
+    "usd": 14860882.75705394,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 21331328.39306076,
+    "usd": 21335193.196494244,
     "outcome": "liquidated"
    },
    {
     "window": "2022-05-11",
     "address": "0xe84a061897afc2e7ff5fb7e3686717c528617487",
-    "usd": 28867861.720389612,
+    "usd": 29224465.340334263,
     "outcome": "defended"
    },
    {
     "window": "2022-05-11",
     "address": "0xef0d838ba98a22a64a6241cfb0237dafdd7cf4b2",
-    "usd": 1398016.958850762,
+    "usd": 1398776.6014378993,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x05ac2c01661eb6aba0f88a78dc306c84af90bf69",
-    "usd": 1748036.4516268137,
+    "usd": 1748285.4017936809,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x0893265ff15cf31bf034e89f386fe909bb2cd993",
-    "usd": 3176915.8675295403,
+    "usd": 3177251.39741878,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x0aff497bd016000185b1c8302fa98a88ff4a4178",
-    "usd": 2281803.251121306,
+    "usd": 2285328.4940536357,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x0b498ff89709d3838a063f1dfa463091f9801c2b",
-    "usd": 3757621.430250519,
+    "usd": 3758156.5795497308,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x0e23c93a4b6b93f3c4eea3b42ae672e1c540a91a",
-    "usd": 1245133.0053140514,
+    "usd": 1245230.3537078786,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x241e1aac00ef9b5f8f22a9bd63c8e6b05bc709ba",
-    "usd": 3014989.268375787,
+    "usd": 3015235.6581026325,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 3371496.6707999147,
+    "usd": 3371926.9777875207,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x2f8e3f9814fc8d8d77a581738955ad22ae50e0be",
-    "usd": 1027933.0278806431,
+    "usd": 1028022.8333032576,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x36f1f21636352be086fcf1ddace86b2d5a0a4319",
-    "usd": 1463792.863194572,
+    "usd": 1464011.964285899,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x388b93c535b5c3ccdb14770516d7caf5590ed009",
-    "usd": 12083282.007687718,
+    "usd": 12084784.679612326,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x4115a99854e3f2c37a44441332c003a1a6d4fc44",
-    "usd": 1323367.9418728345,
+    "usd": 1323556.412010084,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x53fb0162bc8d5eec2fb1532923c4f8997bace111",
-    "usd": 8075242.958798739,
+    "usd": 8076393.010950234,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x6897625c2da7e985e9c22e0d7b27a960fc81d1d2",
-    "usd": 2820682.8399779457,
+    "usd": 2821372.8228668063,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x6906041503264a221b8735186056ad89f7a4f04c",
-    "usd": 1151686.300746992,
+    "usd": 1151807.9360666047,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x716034c25d9fb4b38c837afe417b7f2b9af3e9ae",
-    "usd": 55004856.42825673,
+    "usd": 54678200.515746795,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x71a91c9202c8091c62c630ca2de44b333ddcd0d7",
-    "usd": 7418537.481724629,
+    "usd": 7420090.645700809,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x762c5affae421f46ad43d5e5ec23d4860c7906e8",
-    "usd": 1500521.101127321,
+    "usd": 1500743.3781454924,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x785b9940eaf44be2b832c61816ff873b97a8ad63",
-    "usd": 9760062.616703546,
+    "usd": 9762106.0083692,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x7c636eca650ff2d827229e08c97fae08af1b9760",
-    "usd": 1102198.3298255776,
+    "usd": 1102302.5100169128,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x7e6f6621388047c8a481d963210b514dbd5ea1b9",
-    "usd": 1719348.162279929,
+    "usd": 1719677.7044777607,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x8607d5a78e2dd044b29b6d182ed32eb2e9605af5",
-    "usd": 6630454.69051503,
+    "usd": 6631842.859462935,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x8662d9e497d69beced7185ba22c0958ee36814d0",
-    "usd": 5338847.987234797,
+    "usd": 5339638.847963235,
     "outcome": "neither"
    },
    {
     "window": "2022-06-10",
     "address": "0x88e79b6419a97160d72e0888e14868aa5de87a89",
-    "usd": 1147630.90924296,
+    "usd": 1147871.1801845806,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x8aceab8167c80cb8b3de7fa6228b889bb1130ee8",
-    "usd": 141557761.00934693,
+    "usd": 134978980.75404865,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0x930af7923b8b5f8d3461ad1999ceeb8a62884b19",
-    "usd": 12889199.307940885,
+    "usd": 14385339.53711986,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 12950772.696758822,
+    "usd": 13383842.788421262,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xa4bce756033c95042c5778c565d322d55c3165ee",
-    "usd": 1908966.3107046543,
+    "usd": 1909116.0936268652,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xaa6e8127831c9de45ae56bb1b0d4d4da6e5665bd",
-    "usd": 20020795.479968373,
+    "usd": 20025591.64425272,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xb4f0b58efec04c57351732ae3f00254b56461989",
-    "usd": 1861523.3738646547,
+    "usd": 2061369.9125779474,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xb8f53b15e4e0d75890c0e9be74706eef00aa6800",
-    "usd": 5003466.554654552,
+    "usd": 5839047.914295778,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xc1cfee70628e97c160c1bcbe391a459a939d9cfa",
-    "usd": 3805488.3263574783,
-    "outcome": "defended"
-   },
-   {
-    "window": "2022-06-10",
-    "address": "0xca16c63fcae7517e26d205c1741389bb6873dae2",
-    "usd": 1178517.1619852174,
+    "usd": 3807100.6559900306,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xcb1096e77d6eab734ffceced1fcd2d35ee6b8d15",
-    "usd": 7972949.5943712,
+    "usd": 10346164.780364586,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 22488960.564379334,
+    "usd": 13371052.611966375,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xd3b1849b39c7ce63cf25b7f13c3015bdf2c00b03",
-    "usd": 1120592.849918707,
+    "usd": 1120943.9157182015,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xd74f186194ab9219fafac5c2fe4b3270169666db",
-    "usd": 9103443.797913931,
+    "usd": 9470120.468021736,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xe7da19d08df73c9371080a14b8e6fdca9243e16e",
-    "usd": 1223305.8253147416,
+    "usd": 1226278.7307417546,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xe84a061897afc2e7ff5fb7e3686717c528617487",
-    "usd": 46572631.534971006,
+    "usd": 45245166.54817671,
     "outcome": "defended"
    },
    {
     "window": "2022-06-10",
     "address": "0xef0d838ba98a22a64a6241cfb0237dafdd7cf4b2",
-    "usd": 1154739.7085477328,
+    "usd": 1154766.042493623,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-10",
     "address": "0xf2f67b412a93c71740951b596f8f0e6c881d9aa4",
-    "usd": 1951405.675615061,
+    "usd": 1951518.7999070983,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-14",
     "address": "0x0aff497bd016000185b1c8302fa98a88ff4a4178",
-    "usd": 1008533.677489926,
+    "usd": 1008648.8020514279,
     "outcome": "defended"
    },
    {
     "window": "2022-06-14",
     "address": "0x3c01e0cdc9d7c3b548b4e6e6a558d78ea52c1f9e",
-    "usd": 4781636.483823058,
+    "usd": 4781910.691143329,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-14",
     "address": "0x716034c25d9fb4b38c837afe417b7f2b9af3e9ae",
-    "usd": 17973670.449066386,
+    "usd": 17975722.211894862,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-14",
     "address": "0x7e6f6621388047c8a481d963210b514dbd5ea1b9",
-    "usd": 1824021.2888515193,
+    "usd": 1824229.4670449584,
     "outcome": "neither"
    },
    {
     "window": "2022-06-14",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 14215175.105475165,
+    "usd": 14216259.479173591,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-14",
     "address": "0xd74f186194ab9219fafac5c2fe4b3270169666db",
-    "usd": 5505988.548748964,
+    "usd": 5506617.078278889,
     "outcome": "defended"
    },
    {
     "window": "2022-06-14",
     "address": "0xedd54cc255ac1fe407f4113ec22a1d82fd5a2f71",
-    "usd": 5467242.40527465,
+    "usd": 5467866.511784961,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-16",
     "address": "0x0893265ff15cf31bf034e89f386fe909bb2cd993",
-    "usd": 1098757.2789684262,
+    "usd": 1098818.264604633,
     "outcome": "neither"
    },
    {
     "window": "2022-06-16",
     "address": "0x2aea39e27fc87de4a63963687c6e188f062197b4",
-    "usd": 1344411.539442728,
+    "usd": 1344436.4126683073,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-16",
     "address": "0x3c01e0cdc9d7c3b548b4e6e6a558d78ea52c1f9e",
-    "usd": 18853248.712654065,
+    "usd": 18853597.5203624,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-16",
     "address": "0x716034c25d9fb4b38c837afe417b7f2b9af3e9ae",
-    "usd": 10839663.574106019,
+    "usd": 10839864.120880108,
     "outcome": "liquidated"
    },
    {
     "window": "2022-06-16",
     "address": "0xceef57f6c40a7cb2392eaad101ee0440aa43ba42",
-    "usd": 11804114.889734572,
+    "usd": 11804226.863756407,
     "outcome": "liquidated"
    },
    {
@@ -3134,49 +3146,49 @@
    {
     "window": "2022-06-16",
     "address": "0xedd54cc255ac1fe407f4113ec22a1d82fd5a2f71",
-    "usd": 7867951.721113908,
+    "usd": 7868097.287655301,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x444624b9777e41e648c4019cc86cf0b6738f39bf",
-    "usd": 16013159.523649568,
+    "usd": 16017344.087513354,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0x562859c109170e59e5a1f14712e36a08c117559f",
-    "usd": 6516136.768713605,
+    "usd": 6518162.380406027,
     "outcome": "defended"
    },
    {
     "window": "2024-08-02",
     "address": "0x85be8a2dc0c1a59795bbba5864166475fd1aba84",
-    "usd": 3204019.893912667,
+    "usd": 4807612.011704862,
     "outcome": "neither"
    },
    {
     "window": "2024-08-02",
     "address": "0x99e881e9e89152b0add27c367f0761f0fbe5ddc3",
-    "usd": 5901960.578360766,
+    "usd": 5903502.88054824,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0xc26b5977c42c4fa2dd41750f8658f6bd2b67869c",
-    "usd": 17111042.22059117,
+    "usd": 17112958.565966353,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0xc86c66c430d40523a126795b9f03242740583d12",
-    "usd": 3959890.4985368983,
+    "usd": 3960827.1975941695,
     "outcome": "liquidated"
    },
    {
     "window": "2024-08-02",
     "address": "0xcb1096e77d6eab734ffceced1fcd2d35ee6b8d15",
-    "usd": 4294940.518745125,
+    "usd": 4296490.586556963,
     "outcome": "liquidated"
    }
   ]

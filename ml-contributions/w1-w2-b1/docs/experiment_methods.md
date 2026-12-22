@@ -15,13 +15,16 @@ Seeds, sizes, splits, thresholds and the tuning budget live in one `CONFIG` dict
   it computes anything.
 - A script stops if the folder already holds results from another hash.
 - A change to a threshold needs a dated line in `REVISIONS` saying what changed and why.
-  Every line but two predates the result it affects. The first exception is the 2026-12-20 v4
+  Every line but three predates the result it affects. The first exception is the 2026-12-20 v4
   line (`real.gas_series`, the gas series before London), written after the imputed-gas
   results and the paid-gas sensitivity had been seen; it changed no threshold, split,
   window, grid or metric, and the runs it replaces are archived. The second is the 2026-12-21
   v5 line (`real.action_sizes`, `real.borrower_types`), written after the v4 results and a
   diagnosis on the test windows; it changed how the rollouts apply the fitted borrower and no
-  fit, threshold, split, window, grid or metric, and the v4 runs are archived too.
+  fit, threshold, split, window, grid or metric, and the v4 runs are archived too. The third is
+  the 2026-12-21 v6 line (pool utilization, the Compound v2 rate curve, size groups, the limit
+  check and a size calibration), written after the v5 results and the first forecast test, from
+  a diagnosis on 2021 windows ([note](M1_borrower_diagnosis.md)); the v5 runs are archived.
 
 ## Multi-seed runs (`experiments/run_multiseed.py`)
 
@@ -145,9 +148,10 @@ training moments is its fitting step.
 
 The same protocols run on the chain data, with the frozen section `CONFIG["real"]` of
 `protocol_config.py` (hash written to each result folder before anything is computed; a
-REVISIONS line dates the section). The current revision is 2026-12-21 v5, which added
-`action_sizes` and `borrower_types`: the real sections hash to `bc9a9ab66425f946`, and to
-`a2cf6713111648c9` with the ablation section. The v4 folders (`7caafc3bd2da4926` and
+REVISIONS line dates the section). The current revision is 2026-12-21 v6: the real
+sections hash to `b9db82fef96e4efa`, and to `fb51522d6902ccc3` with the ablation section. The v5
+folders (`bc9a9ab66425f946` and `a2cf6713111648c9`) are archived in
+`results/archive_2026-12-21_v5_utilization/`. The v4 folders (`7caafc3bd2da4926` and
 `d6311e40aeb3cecd`) are archived in `results/archive_2026-12-20_v4_single_action/` and the
 2026-12-06 folders (`d2022657b4e8b77a` and `a49a6b60e84d940c`) in
 `results/archive_2026-12-06_imputed_gas/`. `real_e3_seq_tails` keeps its v4 files: the

@@ -334,8 +334,13 @@ def main(argv=None) -> int:
     ap.add_argument("--tag", default=None, help="output file suffix (default: _history when --history or --rolling, plus _<gate> for a non-sparse gate)")
     ap.add_argument("--gate", choices=("sparse", "dense", "none"), default="sparse", help="the exogenous gate arm (E2)")
     ap.add_argument("--k-grid", default=None, help="comma-separated K values (default 1,2,3,4,6)")
+    ap.add_argument("--out", default=None, help="output folder (default results/w2_real); yearly refits of a finished arm go to a scratch folder first, "
+                                                 "so its main fit is not replaced")
     a = ap.parse_args(argv)
-    torch.set_num_threads(max(1, os.cpu_count() - 2))
+    torch.set_num_threads(int(os.environ.get("WM_THREADS", max(1, os.cpu_count() - 2))))
+    if a.out:
+        global OUT
+        OUT = a.out
     if a.k_grid:
         global K_GRID
         K_GRID = tuple(int(k) for k in a.k_grid.split(","))

@@ -6,6 +6,6 @@ Benjamini-Hochberg at q = 0.1 on Bonferroni-corrected placebo p-values. The floo
 
 | Protocol | Assessable | Floor | Needed at the floor | Observed detections | Expected under the null, at most | P(at least observed) |
 | --- | --- | --- | --- | --- | --- | --- |
-| aave_v2 | 4 | 0.10 | 4 | 1 | 0.4 | 0.344 |
+| aave_v2 | 7 | 0.10 | 7 | 1 | 0.7 | 0.522 |
 | compound_v2 | 0 | n/a | n/a | 0 | 0.0 | n/a |
-| both (pooled) | 4 | 0.10 | 4 | 1 | 0.4 | 0.344 |
+| both (pooled) | 7 | 0.10 | 7 | 1 | 0.7 | 0.522 |

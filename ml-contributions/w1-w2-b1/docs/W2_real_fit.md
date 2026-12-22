@@ -121,6 +121,8 @@ Numbers:
 
 The borrower policy says which action an address takes; the size came from the single largest action of the day. Linked actions broke that rule: 69% of Aave v2 withdrawal days in the held-out panel also hold another kind of action, usually a repayment. `wmcredit/agents/flow_sizes.py` now draws the net change in collateral and debt of a real training day with the same action and debt bucket, from the 50 nearest in health factor, cut at the loan-to-value limit. `experiments/run_w2_sizes_real.py` fits the draw on training rows and checks it on held-out addresses before 2022 ([table](../experiments/results/w2_real/w2_sizes_real.md)). The policy, the types and every other fit are unchanged.
 
+Protocol v6 (same day) splits debt at powers of ten from $100 to $100M, cuts only new borrowing and withdrawals at the limit, and adds a logit offset per action and debt size (`wmcredit/agents/calibration.py`, `experiments/run_w2_calibration_real.py`, [table](../experiments/results/w2_real/w2_calibration_real.md)). The reasons are in the [diagnosis note](M1_borrower_diagnosis.md).
+
 ## Next
 
 1. **K.** NLL still falls to the edge of the grid on both protocols; extend it past 6 once the chain's cost is known.

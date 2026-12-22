@@ -86,6 +86,7 @@ def run(protocol: str, path: str, out: str) -> dict:
         chosen = next(r for r in json.load(open(os.path.join(OUT, f"w2_borrower_real{tag}.json"))) if r["protocol"] == protocol)["chosen_K"]
         for p in sorted(glob.glob(os.path.join(OUT, f"borrower_{protocol}_K{chosen}{tag}.pt")) + glob.glob(os.path.join(OUT, f"borrower_{protocol}_K{chosen}{tag}_before*.pt"))):
             tags[p] = tag
+    tags[os.path.join(OUT, f"borrower_{protocol}_K1_history.pt")] = "_history_K1"          # the pooled-policy row of the ablations
     res = {}
     for p, tag in tags.items():
         name = os.path.basename(p)[:-3]

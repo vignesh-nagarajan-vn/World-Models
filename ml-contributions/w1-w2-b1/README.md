@@ -42,9 +42,10 @@ experiment that runs the RQ1, RQ2 and RQ3 protocols on the synthetic world
   (protocol revision v4); the imputed-gas fits and runs of 2026-12-06 to 2026-12-20 are
   archived in `experiments/results/archive_2026-12-06_imputed_gas/`, and the full chain was
   rerun under the paid series into the same folder names, finishing the same day. **On 2026-12-21
-  the size of a simulated borrower action was corrected (v5)** and every simulator-based run repeated;
-  the section "Added 2026-12-21" has the numbers, and the sections before it quote the v4 runs, now in
-  `archive_2026-12-20_v4_single_action/`.
+  the size of a simulated borrower action (v5) and then the utilization borrowers see, with four smaller
+  errors (v6), were corrected**, and every simulator-based run repeated each time. The section on protocol
+  v6 has the current numbers; earlier sections quote v4 or v5 runs, now in
+  `archive_2026-12-20_v4_single_action/` and `archive_2026-12-21_v5_utilization/`.
 
 ## What the full synthetic run shows (`experiments/results/results.md`)
 
@@ -320,6 +321,28 @@ sections, a2cf6713111648c9 with the ablation section.
 
 The type-redraw sensitivity was repeated under v5 the same day (`real_e3_types`): redrawn minus fixed is −0.05 [−0.25, 0.14] in CRPS on Aave v2 and −0.06 [−0.22, 0.11] on
 Compound v2, with intervals about a quarter wider. The fixed row reproduces `real_e3_seeds` exactly.
+
+## Added 2026-12-21: what borrowers see and may do (protocol revision v6)
+
+All on real data, none author-checked. The first one-month forecast test showed the learned borrowers losing to
+borrowers who never act. The cause was sought on 2021 data only ([note](docs/M1_borrower_diagnosis.md)), and v6
+was frozen before any window from 2022 on ran under it: pool utilization, the Compound v2 rate curve, action-size
+groups, the limit check and a size calibration. Hashes: b9db82fef96e4efa for the real sections, fb51522d6902ccc3
+with the ablation section. The v5 runs are in `experiments/results/archive_2026-12-21_v5_utilization/`.
+
+| Piece | Result under v6 (v5 in brackets) |
+|---|---|
+| E3, CRPS | World model 3.65 (3.68) on Aave v2, 4.96 (4.97) on Compound v2; hand-coded simulator 3.42 and 5.73 |
+| E3, tails | CVaR $35M ($22M) against $48M realized on Aave v2, $57M ($82M) against $35M on Compound v2. KS 0.27 (0.36) and 0.32 (0.31) |
+| Same liquidator in both simulators | Level on Aave v2 (−0.01 [−0.39, 0.37]), 25% (22%) lower error on Compound v2 |
+| Forecast test | Both primary tests pass again (0.46 and 0.51). Map error 30% (46%) and 38% (55%), against 25% and 36% for borrowers who never act. CRPS of the forced-selling curve, added before the rerun: 0.069 against 0.103, and 0.070 against 0.128 |
+| Ablations | Learned rules +1.59 ± 0.20 and −0.18 ± 0.24, aggregate borrower +0.76 ± 0.19 and +1.82 ± 0.38, rule liquidator −0.29 ± 0.22 and −0.45 ± 0.42 |
+| E2 rollouts | The sparse arm has the lowest mean on 3 of 4 crises on each protocol. CRPS is worse than under v5 in 9 of 12 cells on Aave v2 and 10 of 12 on Compound v2 |
+| Type redraw | −0.15 [−0.26, −0.03] on Aave v2 and −0.03 [−0.34, 0.28] on Compound v2 |
+| E1 | 7 (4) of 26 Aave v2 and 0 (0) of 29 Compound v2 events assessable, 1 single-event detection, none after correction. On active positions only (post hoc) 15 (12) and 12 (8) assessable, with 4 (5) and 0 (0) detections |
+
+E1 needs yearly refits of every arm the validation can pick. The Compound v2 arm without history had none, so its first v6 run
+skipped every Compound v2 event; `run_w2_borrower_real.py --rolling --tag "" --k-grid 6 --out DIR` made them.
 
 ## How this maps onto the paper
 
