@@ -95,7 +95,7 @@ Checks run after the number check, on what the main results rest on. New numbers
 - Any number added from here on starts as `[TBD: candidate ...]` and prints in red in `main-check.tex` until an author has checked it.
 - The open modeling choices were settled on 2026-12-22 with no rerun ([decisions](../ml-contributions/README.md#decisions-needed)).
 - Decided by Vignesh on 2026-12-22: the title, contribution type General, CC BY 4.0 for the data and MIT for the code (Appendix D.5), and the impact statement. Neither author qualifies as reciprocal reviewer.
-- **Open: the AI disclosure in `6-conclusion.md`.** ICML requires it to be complete, and it does not count toward the 8 pages. Both authors settle and confirm the wording.
+- **Open: the AI disclosure in `6-conclusion.md`.** ICML requires it to be complete, and it does not count toward the 8 pages. The wording of 2026-12-22 says AI drafted substantial parts and the authors revised the drafts into the final paper. Both authors make that true and confirm it, then delete the note at its end.
 - **Author review before January 22.** One author reads the full paper, spot-checks each table and works through the Appendix C proofs. The disclosure says the authors reviewed the work.
 - Ask before adding the two rule-executing world models (Lehrach et al., Ki et al.) to the boundary table in `methodology/README.md`. They are cited in Section 2 and listed in the literature review's table.
 - Upload `paper/supplement/supplement.zip`, built by `python paper/supplement/build_supplement.py --checked` (2026-12-21). It leaves out wallet addresses and the transaction hashes and log indices of liquidations, decided at Vignesh's request on 2026-12-21, because the supplement becomes public on acceptance.
