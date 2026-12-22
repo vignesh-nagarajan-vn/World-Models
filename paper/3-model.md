@@ -13,7 +13,7 @@ sits inside [TBD: ...] until an author has checked it against the named file; th
 part of the gate-selection candidate below was refilled from the paid-gas w2_arb_price_real.md on
 2026-12-20 (the archived fit kept the peg and 7-day volatility only). Budget: 1.25 pages.
 Trimmed 2026-12-21 for the 8-page limit. The cut specification detail is in Appendix B.4. Rollouts run under
-protocol revision v5 since 2026-12-21 (Appendix E.1); the fits are the v4 ones.
+protocol revision v6 since 2026-12-21 (Appendix E.1); the fits are the v4 ones, with the size calibration of v6 on top.
 -->
 
 ## 3.1 Three layers
@@ -30,7 +30,7 @@ If the rules are public, a model should not have to guess them. This layer is an
 
 The code says what each participant may do, not what they will do. That part we learn, one policy per role.
 
-**Borrowers.** Each address has a latent type $k$. A type-$k$ policy maps ($z$, history, gated inputs) to a categorical distribution over doing nothing, topping up, repaying, borrowing more and withdrawing. History is the time since the last action and the position's age. An acting position then moves the net deposits and net borrows of a real training day, drawn from the 50 nearest in health factor with the same action and debt size and cut at the loan-to-value limit. Borrowers often act in linked steps, such as repaying a loan and withdrawing its collateral, and simulating only the largest step leaves them at the edge of liquidation (Appendix F.8). Types are learned by EM on per-address action sequences, with their number chosen on validation [CHECKED: candidate six on both protocols, the edge of the grid; w2_borrower_real_history.md; author check]. The policy is refitted yearly on earlier non-crisis data, so no event is predicted by a model that saw its year.
+**Borrowers.** Each address has a latent type $k$. A type-$k$ policy maps ($z$, history, gated inputs) to a categorical distribution over doing nothing, topping up, repaying, borrowing more and withdrawing. History is the time since the last action and the position's age. An acting position then moves the net deposits and net borrows of a real training day, drawn from the 50 nearest in health factor with the same action and a similar debt size. New borrowing and withdrawals stop at the loan-to-value limit. One offset per action and debt size matches the policy's action rates to its training data. A day often links several steps, such as repaying a loan and withdrawing its collateral (Appendix F.8). Types are learned by EM on per-address action sequences, with their number chosen on validation [CHECKED: candidate six on both protocols, the edge of the grid; w2_borrower_real_history.md; author check]. The policy is refitted yearly on earlier non-crisis data, so no event is predicted by a model that saw its year.
 
 **Liquidators.** A liquidator who repays debt $d$ of an eligible position receives $d(1+b)/p$ of collateral at oracle price $p$ and bonus $b$, sells it on the DEX, and earns the proceeds minus $d$, gas and a margin. Participation is logistic in this profit, and only the costs are fitted. The sale size maximizes profit on the day's deepest pool, so capacity is limited by DEX liquidity (Lehar and Parlour, 2022).
 

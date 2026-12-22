@@ -29,7 +29,7 @@ The model has three layers. An exact protocol layer executes the contracts with 
 \item \textbf{A benchmark of real rule changes.} 77 governance proposals on four protocols, with exact rules before and after, per-position outcomes on two of them, and a confirmatory sample frozen before its outcomes existed.
 \item \textbf{Evidence on all three questions.}
 \begin{itemize}
-\item RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. \cand{With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 22\% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 8\% on Aave v2.}
+\item RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. \cand{With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 25\% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 7\% on Aave v2.}
 \item RQ1: \cand{In pooled tests frozen before their data existed, liquidations respond to rule changes as the rules predict, and three other outcomes show no significant shift. A classifier trained on exact labels finds none of the 504 borrowers affected.}
 \item RQ2: The sparse interface keeps three of six inputs and improves the price process over no inputs on three of four held-out crises.
 \end{itemize}

@@ -1,7 +1,7 @@
 # 1 Introduction
 
 <!--
-Updated 2026-12-21 for protocol revision v5 and the ICML page limit. Every real-data number sits inside [TBD: ...] with its source file
+Updated 2026-12-21 for protocol revision v6 and the ICML page limit. Every real-data number sits inside [TBD: ...] with its source file
 until an author has checked it; nothing comes from the synthetic results. Earlier versions are in the git history.
 -->
 
@@ -27,7 +27,7 @@ The model has three layers. An exact protocol layer executes the contracts with 
 2. **A theory of cascade prediction error, measured on real books.** Map error acts as shock error, amplified by $1/(1-\lambda)$ near criticality. The bound is sharp, fails past criticality, and gives aggregate models an error floor. We estimate $\lambda$ on exact liquidation maps and find that the largest of [CHECKED: candidate 2,976, real_cascades.md; author check] real cascades start near criticality. [TBD: candidate In a test fixed in advance, forecast error grows with map error and $\lambda$ as the theory predicts, real_m1_forecast/m1_forecast.md; author check].
 3. **A benchmark of real rule changes.** 77 governance proposals on four protocols, with exact rules before and after, per-position outcomes on two of them, and a confirmatory sample frozen before its outcomes existed.
 4. **Evidence on all three questions.**
-   - RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. [TBD: candidate With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 22% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 8% on Aave v2, real_e3_seeds/same_liquidator.md; author check.]
+   - RQ3: Tracking every position is what produces cascades. Models that do so have the lowest forecast error, and a single aggregate borrower produces almost none. [TBD: candidate With the same liquidation rule, our simulator matches a hand-coded one on Aave v2 and cuts its error by 25% on Compound v2. With its own learned liquidator it keeps the lead on Compound v2 and trails by 7% on Aave v2, real_e3_seeds/same_liquidator.md; author check.]
    - RQ1: [TBD: candidate In pooled tests frozen before their data existed, liquidations respond to rule changes as the rules predict, and three other outcomes show no significant shift. A classifier trained on exact labels finds none of the 504 borrowers affected, rq1_rule_learner/rule_learner.md; author check.]
    - RQ2: [CHECKED: candidate The sparse interface keeps three of six inputs and improves the price process over no inputs on three of four held-out crises, real_e2/e2.md; author check.]
 

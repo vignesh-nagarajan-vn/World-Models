@@ -59,7 +59,7 @@ Result files are under `experiments/results/`.
 | Table F.3 | `experiments/run_real_e3_types.py` | `experiments/results/real_e3_types/types.md` |
 | Appendix F.4 | `experiments/run_real_e2.py --extra-crisis` | `experiments/results/real_e2_extra/seeds.md` |
 | Appendix F.5 | the same scripts on the earlier gas series | `experiments/results/archive_2026-12-06_imputed_gas/` |
-| Appendix F.8 | `experiments/run_w2_sizes_real.py`, `experiments/check_real_e3_defence.py` | `experiments/results/w2_real/w2_sizes_real.md`, `experiments/results/real_e3_seeds/defence.md`, `experiments/results/archive_2026-12-20_v4_single_action/` |
+| Appendix F.8 | `experiments/run_w2_sizes_real.py`, `experiments/run_w2_calibration_real.py`, `experiments/check_real_e3_defence.py`, `experiments/diagnose_borrowers_2021/`, `docs/M1_borrower_diagnosis.md` | `experiments/results/w2_real/w2_sizes_real.md`, `experiments/results/w2_real/w2_calibration_real.md`, `experiments/results/real_e3_seeds/defence.md`, `experiments/results/archive_2026-12-21_v5_utilization/`, `experiments/results/archive_2026-12-20_v4_single_action/` |
 | Fitted constants, Table D.2 | `experiments/run_w2_borrower_real.py`, `experiments/run_w2_liquidator_real.py`, `experiments/run_w2_arb_price_real.py` | `experiments/results/w2_real/` |
 | Rule-change benchmark, Appendix D.5 | `ml-contributions/rq1-governance-events/scripts/analyze.py` | `ml-contributions/rq1-governance-events/out/risk_parameter_changes.csv` |
 
