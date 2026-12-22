@@ -4,7 +4,7 @@ This appendix supplies the Lipschitz constant $L_\varphi$ of the impact that rea
 
 ## B.1 Smoothing the liquidation threshold
 
-The exact layer liquidates a position when $x = \log\mathrm{HF} < 0$. A differentiable rollout replaces $\mathbb{1}[x<0]$ by $s_h(x) = \sigma(-x/h)$, with σ the logistic function and $h>0$ the width. The fits in Section 5 use the exact indicator, so this part matters for gradient objectives and for Corollary 1, which compares two discrete books through a smoothed map. Everything rests on one identity:
+A loan is either liquidatable or not, and that jump has no useful gradient. A common remedy is to replace the jump with a smooth ramp; this section bounds the error the ramp adds. The exact layer liquidates a position when $x = \log\mathrm{HF} < 0$. A differentiable rollout replaces $\mathbb{1}[x<0]$ by $s_h(x) = \sigma(-x/h)$, with σ the logistic function and $h>0$ the width. The fits in Section 5 use the exact indicator, so this part matters for gradient objectives and for Corollary 1, which compares two discrete books through a smoothed map. Everything rests on one identity:
 
 $$\big|\mathbb{1}[x<0] - s_h(x)\big| = \sigma(-|x|/h) \le \tfrac12, \qquad \int_0^\infty \sigma(-u/h)\,du = h\log 2. \qquad (\mathrm{B.1})$$
 
@@ -36,7 +36,7 @@ The typical error is of order h with at most one position within the width, and 
 
 ## B.2 Price impact from the liquidator and the arbitrageur
 
-A liquidator sells seized collateral on a constant-product pool with collateral reserve X, numeraire reserve Y and fee f. An arbitrageur closes the log gap between the pool and the exchange, whose price is the oracle's. The exchange log price moves by ψ per unit of flow, flow being collateral sold there over a fixed reference reserve $X_0$.
+A forced sale happens on one market, while the protocol reads its price from another. The two are linked by traders who profit from the difference, so part of the price drop carries over. This section computes how much. A liquidator sells seized collateral on a constant-product pool with collateral reserve X, numeraire reserve Y and fee f. An arbitrageur closes the log gap between the pool and the exchange, whose price is the oracle's. The exchange log price moves by ψ per unit of flow, flow being collateral sold there over a fixed reference reserve $X_0$.
 
 **Proposition P1 (pool impact, elementary).** Selling v moves the pool's log price down by $\varphi_{\mathrm{dex}}(v) = \log(X+v) + \log(X+(1-f)v) - 2\log X$, nondecreasing and concave with Lipschitz constant $(2-f)/X$. *Proof.* The reserves become $X+v$ and $XY/(X+(1-f)v)$; concavity of the logarithm puts the largest slope at 0. ∎
 

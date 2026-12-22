@@ -17,6 +17,8 @@ This appendix condenses the two derivation files behind Section 4 and keeps thei
 
 ## C.1 Cascade prediction error
 
+The proofs share one idea. A cascade stops at the first price drop that sets off no further selling, so comparing two cascades means comparing the stopping points of two increasing curves.
+
 **Setup and existence.** Section 4.1 defines the map μ, its forced-sale curve $V_\mu$, bounded by $M_\mu = \mu(\mathbb{R})$, the impact φ, the cascade map $T_\mu(D;\delta) = \delta + \varphi(V_\mu(D))$ and the map error η. Since $T_\mu(\cdot\,;\delta)$ is nondecreasing and maps $[\delta,\ \delta + \varphi(M_\mu)]$ into itself, Tarski's theorem gives a least fixed point, and
 
 $$D^{\ast}_ \mu(\delta) = \inf S_\mu(\delta), \qquad S_\mu(\delta) = \lbrace D \ge \delta : T_\mu(D;\delta) \le D \rbrace. \qquad \text{(C.1)}$$
@@ -82,6 +84,8 @@ Differentiating part 1 with the Remark's slope gives $dD^{\ast}/ds = -\lambda^{\
 With one asset this is Theorem 1 with $K = L_\varphi$ and $\Lambda = \bar\lambda$; with a Jacobian F of $V_\mu$, $\Lambda \approx KF$ is the branching matrix and subcriticality is $\rho(KF) < 1$. Lemma 1 extends with $c = K\eta$, since its proof uses only monotonicity.
 
 ## C.2 Evaluating interventions
+
+After a rule change, the gap between what happened and what the model predicted mixes changed behavior with model error. These results bound the model error, so that what is left over can be interpreted.
 
 **Setup.** Steps $t = 0, \dots, H$ after the event. The state $s_t$ holds positions, pool balances, prices and the parameters θ. Agent i observes $o_{i,t} = (z_i(s_t;\theta), p_t)$ and acts by $a_{i,t} \sim \pi(\cdot \mid o_{i,t})$, one policy per agent type, with learned policy $\hat\pi$. Exogenous inputs $x_t$ drive the transition $s_{t+1} = F_\theta(s_t, a_t, x_{t+1})$. The outcome $Y = g(s_{0:H})$ is bounded with range $\mathrm{span}(Y)$, and $\bar Y(\theta, \pi) = E[Y \mid s_0, x_{1:H}]$ is its mean given the pre-event state and the realized exogenous path.
 

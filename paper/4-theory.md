@@ -1,10 +1,10 @@
 # 4 Theory
 
-When can a world model's cascade predictions be trusted (Section 4.1)? When can a residual after a governance change be read as behavior change rather than model error (Section 4.2)? Proofs are in Appendix C, and each result names the measurement in Section 5 that tests it.
+A cascade behaves like a row of dominoes: what matters is how closely the pieces stand near the one that falls, not how many there are. This section turns that picture into statements about model error. When can a world model's cascade predictions be trusted (Section 4.1)? When can a residual after a governance change be read as behavior change rather than model error (Section 4.2)? Proofs are in Appendix C.
 
 ## 4.1 Cascade prediction error
 
-**Setup.** Work in log-price drops, with the current price at drop 0. A *liquidation map* μ is a finite measure on $\mathbb{R}$: $\mu(A)$ is the collateral force-sold by positions whose liquidation drop lies in A. Its forced-sale curve is $V_\mu(D) = \mu\big((-\infty, D]\big)$. Price impact $\varphi$ is nondecreasing and $L_\varphi$-Lipschitz with $\varphi(0) = 0$. After an exogenous shock δ, the cascade ends at the least fixed point $D^{\ast}_ \mu(\delta)$ of
+**Setup.** Every loan has a price at which it is liquidated. Collecting these thresholds shows how much collateral is sold as the price falls, and each sale pushes the price down again. Formally, work in log-price drops, with the current price at drop 0. A *liquidation map* μ is a finite measure on $\mathbb{R}$: $\mu(A)$ is the collateral force-sold by positions whose liquidation drop lies in A. Its forced-sale curve is $V_\mu(D) = \mu\big((-\infty, D]\big)$. Price impact $\varphi$ is nondecreasing and $L_\varphi$-Lipschitz with $\varphi(0) = 0$. After an exogenous shock δ, the cascade ends at the least fixed point $D^{\ast}_ \mu(\delta)$ of
 
 $$T_\mu(D) = \delta + \varphi\big(V_\mu(D)\big), \qquad D \ge \delta,$$
 
@@ -28,11 +28,11 @@ The condition is on one map only, so ν can be the true book of discrete positio
 
 Total debt, total collateral and any number of moments of the liquidation drop are such aggregates. A world model whose state is a finite set of them errs by at least $L_\varphi m/2$ on some pair of books, whatever it learns, because it cannot see local mass near the current price. This is Granovetter's (1978) point for threshold models, made explicit for liquidation maps.
 
-**What the experiments test.** Cascade error should grow with $\hat\eta/(1-\hat\lambda)$ (Theorem 1), large misses should concentrate where a wall sits within $\hat r$ of the predicted cascade (Proposition 3), and aggregate baselines should fail most on books with matched aggregates and different local mass (Proposition 4).
-
 **What is and is not new.** The multiplier is classic for shocks (Brunnermeier and Pedersen, 2009; Greenwood, Landier, and Thesmar, 2015), fire-sale jumps are known (Cifuentes, Ferrucci, and Shin, 2005; Cao and Feinstein, 2023), and Theorem 1 uses the standard contraction argument. We did not find the package stated for model error: map error as shock error, the sharp slope, the failure radius, the aggregate floor, and the stable breach shocks.
 
 ## 4.2 Evaluating interventions
+
+After a rule change, outcomes move for two reasons: the new rules bind on different people, and people change what they do. We want to tell the two apart.
 
 **Estimands.** Let $\bar Y(\theta, \pi)$ be the expected outcome of an event window, such as liquidated volume, under protocol parameters θ and agent policies π, given the pre-event state and the realized exogenous path. For a governance change from θ to θ′, with post-event policies π′, the total, composition and behavioral effects are
 
@@ -50,11 +50,11 @@ where $d_t$ is the distribution of agent observations at step $t$ of the simulat
 
 For a liquidation-threshold change by a factor $e^s$ every liquidation drop shifts by $s$, so the composition effect on cascades has a closed form, $D^{\ast}_ {\mu_s}(\delta) = s + D^{\ast}_ \mu(\delta - s)$ (Appendix C.1, Proposition 7).
 
-None of this is a new theorem. The bound is the simulation lemma (Kearns and Singh, 2002; Ross, Gordon, and Bagnell, 2011) with a standard change of measure (Metelli et al., 2018), and the split follows public finance (Saez, Slemrod, and Giertz, 2012). The contribution is empirical: the measurement on many real interventions in a system with exact rules.
+None of this is a new theorem. The bound is the simulation lemma (Kearns and Singh, 2002; Ross, Gordon, and Bagnell, 2011) with a standard change of measure (Metelli et al., 2018), and the split follows public finance (Saez, Slemrod, and Giertz, 2012). The contribution is the measurement on many real interventions.
 
 ## 4.3 The impact constant
 
-The impact that reaches the oracle comes from the liquidator's sale on a constant-product pool and the arbitrage that carries it to the exchange. Its constant is
+The theory needs one number from the market: how far a forced sale moves the price the protocol reads. That impact comes from the liquidator's sale on a constant-product pool and the arbitrage that carries it to the exchange. Its constant is
 
 $$L_\varphi = \frac{\psi(1-f)}{X_0(1+k)}, \qquad k = \frac{\psi(1-f)X}{(2-f)X_0},$$
 

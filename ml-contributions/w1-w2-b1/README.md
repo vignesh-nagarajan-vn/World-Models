@@ -315,6 +315,8 @@ sections, a2cf6713111648c9 with the ablation section.
 | Ablations | `experiments/run_real_ablations.py` | Paired CRPS difference from the full model, Aave v2 and Compound v2: learned rules 1.33 ± 0.32 and −0.33 ± 0.27, aggregate borrower 0.74 ± 0.32 and 1.62 ± 0.36, rule liquidator −0.32 ± 0.27 and −0.42 ± 0.70 |
 | What remains | `experiments/check_real_e3_defence.py` | With every borrower frozen, 60% of the debt the Compound v2 replay liquidates (positions of $1M or more) belongs to borrowers who in reality cut debt or added collateral first. Training excludes crises, so the agents never see it |
 | Before the largest cascades | `experiments/check_lambda_precascade.py`, `plot_lambda_timeline.py` | Median λ̂ 0.87 just before the 20 largest cascades against 0.45 in ordinary months of the same span (exploratory) |
+| Same liquidator in both simulators | `experiments/check_real_e3_same_liquidator.py` | With the ABM's liquidator, the world model scores 3.39 against 3.42 on Aave v2 (level) and 4.48 against 5.73 on Compound v2 (22% lower). Post hoc; borrowers, arbitrage and prices still differ |
+| One-month forecasts of the liquidation map | `experiments/run_real_m1_forecast.py`, `experiments/m1_forecast_protocol.json` | Both primary tests pass: cascade error rises with L η / (1 − λ) (0.41) and with λ (0.46), p = 0.0009 each, the test's floor. The learned borrowers miss more of the map than borrowers who never act: 46% against 26% on Aave v2, 55% against 36% on Compound v2 |
 
 The type-redraw sensitivity was repeated under v5 the same day (`real_e3_types`): redrawn minus fixed is −0.05 [−0.25, 0.14] in CRPS on Aave v2 and −0.06 [−0.22, 0.11] on
 Compound v2, with intervals about a quarter wider. The fixed row reproduces `real_e3_seeds` exactly.

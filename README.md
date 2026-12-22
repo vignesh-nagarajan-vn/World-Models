@@ -1,12 +1,10 @@
 # World-Models
 
-- **Target Venue:** [ICML 2027](https://icml.cc/) Main Track (call not yet posted; details below are estimates from ICML 2026)
-  - **Deadlines:** Abstract about Jan 16, 2027 and full paper about Jan 22, 2027 (AoE, estimated).
+- **Target Venue:** [ICML 2027](https://icml.cc/) Main Track (dates from the official call, read December 21, 2026)
+  - **Deadlines:** Abstract January 14, 2027 and full paper with supplement January 22, 2027, both AoE. The site opens January 8, and the author list is fixed after the abstract deadline.
   - **Format:** 8-page main text, plus one page for camera-ready. References, impact statement, and appendix are unlimited. Uses the official style file ([sample PDF](https://media.icml.cc/Conferences/ICML2026/Styles/example_paper.pdf)), double-blind.
 
 Credit risk models are usually fit to historical outcomes and break when conditions shift, which is exactly when they matter most. This project builds world models for credit: learned simulators of how a lending system evolves given its current state and the external factors acting on it (interest rates, collateral prices, liquidity, network congestion). Instead of only predicting outcomes, a world model can run scenarios that have not happened yet, which makes it useful for stress testing. We use decentralized (on-chain) lending as the testbed, because every loan, collateral position, liquidation, and protocol rule change is public and timestamped. That level of observability is not available for traditional credit.
-
-The world model has three layers: an exact re-implementation of the protocol's rules, learned policies for borrowers, liquidators, and arbitrageurs, and a sparse learned interface for external factors. The rules are known code, so the only things to learn are agent behavior and external dynamics. The full design is in [`methodology/`](methodology/README.md).
 
 ## Research Questions
 
@@ -20,6 +18,18 @@ The world model has three layers: an exact re-implementation of the protocol's r
   - *Method:* train policies only on per-address actions, with no loss on tails.
   - *Method:* test how tails shift with the distribution of liquidation prices.
 
+## Model
+
+The world model simulates a lending market one day at a time: interest accrues, borrowers act, prices move, liquidators step in on unsafe loans, and arbitrageurs carry the price impact back to the wider market. The rules are known code, so the only things to learn are agent behavior and external dynamics. The full design is in [`methodology/`](methodology/README.md), and the code is in [`w1-w2-b1/`](ml-contributions/w1-w2-b1/README.md).
+
+- **Protocol layer.** An exact re-implementation of the Aave v2 and Compound v2 contracts, with no learned parameters.
+  - *Check:* replay the on-chain history from 2019 to 2024 and compare every liquidation with the real one.
+- **Agent layer.** Learned policies for borrowers, liquidators, and arbitrageurs, each fitted only on its own past actions.
+  - *Borrowers:* several learned types that top up, repay, borrow, or withdraw depending on their health factor, rates, and history.
+  - *Liquidators and arbitrageurs:* act when the profit covers their costs, which links forced sales to prices.
+- **External interface.** A sparse learned gate that picks which outside factors (gas prices, stablecoin peg, volatility) each part of the model may read.
+- **Baselines.** Hand-coded agents, single-agent versions of the same model, sequence models (RSSM, transformer), and statistical models (Hawkes, GARCH), all with the same tuning budget.
+
 ## Repo Roadmap
 
 ```
@@ -30,9 +40,9 @@ World-Models/
 │   ├── vignesh-literature/        15 selected papers (PDFs), writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
-│   ├── d1-data-pipeline/          chain-data extraction: keyless AWS Open Data source (used), BigQuery route (drafted)
+│   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices
 │   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
-│   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, real W1 replay and G1
+│   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, and the synthetic and real-data experiments
 ├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees
-└── paper/                         ICML draft by section, appendices, section tracker, and the LaTeX build (latex/)
+└── paper/                         ICML draft by section, appendices, section tracker, LaTeX build (latex/), and anonymized supplement (supplement/)
 ```

@@ -28,11 +28,11 @@ python -m pytest -q                                # the package tests, 4 to 17 
 
 # rebuild paper tables from the saved per-seed runs, seconds each
 python experiments/aggregate_real_e3_seeds.py      # Table 1: CRPS, Hill, KS
-python experiments/aggregate_real_e2_seeds.py      # Table 3 rollouts, Table F.1
-python experiments/run_real_ablations.py --render  # Table 4
+python experiments/aggregate_real_e2_seeds.py      # Table F.1 rollouts
+python experiments/run_real_ablations.py --render  # Table 3
 python experiments/run_real_cascades.py            # the realized cascades
 python experiments/check_real_e1_power.py          # Appendix F.11, what the correction can reject
-python experiments/check_lambda_precascade.py      # Section 5.2 and Table F.8
+python experiments/check_lambda_precascade.py      # Section 5.2 and Table F.9
 ```
 
 `python experiments/run_smoke.py --quick` runs all three experiment protocols end to end on a small synthetic world in about 6 minutes.
@@ -46,14 +46,16 @@ Result files are under `experiments/results/`.
 | Section 3.2, Table A.1 | `experiments/run_w1_real_replay.py` | `experiments/results/w1_real/w1_real.md` |
 | Table 1 | `experiments/run_real_e3.py`, `experiments/aggregate_real_e3_seeds.py`, `experiments/check_real_e3_exposure.py` | `experiments/results/real_e3_seeds/seeds.md`, `experiments/results/real_e3_seeds/exposure.md` |
 | Table 1 and Table F.2, tails of the sequence models | `experiments/run_real_e3_seq_tails.py` | `experiments/results/real_e3_seq_tails/seq_tails.md` |
-| Figure 3, Table F.8 | `experiments/run_real_maps.py`, `experiments/plot_lambda_timeline.py`, `experiments/check_lambda_precascade.py` | `experiments/results/real_maps/lambda_precascade.md` |
+| Figure 3, Table F.9 | `experiments/run_real_maps.py`, `experiments/plot_lambda_timeline.py`, `experiments/check_lambda_precascade.py` | `experiments/results/real_maps/lambda_precascade.md` |
 | Bounds of Section 5.2, Figure F.1 | `experiments/run_real_e3.py`, `experiments/plot_real_e3_m1.py` | `experiments/results/real_e3/e3.md` |
 | Section 5.3, the rules alone | `experiments/run_composition.py` | `experiments/results/composition/composition.md` |
 | Section 5.3, the frozen test | `experiments/run_g1_compound.py`, frozen in `experiments/g1_confirmatory_protocol.json` | `experiments/results/g1_positions/g1_compound_confirmatory/g1_compound.md` |
-| Table 2 | `experiments/run_rq1_rule_learner.py`, frozen in `experiments/rq1_rule_learner_protocol.json` | `experiments/results/rq1_rule_learner/rule_learner.md` |
+| Table F.8 | `experiments/run_rq1_rule_learner.py`, frozen in `experiments/rq1_rule_learner_protocol.json` | `experiments/results/rq1_rule_learner/rule_learner.md` |
 | Section 5.3 and F.11, the behavioral split | `experiments/run_real_e1.py` | `experiments/results/real_e1/e1.md` |
-| Table 3, Table F.1 | `experiments/run_real_e2.py`, `experiments/aggregate_real_e2_seeds.py` | `experiments/results/real_e2/e2.md`, `experiments/results/real_e2_seeds/seeds.md` |
-| Table 4, Appendix F.6 | `experiments/run_real_ablations.py`, `experiments/real_ablation_tail_check.py` | `experiments/results/real_ablations/ablations.md`, `experiments/results/real_ablations/tail_check.md` |
+| Table 2 (likelihoods), Table F.1 (rollouts) | `experiments/run_real_e2.py`, `experiments/aggregate_real_e2_seeds.py` | `experiments/results/real_e2/e2.md`, `experiments/results/real_e2_seeds/seeds.md` |
+| Table 3, Appendix F.6 | `experiments/run_real_ablations.py`, `experiments/real_ablation_tail_check.py` | `experiments/results/real_ablations/ablations.md`, `experiments/results/real_ablations/tail_check.md` |
+| Section 5.2 and Appendix F.12, same liquidator | `experiments/check_real_e3_same_liquidator.py` | `experiments/results/real_e3_seeds/same_liquidator.md` |
+| Appendix F.10, one-month forecasts | `experiments/run_real_m1_forecast.py`, fixed in `experiments/m1_forecast_protocol.json` | `experiments/results/real_m1_forecast/m1_forecast.md` |
 | Table F.3 | `experiments/run_real_e3_types.py` | `experiments/results/real_e3_types/types.md` |
 | Appendix F.4 | `experiments/run_real_e2.py --extra-crisis` | `experiments/results/real_e2_extra/seeds.md` |
 | Appendix F.5 | the same scripts on the earlier gas series | `experiments/results/archive_2026-12-06_imputed_gas/` |

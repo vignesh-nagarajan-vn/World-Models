@@ -70,7 +70,7 @@ ml-contributions/
                            and run_real_ablations run the experiments on real data (real_common.py shared, run_real_pipeline.sh the chain);
                            aggregate_real_e2_seeds and aggregate_real_e3_seeds pool seeds; run_real_e3_seq_tails and run_real_e3_types
                            add the sequence-baseline tails and the type-redraw sensitivity; run_w2_sizes_real fits and checks the v5 action sizes, check_real_e3_defence
-                           asks whether borrowers the simulator liquidates defended themselves, check_lambda_precascade and plot_lambda_timeline make Figure 3; check_gas_imputation scores the archived
+                           asks whether borrowers the simulator liquidates defended themselves, check_real_e3_same_liquidator compares the world model with the ABM under one liquidator, run_real_m1_forecast tests the cascade theory on one-month forecasts (fixed in m1_forecast_protocol.json), check_lambda_precascade and plot_lambda_timeline make Figure 3; check_gas_imputation scores the archived
                            congestion imputation against the paid gas series; check_real_e3_exposure puts cascade counts on matched exposure
                            (pooled counts cover six rollouts, the realised count one history) and check_real_e1_power gives E1's p-value floor; results/ holds the output, with the imputed-gas runs
                            under results/archive_2026-12-06_imputed_gas/
@@ -109,7 +109,7 @@ paper/
 | `math-derivations/README.md` | **Tracker for all math work** | Three derivations sized to about 1.5 of the 8 main-text pages. Update a row's status and links when it is done. Add a row only if it fits the budget |
 | `paper/README.md` | **Tracker for the paper draft** | Sections, page budget, status. Results sentences stay `[TBD: ...]` until real-data experiments run |
 | `ml-contributions/README.md` | **Tracker for all ML work** | Nine work items sized to the ICML page budget. Update a row's status and links when it is done. Add a row only if it fits the budget |
-| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner, real_ablations, real_e2_seed0 to real_e2_seed4, real_e2_seeds, real_e2_extra, real_e3_seq_tails, real_e3_types, and the two archive_* folders, which hold the runs those folders replace) are the exception, and still need an author's check before entering the paper |
+| `ml-contributions/` | **Model, data, and experiment work** | One folder per work item, each with a README, except W1, W2, and B1, which share `w1-w2-b1/`. New work must follow the novelty rules. `rq1-governance-events/README.md` is the source for RQ1 event counts. Numbers in `w1-w2-b1/experiments/` are synthetic pipeline checks; never quote them as paper results. The real-data result folders (w1_real, g1_positions, d1_aws, d1_gas, d1_prices, dex_panel, real_cascades, real_maps, composition, position_snapshots, action_panel, w2_real, real_e1, real_e2, real_e3, real_e3_seed0 to real_e3_seed4, real_e3_seeds, rq1_rule_learner, real_ablations, real_e2_seed0 to real_e2_seed4, real_e2_seeds, real_e2_extra, real_e3_seq_tails, real_e3_types, real_m1_forecast, and the two archive_* folders, which hold the runs those folders replace) are the exception, and still need an author's check before entering the paper |
 
 ## Conventions
 
@@ -193,6 +193,10 @@ cd ml-contributions/w1-w2-b1 && python experiments/run_w2_sizes_real.py --action
 cd ml-contributions/w1-w2-b1 && python experiments/run_action_panel.py --logs DIR --out ACT_DIR
 cd ml-contributions/w1-w2-b1 && python experiments/run_w2_borrower_real.py --actions ACT_DIR && python experiments/run_w2_liquidator_real.py --actions ACT_DIR
 
+# One-month forecast test of the cascade theory (six shards, about 15 minutes three at a time; then --merge), and the same-liquidator comparison (seconds)
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_m1_forecast.py --snapshots SNAP_DIR --actions ACT_DIR --protocol aave_v2 --shard 0/3
+cd ml-contributions/w1-w2-b1 && python experiments/run_real_m1_forecast.py --merge && python experiments/check_real_e3_same_liquidator.py
+
 # Gas prices per day from the AWS transactions table (two columns per day, about 13 minutes for 2019 to 2024, per-day cache in CACHE)
 python ml-contributions/d1-data-pipeline/scripts/aws_gas_prices.py --out CACHE --start 2019-05-07 --end 2024-12-31
 
@@ -253,4 +257,5 @@ The prose linter is `prose_lint.py` in the prose-guard skill (`--fail-on medium 
   - `run_real_e3.py --seq-from DIR` copies the RSSM and transformer rows from an earlier run of the same seed. They never read the simulator, and RSSM training is not bit-reproducible across thread counts, so the v5 runs reuse the v4 rows that `real_e3_seq_tails` was made from.
   - `PRICES_DIR` can be the repo's `experiments/results/d1_prices` (daily.csv.gz, depth_daily.csv.gz) for E1, E3, the ablations and the checks. E2's price likelihoods need `hourly.parquet`, which is not on this machine (checked 2026-12-21): rebuild it with `exchange_prices.py`, or copy the likelihoods with `run_real_e2.py --price-nll-from OLD/e2.json`, since they never read the simulator.
   - E1's frozen overlap rule counts positions that closed during a rollout, so it admits 4 of 55 events under v5. The `active` field of each event in `e1.json` repeats it on live positions, post hoc; there 5 of 12 Aave v2 events are detected, which the paper calls a lead and not a finding.
-  - Check the current ICML call's application-driven area wording.
+  - ICML 2027 dates and rules were read on 2026-12-21: abstract January 14, paper and supplement January 22 (AoE). The authors still choose the contribution type and confirm the impact and AI disclosure statements.
+  - The supplement build includes git-tracked files only, so commit new scripts and results before running it.

@@ -28,7 +28,7 @@ MAIN = ["0-abstract", "1-introduction", "2-related-work", "3-model", "4-theory",
 # a .tex source is a hand-drawn TikZ figure in latex/figures; a .pdf is copied from the experiment results on every build
 FIGURES = {"1": ("overview.tex", "figure*"), "2": ("theory.tex", "figure"), "3": ("real_maps/fig_lambda_timeline.pdf", "figure*"),
            "F.1": ("real_e3/fig1_m1_bounds.pdf", "figure")}
-WIDE = {"1", "3"}                                                  # main-text tables that span both columns
+WIDE = {"1"}                                                  # main-text tables that span both columns
 UNICODE = {"η": r"\eta", "λ": r"\lambda", "μ": r"\mu", "ν": r"\nu", "δ": r"\delta", "φ": r"\varphi", "ψ": r"\psi", "τ": r"\tau", "π": r"\pi",
            "θ": r"\theta", "κ": r"\kappa", "Δ": r"\Delta", "ε": r"\varepsilon", "ρ": r"\rho", "σ": r"\sigma", "ω": r"\omega", "Λ": r"\Lambda",
            "χ²": r"\chi^2", "χ": r"\chi", "β": r"\beta", "α": r"\alpha", "γ": r"\gamma", "ξ": r"\xi", "−": "-", "×": r"\times", "±": r"\pm", "≥": r"\ge", "≤": r"\le",

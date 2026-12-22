@@ -6,6 +6,8 @@ Every input is public and keyless, and every script that builds a series is in t
 
 ## D.1 Sources
 
+The study needs two kinds of record: what happened on the blockchain, and what prices were elsewhere at the time. Table D.1 lists the source of each. All of them are public and free to download.
+
 **Table D.1.** [CHECKED: author check against `AWS_SOURCE.md`, `EXCHANGE_PRICES.md`, `dex_panel/dex_pools.json`, `rq1-governance-events/README.md`.] Data sources.
 
 | Series | Source | Span | Granularity |
@@ -54,7 +56,7 @@ Every learned layer trains before 2022-01-01 with the five crisis windows (30 da
 | Reference reserve $X_0$; volatility $\sigma_0$ | 558,565 ETH; 5.9% per day (sparse arm) | Training median WETH/stable depth; Gaussian likelihood, inputs clipped at ±5 s.d. |
 | Sparse gate, price process | [CHECKED: candidate log gas, the USDC peg and 7-day volatility, three of six inputs at the daily step, `w2_real/w2_arb_price_real.md`; author check] | Invariance penalty across half-years; the archived imputed-gas fit kept the peg and 7-day volatility only, `archive_2026-12-06_imputed_gas/w2_real/w2_arb_price_real.md`; the borrower keeps none |
 
-Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table 4) tests that row. [TBD: authors decide whether each fallback stays.]
+Each fallback errs in a known direction: the Kyle bound overstates impact, so $\hat\lambda$ is conservative; the pool fee is the smallest possible dead zone; the Aave costs are the liquidator's own, and the liquidator ablation (Table 3) tests that row. [TBD: authors decide whether each fallback stays.]
 
 ## D.5 The rule-change benchmark card
 
