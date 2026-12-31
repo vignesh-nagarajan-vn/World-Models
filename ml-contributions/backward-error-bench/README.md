@@ -4,14 +4,15 @@ Tests of [`backward-error.md`](../../math-derivations/backward-error.md): does o
 
 ## Results
 
-**In progress, 2026-12-31.** The real test has not finished, so there is no result to quote. `results/network.json` is from before the per-shock baseline was added and will be replaced.
+**In progress, 2026-12-31.** The real test has not finished. The synthetic and network tests have: see [`results/summary.md`](results/summary.md), which `summarize.py` writes from the result files.
 
 ## What is tested
 
 | Test | Script | Truth | Time |
 | --- | --- | --- | --- |
 | Criticality and horizon | `bench_synth.py s1` | Synthetic books | 1 s |
-| Hybrid against learned surrogates, same noisy inputs | `bench_synth.py s2` | Synthetic books | About 50 min |
+| Hybrid against learned surrogates, same noisy inputs | `bench_synth.py s2 3000 3000` | Synthetic books | About 30 min |
+| Do the learned rivals catch up with more data? | `bench_synth.py s3` | Synthetic books | A few minutes |
 | A second domain: threshold contagion on networks | `bench_network.py` | 480 random networks | 2 min |
 | Month-ahead forecasts on MakerDAO and Liquity v1 | `real.py` | Real books, 2022 to 2024 | See below |
 
@@ -56,4 +57,5 @@ LMULT=1 python real.py BOOKS --test --only maker
 | `extract.py`, `books.py` | Chain logs to daily exact books. No learned parameters |
 | `core.py` | Response map, two-run certificate, shock radius |
 | `conformal.py`, `learned.py` | Interval baselines; learned surrogates (boosted trees, MLP, set encoder) |
-| `real.py`, `bench_synth.py`, `bench_network.py`, `figures.py` | The tests and the figure |
+| `real.py`, `bench_synth.py`, `bench_network.py` | The tests |
+| `summarize.py`, `figures.py` | Tables and the figure, from the result files |
