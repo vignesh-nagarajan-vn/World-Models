@@ -4,7 +4,31 @@ Tests of [`backward-error.md`](../../math-derivations/backward-error.md): does o
 
 ## Results
 
-**In progress, 2026-12-31.** The real test has not finished. The synthetic and network tests have: see [`results/summary.md`](results/summary.md), which `summarize.py` writes from the result files.
+**In short: the exact rules help, this prototype's learned agents do not.** The frozen test ran once, on 153 weeks for each of six cells (two protocols, three impact levels). All tables are in [`results/summary.md`](results/summary.md), written by `summarize.py`.
+
+| Frozen prediction | Supports | Unclear | Contradicts |
+| --- | --- | --- | --- |
+| R1. Learned agents beat frozen agents | 0 | 4 | **2** |
+| R1b. Learned agents beat last month's book, unchanged | 1 | 4 | 1 |
+| R2. Exact rules with learned agents beat four fully learned rivals | **16** | 8 | 0 |
+| R3. Our predictive law beats an additive one (CRPS) | 1 | 5 | 0 |
+| R4. Our 90% intervals beat constant-width ones | **5** | 1 | 0 |
+
+- **Learned agents lose.** These are a prototype that resamples past position changes (`real.py`), not the paper's `wmcredit` agents, which were not run here. Frozen agents, who never act, have the lower error in all six cells. The gap is largest on MakerDAO at $\times1$: 0.241 against 0.149.
+- **Exact rules hold up.** No learned rival is significantly better in any cell. On MakerDAO at $\times1$ the set encoder has the lower mean error (0.221), within noise.
+- **Our intervals are not the best available.** They tie with intervals scaled by the spread of the rollouts (0 of 6 either way) and with conformal quantile regression (0 of 6).
+- **The certificate is a poor warning signal.** Predicted cascade size and rollout spread rank the errors better in every cell. On MakerDAO at $\times1$ certificate width is no better than chance.
+- **Learned agents do not clearly beat predicting no cascade.** Their mean error is lower in every cell, never significantly.
+
+**After seeing this, exploratory** ([`results/exploratory.md`](results/exploratory.md), from `explore.py`):
+
+- Exact rules with *frozen* agents beat the four learned rivals in 20 of 24 comparisons, with 4 unclear. They need no training.
+- On MakerDAO the learned agents forecast cascades that are too large, by 0.142 of total impact at $\times1$ against a mean of 0.298. Frozen agents are off by $-0.040$. We have not found the cause.
+- Average error per unit of radius rises with $\lambda$ on real books, unlike on synthetic ones.
+
+**Synthetic and network tests.** Exact rules on noisy agents beat every learned model at every error level tried, and boosted trees with 32,000 training books (0.029) still trail them (0.012). The smooth network was still improving at that size. On 480 random networks our intervals score 0.044 against 0.084 for conformal quantile regression, but there the only error is in the thresholds, which favours our method.
+
+![Synthetic and real results](results/backward_error.png)
 
 ## What is tested
 
@@ -59,3 +83,4 @@ LMULT=1 python real.py BOOKS --test --only maker
 | `conformal.py`, `learned.py` | Interval baselines; learned surrogates (boosted trees, MLP, set encoder) |
 | `real.py`, `bench_synth.py`, `bench_network.py` | The tests |
 | `summarize.py`, `figures.py` | Tables and the figure, from the result files |
+| `explore.py` | Follow-ups written after the results were seen |

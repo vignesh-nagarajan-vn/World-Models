@@ -14,8 +14,10 @@ if D:
     table(['Test','Comparison',*(nm(c) for c in D),'Supports / unclear / contradicts'],T)
     o+=['## Mean absolute error','','Share of the book\'s total impact at the origin.',''];table(['Model',*(nm(c) for c in D)],[(k,*(f"{d['point'][k]['error']:.3f}" for d in D.values())) for k in[pt,*riv,'No cascade']])
     o+=['## 90% intervals','','Score (coverage).',''];table(['Method',*(nm(c) for c in D)],[(k,*(f"{d['intervals'][k]['score']:.3f} ({d['intervals'][k]['coverage']:.0%})" for d in D.values())) for k in next(iter(D.values()))['intervals']])
+    ks=[k for k in next(iter(D.values()))['intervals'] if 'ours' not in k];o+=['Secondary: our main version (per shock) minus each rival.',''];table(['Rival',*(nm(c) for c in D),'Supports / unclear / contradicts'],[(k,*(ci(d['intervals'][k]['ours_minus_it']) for d in D.values()),(lambda v:f"{v.count('supports')} / {v.count('inconclusive')} / {v.count('contradicts')}")([verdict(d['intervals'][k]['ours_minus_it']) for d in D.values()])) for k in ks])
     o+=['## CRPS',''];table(['Law',*(nm(c) for c in D)],[(k,*(f"{d['crps'][k]['crps']:.4f}" for d in D.values())) for k in next(iter(D.values()))['crps']])
-    o+=['## Which signal says when to trust a forecast','','Excess risk: 0 is a perfect ranking of the errors, 1 is a random one.',''];table(['Signal',*(nm(c) for c in D)],[(k,*(f"{d['trust'][k]['excess_risk']:.2f}" for d in D.values())) for k in next(iter(D.values()))['trust']])
+    o+=['## Which signal says when to trust a forecast','','Excess risk: 0 is a perfect ranking of the errors, 1 is a random one.','',]
+    table(['Signal',*(nm(c) for c in D)],[(k,*(f"{d['trust'][k]['excess_risk']:.2f}" for d in D.values())) for k in next(iter(D.values()))['trust']])
     o+=['## Error per unit of shock radius, by criticality of the real book','','Median over weeks. All cells pooled.',''];Q={}
     for d in D.values():
         for g in d['theory']['regimes']:
