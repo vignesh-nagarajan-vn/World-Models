@@ -72,9 +72,15 @@ theorem lipschitz_average_floor {f g : ℝ → ℝ} {J s w : ℝ} (hs : 0 < s) (
     rw [show w + t - (w - t) = 2 * t by ring, abs_of_pos (by linarith [ht.1])] at h2
     have h3 := neg_abs_le (f (w + t) - g (w + t)); have h4 := le_abs_self (f (w - t) - g (w - t))
     linarith
+  have hid : ∫ x in (0:ℝ)..τ, x = τ ^ 2 / 2 := by          -- by the symmetry x ↦ τ - x
+    have h := integral_comp_sub_left (a := 0) (b := τ) (fun x : ℝ => x) τ
+    have e : ∫ x in (0:ℝ)..τ, (τ - x) = (∫ _x in (0:ℝ)..τ, τ) - ∫ x in (0:ℝ)..τ, x :=
+      integral_sub (Continuous.intervalIntegrable (by fun_prop) _ _) (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [sub_self, sub_zero, e, intervalIntegral.integral_const, smul_eq_mul, sub_zero] at h
+    linarith [h, sq τ]
   refine le_trans (le_of_eq ?_) key
   rw [integral_sub (by simp) (Continuous.intervalIntegrable (by fun_prop) _ _), intervalIntegral.integral_const,
-    intervalIntegral.integral_const_mul, integral_id, hτ]
+    intervalIntegral.integral_const_mul, hid, hτ]
   simp only [smul_eq_mul]
   field_simp
   ring

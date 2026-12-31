@@ -1,6 +1,6 @@
 # Backward error of world models with exact rules
 
-Status: **proposal, 2026-12-31**. Not yet in the paper or in [`methodology/`](../methodology/README.md). Theorems A, B, D1, E and F are machine-checked in Lean 4 ([`lean/`](lean/)). The Lean proofs of C and the rest of D are written but not compiled yet. All are attacked with random systems by [`backward_error_checks.py`](backward_error_checks.py), and tested on data in [`ml-contributions/backward-error-bench/`](../ml-contributions/backward-error-bench/).
+Status: **proposal, 2026-12-31**. Not yet in the paper or in [`methodology/`](../methodology/README.md). Theorems A to F are machine-checked in Lean 4 ([`lean/`](lean/)). All are attacked with random systems by [`backward_error_checks.py`](backward_error_checks.py), and tested on data in [`ml-contributions/backward-error-bench/`](../ml-contributions/backward-error-bench/).
 
 ## The question
 

@@ -6,7 +6,7 @@ Machine-checked statements of Theorems A to F in [`../backward-error.md`](../bac
 cd math-derivations/lean && lake exe cache get && lake build && lake env lean Axioms.lean
 ```
 
-`Axioms.lean` prints the axioms behind every theorem. **Status, 2026-12-31:** `Rollout.lean`, `Cascade.lean` and `Channels.lean` compile, and so does `radius_floor`. `Average.lean` and the rest of `Floor.lean` (Theorem C, D2 for continuous maps, D3) are written but not compiled yet.
+`Axioms.lean` prints the axioms behind every theorem. **Status, 2026-12-31:** all 28 theorems compile. None uses `sorry`, and none depends on anything beyond Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). They were compiled file by file against a mathlib 4.24.0 built from source, because the mathlib cache host was not reachable. The `lake` commands above are the normal route and have not been run on this library yet.
 
 | Paper | Lean name | File |
 | --- | --- | --- |
