@@ -15,6 +15,8 @@ Draft for the authors, 2026-12-31. It answers the feedback that the paper become
 | Theory that predicts real errors across regimes | Two protocols never used before, three impact levels, all weeks from 2022 to 2024 | **Weak.** The bound always holds, but the flat average seen in simulation does not appear |
 | Initiation against branching errors | Theorem E: first-order and second-order poles, attained | Clean but elementary |
 
+**Novelty, after the arXiv search of 2026-12-31.** No paper found states the main result, so the framing is not ruled out. But the tools are all classical, and the search turned up closer relatives than before: Crandall and Tartar (1980), Bianchini et al. (arXiv:2112.06881) and, for the architecture, Quera-Bofarull et al. (arXiv:2612.31123, posted 18 December 2026). The paper would have to present known mathematics put to a new use. [Full table](../math-derivations/backward-error.md#novelty).
+
 ## Results
 
 Candidate numbers from the frozen test, 2026-12-31: 153 weeks on each of six cells. Full tables and caveats are in the [benchmark README](../ml-contributions/backward-error-bench/README.md).
@@ -84,7 +86,8 @@ Seven parts. The first three exist in [`wmcredit`](../ml-contributions/w1-w2-b1/
 - Section 5.1 says 30-day rollouts, the CRPS uses 7-day windows. Say both.
 - Put the no-cascade null in the main text. It has the lowest mean error in the current forecast test, and hiding it in F.10 cost trust with all four reviewers.
 - Say in the main text that the Compound v2 win comes from six states chosen by outcome, and that $14.0M of the $15.0M of rule-change debt is one event.
-- Cite Chaudhary and Pinna (arXiv:2211.08870), *Toxic Liquidation Spirals* (arXiv:2212.07306), Perez et al. (arXiv:2009.13235), Liu and Staum (2010) and Feinstein et al. (arXiv:1708.01561), once each is verified.
+- Cite Chaudhary and Pinna (arXiv:2211.08870), *Toxic Liquidation Spirals* (arXiv:2212.07306), Perez et al. (arXiv:2009.13235) and Feinstein et al. (arXiv:1708.01561), whose titles and authors were checked on arXiv on 2026-12-31. Liu and Staum (2010) is not on arXiv and still has to be checked.
+- Cite Quera-Bofarull et al. (arXiv:2612.31123) and *StableSims* (arXiv:2201.03519) whatever the framing. Both combine known mechanisms with modelled agents.
 
 ## Schedule
 
@@ -92,7 +95,7 @@ ICML's abstract is due January 14 and the paper January 22, 2027 (AoE).
 
 | By | Work | Stop if |
 | --- | --- | --- |
-| Jan 3 | Both authors read Theorems A to C, and decide on this framing. Repeat the novelty search on arXiv | Theorem C is found in prior work. Then keep the current paper with the fixes above |
+| Jan 3 | Both authors read Theorems A to C, and decide on this framing. arXiv search: done 2026-12-31. Still open: Semantic Scholar, and the full texts of Crandall and Tartar and of Milgrom and Roberts | Either author judges the known part too large, or a check finds A and C used together for learned models. Then keep the current paper with the fixes above |
 | Jan 8 | Same benchmark on Aave v2 and Compound v2 books. Add an independent check of the Maker and Liquity results | The average-error result fails there |
 | Jan 12 | Radius-trained agents (item 1), tuned on data to 2021 only | They still lose to frozen agents. Then drop learned agents from the claim and lead with the rules. MakerDAO and Liquity after 2021 are now used up as a test, so a new claim needs another protocol |
 | Jan 14 | Title and abstract | |
@@ -107,14 +110,14 @@ These are judgments, not calculations. ICML main track accepts roughly a quarter
 | --- | --- |
 | Current paper, as written | About 12% (7 to 18) |
 | Current paper with the text fixes | About 17% |
-| This reframing, with today's results | About 20% (12 to 28) |
-| Reframing, plus agents that beat frozen ones on fresh data, plus a second real domain | About 35 to 40% |
+| This reframing, with today's results | About 17% (10 to 25). It was 20% before the arXiv search |
+| Reframing, plus agents that beat frozen ones on fresh data, plus a second real domain | About 30 to 35%. It was 35 to 40% |
 
-The reframing helps less than hoped, because the prototype's learned agents lost and the certificate failed as a warning.
+The reframing helps less than hoped, because the prototype's learned agents lost, the certificate failed as a warning, and the theory turned out to be classical tools in a new place. **As it stands, it does not beat fixing the text of the current paper.** It pays off only with the extra experiments.
 
 **Not claimed.**
 
 - **State of the art.** There is no shared benchmark for this task. The rivals are ours, with one seed each, and simple baselines tie with our intervals.
-- **Novelty.** The search did not reach arXiv or Semantic Scholar. Several pieces are known or short. A reviewer can fairly say that Theorem C is $W_1\le W_\infty$ applied well.
+- **New mathematics.** The arXiv search found every tool in older work. Semantic Scholar was not reachable. A reviewer can fairly say that Theorem C is $W_1\le W_\infty$ applied well.
 - **Real crashes predicted.** Outcomes are stress tests computed on real books, with linear price impact.
 - **Independent verification.** One automated review of the code found 13 problems, all fixed before the test. No person has checked these proofs, scripts or numbers. Lean checks the proofs, not whether the statements are the right ones.
