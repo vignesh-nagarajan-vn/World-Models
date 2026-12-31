@@ -54,6 +54,8 @@ ml-contributions/
   rq1-governance-events/   on-chain count of risk-parameter changes for RQ1: README with results,
                            CSV, raw Blockscout logs, fetch and analysis scripts, and the G1 pilot
                            (outcomes_llama.py, out/outcome_check.*), announcement dates (out/announcements.csv)
+  backward-error-bench/    PROPOSAL (2026-12-31): tests of backward-error.md. Synthetic books, network contagion, and month-ahead forecasts on
+                           MakerDAO and Liquity v1 under protocol.json (frozen; `history` lists every change). README says what not to quote
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
                            aave_chain.py, compound_chain.py rebuilding state from mainnet logs),
@@ -84,6 +86,10 @@ math-derivations/
   intervention_checks.py      numerical checks for that file (numpy, about 10 seconds)
   model-layer-guarantees.md   M3: smoothing tolerance (S1 to S5), price impact from pool and arbitrage (P1 to P4)
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
+  backward-error.md           PROPOSAL (2026-12-31), not agreed by the authors: one-step error as a shock error, average-error bound,
+                              certificate, smooth-model floor; novelty search on arXiv still to be repeated
+  backward_error_checks.py    numerical checks for that file (numpy, seconds)
+  lean/                       Lean 4 proofs of that file's Theorems A to F; README maps names to theorems and gives the status
 paper/
   README.md               section plan with pages, sources, status; placeholder and citation rules
   0-abstract.md, 1-introduction.md, 2-related-work.md, 3-model.md, 4-theory.md, 5-experiments.md, 6-conclusion.md
@@ -97,6 +103,7 @@ paper/
                           strips names, numbers the wallets, drops liquidation hashes, and stops if any is left; --checked for the submission build
   submission-options.md   decisions on title, contribution type, statements, license and reviewer, with the options and dates (2026-12-22)
   proposal-rq3-lead.md    proposed RQ3-first reframing, draft introduction and novelty log (2026-11-23)
+  proposal-backward-error.md  proposed reframing around backward-error.md: system architecture, paper changes, mock-review fixes, schedule (2026-12-31)
 ```
 
 ## Authoritative sources
