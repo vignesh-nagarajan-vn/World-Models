@@ -55,7 +55,8 @@ ml-contributions/
                            CSV, raw Blockscout logs, fetch and analysis scripts, and the G1 pilot
                            (outcomes_llama.py, out/outcome_check.*), announcement dates (out/announcements.csv)
   backward-error-bench/    PROPOSAL (2026-12-31): tests of backward-error.md. Synthetic books, network contagion, and month-ahead forecasts on
-                           MakerDAO and Liquity v1 under protocol.json (frozen; `history` lists every change). README says what not to quote
+                           MakerDAO and Liquity v1 under protocol.json (frozen and run once, 2026-12-31: exact rules beat learned rivals, its prototype
+                           learned agents, not the wmcredit ones, lose to frozen ones). explore.py is post hoc. README says what not to quote
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
                            aave_chain.py, compound_chain.py rebuilding state from mainnet logs),
