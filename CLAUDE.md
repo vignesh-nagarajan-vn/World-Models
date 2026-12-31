@@ -88,7 +88,7 @@ math-derivations/
   model-layer-guarantees.md   M3: smoothing tolerance (S1 to S5), price impact from pool and arbitrage (P1 to P4)
   model_layer_checks.py       numerical checks for that file (numpy, about 10 seconds)
   backward-error.md           PROPOSAL (2026-12-31), not agreed by the authors: one-step error as a shock error, average-error bound,
-                              certificate, smooth-model floor; novelty search on arXiv still to be repeated
+                              certificate, smooth-model floor. arXiv searched 2026-12-31: main statement not found, every tool in it classical
   backward_error_checks.py    numerical checks for that file (numpy, seconds)
   lean/                       Lean 4 proofs of that file's Theorems A to F; README maps names to theorems and gives the status
 paper/
