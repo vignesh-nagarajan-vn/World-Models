@@ -1,0 +1,110 @@
+{
+ "criticality": {
+  "0.2": {
+   "worst": 0.2936666666666646,
+   "average": 0.13895244044644048,
+   "average_max": 0.2569315342328774,
+   "average_bound": 0.264799999999993,
+   "pointwise_theory": 0.25
+  },
+  "0.5": {
+   "worst": 1.3604166666665876,
+   "average": 0.5556840329834778,
+   "average_max": 0.9956146926536183,
+   "average_bound": 0.9999999999999453,
+   "pointwise_theory": 1.0
+  },
+  "0.8": {
+   "worst": 7.17866666666627,
+   "average": 0.8749055472263385,
+   "average_max": 1.5992003998000128,
+   "average_bound": 1.5999999999999126,
+   "pointwise_theory": 4.000000000000001
+  },
+  "0.9": {
+   "worst": 16.952249999998898,
+   "average": 0.9540434782608156,
+   "average_max": 1.799100449775014,
+   "average_bound": 1.7999999999999015,
+   "pointwise_theory": 9.000000000000002
+  },
+  "0.95": {
+   "worst": 32.687916666664876,
+   "average": 0.9948895968681767,
+   "average_max": 1.8990504747625154,
+   "average_bound": 1.899999999999896,
+   "pointwise_theory": 18.999999999999982
+  },
+  "1.0": {
+   "worst": 78.73416666666184,
+   "average": 0.9396226886556172,
+   "average_max": 1.9990004997500155,
+   "average_bound": 1.9999999999998905,
+   "pointwise_theory": null
+  },
+  "1.1": {
+   "worst": 103.13416666666096,
+   "average": 0.7584026320172831,
+   "average_max": 2.198900549725017,
+   "average_bound": 2.19999999999988,
+   "pointwise_theory": null
+  },
+  "1.5": {
+   "worst": 149.99374999999173,
+   "average": 1.2293234632682988,
+   "average_max": 2.9985007496250233,
+   "average_bound": 2.9999999999998357,
+   "pointwise_theory": null
+  }
+ },
+ "horizon": {
+  "1": {
+   "worst": 1.1330000000000044,
+   "average": 0.26099625935162096,
+   "lipschitz_bound": 2.1,
+   "bracket_holds": 1.0
+  },
+  "2": {
+   "worst": 1.9525000000000035,
+   "average": 0.38103615960099757,
+   "lipschitz_bound": 3.3100000000000005,
+   "bracket_holds": 1.0
+  },
+  "4": {
+   "worst": 3.305500000000001,
+   "average": 0.28358603491271817,
+   "lipschitz_bound": 6.105100000000001,
+   "bracket_holds": 1.0
+  },
+  "8": {
+   "worst": 7.199500000000002,
+   "average": 0.21404738154613465,
+   "lipschitz_bound": 13.579476910000006,
+   "bracket_holds": 1.0
+  },
+  "16": {
+   "worst": 22.165000000000003,
+   "average": 0.231068578553616,
+   "lipschitz_bound": 40.54470284992941,
+   "bracket_holds": 1.0
+  },
+  "32": {
+   "worst": 65.769,
+   "average": 0.2955187032418953,
+   "lipschitz_bound": 222.2515441988785,
+   "bracket_holds": 1.0
+  },
+  "64": {
+   "worst": 78.111,
+   "average": 0.40712344139650875,
+   "lipschitz_bound": 4893.707252978514,
+   "bracket_holds": 1.0
+  },
+  "128": {
+   "worst": 78.6005,
+   "average": 0.3573628428927681,
+   "lipschitz_bound": 2186021.3475376456,
+   "bracket_holds": 1.0
+  }
+ }
+}
