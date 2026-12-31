@@ -16,6 +16,15 @@ Mean absolute error by error in the liquidation thresholds.
 | Smooth network, threshold histogram | 0.0497 | 0.0503 | 0.0502 | 0.0501 | 0.0503 | 0.0568 |
 | Set encoder, every position | 0.0558 | 0.0561 | 0.0558 | 0.0558 | 0.0560 | 0.0578 |
 
+## Learning curve
+
+Threshold error 2 points. Exact rules on the same noisy agents: 0.0121, with no training books.
+
+| Training books | 500 | 2000 | 8000 | 32000 |
+| --- | --- | --- | --- | --- |
+| Boosted trees, threshold histogram | 0.0514 | 0.0366 | 0.0316 | 0.0289 |
+| Smooth network, threshold histogram | 0.0967 | 0.0666 | 0.0441 | 0.0343 |
+
 ## Criticality and horizon, synthetic
 
 Error per unit of agent error.
