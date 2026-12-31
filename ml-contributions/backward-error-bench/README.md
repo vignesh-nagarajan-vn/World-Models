@@ -30,7 +30,7 @@ Tests of [`backward-error.md`](../../math-derivations/backward-error.md): does o
   - Liquity's recovery mode and pending redistributions are left out. An outside check on 2021 books put recovery mode at 15 to 22% of the mean cascade.
   - Liquity sends liquidated collateral to its Stability Pool, whose depositors may not sell. We assume they do.
   - MakerDAO's liquidation ceilings and auctions are not modelled, and all its collaterals share one price shock and the ETH impact slope.
-- Checked: all 7,569 MakerDAO liquidations up to 2021-12-31 hit a vault that `books.py` calls unsafe, and no balance goes negative.
+- Checked: all 9,163 MakerDAO liquidations from 2019 to 2024 hit a vault that `books.py` calls unsafe, and no balance goes negative. The log shows 388 more seizures of safe vaults. All are fee bookkeeping on MakerDAO's direct credit lines to Spark (`DIRECT-SPARK-*`), which the books exclude.
 
 ## Reproduce
 
