@@ -40,9 +40,10 @@ World-Models/
 │   ├── vignesh-literature/        15 selected papers, writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
+│   ├── backward-error-bench/      proposal, 2026-12-31: tests of the backward-error theory on synthetic, network, MakerDAO and Liquity data
 │   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices
 │   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
 │   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, and the synthetic and real-data experiments
-├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees
+├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees, and the proposed backward-error theory with Lean proofs (lean/)
 └── paper/                         ICML draft by section, appendices, section tracker, LaTeX build (latex/), and anonymized supplement (supplement/)
 ```
