@@ -1,0 +1,2472 @@
+{
+ "protocol": "liquity",
+ "test_weeks": 153,
+ "point": {
+  "No cascade": {
+   "error": 0.024512715160696093,
+   "worst_shock": 0.10698289690799628,
+   "hybrid_minus_it": [
+    -0.0034903224214702946,
+    -0.009927535112934382,
+    0.0029468902699937923
+   ]
+  },
+  "Exact rules, learned agents": {
+   "error": 0.021022392739225793,
+   "worst_shock": 0.07569391515058217,
+   "hybrid_minus_it": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Exact rules, frozen agents": {
+   "error": 0.019542388510640166,
+   "worst_shock": 0.06987168193521638,
+   "hybrid_minus_it": [
+    0.0014800042285856272,
+    0.0002002984687669619,
+    0.0027597099884042924
+   ]
+  },
+  "Exact rules, unchanged book": {
+   "error": 0.02750246161807099,
+   "worst_shock": 0.11385659235492364,
+   "hybrid_minus_it": [
+    -0.006480068878845191,
+    -0.013018549622381158,
+    5.841186469077511e-05
+   ]
+  },
+  "Boosted trees, aggregates": {
+   "error": 0.03341223843769329,
+   "worst_shock": 0.12173787722471043,
+   "hybrid_minus_it": [
+    -0.012389845698467492,
+    -0.019236684635696978,
+    -0.005543006761238005
+   ]
+  },
+  "Boosted trees, threshold histogram": {
+   "error": 0.03271094274736715,
+   "worst_shock": 0.0971387109062238,
+   "hybrid_minus_it": [
+    -0.01168855000814136,
+    -0.018569140366247516,
+    -0.004807959650035205
+   ]
+  },
+  "Smooth network, threshold histogram": {
+   "error": 0.03139367278047962,
+   "worst_shock": 0.0980984817660995,
+   "hybrid_minus_it": [
+    -0.010371280041253834,
+    -0.016328894485237874,
+    -0.004413665597269794
+   ]
+  },
+  "Set encoder, 256 largest positions": {
+   "error": 0.03592590683236731,
+   "worst_shock": 0.12167729497405941,
+   "hybrid_minus_it": [
+    -0.014903514093141512,
+    -0.02608046601619758,
+    -0.0037265621700854415
+   ]
+  }
+ },
+ "theta": {
+  "2022-01-03": 0.02,
+  "2022-02-07": 0.02,
+  "2022-03-07": 0.02,
+  "2022-04-04": 0.02,
+  "2022-05-02": 0.02,
+  "2022-06-06": 0.02,
+  "2022-07-04": 0.02,
+  "2022-08-01": 0.02,
+  "2022-09-05": 0.02,
+  "2022-10-03": 0.02,
+  "2022-11-07": 0.02,
+  "2022-12-05": 0.02,
+  "2023-01-02": 0.02,
+  "2023-02-06": 0.02,
+  "2023-03-06": 0.02,
+  "2023-04-03": 0.02,
+  "2023-05-01": 0.02,
+  "2023-06-05": 0.02,
+  "2023-07-03": 0.02,
+  "2023-08-07": 0.02,
+  "2023-09-04": 0.02,
+  "2023-10-02": 0.02,
+  "2023-11-06": 0.02,
+  "2023-12-04": 0.02,
+  "2024-01-01": 0.02,
+  "2024-02-05": 0.02,
+  "2024-03-04": 0.02,
+  "2024-04-01": 0.02,
+  "2024-05-06": 0.02,
+  "2024-06-03": 0.02,
+  "2024-07-01": 0.02,
+  "2024-08-05": 0.02,
+  "2024-09-02": 0.02,
+  "2024-10-07": 0.02,
+  "2024-11-04": 0.02,
+  "2024-12-02": 0.02
+ },
+ "crps": {
+  "Shock-space law (ours)": {
+   "crps": 0.017244646313716867,
+   "ours_minus_it": [
+    0.0010074306522627364,
+    -0.0002539276078392014,
+    0.002268788912364674
+   ]
+  },
+  "Shock-space law, per shock (ours)": {
+   "crps": 0.0182520769659796,
+   "ours_minus_it": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Additive error law": {
+   "crps": 0.018969018322451747,
+   "ours_minus_it": [
+    -0.0007169413564721466,
+    -0.002163880203535848,
+    0.0007299974905915547
+   ]
+  },
+  "Additive error law, per shock": {
+   "crps": 0.018637693368059798,
+   "ours_minus_it": [
+    -0.00038561640208019626,
+    -0.0015094565366774112,
+    0.0007382237325170187
+   ]
+  },
+  "Point forecast": {
+   "crps": 0.021022392739225793,
+   "ours_minus_it": [
+    -0.002770315773246193,
+    -0.006249975706921762,
+    0.0007093441604293762
+   ]
+  }
+ },
+ "intervals": {
+  "Shock-space (ours)": {
+   "score": 0.141542693369041,
+   "coverage": 0.9690196078431372,
+   "width": 0.10532382613912646,
+   "ours_minus_it": [
+    -0.01102338455650163,
+    -0.02238203342267206,
+    0.0003352643096687976
+   ]
+  },
+  "Shock-space, signed (ours)": {
+   "score": 0.18913078381171658,
+   "coverage": 0.9405228758169935,
+   "width": 0.12360502966669171,
+   "ours_minus_it": [
+    -0.05861147499917721,
+    -0.11501107170525887,
+    -0.0022118782930955552
+   ]
+  },
+  "Shock-space, per shock (ours)": {
+   "score": 0.13051930881253934,
+   "coverage": 0.9776470588235294,
+   "width": 0.11259135905983439,
+   "ours_minus_it": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Constant width": {
+   "score": 0.231616443133313,
+   "coverage": 0.949281045751634,
+   "width": 0.13197436341943414,
+   "ours_minus_it": [
+    -0.10109713432077364,
+    -0.18981747695480894,
+    -0.012376791686738317
+   ]
+  },
+  "Constant width, per shock": {
+   "score": 0.17123359389319331,
+   "coverage": 0.9630065359477125,
+   "width": 0.1321404792119595,
+   "ours_minus_it": [
+    -0.040714285080653966,
+    -0.08107572308166117,
+    -0.00035284707964676476
+   ]
+  },
+  "Scaled by 1/(1-lambda)": {
+   "score": 0.22202799378484758,
+   "coverage": 0.9498039215686275,
+   "width": 0.12398077040239797,
+   "ours_minus_it": [
+    -0.09150868497230825,
+    -0.17485418839109834,
+    -0.008163181553518153
+   ]
+  },
+  "Scaled by rollout spread": {
+   "score": 0.12090214578055027,
+   "coverage": 0.9779084967320262,
+   "width": 0.0908569495699192,
+   "ours_minus_it": [
+    0.00961716303198911,
+    -0.014038765336741307,
+    0.03327309140071953
+   ]
+  },
+  "Conformal quantile regression": {
+   "score": 0.206832856281158,
+   "coverage": 0.9113725490196078,
+   "width": 0.0795611293587423,
+   "ours_minus_it": [
+    -0.07631354746861861,
+    -0.2410611095950253,
+    0.0884340146577881
+   ]
+  }
+ },
+ "trust": {
+  "Propagated shock error (ours)": {
+   "spearman": 0.8077054899139929,
+   "excess_risk": 0.06958046657524873,
+   "ours_minus_it": [
+    0.0,
+    0.0
+   ]
+  },
+  "Certificate width (ours)": {
+   "spearman": 0.7568300078050936,
+   "excess_risk": 0.07669400239959737,
+   "ours_minus_it": [
+    -0.03474247869613725,
+    -0.00018557646189945338
+   ]
+  },
+  "lambda": {
+   "spearman": 0.8699638106607157,
+   "excess_risk": 0.08277168320734411,
+   "ours_minus_it": [
+    -0.038748319621684325,
+    0.005880591909982668
+   ]
+  },
+  "1/(1-lambda)": {
+   "spearman": 0.8699638106607157,
+   "excess_risk": 0.08277168320734411,
+   "ours_minus_it": [
+    -0.038748319621684325,
+    0.005880591909982668
+   ]
+  },
+  "Mass within 10%": {
+   "spearman": 0.8376943984851978,
+   "excess_risk": 0.08848003843046161,
+   "ours_minus_it": [
+    -0.05138403519427424,
+    -0.0023372517824091117
+   ]
+  },
+  "Rollout spread": {
+   "spearman": 0.940815662853225,
+   "excess_risk": 0.05422571935914811,
+   "ours_minus_it": [
+    0.0008270732953413464,
+    0.026169047357676584
+   ]
+  },
+  "Predicted size": {
+   "spearman": 0.9554152705595317,
+   "excess_risk": 0.047173803183624075,
+   "ours_minus_it": [
+    0.008547046695038816,
+    0.04191492934699518
+   ]
+  }
+ },
+ "theory": {
+  "theorem_C_holds": 1.0,
+  "ratio_to_bound": [
+   0.15832255793159666,
+   0.5436901454346869
+  ],
+  "radius_median": 0.005198221606437291,
+  "regimes": [
+   {
+    "regime": "lambda<0.5",
+    "weeks": 153,
+    "average_amplification": 0.1604785265529446,
+    "worst_amplification": 0.8149808601240962
+   },
+   {
+    "regime": "0.5 to 1",
+    "weeks": 0,
+    "average_amplification": null,
+    "worst_amplification": null
+   },
+   {
+    "regime": "lambda>=1",
+    "weeks": 0,
+    "average_amplification": null,
+    "worst_amplification": null
+   }
+  ],
+  "spearman_average_lambda": 0.617638058960832,
+  "spearman_worst_lambda": 0.7472279252429158
+ },
+ "series": {
+  "2022-01-03": {
+   "error": {
+    "No cascade": 0.034424921585608385,
+    "Exact rules, learned agents": 0.04380701980419336,
+    "Exact rules, frozen agents": 0.15309165042755649,
+    "Exact rules, unchanged book": 0.08827894784680175,
+    "Boosted trees, aggregates": 0.04679198065558424,
+    "Boosted trees, threshold histogram": 0.07970397733154838,
+    "Smooth network, threshold histogram": 0.10201385012007279,
+    "Set encoder, 256 largest positions": 0.07118594234221576
+   },
+   "radius": 0.023084742793047508,
+   "lam": 0.17682881619703894
+  },
+  "2022-01-10": {
+   "error": {
+    "No cascade": 0.011603233763795103,
+    "Exact rules, learned agents": 0.09426175153901901,
+    "Exact rules, frozen agents": 0.047271803052874775,
+    "Exact rules, unchanged book": 0.21089738058539087,
+    "Boosted trees, aggregates": 0.06002497222437699,
+    "Boosted trees, threshold histogram": 0.0851225582766474,
+    "Smooth network, threshold histogram": 0.09442969981661109,
+    "Set encoder, 256 largest positions": 0.0999539229406536
+   },
+   "radius": 0.04232062408061549,
+   "lam": 0.057946356124797004
+  },
+  "2022-01-17": {
+   "error": {
+    "No cascade": 0.019430770061532824,
+    "Exact rules, learned agents": 0.13743325710908402,
+    "Exact rules, frozen agents": 0.09339671830063981,
+    "Exact rules, unchanged book": 0.15307750307190246,
+    "Boosted trees, aggregates": 0.06291844674061542,
+    "Boosted trees, threshold histogram": 0.0875730927245883,
+    "Smooth network, threshold histogram": 0.041834666535635626,
+    "Set encoder, 256 largest positions": 0.09985312910043183
+   },
+   "radius": 0.04691266280021056,
+   "lam": 0.07488134233738462
+  },
+  "2022-01-24": {
+   "error": {
+    "No cascade": 0.0664200728496825,
+    "Exact rules, learned agents": 0.03652444494236139,
+    "Exact rules, frozen agents": 0.04508853896467971,
+    "Exact rules, unchanged book": 0.10223943536685969,
+    "Boosted trees, aggregates": 0.024795214916870627,
+    "Boosted trees, threshold histogram": 0.04586548263039724,
+    "Smooth network, threshold histogram": 0.04401104359518736,
+    "Set encoder, 256 largest positions": 0.0825048503285406
+   },
+   "radius": 0.014032712784696644,
+   "lam": 0.4760340235579584
+  },
+  "2022-01-31": {
+   "error": {
+    "No cascade": 0.012830023725024429,
+    "Exact rules, learned agents": 0.019137817005759374,
+    "Exact rules, frozen agents": 0.007444156723398692,
+    "Exact rules, unchanged book": 0.025460470244397886,
+    "Boosted trees, aggregates": 0.04838837966505513,
+    "Boosted trees, threshold histogram": 0.06386408118685016,
+    "Smooth network, threshold histogram": 0.03161279413944948,
+    "Set encoder, 256 largest positions": 0.10972626533687951
+   },
+   "radius": 0.009069983026179451,
+   "lam": 0.07325540278907598
+  },
+  "2022-02-07": {
+   "error": {
+    "No cascade": 0.09820825328425929,
+    "Exact rules, learned agents": 0.05351325875490532,
+    "Exact rules, frozen agents": 0.019894012137495275,
+    "Exact rules, unchanged book": 0.08427795094623602,
+    "Boosted trees, aggregates": 0.0453443736298696,
+    "Boosted trees, threshold histogram": 0.061065999183650986,
+    "Smooth network, threshold histogram": 0.11186948717996673,
+    "Set encoder, 256 largest positions": 0.06623355220496849
+   },
+   "radius": 0.02929167216775458,
+   "lam": 0.4138629318350594
+  },
+  "2022-02-14": {
+   "error": {
+    "No cascade": 0.07519911249981727,
+    "Exact rules, learned agents": 0.03050550687423116,
+    "Exact rules, frozen agents": 0.02023443082116487,
+    "Exact rules, unchanged book": 0.05419674178249764,
+    "Boosted trees, aggregates": 0.040270120074494827,
+    "Boosted trees, threshold histogram": 0.050100823133848664,
+    "Smooth network, threshold histogram": 0.040894141342882974,
+    "Set encoder, 256 largest positions": 0.08488898841551121
+   },
+   "radius": 0.017832828067221307,
+   "lam": 0.40960980501245275
+  },
+  "2022-02-21": {
+   "error": {
+    "No cascade": 0.015094877250413972,
+    "Exact rules, learned agents": 0.03838706401656739,
+    "Exact rules, frozen agents": 0.005008149404555931,
+    "Exact rules, unchanged book": 0.06655103390747272,
+    "Boosted trees, aggregates": 0.04306629395026576,
+    "Boosted trees, threshold histogram": 0.07067896165613954,
+    "Smooth network, threshold histogram": 0.012945422186736338,
+    "Set encoder, 256 largest positions": 0.110577096983869
+   },
+   "radius": 0.013210621212293716,
+   "lam": 0.09516545487327666
+  },
+  "2022-02-28": {
+   "error": {
+    "No cascade": 0.000503092767473667,
+    "Exact rules, learned agents": 0.019661550835920874,
+    "Exact rules, frozen agents": 0.000503092767473667,
+    "Exact rules, unchanged book": 0.01333940034451329,
+    "Boosted trees, aggregates": 0.05265707185556202,
+    "Boosted trees, threshold histogram": 0.06557531611306587,
+    "Smooth network, threshold histogram": 0.002154043454452204,
+    "Set encoder, 256 largest positions": 0.06909069732223788
+   },
+   "radius": 0.011364461601453268,
+   "lam": 0.0035136626628410115
+  },
+  "2022-03-07": {
+   "error": {
+    "No cascade": 0.0010050528103887001,
+    "Exact rules, learned agents": 0.051391854878924094,
+    "Exact rules, frozen agents": 0.0010039241576379708,
+    "Exact rules, unchanged book": 0.10361372033590348,
+    "Boosted trees, aggregates": 0.04783591587815865,
+    "Boosted trees, threshold histogram": 0.0608816232263903,
+    "Smooth network, threshold histogram": 0.05428520777155458,
+    "Set encoder, 256 largest positions": 0.06647901198577007
+   },
+   "radius": 0.025034382758359508,
+   "lam": 0.007903043588520304
+  },
+  "2022-03-14": {
+   "error": {
+    "No cascade": 0.02420823527187791,
+    "Exact rules, learned agents": 0.053150188936440516,
+    "Exact rules, frozen agents": 0.015598801204325895,
+    "Exact rules, unchanged book": 0.060037933917539,
+    "Boosted trees, aggregates": 0.03137106080708709,
+    "Boosted trees, threshold histogram": 0.05299482230074883,
+    "Smooth network, threshold histogram": 0.015495502731526358,
+    "Set encoder, 256 largest positions": 0.09018999977349551
+   },
+   "radius": 0.014994602661909662,
+   "lam": 0.10182866930421929
+  },
+  "2022-03-21": {
+   "error": {
+    "No cascade": 0.02062404146861897,
+    "Exact rules, learned agents": 0.01639996972813933,
+    "Exact rules, frozen agents": 0.011382094756151394,
+    "Exact rules, unchanged book": 0.0053191950291736016,
+    "Boosted trees, aggregates": 0.031625739543973484,
+    "Boosted trees, threshold histogram": 0.055909571548577876,
+    "Smooth network, threshold histogram": 0.016751059479673938,
+    "Set encoder, 256 largest positions": 0.1132614224545969
+   },
+   "radius": 0.006166859121398637,
+   "lam": 0.09703788337853812
+  },
+  "2022-03-28": {
+   "error": {
+    "No cascade": 0.02865172045891701,
+    "Exact rules, learned agents": 0.011090166118511813,
+    "Exact rules, frozen agents": 0.013251661638942109,
+    "Exact rules, unchanged book": 0.028084300185406225,
+    "Boosted trees, aggregates": 0.042728133678308175,
+    "Boosted trees, threshold histogram": 0.05714590208564307,
+    "Smooth network, threshold histogram": 0.017678707373792492,
+    "Set encoder, 256 largest positions": 0.09398857483985307
+   },
+   "radius": 0.005992484104386186,
+   "lam": 0.09699694513580333
+  },
+  "2022-04-04": {
+   "error": {
+    "No cascade": 0.036748665200147544,
+    "Exact rules, learned agents": 0.019752966367897633,
+    "Exact rules, frozen agents": 0.00837260721394114,
+    "Exact rules, unchanged book": 0.035596229309340185,
+    "Boosted trees, aggregates": 0.04012997193440906,
+    "Boosted trees, threshold histogram": 0.048004165024313906,
+    "Smooth network, threshold histogram": 0.03130728877016239,
+    "Set encoder, 256 largest positions": 0.07513685825134464
+   },
+   "radius": 0.00893524240811594,
+   "lam": 0.09875578492404173
+  },
+  "2022-04-11": {
+   "error": {
+    "No cascade": 0.19051756962618682,
+    "Exact rules, learned agents": 0.13576867774980284,
+    "Exact rules, frozen agents": 0.07620002893955866,
+    "Exact rules, unchanged book": 0.16130744097854016,
+    "Boosted trees, aggregates": 0.11825539141186642,
+    "Boosted trees, threshold histogram": 0.10171984133912103,
+    "Smooth network, threshold histogram": 0.11142459042103267,
+    "Set encoder, 256 largest positions": 0.0687892828761903
+   },
+   "radius": 0.03126486938518025,
+   "lam": 0.20343584680375196
+  },
+  "2022-04-18": {
+   "error": {
+    "No cascade": 0.15946554257499135,
+    "Exact rules, learned agents": 0.10811940875633295,
+    "Exact rules, frozen agents": 0.18636557164709075,
+    "Exact rules, unchanged book": 0.13484708243087612,
+    "Boosted trees, aggregates": 0.10245917799988445,
+    "Boosted trees, threshold histogram": 0.10517568404493151,
+    "Smooth network, threshold histogram": 0.09755347978686489,
+    "Set encoder, 256 largest positions": 0.08507512346440875
+   },
+   "radius": 0.02746608099939346,
+   "lam": 0.1925853010559649
+  },
+  "2022-04-25": {
+   "error": {
+    "No cascade": 0.16134913342733323,
+    "Exact rules, learned agents": 0.11311168477877168,
+    "Exact rules, frozen agents": 0.18068632966676307,
+    "Exact rules, unchanged book": 0.12905751632562604,
+    "Boosted trees, aggregates": 0.10382714542242669,
+    "Boosted trees, threshold histogram": 0.09940018625195196,
+    "Smooth network, threshold histogram": 0.08953501081163141,
+    "Set encoder, 256 largest positions": 0.08507402190076264
+   },
+   "radius": 0.027223677790360057,
+   "lam": 0.20434141180412962
+  },
+  "2022-05-02": {
+   "error": {
+    "No cascade": 0.09268746826756961,
+    "Exact rules, learned agents": 0.05791997424754772,
+    "Exact rules, frozen agents": 0.16949808382056158,
+    "Exact rules, unchanged book": 0.053379531146181644,
+    "Boosted trees, aggregates": 0.04713191849983765,
+    "Boosted trees, threshold histogram": 0.07108855586962096,
+    "Smooth network, threshold histogram": 0.09017959002929704,
+    "Set encoder, 256 largest positions": 0.052244193558330335
+   },
+   "radius": 0.026624759932987296,
+   "lam": 0.16823197938210968
+  },
+  "2022-05-09": {
+   "error": {
+    "No cascade": 0.18134791358375835,
+    "Exact rules, learned agents": 0.08641757027800487,
+    "Exact rules, frozen agents": 0.19060276996367675,
+    "Exact rules, unchanged book": 0.03198224025794131,
+    "Boosted trees, aggregates": 0.11270300699275843,
+    "Boosted trees, threshold histogram": 0.11745566142303879,
+    "Smooth network, threshold histogram": 0.12544305533614256,
+    "Set encoder, 256 largest positions": 0.0897837452189651
+   },
+   "radius": 0.01651273692525479,
+   "lam": 0.3065532240003025
+  },
+  "2022-05-16": {
+   "error": {
+    "No cascade": 0.30908866901963394,
+    "Exact rules, learned agents": 0.21232440123135002,
+    "Exact rules, frozen agents": 0.05561762001614722,
+    "Exact rules, unchanged book": 0.1581677602669669,
+    "Boosted trees, aggregates": 0.24369006386224024,
+    "Boosted trees, threshold histogram": 0.21913022893027442,
+    "Smooth network, threshold histogram": 0.30908866901963394,
+    "Set encoder, 256 largest positions": 0.30908866901963394
+   },
+   "radius": 0.03291938287505303,
+   "lam": 0.24335264029818646
+  },
+  "2022-05-23": {
+   "error": {
+    "No cascade": 0.028753819948831253,
+    "Exact rules, learned agents": 0.04065055821923189,
+    "Exact rules, frozen agents": 0.04569164823705919,
+    "Exact rules, unchanged book": 0.1308086401336581,
+    "Boosted trees, aggregates": 0.03635586958811332,
+    "Boosted trees, threshold histogram": 0.04980800651470307,
+    "Smooth network, threshold histogram": 0.1946429853967152,
+    "Set encoder, 256 largest positions": 0.028753819948831253
+   },
+   "radius": 0.00920149921657648,
+   "lam": 0.1152928766401402
+  },
+  "2022-05-30": {
+   "error": {
+    "No cascade": 0.016472708678551884,
+    "Exact rules, learned agents": 0.03410185494610777,
+    "Exact rules, frozen agents": 0.047063933594635704,
+    "Exact rules, unchanged book": 0.07418358634673361,
+    "Boosted trees, aggregates": 0.04863397921017928,
+    "Boosted trees, threshold histogram": 0.06243094918722619,
+    "Smooth network, threshold histogram": 0.07921581954281672,
+    "Set encoder, 256 largest positions": 0.023475065952577753
+   },
+   "radius": 0.007409085792477287,
+   "lam": 0.07557692523335639
+  },
+  "2022-06-06": {
+   "error": {
+    "No cascade": 0.016004730113187485,
+    "Exact rules, learned agents": 0.028744661084915035,
+    "Exact rules, frozen agents": 0.0718104209146534,
+    "Exact rules, unchanged book": 0.13090608754457056,
+    "Boosted trees, aggregates": 0.04909735120559588,
+    "Boosted trees, threshold histogram": 0.0612838616748709,
+    "Smooth network, threshold histogram": 0.10464746249433451,
+    "Set encoder, 256 largest positions": 0.01734018440764552
+   },
+   "radius": 0.006628586798651192,
+   "lam": 0.08393642113085034
+  },
+  "2022-06-13": {
+   "error": {
+    "No cascade": 0.022258228852741445,
+    "Exact rules, learned agents": 0.19139374397879771,
+    "Exact rules, frozen agents": 0.10922571927347687,
+    "Exact rules, unchanged book": 0.2433458645922293,
+    "Boosted trees, aggregates": 0.03783653314334509,
+    "Boosted trees, threshold histogram": 0.07144672790036155,
+    "Smooth network, threshold histogram": 0.04892902474165705,
+    "Set encoder, 256 largest positions": 0.03835920643712124
+   },
+   "radius": 0.040997559871013445,
+   "lam": 0.08955489090522291
+  },
+  "2022-06-20": {
+   "error": {
+    "No cascade": 0.00048748109137225905,
+    "Exact rules, learned agents": 0.016016943259555445,
+    "Exact rules, frozen agents": 0.00048748109137225905,
+    "Exact rules, unchanged book": 0.025841010753049422,
+    "Boosted trees, aggregates": 0.038086476493998614,
+    "Boosted trees, threshold histogram": 0.03713640752461946,
+    "Smooth network, threshold histogram": 0.04878650267029593,
+    "Set encoder, 256 largest positions": 0.020889621492274517
+   },
+   "radius": 0.008980001344253308,
+   "lam": 0.008759513296273424
+  },
+  "2022-06-27": {
+   "error": {
+    "No cascade": 0.003816158773635758,
+    "Exact rules, learned agents": 0.01741025725055397,
+    "Exact rules, frozen agents": 0.0025905535358077976,
+    "Exact rules, unchanged book": 0.013291034881816216,
+    "Boosted trees, aggregates": 0.04587898623822019,
+    "Boosted trees, threshold histogram": 0.03990548345498882,
+    "Smooth network, threshold histogram": 0.03578987445302137,
+    "Set encoder, 256 largest positions": 0.0185655145609611
+   },
+   "radius": 0.006759089954082641,
+   "lam": 0.01267616522605465
+  },
+  "2022-07-04": {
+   "error": {
+    "No cascade": 0.0037627973303882354,
+    "Exact rules, learned agents": 0.01320960030374428,
+    "Exact rules, frozen agents": 0.0037627973303882354,
+    "Exact rules, unchanged book": 0.01838214214681495,
+    "Boosted trees, aggregates": 0.03531138280627562,
+    "Boosted trees, threshold histogram": 0.025983386063522334,
+    "Smooth network, threshold histogram": 0.021890238275841693,
+    "Set encoder, 256 largest positions": 0.023682720261743853
+   },
+   "radius": 0.005771076400812702,
+   "lam": 0.01549504200561141
+  },
+  "2022-07-11": {
+   "error": {
+    "No cascade": 0.0032127541914279464,
+    "Exact rules, learned agents": 0.009903339911091897,
+    "Exact rules, frozen agents": 0.0032127541914279464,
+    "Exact rules, unchanged book": 0.02759670124816774,
+    "Boosted trees, aggregates": 0.033582271966030676,
+    "Boosted trees, threshold histogram": 0.01905384440318484,
+    "Smooth network, threshold histogram": 0.03357580551359105,
+    "Set encoder, 256 largest positions": 0.022855050260603905
+   },
+   "radius": 0.00606795754224576,
+   "lam": 0.010505153048444541
+  },
+  "2022-07-18": {
+   "error": {
+    "No cascade": 0.011996591637977614,
+    "Exact rules, learned agents": 0.005442499807104195,
+    "Exact rules, frozen agents": 0.011996591637977614,
+    "Exact rules, unchanged book": 0.011360081586019066,
+    "Boosted trees, aggregates": 0.025759055401961616,
+    "Boosted trees, threshold histogram": 0.007062341147779459,
+    "Smooth network, threshold histogram": 0.02475464567404998,
+    "Set encoder, 256 largest positions": 0.008649864801609172
+   },
+   "radius": 0.0028380874005217707,
+   "lam": 0.017461879334566843
+  },
+  "2022-07-25": {
+   "error": {
+    "No cascade": 0.018955283507110798,
+    "Exact rules, learned agents": 0.007102564568541073,
+    "Exact rules, frozen agents": 0.01683854889090613,
+    "Exact rules, unchanged book": 0.014289956986499468,
+    "Boosted trees, aggregates": 0.02839431946783832,
+    "Boosted trees, threshold histogram": 0.024099762423410293,
+    "Smooth network, threshold histogram": 0.030516816599096573,
+    "Set encoder, 256 largest positions": 0.01029282965750302
+   },
+   "radius": 0.0034314945470558236,
+   "lam": 0.05912737772796101
+  },
+  "2022-08-01": {
+   "error": {
+    "No cascade": 0.013366658145979468,
+    "Exact rules, learned agents": 0.0030214068880724653,
+    "Exact rules, frozen agents": 0.007673484956604961,
+    "Exact rules, unchanged book": 0.010099386142940835,
+    "Boosted trees, aggregates": 0.04084421263865781,
+    "Boosted trees, threshold histogram": 0.03650572093609279,
+    "Smooth network, threshold histogram": 0.06255247654537816,
+    "Set encoder, 256 largest positions": 0.009420328567333413
+   },
+   "radius": 0.002425678060202884,
+   "lam": 0.036592512751995196
+  },
+  "2022-08-08": {
+   "error": {
+    "No cascade": 0.007804944501928045,
+    "Exact rules, learned agents": 0.004119698391309328,
+    "Exact rules, frozen agents": 0.0037092805563213455,
+    "Exact rules, unchanged book": 0.0047102797903453,
+    "Boosted trees, aggregates": 0.04442549994873924,
+    "Boosted trees, threshold histogram": 0.036777954964679796,
+    "Smooth network, threshold histogram": 0.044065377772665594,
+    "Set encoder, 256 largest positions": 0.00629327254593492
+   },
+   "radius": 0.002390825911159188,
+   "lam": 0.027843408459943278
+  },
+  "2022-08-15": {
+   "error": {
+    "No cascade": 0.00639080805695318,
+    "Exact rules, learned agents": 0.01445488882038898,
+    "Exact rules, frozen agents": 0.008291731970252864,
+    "Exact rules, unchanged book": 0.005565608663774807,
+    "Boosted trees, aggregates": 0.05272202483578019,
+    "Boosted trees, threshold histogram": 0.041053755368544206,
+    "Smooth network, threshold histogram": 0.02533746757553257,
+    "Set encoder, 256 largest positions": 0.004281361484847912
+   },
+   "radius": 0.006214668601094985,
+   "lam": 0.025019317407634974
+  },
+  "2022-08-22": {
+   "error": {
+    "No cascade": 0.0325892060566143,
+    "Exact rules, learned agents": 0.01281901169062765,
+    "Exact rules, frozen agents": 0.01845570795600861,
+    "Exact rules, unchanged book": 0.01562370729702202,
+    "Boosted trees, aggregates": 0.039739482177552056,
+    "Boosted trees, threshold histogram": 0.047221868042504146,
+    "Smooth network, threshold histogram": 0.03766057118338941,
+    "Set encoder, 256 largest positions": 0.01595829054880324
+   },
+   "radius": 0.005086297901955138,
+   "lam": 0.09688050632440345
+  },
+  "2022-08-29": {
+   "error": {
+    "No cascade": 0.0303859693237236,
+    "Exact rules, learned agents": 0.014272250355579028,
+    "Exact rules, frozen agents": 0.01970416579496188,
+    "Exact rules, unchanged book": 0.018078938632983522,
+    "Boosted trees, aggregates": 0.042677369044938906,
+    "Boosted trees, threshold histogram": 0.05800470719026609,
+    "Smooth network, threshold histogram": 0.037099997880251125,
+    "Set encoder, 256 largest positions": 0.017261775328795987
+   },
+   "radius": 0.004283489419781349,
+   "lam": 0.08372146889996433
+  },
+  "2022-09-05": {
+   "error": {
+    "No cascade": 0.023793252449881955,
+    "Exact rules, learned agents": 0.008810450647130928,
+    "Exact rules, frozen agents": 0.03504525066148531,
+    "Exact rules, unchanged book": 0.01682659880434465,
+    "Boosted trees, aggregates": 0.0490000436633345,
+    "Boosted trees, threshold histogram": 0.0640363715165735,
+    "Smooth network, threshold histogram": 0.035162280905592515,
+    "Set encoder, 256 largest positions": 0.0132073350951287
+   },
+   "radius": 0.0045808936033701056,
+   "lam": 0.07619184626719486
+  },
+  "2022-09-12": {
+   "error": {
+    "No cascade": 0.030520557232567046,
+    "Exact rules, learned agents": 0.010949231127313186,
+    "Exact rules, frozen agents": 0.04145133184890698,
+    "Exact rules, unchanged book": 0.024032350537103984,
+    "Boosted trees, aggregates": 0.041327752693025,
+    "Boosted trees, threshold histogram": 0.06977278994319498,
+    "Smooth network, threshold histogram": 0.04418787591625262,
+    "Set encoder, 256 largest positions": 0.022215200220741443
+   },
+   "radius": 0.00452877431226073,
+   "lam": 0.06940875525706804
+  },
+  "2022-09-19": {
+   "error": {
+    "No cascade": 0.0207646731164393,
+    "Exact rules, learned agents": 0.028822025297185867,
+    "Exact rules, frozen agents": 0.02110134220719335,
+    "Exact rules, unchanged book": 0.011829571611419345,
+    "Boosted trees, aggregates": 0.03671879598161689,
+    "Boosted trees, threshold histogram": 0.06330413093680688,
+    "Smooth network, threshold histogram": 0.03728747272229819,
+    "Set encoder, 256 largest positions": 0.024225725162110336
+   },
+   "radius": 0.0067338785518241675,
+   "lam": 0.0683181932563205
+  },
+  "2022-09-26": {
+   "error": {
+    "No cascade": 0.017231145518414925,
+    "Exact rules, learned agents": 0.019224329120311814,
+    "Exact rules, frozen agents": 0.008318505019044839,
+    "Exact rules, unchanged book": 0.01109338584330573,
+    "Boosted trees, aggregates": 0.036394656913149526,
+    "Boosted trees, threshold histogram": 0.05880330348821695,
+    "Smooth network, threshold histogram": 0.0413467688002713,
+    "Set encoder, 256 largest positions": 0.042799375328652314
+   },
+   "radius": 0.005935942576031693,
+   "lam": 0.06717349970815488
+  },
+  "2022-10-03": {
+   "error": {
+    "No cascade": 0.0037505610531298815,
+    "Exact rules, learned agents": 0.023285477947917042,
+    "Exact rules, frozen agents": 0.003619709941383462,
+    "Exact rules, unchanged book": 0.019248812020202174,
+    "Boosted trees, aggregates": 0.045563499029540905,
+    "Boosted trees, threshold histogram": 0.051313124125840374,
+    "Smooth network, threshold histogram": 0.06771500092059622,
+    "Set encoder, 256 largest positions": 0.03054360911275216
+   },
+   "radius": 0.00987916295033714,
+   "lam": 0.022703517126164904
+  },
+  "2022-10-10": {
+   "error": {
+    "No cascade": 0.0041902302241351354,
+    "Exact rules, learned agents": 0.027751589728601624,
+    "Exact rules, frozen agents": 0.0038542814255600865,
+    "Exact rules, unchanged book": 0.02476806508645603,
+    "Boosted trees, aggregates": 0.043459422181541384,
+    "Boosted trees, threshold histogram": 0.043387730983591374,
+    "Smooth network, threshold histogram": 0.0641532283817141,
+    "Set encoder, 256 largest positions": 0.042974040858593965
+   },
+   "radius": 0.01100253312568289,
+   "lam": 0.013392326740531977
+  },
+  "2022-10-17": {
+   "error": {
+    "No cascade": 0.029168772170391467,
+    "Exact rules, learned agents": 0.015041423000227589,
+    "Exact rules, frozen agents": 0.014270025953341108,
+    "Exact rules, unchanged book": 0.007398931846279782,
+    "Boosted trees, aggregates": 0.031406855595280496,
+    "Boosted trees, threshold histogram": 0.05844649376657042,
+    "Smooth network, threshold histogram": 0.013263118276701702,
+    "Set encoder, 256 largest positions": 0.02673920852443057
+   },
+   "radius": 0.0058471842165048185,
+   "lam": 0.07555872615217694
+  },
+  "2022-10-24": {
+   "error": {
+    "No cascade": 0.07238554055996109,
+    "Exact rules, learned agents": 0.024652214601687875,
+    "Exact rules, frozen agents": 0.01626197885682085,
+    "Exact rules, unchanged book": 0.05117489461589989,
+    "Boosted trees, aggregates": 0.018763347677291625,
+    "Boosted trees, threshold histogram": 0.022181629578478242,
+    "Smooth network, threshold histogram": 0.018710590270010527,
+    "Set encoder, 256 largest positions": 0.02651732410956326
+   },
+   "radius": 0.00909838985088307,
+   "lam": 0.11176212617859128
+  },
+  "2022-10-31": {
+   "error": {
+    "No cascade": 0.03998317833925678,
+    "Exact rules, learned agents": 0.019556850255387857,
+    "Exact rules, frozen agents": 0.047747508722477176,
+    "Exact rules, unchanged book": 0.035521897203498604,
+    "Boosted trees, aggregates": 0.0297568589652764,
+    "Boosted trees, threshold histogram": 0.054234382445396856,
+    "Smooth network, threshold histogram": 0.03337296071081115,
+    "Set encoder, 256 largest positions": 0.018714412567017818
+   },
+   "radius": 0.006715920647379302,
+   "lam": 0.08440355144388217
+  },
+  "2022-11-07": {
+   "error": {
+    "No cascade": 0.02527514964877396,
+    "Exact rules, learned agents": 0.010590691918433964,
+    "Exact rules, frozen agents": 0.030459605167051564,
+    "Exact rules, unchanged book": 0.01996079070795508,
+    "Boosted trees, aggregates": 0.04676236351158655,
+    "Boosted trees, threshold histogram": 0.05950408882936422,
+    "Smooth network, threshold histogram": 0.01997256954496723,
+    "Set encoder, 256 largest positions": 0.027576223434526793
+   },
+   "radius": 0.00527747535826728,
+   "lam": 0.08162211529495639
+  },
+  "2022-11-14": {
+   "error": {
+    "No cascade": 0.01897877058476789,
+    "Exact rules, learned agents": 0.013785634851021977,
+    "Exact rules, frozen agents": 0.005261683257723812,
+    "Exact rules, unchanged book": 0.014659817321838837,
+    "Boosted trees, aggregates": 0.041480864172348426,
+    "Boosted trees, threshold histogram": 0.06127754511586667,
+    "Smooth network, threshold histogram": 0.014414460217329072,
+    "Set encoder, 256 largest positions": 0.08061789278409796
+   },
+   "radius": 0.004112629069673301,
+   "lam": 0.0577083152302102
+  },
+  "2022-11-21": {
+   "error": {
+    "No cascade": 0.034063880511178236,
+    "Exact rules, learned agents": 0.020569982178367665,
+    "Exact rules, frozen agents": 0.006931900595961263,
+    "Exact rules, unchanged book": 0.0246165746720207,
+    "Boosted trees, aggregates": 0.024012675188500053,
+    "Boosted trees, threshold histogram": 0.054618621848619854,
+    "Smooth network, threshold histogram": 0.006659294750862084,
+    "Set encoder, 256 largest positions": 0.12198709779177737
+   },
+   "radius": 0.006222075131522674,
+   "lam": 0.07263953531168046
+  },
+  "2022-11-28": {
+   "error": {
+    "No cascade": 0.027943276376798915,
+    "Exact rules, learned agents": 0.013466207015605716,
+    "Exact rules, frozen agents": 0.0012636458283203566,
+    "Exact rules, unchanged book": 0.009837971897224186,
+    "Boosted trees, aggregates": 0.03074952187467279,
+    "Boosted trees, threshold histogram": 0.048456762731838035,
+    "Smooth network, threshold histogram": 0.034006556939550577,
+    "Set encoder, 256 largest positions": 0.12239465662710353
+   },
+   "radius": 0.0039492134064829645,
+   "lam": 0.0785884762492248
+  },
+  "2022-12-05": {
+   "error": {
+    "No cascade": 0.02516950118707166,
+    "Exact rules, learned agents": 0.022120032926237793,
+    "Exact rules, frozen agents": 0.005222056080109494,
+    "Exact rules, unchanged book": 0.004397493147955281,
+    "Boosted trees, aggregates": 0.04003161826266389,
+    "Boosted trees, threshold histogram": 0.05499314540115886,
+    "Smooth network, threshold histogram": 0.03377743487653331,
+    "Set encoder, 256 largest positions": 0.10965876937492146
+   },
+   "radius": 0.007592626394835266,
+   "lam": 0.07546388345677484
+  },
+  "2022-12-12": {
+   "error": {
+    "No cascade": 0.009037689923496245,
+    "Exact rules, learned agents": 0.0154805869486505,
+    "Exact rules, frozen agents": 0.0035048089453044214,
+    "Exact rules, unchanged book": 0.009362495210152677,
+    "Boosted trees, aggregates": 0.05452809026258909,
+    "Boosted trees, threshold histogram": 0.05851555639588655,
+    "Smooth network, threshold histogram": 0.060563082180938484,
+    "Set encoder, 256 largest positions": 0.11004245141222954
+   },
+   "radius": 0.004454243723637007,
+   "lam": 0.04201392767022297
+  },
+  "2022-12-19": {
+   "error": {
+    "No cascade": 0.004463729449197314,
+    "Exact rules, learned agents": 0.02164100029161012,
+    "Exact rules, frozen agents": 0.004151271900440894,
+    "Exact rules, unchanged book": 0.03862633113622307,
+    "Boosted trees, aggregates": 0.0472429880458406,
+    "Boosted trees, threshold histogram": 0.045181696416465564,
+    "Smooth network, threshold histogram": 0.05741968478914752,
+    "Set encoder, 256 largest positions": 0.0741933804390195
+   },
+   "radius": 0.007757763640481751,
+   "lam": 0.016964588577977228
+  },
+  "2022-12-26": {
+   "error": {
+    "No cascade": 0.005810158900963043,
+    "Exact rules, learned agents": 0.012894859335920574,
+    "Exact rules, frozen agents": 0.005749909690699845,
+    "Exact rules, unchanged book": 0.02404872676718032,
+    "Boosted trees, aggregates": 0.04984415831256588,
+    "Boosted trees, threshold histogram": 0.04168575293363979,
+    "Smooth network, threshold histogram": 0.04186618732656362,
+    "Set encoder, 256 largest positions": 0.06969761803707665
+   },
+   "radius": 0.006037916432451606,
+   "lam": 0.011004923421853049
+  },
+  "2023-01-02": {
+   "error": {
+    "No cascade": 0.08265726439172051,
+    "Exact rules, learned agents": 0.06796350154589616,
+    "Exact rules, frozen agents": 0.08232802453009097,
+    "Exact rules, unchanged book": 0.053704925010063895,
+    "Boosted trees, aggregates": 0.07088582535509808,
+    "Boosted trees, threshold histogram": 0.07321837050620052,
+    "Smooth network, threshold histogram": 0.04819630198339783,
+    "Set encoder, 256 largest positions": 0.08255020386056623
+   },
+   "radius": 0.012820987097159231,
+   "lam": 0.04933200685200009
+  },
+  "2023-01-09": {
+   "error": {
+    "No cascade": 0.055779306197346196,
+    "Exact rules, learned agents": 0.04587339773391765,
+    "Exact rules, frozen agents": 0.05556763624181899,
+    "Exact rules, unchanged book": 0.045422740402939636,
+    "Boosted trees, aggregates": 0.058786729798368215,
+    "Boosted trees, threshold histogram": 0.046425173864990524,
+    "Smooth network, threshold histogram": 0.04200247140404777,
+    "Set encoder, 256 largest positions": 0.0554647539814869
+   },
+   "radius": 0.014990606265521733,
+   "lam": 0.062347544637278894
+  },
+  "2023-01-16": {
+   "error": {
+    "No cascade": 0.09971805005796261,
+    "Exact rules, learned agents": 0.08408226013244617,
+    "Exact rules, frozen agents": 0.09152764195097415,
+    "Exact rules, unchanged book": 0.09435433648259758,
+    "Boosted trees, aggregates": 0.06923444851176322,
+    "Boosted trees, threshold histogram": 0.08586531139317816,
+    "Smooth network, threshold histogram": 0.0694481302021614,
+    "Set encoder, 256 largest positions": 0.07224070248814138
+   },
+   "radius": 0.015852511306740036,
+   "lam": 0.07327217874810087
+  },
+  "2023-01-23": {
+   "error": {
+    "No cascade": 0.030557907316183006,
+    "Exact rules, learned agents": 0.026675940982074268,
+    "Exact rules, frozen agents": 0.02698536103801562,
+    "Exact rules, unchanged book": 0.025986105327745854,
+    "Boosted trees, aggregates": 0.02673949328167198,
+    "Boosted trees, threshold histogram": 0.026218784689481654,
+    "Smooth network, threshold histogram": 0.02426951138756231,
+    "Set encoder, 256 largest positions": 0.024886100140306316
+   },
+   "radius": 0.014538548657045292,
+   "lam": 0.05980576857483233
+  },
+  "2023-01-30": {
+   "error": {
+    "No cascade": 0.047275385907447405,
+    "Exact rules, learned agents": 0.033511575786579276,
+    "Exact rules, frozen agents": 0.03217975063286575,
+    "Exact rules, unchanged book": 0.043980834475543074,
+    "Boosted trees, aggregates": 0.03286606006853155,
+    "Boosted trees, threshold histogram": 0.03219708970195536,
+    "Smooth network, threshold histogram": 0.027223633664674587,
+    "Set encoder, 256 largest positions": 0.039477772413938544
+   },
+   "radius": 0.013633724780602485,
+   "lam": 0.08031577112049822
+  },
+  "2023-02-06": {
+   "error": {
+    "No cascade": 0.0550087299653603,
+    "Exact rules, learned agents": 0.023641229605711956,
+    "Exact rules, frozen agents": 0.0032429422794850444,
+    "Exact rules, unchanged book": 0.014080109370594325,
+    "Boosted trees, aggregates": 0.03441145806453342,
+    "Boosted trees, threshold histogram": 0.026215149645272016,
+    "Smooth network, threshold histogram": 0.0214631797724679,
+    "Set encoder, 256 largest positions": 0.041383021167457235
+   },
+   "radius": 0.009835656845570306,
+   "lam": 0.07251546591930438
+  },
+  "2023-02-13": {
+   "error": {
+    "No cascade": 0.020924560597687818,
+    "Exact rules, learned agents": 0.02103302870492498,
+    "Exact rules, frozen agents": 0.013172692239205861,
+    "Exact rules, unchanged book": 0.048431446348507094,
+    "Boosted trees, aggregates": 0.01949047047081385,
+    "Boosted trees, threshold histogram": 0.01892931749373071,
+    "Smooth network, threshold histogram": 0.017216549759575067,
+    "Set encoder, 256 largest positions": 0.01797665863193519
+   },
+   "radius": 0.012170587859773152,
+   "lam": 0.12789312399607208
+  },
+  "2023-02-20": {
+   "error": {
+    "No cascade": 0.03503769503343702,
+    "Exact rules, learned agents": 0.025683926776870453,
+    "Exact rules, frozen agents": 0.018688761235617458,
+    "Exact rules, unchanged book": 0.011477270886310278,
+    "Boosted trees, aggregates": 0.024360940820842468,
+    "Boosted trees, threshold histogram": 0.021250606419895242,
+    "Smooth network, threshold histogram": 0.023579850422610814,
+    "Set encoder, 256 largest positions": 0.031152262318850456
+   },
+   "radius": 0.015876376049340002,
+   "lam": 0.10359508260856355
+  },
+  "2023-02-27": {
+   "error": {
+    "No cascade": 0.045062370143722934,
+    "Exact rules, learned agents": 0.032163635901702306,
+    "Exact rules, frozen agents": 0.02465293860111148,
+    "Exact rules, unchanged book": 0.020467916162463018,
+    "Boosted trees, aggregates": 0.03020975985208268,
+    "Boosted trees, threshold histogram": 0.026055955995466507,
+    "Smooth network, threshold histogram": 0.02659972906373418,
+    "Set encoder, 256 largest positions": 0.04079080881726388
+   },
+   "radius": 0.014311878879622542,
+   "lam": 0.12955988723198802
+  },
+  "2023-03-06": {
+   "error": {
+    "No cascade": 0.024372477675265767,
+    "Exact rules, learned agents": 0.01754587972877657,
+    "Exact rules, frozen agents": 0.022167251723989007,
+    "Exact rules, unchanged book": 0.03796659596865355,
+    "Boosted trees, aggregates": 0.016163374326369162,
+    "Boosted trees, threshold histogram": 0.012685856164256508,
+    "Smooth network, threshold histogram": 0.0235490215100431,
+    "Set encoder, 256 largest positions": 0.02283978569734762
+   },
+   "radius": 0.014413678502471883,
+   "lam": 0.0789975109560747
+  },
+  "2023-03-13": {
+   "error": {
+    "No cascade": 0.009225996875808645,
+    "Exact rules, learned agents": 0.0059341388699698135,
+    "Exact rules, frozen agents": 0.00881927594480282,
+    "Exact rules, unchanged book": 0.018237607648535475,
+    "Boosted trees, aggregates": 0.003700917179110437,
+    "Boosted trees, threshold histogram": 0.0038120578751705664,
+    "Smooth network, threshold histogram": 0.013898263833949596,
+    "Set encoder, 256 largest positions": 0.005094713488266875
+   },
+   "radius": 0.003284949369487199,
+   "lam": 0.022461825675715003
+  },
+  "2023-03-20": {
+   "error": {
+    "No cascade": 0.010835122882676384,
+    "Exact rules, learned agents": 0.003926179060839172,
+    "Exact rules, frozen agents": 0.010494069282387804,
+    "Exact rules, unchanged book": 0.02561314770468937,
+    "Boosted trees, aggregates": 0.0066069560344055875,
+    "Boosted trees, threshold histogram": 0.004733546110883214,
+    "Smooth network, threshold histogram": 0.007327400373029956,
+    "Set encoder, 256 largest positions": 0.004800805139370349
+   },
+   "radius": 0.002665545364124499,
+   "lam": 0.01989683593496027
+  },
+  "2023-03-27": {
+   "error": {
+    "No cascade": 0.022775248028462834,
+    "Exact rules, learned agents": 0.01081783111531342,
+    "Exact rules, frozen agents": 0.013794921347160045,
+    "Exact rules, unchanged book": 0.021021506529597857,
+    "Boosted trees, aggregates": 0.014660090412047164,
+    "Boosted trees, threshold histogram": 0.012917933641014276,
+    "Smooth network, threshold histogram": 0.02293158907179083,
+    "Set encoder, 256 largest positions": 0.010339580413884011
+   },
+   "radius": 0.005198221606437291,
+   "lam": 0.09901989613854471
+  },
+  "2023-04-03": {
+   "error": {
+    "No cascade": 0.02268194176624541,
+    "Exact rules, learned agents": 0.010663092337967002,
+    "Exact rules, frozen agents": 0.006680891473141688,
+    "Exact rules, unchanged book": 0.007954426251415729,
+    "Boosted trees, aggregates": 0.016575794568895436,
+    "Boosted trees, threshold histogram": 0.014666061859429137,
+    "Smooth network, threshold histogram": 0.024265068671852318,
+    "Set encoder, 256 largest positions": 0.019329634054682365
+   },
+   "radius": 0.00857922595459193,
+   "lam": 0.08510197238707318
+  },
+  "2023-04-10": {
+   "error": {
+    "No cascade": 0.021410814310028288,
+    "Exact rules, learned agents": 0.012141593009735694,
+    "Exact rules, frozen agents": 0.006886544746074886,
+    "Exact rules, unchanged book": 0.013052920541099794,
+    "Boosted trees, aggregates": 0.013985778677552428,
+    "Boosted trees, threshold histogram": 0.02165700502118565,
+    "Smooth network, threshold histogram": 0.013003863605093915,
+    "Set encoder, 256 largest positions": 0.032373510920518454
+   },
+   "radius": 0.008182277857958109,
+   "lam": 0.07228783313599259
+  },
+  "2023-04-17": {
+   "error": {
+    "No cascade": 0.027379727261122297,
+    "Exact rules, learned agents": 0.008809008967082598,
+    "Exact rules, frozen agents": 0.005354062216731839,
+    "Exact rules, unchanged book": 0.01654617284927671,
+    "Boosted trees, aggregates": 0.019085054200732074,
+    "Boosted trees, threshold histogram": 0.02644455484447634,
+    "Smooth network, threshold histogram": 0.028518193790797893,
+    "Set encoder, 256 largest positions": 0.05070280591619733
+   },
+   "radius": 0.007105808588134254,
+   "lam": 0.0874291614706319
+  },
+  "2023-04-24": {
+   "error": {
+    "No cascade": 0.027888069541021708,
+    "Exact rules, learned agents": 0.012694857576354602,
+    "Exact rules, frozen agents": 0.0030697133677448523,
+    "Exact rules, unchanged book": 0.003921958337771181,
+    "Boosted trees, aggregates": 0.011594507526411873,
+    "Boosted trees, threshold histogram": 0.02539324872193713,
+    "Smooth network, threshold histogram": 0.03130619171721239,
+    "Set encoder, 256 largest positions": 0.033720621984295575
+   },
+   "radius": 0.006133966971700876,
+   "lam": 0.085977324926763
+  },
+  "2023-05-01": {
+   "error": {
+    "No cascade": 0.01573678688750196,
+    "Exact rules, learned agents": 0.0058525297935512486,
+    "Exact rules, frozen agents": 0.0020625085845854263,
+    "Exact rules, unchanged book": 0.009605739663961553,
+    "Boosted trees, aggregates": 0.013000201140813447,
+    "Boosted trees, threshold histogram": 0.015515811157444553,
+    "Smooth network, threshold histogram": 0.0218541520940468,
+    "Set encoder, 256 largest positions": 0.03580662442110971
+   },
+   "radius": 0.004185070593827166,
+   "lam": 0.05754779936067081
+  },
+  "2023-05-08": {
+   "error": {
+    "No cascade": 0.0331744171328398,
+    "Exact rules, learned agents": 0.007977358837608008,
+    "Exact rules, frozen agents": 0.0027310216276333153,
+    "Exact rules, unchanged book": 0.01054426339255754,
+    "Boosted trees, aggregates": 0.015978565494737907,
+    "Boosted trees, threshold histogram": 0.020613204765980706,
+    "Smooth network, threshold histogram": 0.03475327542808942,
+    "Set encoder, 256 largest positions": 0.04837314377507319
+   },
+   "radius": 0.007464226883967084,
+   "lam": 0.10303027050472752
+  },
+  "2023-05-15": {
+   "error": {
+    "No cascade": 0.04601727737955697,
+    "Exact rules, learned agents": 0.01326672258849806,
+    "Exact rules, frozen agents": 0.006069614786072661,
+    "Exact rules, unchanged book": 0.018807199178303508,
+    "Boosted trees, aggregates": 0.02882225944870198,
+    "Boosted trees, threshold histogram": 0.027426652796568193,
+    "Smooth network, threshold histogram": 0.01284477835437143,
+    "Set encoder, 256 largest positions": 0.051938919806041144
+   },
+   "radius": 0.007401600537699725,
+   "lam": 0.09223404251789351
+  },
+  "2023-05-22": {
+   "error": {
+    "No cascade": 0.04997345925859988,
+    "Exact rules, learned agents": 0.01626770676534714,
+    "Exact rules, frozen agents": 0.0039594579374828635,
+    "Exact rules, unchanged book": 0.021590454610278195,
+    "Boosted trees, aggregates": 0.02755843339760976,
+    "Boosted trees, threshold histogram": 0.02813019148652177,
+    "Smooth network, threshold histogram": 0.025691450036801358,
+    "Set encoder, 256 largest positions": 0.0313339154440357
+   },
+   "radius": 0.012076055610083347,
+   "lam": 0.10808565776244307
+  },
+  "2023-05-29": {
+   "error": {
+    "No cascade": 0.023728451148541455,
+    "Exact rules, learned agents": 0.005768463746240003,
+    "Exact rules, frozen agents": 0.004755502423042635,
+    "Exact rules, unchanged book": 0.006873722289422464,
+    "Boosted trees, aggregates": 0.013149287101490484,
+    "Boosted trees, threshold histogram": 0.021222984194910362,
+    "Smooth network, threshold histogram": 0.0053505453097689925,
+    "Set encoder, 256 largest positions": 0.033500505182971305
+   },
+   "radius": 0.012995393336440952,
+   "lam": 0.07163151305198916
+  },
+  "2023-06-05": {
+   "error": {
+    "No cascade": 0.015847074866471585,
+    "Exact rules, learned agents": 0.0024106668349916428,
+    "Exact rules, frozen agents": 0.003263631817430198,
+    "Exact rules, unchanged book": 0.02001472040960967,
+    "Boosted trees, aggregates": 0.023293257452432662,
+    "Boosted trees, threshold histogram": 0.026970692642842006,
+    "Smooth network, threshold histogram": 0.019188335801968676,
+    "Set encoder, 256 largest positions": 0.02184507197365494
+   },
+   "radius": 0.0019183907651982848,
+   "lam": 0.039645148667526
+  },
+  "2023-06-12": {
+   "error": {
+    "No cascade": 0.027979069923711505,
+    "Exact rules, learned agents": 0.007634154804339753,
+    "Exact rules, frozen agents": 0.009724237327552994,
+    "Exact rules, unchanged book": 0.026164202853196226,
+    "Boosted trees, aggregates": 0.014626667610259493,
+    "Boosted trees, threshold histogram": 0.02522715707812965,
+    "Smooth network, threshold histogram": 0.011289228879576113,
+    "Set encoder, 256 largest positions": 0.017814481542921642
+   },
+   "radius": 0.0037318366650979087,
+   "lam": 0.07391237220141761
+  },
+  "2023-06-19": {
+   "error": {
+    "No cascade": 0.020490108125395846,
+    "Exact rules, learned agents": 0.008966964610294646,
+    "Exact rules, frozen agents": 0.008266568520720963,
+    "Exact rules, unchanged book": 0.03143015182025275,
+    "Boosted trees, aggregates": 0.0355561789650029,
+    "Boosted trees, threshold histogram": 0.04009595819049294,
+    "Smooth network, threshold histogram": 0.009550457345875372,
+    "Set encoder, 256 largest positions": 0.02693077225003414
+   },
+   "radius": 0.005534254676027638,
+   "lam": 0.05382250457842807
+  },
+  "2023-06-26": {
+   "error": {
+    "No cascade": 0.04189084041973946,
+    "Exact rules, learned agents": 0.013917073812740266,
+    "Exact rules, frozen agents": 0.01763970395407537,
+    "Exact rules, unchanged book": 0.02131378784346088,
+    "Boosted trees, aggregates": 0.05697661913848218,
+    "Boosted trees, threshold histogram": 0.04943801002559721,
+    "Smooth network, threshold histogram": 0.014125892229997777,
+    "Set encoder, 256 largest positions": 0.051739092489218805
+   },
+   "radius": 0.012260729719093866,
+   "lam": 0.13617435081449153
+  },
+  "2023-07-03": {
+   "error": {
+    "No cascade": 0.03928675267939475,
+    "Exact rules, learned agents": 0.01197306528993701,
+    "Exact rules, frozen agents": 0.013551311532566728,
+    "Exact rules, unchanged book": 0.025261860907670016,
+    "Boosted trees, aggregates": 0.06310553361532834,
+    "Boosted trees, threshold histogram": 0.03875021962054828,
+    "Smooth network, threshold histogram": 0.010500679114696014,
+    "Set encoder, 256 largest positions": 0.0714928436509048
+   },
+   "radius": 0.007708102569345509,
+   "lam": 0.1192697203522914
+  },
+  "2023-07-10": {
+   "error": {
+    "No cascade": 0.04721709185704784,
+    "Exact rules, learned agents": 0.009013507333665927,
+    "Exact rules, frozen agents": 0.013295096351285129,
+    "Exact rules, unchanged book": 0.025810763966097282,
+    "Boosted trees, aggregates": 0.05239228939555238,
+    "Boosted trees, threshold histogram": 0.04655595074629165,
+    "Smooth network, threshold histogram": 0.024287419941699265,
+    "Set encoder, 256 largest positions": 0.0647449785521607
+   },
+   "radius": 0.007576825726748947,
+   "lam": 0.1689097652668319
+  },
+  "2023-07-17": {
+   "error": {
+    "No cascade": 0.036047516926265906,
+    "Exact rules, learned agents": 0.015182957247265838,
+    "Exact rules, frozen agents": 0.012109882526639882,
+    "Exact rules, unchanged book": 0.020537051105004187,
+    "Boosted trees, aggregates": 0.05990375168566972,
+    "Boosted trees, threshold histogram": 0.044432002954441586,
+    "Smooth network, threshold histogram": 0.018289526442387773,
+    "Set encoder, 256 largest positions": 0.07799506984178013
+   },
+   "radius": 0.007164031903827805,
+   "lam": 0.17006289487729714
+  },
+  "2023-07-24": {
+   "error": {
+    "No cascade": 0.07935967352177373,
+    "Exact rules, learned agents": 0.010786698571498674,
+    "Exact rules, frozen agents": 0.028006799802575436,
+    "Exact rules, unchanged book": 0.04140150341025321,
+    "Boosted trees, aggregates": 0.043301336354318334,
+    "Boosted trees, threshold histogram": 0.0407450525680669,
+    "Smooth network, threshold histogram": 0.020478320484020488,
+    "Set encoder, 256 largest positions": 0.05676164492796393
+   },
+   "radius": 0.009304619306624351,
+   "lam": 0.15755491465404148
+  },
+  "2023-07-31": {
+   "error": {
+    "No cascade": 0.09099271387805309,
+    "Exact rules, learned agents": 0.017998078275113887,
+    "Exact rules, frozen agents": 0.029660919810392015,
+    "Exact rules, unchanged book": 0.05078724590440939,
+    "Boosted trees, aggregates": 0.04312746095889979,
+    "Boosted trees, threshold histogram": 0.04693592951755666,
+    "Smooth network, threshold histogram": 0.016435002975841835,
+    "Set encoder, 256 largest positions": 0.043711026646074985
+   },
+   "radius": 0.009937132404696125,
+   "lam": 0.14482531472548898
+  },
+  "2023-08-07": {
+   "error": {
+    "No cascade": 0.09346844051588503,
+    "Exact rules, learned agents": 0.027504743233927254,
+    "Exact rules, frozen agents": 0.0388445261522429,
+    "Exact rules, unchanged book": 0.04371346565284113,
+    "Boosted trees, aggregates": 0.04963575857022144,
+    "Boosted trees, threshold histogram": 0.040934596822593476,
+    "Smooth network, threshold histogram": 0.02116466864377177,
+    "Set encoder, 256 largest positions": 0.049505513612216466
+   },
+   "radius": 0.010828097541454584,
+   "lam": 0.13830785881108693
+  },
+  "2023-08-14": {
+   "error": {
+    "No cascade": 0.12642792153425877,
+    "Exact rules, learned agents": 0.06060590831856281,
+    "Exact rules, frozen agents": 0.03406495972375484,
+    "Exact rules, unchanged book": 0.08485347966829955,
+    "Boosted trees, aggregates": 0.056889851457341115,
+    "Boosted trees, threshold histogram": 0.05513988422649436,
+    "Smooth network, threshold histogram": 0.0264848458364784,
+    "Set encoder, 256 largest positions": 0.0336354248344034
+   },
+   "radius": 0.017495548668884253,
+   "lam": 0.20073519928025668
+  },
+  "2023-08-21": {
+   "error": {
+    "No cascade": 0.07966623734718085,
+    "Exact rules, learned agents": 0.05210332405125511,
+    "Exact rules, frozen agents": 0.022999002031953222,
+    "Exact rules, unchanged book": 0.021937704598777145,
+    "Boosted trees, aggregates": 0.0704564688913368,
+    "Boosted trees, threshold histogram": 0.06314275423041642,
+    "Smooth network, threshold histogram": 0.038175343070139756,
+    "Set encoder, 256 largest positions": 0.03483049615282344
+   },
+   "radius": 0.012531968082170497,
+   "lam": 0.22109661526176122
+  },
+  "2023-08-28": {
+   "error": {
+    "No cascade": 0.0646069717691103,
+    "Exact rules, learned agents": 0.049626440049360517,
+    "Exact rules, frozen agents": 0.05948844002573093,
+    "Exact rules, unchanged book": 0.03345202720637498,
+    "Boosted trees, aggregates": 0.07018862215666541,
+    "Boosted trees, threshold histogram": 0.06312501727421395,
+    "Smooth network, threshold histogram": 0.038265968188102885,
+    "Set encoder, 256 largest positions": 0.05407220231324341
+   },
+   "radius": 0.01239928193436568,
+   "lam": 0.13866123985923431
+  },
+  "2023-09-04": {
+   "error": {
+    "No cascade": 0.0008743667395641759,
+    "Exact rules, learned agents": 0.057179919988823776,
+    "Exact rules, frozen agents": 0.08267655201456671,
+    "Exact rules, unchanged book": 0.09788706118613077,
+    "Boosted trees, aggregates": 0.0833774099974795,
+    "Boosted trees, threshold histogram": 0.07482032916360615,
+    "Smooth network, threshold histogram": 0.07816120743492193,
+    "Set encoder, 256 largest positions": 0.07951592243482863
+   },
+   "radius": 0.019224349414756203,
+   "lam": 0.00041300967538847994
+  },
+  "2023-09-11": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.08735178432290543,
+    "Exact rules, frozen agents": 0.10818428716075047,
+    "Exact rules, unchanged book": 0.12185996816095837,
+    "Boosted trees, aggregates": 0.0991921263373942,
+    "Boosted trees, threshold histogram": 0.0741139930355247,
+    "Smooth network, threshold histogram": 0.07733153166249394,
+    "Set encoder, 256 largest positions": 0.10395634299144149
+   },
+   "radius": 0.024536983483304797,
+   "lam": 0.00014617158383522426
+  },
+  "2023-09-18": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.07854282586281605,
+    "Exact rules, frozen agents": 0.08521895996580174,
+    "Exact rules, unchanged book": 0.07009218085914518,
+    "Boosted trees, aggregates": 0.10388121585750254,
+    "Boosted trees, threshold histogram": 0.07249301813254569,
+    "Smooth network, threshold histogram": 0.051821512542665,
+    "Set encoder, 256 largest positions": 0.09643047204241156
+   },
+   "radius": 0.024825127630095423,
+   "lam": 0.0
+  },
+  "2023-09-25": {
+   "error": {
+    "No cascade": 0.00031153960334100265,
+    "Exact rules, learned agents": 0.01925737149015848,
+    "Exact rules, frozen agents": 0.004420209910856795,
+    "Exact rules, unchanged book": 0.056675661465147985,
+    "Boosted trees, aggregates": 0.08321651202418001,
+    "Boosted trees, threshold histogram": 0.06202754369105037,
+    "Smooth network, threshold histogram": 0.029402607658934213,
+    "Set encoder, 256 largest positions": 0.0344552637432333
+   },
+   "radius": 0.014309974630560052,
+   "lam": 0.0002980503781695772
+  },
+  "2023-10-02": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.010032075739863623,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0007950824713824677,
+    "Boosted trees, aggregates": 0.06897013596496919,
+    "Boosted trees, threshold histogram": 0.0613510233281058,
+    "Smooth network, threshold histogram": 0.030142445168457925,
+    "Set encoder, 256 largest positions": 0.032395937833935025
+   },
+   "radius": 0.005892915760866312,
+   "lam": 0.0
+  },
+  "2023-10-09": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.015273474837608752,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.018124271658390128,
+    "Boosted trees, threshold histogram": 0.02443165085914235,
+    "Smooth network, threshold histogram": 0.025536213172599673,
+    "Set encoder, 256 largest positions": 0.011487823119387031
+   },
+   "radius": 0.008322373516421344,
+   "lam": 0.0
+  },
+  "2023-10-16": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.005457864989436492,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.014742022155292422,
+    "Boosted trees, threshold histogram": 0.019641323709697085,
+    "Smooth network, threshold histogram": 0.08262396695557982,
+    "Set encoder, 256 largest positions": 0.007376701347529888
+   },
+   "radius": 0.0043504559022831115,
+   "lam": 0.0
+  },
+  "2023-10-23": {
+   "error": {
+    "No cascade": 8.719911543661032e-06,
+    "Exact rules, learned agents": 0.007060092772868887,
+    "Exact rules, frozen agents": 2.6980739457611922e-05,
+    "Exact rules, unchanged book": 0.0003038591991737635,
+    "Boosted trees, aggregates": 0.014580032386039634,
+    "Boosted trees, threshold histogram": 0.019875036456026906,
+    "Smooth network, threshold histogram": 0.05571050221684761,
+    "Set encoder, 256 largest positions": 0.021564868098380034
+   },
+   "radius": 0.003999870361714452,
+   "lam": 3.5762682629087365e-05
+  },
+  "2023-10-30": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.005367344514062814,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.017620207557305655,
+    "Boosted trees, threshold histogram": 0.020438754671024423,
+    "Smooth network, threshold histogram": 0.0522669715480879,
+    "Set encoder, 256 largest positions": 0.019822015799582003
+   },
+   "radius": 0.003392894984191263,
+   "lam": 0.0
+  },
+  "2023-11-06": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.007636629136673523,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.014046194114227268,
+    "Boosted trees, threshold histogram": 0.010824908953139098,
+    "Smooth network, threshold histogram": 0.024501524586230516,
+    "Set encoder, 256 largest positions": 0.010318092005327344
+   },
+   "radius": 0.0036639266179321886,
+   "lam": 0.0
+  },
+  "2023-11-13": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0031730559858785244,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.01871554771891424,
+    "Boosted trees, threshold histogram": 0.011806343415793497,
+    "Smooth network, threshold histogram": 0.012979636401869356,
+    "Set encoder, 256 largest positions": 0.01400530238635838
+   },
+   "radius": 0.002321225462100617,
+   "lam": 0.0
+  },
+  "2023-11-20": {
+   "error": {
+    "No cascade": 0.0011579879389752076,
+    "Exact rules, learned agents": 0.003288103720193437,
+    "Exact rules, frozen agents": 0.0011527513272792675,
+    "Exact rules, unchanged book": 0.0011496093602617033,
+    "Boosted trees, aggregates": 0.014488582956426521,
+    "Boosted trees, threshold histogram": 0.008918177410418116,
+    "Smooth network, threshold histogram": 0.02244074456229318,
+    "Set encoder, 256 largest positions": 0.011637103417265813
+   },
+   "radius": 0.002635411544248566,
+   "lam": 0.000515553181977295
+  },
+  "2023-11-27": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0036052259896973467,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.009660101433596895,
+    "Boosted trees, threshold histogram": 0.012274079956092789,
+    "Smooth network, threshold histogram": 0.01755194678902626,
+    "Set encoder, 256 largest positions": 0.004437461253255606
+   },
+   "radius": 0.002404225926518121,
+   "lam": 0.0
+  },
+  "2023-12-04": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.005043928164155633,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.01781209558728464,
+    "Boosted trees, threshold histogram": 0.01594355647331356,
+    "Smooth network, threshold histogram": 0.03126096154563129,
+    "Set encoder, 256 largest positions": 0.0053687407914549115
+   },
+   "radius": 0.0035261582175089004,
+   "lam": 0.0
+  },
+  "2023-12-11": {
+   "error": {
+    "No cascade": 0.005251261758221167,
+    "Exact rules, learned agents": 0.002516208197802724,
+    "Exact rules, frozen agents": 0.005251261758221167,
+    "Exact rules, unchanged book": 0.005251261758221167,
+    "Boosted trees, aggregates": 0.018896101404694984,
+    "Boosted trees, threshold histogram": 0.009697884057434346,
+    "Smooth network, threshold histogram": 0.012417601748766525,
+    "Set encoder, 256 largest positions": 0.003789016628126959
+   },
+   "radius": 0.0019873321461275897,
+   "lam": 0.00578612818008576
+  },
+  "2023-12-18": {
+   "error": {
+    "No cascade": 0.0006282698290219943,
+    "Exact rules, learned agents": 0.00582999681750697,
+    "Exact rules, frozen agents": 0.0005915310505401429,
+    "Exact rules, unchanged book": 0.0009306401727151882,
+    "Boosted trees, aggregates": 0.013402853460289417,
+    "Boosted trees, threshold histogram": 0.006584136809911125,
+    "Smooth network, threshold histogram": 0.0006282698290219943,
+    "Set encoder, 256 largest positions": 0.0024273834068304517
+   },
+   "radius": 0.002704405570050027,
+   "lam": 0.001323429904867619
+  },
+  "2023-12-25": {
+   "error": {
+    "No cascade": 0.003031790953316664,
+    "Exact rules, learned agents": 0.0031866104599990153,
+    "Exact rules, frozen agents": 0.003031790953316664,
+    "Exact rules, unchanged book": 0.003031790953316664,
+    "Boosted trees, aggregates": 0.01904805464562392,
+    "Boosted trees, threshold histogram": 0.011964634810085955,
+    "Smooth network, threshold histogram": 0.019258304752054253,
+    "Set encoder, 256 largest positions": 0.003374567600458603
+   },
+   "radius": 0.0025635162042662576,
+   "lam": 0.00277391006550105
+  },
+  "2024-01-01": {
+   "error": {
+    "No cascade": 0.0010524069794926611,
+    "Exact rules, learned agents": 0.0006696904521707307,
+    "Exact rules, frozen agents": 0.0010524069794926611,
+    "Exact rules, unchanged book": 0.0010524069794926611,
+    "Boosted trees, aggregates": 0.011392825246915901,
+    "Boosted trees, threshold histogram": 0.0010289258862544984,
+    "Smooth network, threshold histogram": 0.01606915985257292,
+    "Set encoder, 256 largest positions": 0.00396779362135494
+   },
+   "radius": 0.0011963143491606756,
+   "lam": 0.003082580703468159
+  },
+  "2024-01-08": {
+   "error": {
+    "No cascade": 0.0036802085877006446,
+    "Exact rules, learned agents": 0.0024031764009680903,
+    "Exact rules, frozen agents": 0.0026073417540140044,
+    "Exact rules, unchanged book": 0.0024162780166552124,
+    "Boosted trees, aggregates": 0.005545726177292306,
+    "Boosted trees, threshold histogram": 0.0038093978027737576,
+    "Smooth network, threshold histogram": 0.008112537468170603,
+    "Set encoder, 256 largest positions": 0.0027241368731046774
+   },
+   "radius": 0.0019603075622492408,
+   "lam": 0.007091052240456549
+  },
+  "2024-01-15": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.000874784003069801,
+    "Exact rules, frozen agents": 0.0004395591589940346,
+    "Exact rules, unchanged book": 0.0006868465573791044,
+    "Boosted trees, aggregates": 0.0033222718296239606,
+    "Boosted trees, threshold histogram": 0.01080912834355295,
+    "Smooth network, threshold histogram": 0.01324202942661941,
+    "Set encoder, 256 largest positions": 0.0008370890468358994
+   },
+   "radius": 0.0015675163715594955,
+   "lam": 0.0
+  },
+  "2024-01-22": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.002083467280671602,
+    "Exact rules, frozen agents": 4.9554802545092794e-05,
+    "Exact rules, unchanged book": 0.0034395794325459204,
+    "Boosted trees, aggregates": 0.0011678396043108882,
+    "Boosted trees, threshold histogram": 0.007457085778311544,
+    "Smooth network, threshold histogram": 0.009620139002799987,
+    "Set encoder, 256 largest positions": 0.0002366596832871437
+   },
+   "radius": 0.0018133429121837122,
+   "lam": 0.0
+  },
+  "2024-01-29": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0004946824749028384,
+    "Exact rules, frozen agents": 2.6025624340176424e-05,
+    "Exact rules, unchanged book": 0.001111604533358085,
+    "Boosted trees, aggregates": 0.0013205596610698647,
+    "Boosted trees, threshold histogram": 0.0052790177559520635,
+    "Smooth network, threshold histogram": 0.027193527072668075,
+    "Set encoder, 256 largest positions": 0.0016392162442207337
+   },
+   "radius": 0.0012179736398031374,
+   "lam": 0.0
+  },
+  "2024-02-05": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.001552267215852123,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.003350875873900186,
+    "Boosted trees, aggregates": 0.0029853743324325718,
+    "Boosted trees, threshold histogram": 0.004260649982690764,
+    "Smooth network, threshold histogram": 0.00016447212547063828,
+    "Set encoder, 256 largest positions": 0.006806362085044384
+   },
+   "radius": 0.0016342382853158357,
+   "lam": 0.0
+  },
+  "2024-02-12": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0014095166347376238,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.0019544434153643936,
+    "Boosted trees, threshold histogram": 0.0020836823488420836,
+    "Smooth network, threshold histogram": 0.00039781668223440645,
+    "Set encoder, 256 largest positions": 0.005278612412512302
+   },
+   "radius": 0.0015687264921735436,
+   "lam": 0.0
+  },
+  "2024-02-19": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0017754993261360201,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.0012747467062247644,
+    "Boosted trees, threshold histogram": 0.003669024848639235,
+    "Smooth network, threshold histogram": 0.008814856624230743,
+    "Set encoder, 256 largest positions": 0.0028614040929824114
+   },
+   "radius": 0.0016998512816372982,
+   "lam": 0.0
+  },
+  "2024-02-26": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.00014191230012664904,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.0006629727370447494,
+    "Boosted trees, threshold histogram": 0.00341412879214332,
+    "Smooth network, threshold histogram": 0.00354320140555501,
+    "Set encoder, 256 largest positions": 0.006412012502551079
+   },
+   "radius": 0.0011896908040072143,
+   "lam": 0.0
+  },
+  "2024-03-04": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 6.548608251668901e-05,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.005846588382055807,
+    "Boosted trees, threshold histogram": 0.0009273474546716165,
+    "Smooth network, threshold histogram": 0.01858814388513565,
+    "Set encoder, 256 largest positions": 0.012025078497827054
+   },
+   "radius": 0.0010419310442804077,
+   "lam": 0.0
+  },
+  "2024-03-11": {
+   "error": {
+    "No cascade": 0.00014426091642359004,
+    "Exact rules, learned agents": 0.0001274665602928607,
+    "Exact rules, frozen agents": 0.00014426091642359004,
+    "Exact rules, unchanged book": 0.00014426091642359004,
+    "Boosted trees, aggregates": 0.011383507221990606,
+    "Boosted trees, threshold histogram": 0.0024482361039526016,
+    "Smooth network, threshold histogram": 0.008950617639783234,
+    "Set encoder, 256 largest positions": 0.004904522541475088
+   },
+   "radius": 0.0010573107673459417,
+   "lam": 0.00106331891394815
+  },
+  "2024-03-18": {
+   "error": {
+    "No cascade": 2.2880137844539407e-05,
+    "Exact rules, learned agents": 0.00011745119227704884,
+    "Exact rules, frozen agents": 2.2880137844539407e-05,
+    "Exact rules, unchanged book": 2.2880137844539407e-05,
+    "Boosted trees, aggregates": 0.019718747057164702,
+    "Boosted trees, threshold histogram": 0.0015378276980511647,
+    "Smooth network, threshold histogram": 0.023249832241849448,
+    "Set encoder, 256 largest positions": 0.025889735220984963
+   },
+   "radius": 0.0010591782608622693,
+   "lam": 8.926119856060897e-05
+  },
+  "2024-03-25": {
+   "error": {
+    "No cascade": 2.44118463043461e-05,
+    "Exact rules, learned agents": 0.00011158150998825795,
+    "Exact rules, frozen agents": 2.44118463043461e-05,
+    "Exact rules, unchanged book": 2.44118463043461e-05,
+    "Boosted trees, aggregates": 0.011865432494831032,
+    "Boosted trees, threshold histogram": 0.0029212383322626363,
+    "Smooth network, threshold histogram": 0.04236421069095094,
+    "Set encoder, 256 largest positions": 0.02285821413586099
+   },
+   "radius": 0.0010958787489594437,
+   "lam": 7.744241559777684e-05
+  },
+  "2024-04-01": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 9.907674661520163e-05,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.013863642371618525,
+    "Boosted trees, threshold histogram": 0.0019201689679762823,
+    "Smooth network, threshold histogram": 0.03534052833914757,
+    "Set encoder, 256 largest positions": 0.025241033285856248
+   },
+   "radius": 0.0010369361565633053,
+   "lam": 1.983218520073002e-09
+  },
+  "2024-04-08": {
+   "error": {
+    "No cascade": 4.578565862096661e-07,
+    "Exact rules, learned agents": 0.00035802288267099727,
+    "Exact rules, frozen agents": 0.0004922975158835678,
+    "Exact rules, unchanged book": 0.0001471997462096086,
+    "Boosted trees, aggregates": 0.0064116145147435424,
+    "Boosted trees, threshold histogram": 0.004731988879100637,
+    "Smooth network, threshold histogram": 0.04877242518610693,
+    "Set encoder, 256 largest positions": 0.006213236395487555
+   },
+   "radius": 0.0011065286963424783,
+   "lam": 1.3318691653603216e-06
+  },
+  "2024-04-15": {
+   "error": {
+    "No cascade": 2.1053477016342753e-05,
+    "Exact rules, learned agents": 0.00023584538923735626,
+    "Exact rules, frozen agents": 0.00010258809594110333,
+    "Exact rules, unchanged book": 3.0383452869504626e-05,
+    "Boosted trees, aggregates": 0.003779859346844866,
+    "Boosted trees, threshold histogram": 0.0031882707034206303,
+    "Smooth network, threshold histogram": 0.01765121586731349,
+    "Set encoder, 256 largest positions": 0.026855599844071012
+   },
+   "radius": 0.0011130717795918002,
+   "lam": 2.3166937055229246e-05
+  },
+  "2024-04-22": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.005108103679178965,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 3.0695600608576806e-05,
+    "Boosted trees, aggregates": 0.0004562604345159972,
+    "Boosted trees, threshold histogram": 0.00030692202694869723,
+    "Smooth network, threshold histogram": 0.00015810394659638405,
+    "Set encoder, 256 largest positions": 0.028224314972758294
+   },
+   "radius": 0.001604993717927993,
+   "lam": 0.0
+  },
+  "2024-04-29": {
+   "error": {
+    "No cascade": 0.0004465531993078417,
+    "Exact rules, learned agents": 0.002579190964800558,
+    "Exact rules, frozen agents": 0.0004465531993078417,
+    "Exact rules, unchanged book": 0.0004465531993078417,
+    "Boosted trees, aggregates": 0.0003443409041619556,
+    "Boosted trees, threshold histogram": 0.0005814004999635021,
+    "Smooth network, threshold histogram": 0.0004465531993078417,
+    "Set encoder, 256 largest positions": 0.02543899949012526
+   },
+   "radius": 0.0014433222654764424,
+   "lam": 0.0010173700085088228
+  },
+  "2024-05-06": {
+   "error": {
+    "No cascade": 0.0005253057496578359,
+    "Exact rules, learned agents": 0.0001754779337711844,
+    "Exact rules, frozen agents": 0.0005253057496578359,
+    "Exact rules, unchanged book": 0.0005247391453162644,
+    "Boosted trees, aggregates": 0.003738410301367542,
+    "Boosted trees, threshold histogram": 0.0007578727141115981,
+    "Smooth network, threshold histogram": 0.0005253057496578359,
+    "Set encoder, 256 largest positions": 0.026266007838961398
+   },
+   "radius": 0.0010657480481660033,
+   "lam": 0.0008838116618992898
+  },
+  "2024-05-13": {
+   "error": {
+    "No cascade": 0.000799463009486078,
+    "Exact rules, learned agents": 0.0005121646606767356,
+    "Exact rules, frozen agents": 0.000796130176977917,
+    "Exact rules, unchanged book": 0.0007763926343054977,
+    "Boosted trees, aggregates": 0.003938867666691902,
+    "Boosted trees, threshold histogram": 0.001141879569566478,
+    "Smooth network, threshold histogram": 0.000799463009486078,
+    "Set encoder, 256 largest positions": 0.027970184469571235
+   },
+   "radius": 0.0010902203527601287,
+   "lam": 0.0018386508654171007
+  },
+  "2024-05-20": {
+   "error": {
+    "No cascade": 4.914507679803906e-06,
+    "Exact rules, learned agents": 0.00023210961482087963,
+    "Exact rules, frozen agents": 4.914507679803906e-06,
+    "Exact rules, unchanged book": 4.914507679803906e-06,
+    "Boosted trees, aggregates": 0.008088730744371962,
+    "Boosted trees, threshold histogram": 0.0017587047874492625,
+    "Smooth network, threshold histogram": 0.002070155774764554,
+    "Set encoder, 256 largest positions": 0.02830030039656891
+   },
+   "radius": 0.0011057249008657446,
+   "lam": 1.1451082644228215e-05
+  },
+  "2024-05-27": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0003754443102817498,
+    "Exact rules, frozen agents": 0.00043047418688228577,
+    "Exact rules, unchanged book": 0.0005169593093904673,
+    "Boosted trees, aggregates": 0.008690611340984616,
+    "Boosted trees, threshold histogram": 0.0064183983364047535,
+    "Smooth network, threshold histogram": 0.00314739853143692,
+    "Set encoder, 256 largest positions": 0.005350795965641737
+   },
+   "radius": 0.001083107973962937,
+   "lam": 0.0
+  },
+  "2024-06-03": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.00047992099400166635,
+    "Exact rules, frozen agents": 0.0004328731095608144,
+    "Exact rules, unchanged book": 0.0005935567038799005,
+    "Boosted trees, aggregates": 0.01016936328180739,
+    "Boosted trees, threshold histogram": 0.004285691866534742,
+    "Smooth network, threshold histogram": 0.0008455506432801485,
+    "Set encoder, 256 largest positions": 0.009058806765824556
+   },
+   "radius": 0.0011352342169602672,
+   "lam": 0.0
+  },
+  "2024-06-10": {
+   "error": {
+    "No cascade": 5.347676173565597e-05,
+    "Exact rules, learned agents": 0.0019454276238941096,
+    "Exact rules, frozen agents": 0.003888591304880445,
+    "Exact rules, unchanged book": 0.0011047492035467948,
+    "Boosted trees, aggregates": 0.022691577120182944,
+    "Boosted trees, threshold histogram": 0.01821512872795088,
+    "Smooth network, threshold histogram": 0.03645451382204177,
+    "Set encoder, 256 largest positions": 5.347676173565597e-05
+   },
+   "radius": 0.0013442196788092655,
+   "lam": 0.00016128397036323984
+  },
+  "2024-06-17": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0002893672101309808,
+    "Exact rules, frozen agents": 0.00010035271293907761,
+    "Exact rules, unchanged book": 6.6544907216928595e-06,
+    "Boosted trees, aggregates": 0.020913290452684103,
+    "Boosted trees, threshold histogram": 0.005918512896050884,
+    "Smooth network, threshold histogram": 7.256348617374897e-05,
+    "Set encoder, 256 largest positions": 0.0
+   },
+   "radius": 0.0011825655828536777,
+   "lam": 0.0
+  },
+  "2024-06-24": {
+   "error": {
+    "No cascade": 2.5541640179809775e-06,
+    "Exact rules, learned agents": 7.911389946963868e-05,
+    "Exact rules, frozen agents": 2.5541640179809775e-06,
+    "Exact rules, unchanged book": 2.5541640179809775e-06,
+    "Boosted trees, aggregates": 0.02210276641256621,
+    "Boosted trees, threshold histogram": 0.004046248633643976,
+    "Smooth network, threshold histogram": 2.5541640179809775e-06,
+    "Set encoder, 256 largest positions": 0.005131553399626666
+   },
+   "radius": 0.0010234771821049362,
+   "lam": 2.9618602342385244e-06
+  },
+  "2024-07-01": {
+   "error": {
+    "No cascade": 6.577125404094096e-06,
+    "Exact rules, learned agents": 6.137867602605601e-05,
+    "Exact rules, frozen agents": 6.577125404094096e-06,
+    "Exact rules, unchanged book": 6.577125404094096e-06,
+    "Boosted trees, aggregates": 0.02353196742156118,
+    "Boosted trees, threshold histogram": 0.0017559292217409184,
+    "Smooth network, threshold histogram": 0.0007901801008196853,
+    "Set encoder, 256 largest positions": 0.0016054638338945165
+   },
+   "radius": 0.001037034093605115,
+   "lam": 1.1307854139903718e-05
+  },
+  "2024-07-08": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0006654153565880132,
+    "Exact rules, frozen agents": 0.0003887833387543491,
+    "Exact rules, unchanged book": 5.6020700832956754e-05,
+    "Boosted trees, aggregates": 0.027239651617314068,
+    "Boosted trees, threshold histogram": 0.0004220317892855864,
+    "Smooth network, threshold histogram": 0.006947151701897383,
+    "Set encoder, 256 largest positions": 0.0006581570580601692
+   },
+   "radius": 0.0012239087329493073,
+   "lam": 0.0
+  },
+  "2024-07-15": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 2.1814572972223823e-05,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.020980829023895652,
+    "Boosted trees, threshold histogram": 0.0032955564263836084,
+    "Smooth network, threshold histogram": 0.014678270891308784,
+    "Set encoder, 256 largest positions": 0.0
+   },
+   "radius": 0.0010277226821712162,
+   "lam": 0.0
+  },
+  "2024-07-22": {
+   "error": {
+    "No cascade": 3.0112078713243764e-05,
+    "Exact rules, learned agents": 0.00021223034843431877,
+    "Exact rules, frozen agents": 3.1632200023587535e-05,
+    "Exact rules, unchanged book": 2.7578543196004144e-05,
+    "Boosted trees, aggregates": 0.020951439916467945,
+    "Boosted trees, threshold histogram": 0.005140626064036745,
+    "Smooth network, threshold histogram": 0.002484505098358501,
+    "Set encoder, 256 largest positions": 3.0112078713243764e-05
+   },
+   "radius": 0.0012398856538013417,
+   "lam": 3.193841230903523e-05
+  },
+  "2024-07-29": {
+   "error": {
+    "No cascade": 1.157023005349285e-05,
+    "Exact rules, learned agents": 2.574174070314545e-05,
+    "Exact rules, frozen agents": 1.1205492089432167e-05,
+    "Exact rules, unchanged book": 1.1273055261458858e-05,
+    "Boosted trees, aggregates": 0.020214719055112046,
+    "Boosted trees, threshold histogram": 0.003581736741800438,
+    "Smooth network, threshold histogram": 0.005133220926000051,
+    "Set encoder, 256 largest positions": 1.157023005349285e-05
+   },
+   "radius": 0.0010033380276369677,
+   "lam": 1.008844054496232e-05
+  },
+  "2024-08-05": {
+   "error": {
+    "No cascade": 0.00028170869647300257,
+    "Exact rules, learned agents": 0.0007993772724195027,
+    "Exact rules, frozen agents": 0.00028170869647300257,
+    "Exact rules, unchanged book": 0.00028170869647300257,
+    "Boosted trees, aggregates": 0.022625914852872585,
+    "Boosted trees, threshold histogram": 0.0015379109284730159,
+    "Smooth network, threshold histogram": 0.020118600419175268,
+    "Set encoder, 256 largest positions": 0.016081807278480766
+   },
+   "radius": 0.001769530804243801,
+   "lam": 0.0001703830365904441
+  },
+  "2024-08-12": {
+   "error": {
+    "No cascade": 0.0007169637380563623,
+    "Exact rules, learned agents": 0.00043639493166238705,
+    "Exact rules, frozen agents": 0.0007169637380563623,
+    "Exact rules, unchanged book": 0.0007169637380563623,
+    "Boosted trees, aggregates": 0.024997074823596303,
+    "Boosted trees, threshold histogram": 0.0007046210372840991,
+    "Smooth network, threshold histogram": 0.0031808822192630937,
+    "Set encoder, 256 largest positions": 0.0011751342239571297
+   },
+   "radius": 0.0010865434822802658,
+   "lam": 0.0016689749151720774
+  },
+  "2024-08-19": {
+   "error": {
+    "No cascade": 0.0008337468252435993,
+    "Exact rules, learned agents": 0.0003783739260392599,
+    "Exact rules, frozen agents": 0.0008044078358776887,
+    "Exact rules, unchanged book": 0.0008061336587815657,
+    "Boosted trees, aggregates": 0.021030426940664523,
+    "Boosted trees, threshold histogram": 0.0017641560573726524,
+    "Smooth network, threshold histogram": 0.0008337468252435993,
+    "Set encoder, 256 largest positions": 0.002192531200217576
+   },
+   "radius": 0.0010936724577135229,
+   "lam": 0.0017829244530824793
+  },
+  "2024-08-26": {
+   "error": {
+    "No cascade": 0.005605144070426698,
+    "Exact rules, learned agents": 0.005592800217543745,
+    "Exact rules, frozen agents": 0.005605144070426698,
+    "Exact rules, unchanged book": 0.005608944208655276,
+    "Boosted trees, aggregates": 0.014554697390070528,
+    "Boosted trees, threshold histogram": 0.005910335565652588,
+    "Smooth network, threshold histogram": 0.005605144070426698,
+    "Set encoder, 256 largest positions": 0.005595784921164388
+   },
+   "radius": 0.0025285430177544024,
+   "lam": 0.007590123782533202
+  },
+  "2024-09-02": {
+   "error": {
+    "No cascade": 0.006009245050097332,
+    "Exact rules, learned agents": 0.005775267107356024,
+    "Exact rules, frozen agents": 0.005844784532079761,
+    "Exact rules, unchanged book": 0.005817374445743497,
+    "Boosted trees, aggregates": 0.00837915954153503,
+    "Boosted trees, threshold histogram": 0.005678190335788319,
+    "Smooth network, threshold histogram": 0.006587092605461849,
+    "Set encoder, 256 largest positions": 0.003970866045872198
+   },
+   "radius": 0.0024219242677394606,
+   "lam": 0.007442936413044859
+  },
+  "2024-09-09": {
+   "error": {
+    "No cascade": 0.00014908127880247166,
+    "Exact rules, learned agents": 0.0007184186849612583,
+    "Exact rules, frozen agents": 0.0002400329023945122,
+    "Exact rules, unchanged book": 0.0004001727605783454,
+    "Boosted trees, aggregates": 0.014109393046938552,
+    "Boosted trees, threshold histogram": 0.004688668674544522,
+    "Smooth network, threshold histogram": 0.02569722988249211,
+    "Set encoder, 256 largest positions": 0.010779905678494257
+   },
+   "radius": 0.0021341055997812766,
+   "lam": 0.0003647309061061315
+  },
+  "2024-09-16": {
+   "error": {
+    "No cascade": 5.802432794008583e-05,
+    "Exact rules, learned agents": 0.0007776750705057753,
+    "Exact rules, frozen agents": 0.00021395271802152914,
+    "Exact rules, unchanged book": 0.000647105057382445,
+    "Boosted trees, aggregates": 0.009262182148001811,
+    "Boosted trees, threshold histogram": 0.004284472921659775,
+    "Smooth network, threshold histogram": 5.802432794008583e-05,
+    "Set encoder, 256 largest positions": 0.01667154045056667
+   },
+   "radius": 0.0013266988406849247,
+   "lam": 4.373283109831561e-05
+  },
+  "2024-09-23": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.003198512901587613,
+    "Exact rules, frozen agents": 0.005294584378805874,
+    "Exact rules, unchanged book": 0.004918463927151006,
+    "Boosted trees, aggregates": 0.008956377827911085,
+    "Boosted trees, threshold histogram": 0.012411598686120883,
+    "Smooth network, threshold histogram": 0.0,
+    "Set encoder, 256 largest positions": 0.0011309043690562249
+   },
+   "radius": 0.001927143317698942,
+   "lam": 0.0
+  },
+  "2024-09-30": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0038403575626596007,
+    "Exact rules, frozen agents": 0.0068026204515276075,
+    "Exact rules, unchanged book": 0.006423276025122894,
+    "Boosted trees, aggregates": 0.012228429829714933,
+    "Boosted trees, threshold histogram": 0.012198918520706514,
+    "Smooth network, threshold histogram": 0.019536268170922994,
+    "Set encoder, 256 largest positions": 0.0040004303306341174
+   },
+   "radius": 0.0021770501330927164,
+   "lam": 0.0
+  },
+  "2024-10-07": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.003037768928589022,
+    "Exact rules, frozen agents": 0.00024760094393161056,
+    "Exact rules, unchanged book": 0.00015521678067728441,
+    "Boosted trees, aggregates": 0.01755152713417228,
+    "Boosted trees, threshold histogram": 0.0057855323910405865,
+    "Smooth network, threshold histogram": 0.012928655911237001,
+    "Set encoder, 256 largest positions": 0.00840278129093349
+   },
+   "radius": 0.0023856667801944167,
+   "lam": 0.0
+  },
+  "2024-10-14": {
+   "error": {
+    "No cascade": 3.312161347064073e-06,
+    "Exact rules, learned agents": 0.0005399332462567489,
+    "Exact rules, frozen agents": 3.312161347064073e-06,
+    "Exact rules, unchanged book": 6.481935220338136e-05,
+    "Boosted trees, aggregates": 0.021493386658019097,
+    "Boosted trees, threshold histogram": 0.001476228978914294,
+    "Smooth network, threshold histogram": 3.312161347064073e-06,
+    "Set encoder, 256 largest positions": 0.00865977101385018
+   },
+   "radius": 0.0010446068384843956,
+   "lam": 2.7368276232279706e-06
+  },
+  "2024-10-21": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 8.328011765065882e-05,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.024956779653953518,
+    "Boosted trees, threshold histogram": 0.005036215141880177,
+    "Smooth network, threshold histogram": 0.0,
+    "Set encoder, 256 largest positions": 0.0074612247385084625
+   },
+   "radius": 0.0010862504713911028,
+   "lam": 0.0
+  },
+  "2024-10-28": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.00018186868093219102,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.025121537509755668,
+    "Boosted trees, threshold histogram": 0.0019226203855785683,
+    "Smooth network, threshold histogram": 0.0,
+    "Set encoder, 256 largest positions": 0.010625442136079072
+   },
+   "radius": 0.0010317760272433576,
+   "lam": 0.0
+  },
+  "2024-11-04": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.0018742955259756966,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.02824357153505539,
+    "Boosted trees, threshold histogram": 0.0011381368680216377,
+    "Smooth network, threshold histogram": 0.0,
+    "Set encoder, 256 largest positions": 0.018779748706147074
+   },
+   "radius": 0.0011278434901057502,
+   "lam": 0.0
+  },
+  "2024-11-11": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.000773438200390677,
+    "Exact rules, frozen agents": 1.1183043260513336e-06,
+    "Exact rules, unchanged book": 4.473217304205336e-06,
+    "Boosted trees, aggregates": 0.02127791654606515,
+    "Boosted trees, threshold histogram": 0.0019233982417367452,
+    "Smooth network, threshold histogram": 2.353554591536522e-06,
+    "Set encoder, 256 largest positions": 0.009710064390674233
+   },
+   "radius": 0.0011015430405616469,
+   "lam": 0.0
+  },
+  "2024-11-18": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.002526200334766508,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.024117197102914538,
+    "Boosted trees, threshold histogram": 0.0019406658360556811,
+    "Smooth network, threshold histogram": 0.0,
+    "Set encoder, 256 largest positions": 0.031652703201398256
+   },
+   "radius": 0.0012530682400763151,
+   "lam": 0.0
+  },
+  "2024-11-25": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.000506938560283714,
+    "Exact rules, frozen agents": 0.0,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.022467226710098837,
+    "Boosted trees, threshold histogram": 0.0017560329825867956,
+    "Smooth network, threshold histogram": 0.00031722321175038816,
+    "Set encoder, 256 largest positions": 0.018312761783599852
+   },
+   "radius": 0.0012966069401422744,
+   "lam": 0.0
+  },
+  "2024-12-02": {
+   "error": {
+    "No cascade": 0.0,
+    "Exact rules, learned agents": 0.00029800418217251756,
+    "Exact rules, frozen agents": 2.6696865741302487e-07,
+    "Exact rules, unchanged book": 0.0,
+    "Boosted trees, aggregates": 0.024654331437118406,
+    "Boosted trees, threshold histogram": 0.0012648500971312432,
+    "Smooth network, threshold histogram": 0.0003174647595733404,
+    "Set encoder, 256 largest positions": 0.001782834641635418
+   },
+   "radius": 0.001073001456299071,
+   "lam": 0.0
+  }
+ }
+}
