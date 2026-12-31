@@ -1,0 +1,230 @@
+{
+ "0.0": {
+  "Exact rules on noisy agents": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "No cascade": [
+   0.5503472517788184,
+   0.5735201388286706,
+   0.5691930676841322
+  ],
+  "Theorem C bound": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Boosted trees, threshold histogram": [
+   0.030519031047463136,
+   0.029634739411233558,
+   0.027851139389558296
+  ],
+  "Boosted trees, aggregates only": [
+   0.06746187785937488,
+   0.06345118712343915,
+   0.0651233283790324
+  ],
+  "Smooth network, threshold histogram": [
+   0.05062393274895079,
+   0.048916029639220496,
+   0.0494667345822521
+  ],
+  "Set encoder, every position": [
+   0.056187845383081934,
+   0.05467947231873027,
+   0.05639141912229972
+  ],
+  "_floor_holds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "_floor_n": [
+   106,
+   104,
+   107
+  ]
+ },
+ "0.005": {
+  "Exact rules on noisy agents": [
+   0.0032204226416234255
+  ],
+  "No cascade": [
+   0.5503472517788184
+  ],
+  "Theorem C bound": [
+   0.007606864491658558
+  ],
+  "Boosted trees, threshold histogram": [
+   0.03054762465939574
+  ],
+  "Boosted trees, aggregates only": [
+   0.06739352610204564
+  ],
+  "Smooth network, threshold histogram": [
+   0.05028175731649203
+  ],
+  "Set encoder, every position": [
+   0.05607650449083467
+  ],
+  "_floor_holds": [
+   1.0
+  ],
+  "_floor_n": [
+   106
+  ]
+ },
+ "0.01": {
+  "Exact rules on noisy agents": [
+   0.00558948848501541,
+   0.0055403318920560565,
+   0.006715457680628118
+  ],
+  "No cascade": [
+   0.5503472517788184,
+   0.5735201388286706,
+   0.5691930676841322
+  ],
+  "Theorem C bound": [
+   0.01522422756186927,
+   0.01523521254732785,
+   0.015270046351225522
+  ],
+  "Boosted trees, threshold histogram": [
+   0.031211826347957106,
+   0.029204077087649865,
+   0.028416620750306675
+  ],
+  "Boosted trees, aggregates only": [
+   0.06714903643975217,
+   0.06439567621908457,
+   0.06542779737577568
+  ],
+  "Smooth network, threshold histogram": [
+   0.051460417852345355,
+   0.04921181073042648,
+   0.04984905475848964
+  ],
+  "Set encoder, every position": [
+   0.05595331514277068,
+   0.05490185050014061,
+   0.056604588899899895
+  ],
+  "_floor_holds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "_floor_n": [
+   106,
+   103,
+   107
+  ]
+ },
+ "0.02": {
+  "Exact rules on noisy agents": [
+   0.010305323162758694
+  ],
+  "No cascade": [
+   0.5503472517788184
+  ],
+  "Theorem C bound": [
+   0.030572936666173764
+  ],
+  "Boosted trees, threshold histogram": [
+   0.03244762381677516
+  ],
+  "Boosted trees, aggregates only": [
+   0.06627379312533219
+  ],
+  "Smooth network, threshold histogram": [
+   0.05012376969367448
+  ],
+  "Set encoder, every position": [
+   0.055835704796171455
+  ],
+  "_floor_holds": [
+   1.0
+  ],
+  "_floor_n": [
+   106
+  ]
+ },
+ "0.04": {
+  "Exact rules on noisy agents": [
+   0.01792613601940096,
+   0.01884918207809159,
+   0.019788235661845278
+  ],
+  "No cascade": [
+   0.5503472517788184,
+   0.5735201388286706,
+   0.5691930676841322
+  ],
+  "Theorem C bound": [
+   0.06142800378381998,
+   0.06121270738013622,
+   0.06158126836166847
+  ],
+  "Boosted trees, threshold histogram": [
+   0.03365265539787824,
+   0.03330352458186477,
+   0.03296310307533529
+  ],
+  "Boosted trees, aggregates only": [
+   0.06715665096879156,
+   0.06381273518980035,
+   0.06477534687889126
+  ],
+  "Smooth network, threshold histogram": [
+   0.04980866342960253,
+   0.049523029768671685,
+   0.051555531638637304
+  ],
+  "Set encoder, every position": [
+   0.05625327690476888,
+   0.054990780648197186,
+   0.056876826910101944
+  ],
+  "_floor_holds": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "_floor_n": [
+   106,
+   103,
+   108
+  ]
+ },
+ "0.08": {
+  "Exact rules on noisy agents": [
+   0.034011066917455944
+  ],
+  "No cascade": [
+   0.5503472517788184
+  ],
+  "Theorem C bound": [
+   0.12440791423662606
+  ],
+  "Boosted trees, threshold histogram": [
+   0.040494903026911194
+  ],
+  "Boosted trees, aggregates only": [
+   0.06690688009133941
+  ],
+  "Smooth network, threshold histogram": [
+   0.056802035270003895
+  ],
+  "Set encoder, every position": [
+   0.057815196822477585
+  ],
+  "_floor_holds": [
+   1.0
+  ],
+  "_floor_n": [
+   105
+  ]
+ }
+}
