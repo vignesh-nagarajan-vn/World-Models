@@ -134,6 +134,16 @@ Forecasts at nearby dates are not exchangeable, so on real data coverage is an e
 | D, G | Certificate width says which forecasts to trust better than $\lambda$, $1/(1-\lambda)$ or nearby mass | `real.py` |
 | G | At equal coverage, shock-space intervals score better than output-space ones | `real.py`, `bench_network.py` |
 
+**Outcome, 2026-12-31** (candidate numbers, [all tables](../ml-contributions/backward-error-bench/results/summary.md)).
+
+| Prediction | Synthetic | Real books, 2022 to 2024 |
+| --- | --- | --- |
+| Worst-shock error rises with criticality, average error does not | Holds: 0.29 to 150 against 0.14 to 1.23 | **Not seen in this form.** Both rise from $\lambda<0.5$ to $\lambda\ge3$: worst 0.91 to 4.88, average 0.22 to 1.52. Divided by the range $U$, as Theorem C has it, the average goes from 0.41 to 0.68 |
+| The bound of Theorem C holds | Every case | Every week, as it must. The error reaches at most 83% of it |
+| The hybrid overtakes smooth learned models once agent error is small | Holds, up to the largest error tried | Significantly better than the four learned rivals in 16 of 24 comparisons, never significantly worse |
+| Certificate width is the best signal of when to trust | Not tested | **Fails.** Rollout spread and predicted size rank the errors better in all six cells. $\lambda$ is about equal on Liquity and better on MakerDAO at $\times0.3$ and $\times1$ |
+| Shock-space intervals beat output-space ones | Holds on networks | Beat constant width in 5 of 6 cells. Tie with rollout spread and with conformal quantile regression |
+
 ## Novelty
 
 **Search log, 2026-12-31.** Web search only; arXiv and Semantic Scholar were not reachable, so the closest papers were read as abstracts and excerpts. **This does not yet meet the methodology's rule 2, and has to be repeated on arXiv before any claim enters the paper.** Fourteen phrasings, across world models and rollout error, known-operator learning, fire sales and clearing sensitivity, conformal scores in input space, monotone control, shadowing, and average-case conditioning of threshold models.
