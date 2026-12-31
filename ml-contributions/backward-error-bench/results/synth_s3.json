@@ -1,0 +1,22 @@
+{
+ "z": 0.02,
+ "Exact rules on noisy agents": 0.012143746709130866,
+ "curve": {
+  "500": {
+   "Boosted trees, threshold histogram": 0.051428170166999396,
+   "Smooth network, threshold histogram": 0.096657663973996
+  },
+  "2000": {
+   "Boosted trees, threshold histogram": 0.036573894376907036,
+   "Smooth network, threshold histogram": 0.06656913755544097
+  },
+  "8000": {
+   "Boosted trees, threshold histogram": 0.031594301892863594,
+   "Smooth network, threshold histogram": 0.04405765234267368
+  },
+  "32000": {
+   "Boosted trees, threshold histogram": 0.02893965310703315,
+   "Smooth network, threshold histogram": 0.03434368759292137
+  }
+ }
+}
