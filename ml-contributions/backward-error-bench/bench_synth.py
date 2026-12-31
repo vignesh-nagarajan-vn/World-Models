@@ -67,7 +67,16 @@ def s2(steps=4000,Ntr=4000,seeds=(0,1,2)):
             print(z,sd,{k:(round(v,4) if v is not None else v) for k,v in o.items()},flush=True)
         res[z]=rr
     return res
+def s3(z=.02):
+    """Learning curve: do the learned rivals catch up with more books? Same test books throughout."""
+    from learned import MLP,gbm
+    grid=np.linspace(.01,.5,50);rng=np.random.default_rng(77);Hte,Ate=books(rng,400);noise=lambda H:np.maximum(H+rng.uniform(-z,z,H.shape),0);Hn=noise(Hte);Y=np.array([Map(h,a,1.).excess(grid) for h,a in zip(Hte,Ate)])
+    eb,ed=np.repeat(np.arange(400),50),np.tile(grid,400);XE=feats(hist(Hn,Ate,None),eb,ed);e=lambda P:float(abs(P.reshape(400,50)-Y).mean());o={'z':z,'Exact rules on noisy agents':e(np.array([Map(h,a,1.).excess(grid) for h,a in zip(Hn,Ate)])),'curve':{}}
+    for N in(500,2000,8000,32000):
+        H,A=books(rng,N);b=np.repeat(np.arange(N),4);d=rng.uniform(0,.52,len(b));y=np.array([Map(H[i],A[i],1.).excess(d[4*i:4*i+4]) for i in range(N)]).ravel();X=feats(hist(noise(H),A,None),b,d)
+        o['curve'][N]={'Boosted trees, threshold histogram':e(gbm(X,y).predict(XE)),'Smooth network, threshold histogram':e(MLP(steps=3000).fit(X,y,b).predict(XE))};print(N,o['curve'][N],flush=True)
+    return o
 if __name__=='__main__':
     t=time.time();w=sys.argv[1]
-    r=s1() if w=='s1' else s2(*(int(x) for x in sys.argv[2:4]))
+    r=s1() if w=='s1' else s3() if w=='s3' else s2(*(int(x) for x in sys.argv[2:4]))
     json.dump(r,open(OUT+f'synth_{w}.json','w'),indent=1);print(json.dumps(r,indent=0)[:3500] if w=='s1' else '', round(time.time()-t),'s')
