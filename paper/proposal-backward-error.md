@@ -11,13 +11,23 @@ Draft for the authors, 2026-12-31. It answers the feedback that the paper become
 | Tighter bounds for hybrid than for fully learned models | Theorems B and D: threshold error costs about $\zeta J$ at a lone jump, a learned response of sensitivity $s$ at least $J^2/(4s)$. At equal *output* error the bounds are the same, and we say so | Real, but conditional on $s$. Silent against models that represent jumps |
 | Heterogeneous, interacting agents, state-dependent contagion | Theorems A and B hold on any ordered state, so for whole books, several assets and networks | Strong. Defensive agents get a weaker version (Theorem F) |
 | When one-step accuracy fails over long horizons | Theorem C: when the response range $R$ is bounded, errors above $r$ happen only on shocks of total length at most $c\,R/r$ | The likely centre of the paper. The inequality itself is classical ($W_1\le W_\infty$) |
-| A computable certificate | Theorems D and G: run the model at $\delta\pm c$, with $c$ calibrated on past forecasts | Valid in theory. Usefulness is empirical, see below |
-| Theory that predicts real errors across regimes | Two protocols never used before, three impact levels, all weeks from 2022 to 2024 | See the results below |
+| A computable certificate | Theorems D and G: run the model at $\delta\pm c$, with $c$ calibrated on past forecasts | Valid as an interval. **Failed** as a warning signal, see below |
+| Theory that predicts real errors across regimes | Two protocols never used before, three impact levels, all weeks from 2022 to 2024 | **Weak.** The bound always holds, but the flat average seen in simulation does not appear |
 | Initiation against branching errors | Theorem E: first-order and second-order poles, attained | Clean but elementary |
 
 ## Results
 
-**In progress, 2026-12-31.** The frozen test on MakerDAO and Liquity books has not finished.
+Candidate numbers from the frozen test, 2026-12-31: 153 weeks on each of six cells. Full tables and caveats are in the [benchmark README](../ml-contributions/backward-error-bench/README.md).
+
+| Question | Answer | Evidence |
+| --- | --- | --- |
+| Do exact rules beat fully learned models? | **Yes** | Significantly better in 16 of 24 comparisons, never significantly worse. With agents who never act: 20 of 24 (found afterwards) |
+| Do the prototype's learned agents add anything? | **No, they hurt** | Higher error than frozen agents in all six cells, significantly in two |
+| Are shock-space intervals better? | Against constant width, yes. Against good baselines, no | 5 of 6 cells. Tie with rollout spread in 6 of 6 |
+| Does the certificate say when to trust a forecast? | **No** | Predicted size and rollout spread do better in every cell |
+| Does average error escape criticality? | On synthetic books, yes. On real ones, not visibly | Average error per unit of radius rises from 0.22 to 1.52 with $\lambda$ |
+
+**What this means for the paper.** The defensible claim is about the *rules*, not the agents: executing known rules beats learning them, and the theory says why. "World model with learned strategic agents" is not supported by this test. Two limits apply. The agents here are a prototype that resamples past position changes, not the parametric agents of `wmcredit`, which this test never ran. And in the repo's own one-month test (Appendix F.10) those agents tie with frozen ones on map error and have the lowest mean CRPS, clearly so on Compound v2 only. The certificate can be presented as a valid interval, not as a warning signal.
 
 ## System architecture
 
@@ -36,21 +46,23 @@ Seven parts. The first three exist in [`wmcredit`](../ml-contributions/w1-w2-b1/
  7 PROOF AND TEST HARNESS: Lean library, frozen protocols, benchmark suite
 ```
 
+**The test changed one design rule.** Agents start frozen. A learned agent layer replaces them only after it wins a frozen forecast test, because the prototype lost.
+
 | Part | What it does | Contract it must keep | State |
 | --- | --- | --- | --- |
 | 1. Rule kernel | Replays the protocol's code: health factor, liquidation, modes | Every on-chain liquidation is of a position the kernel calls unsafe | Aave v2, Compound v2 in `wmcredit`. MakerDAO and Liquity v1 in `books.py`; Liquity's recovery mode is missing |
-| 2. Agent layer | Predicts how each position's threshold and size move | Trained on actions only. Reports error in threshold units ($\zeta$), not only likelihood | Parametric in `wmcredit`. Kernel resampling in `real.py` |
+| 2. Agent layer | Predicts how each position's threshold and size move | Trained on actions only. Reports error in threshold units ($\zeta$), not only likelihood. Must beat frozen agents | Kernel resampling in `real.py` **fails that contract**. Parametric agents in `wmcredit` are not tested here, and tie or win narrowly in F.10 |
 | 3. Impact layer | Price impact of forced sales | Monotone in sales. Reports slope error ($\beta$ of Theorem E) | Kyle slope, linear. **The weakest part** |
 | 4. Response map | Whole loss curve over shocks, from one sort | Equals the round-by-round cascade | `core.py`, exact for one asset. Several assets need iteration |
 | 5. Radius estimator | How large a shock error past misses imply | Uses only outcomes already seen | `Map.signed`, `past_score` |
-| 6. Certificate engine | Two extra runs: interval, law, abstention | Theorem A or F applies to the model being run | `real.py`. The coupled run for defensive agents is not built |
+| 6. Certificate engine | Two extra runs: interval and law. Abstention should use rollout spread, which ranks errors better | Theorem A or F applies to the model being run | `real.py`. The coupled run for defensive agents is not built |
 | 7. Harness | Proofs and frozen tests | No `sorry`; protocol hash precedes the results | `lean/`, `protocol.json` |
 
 **What reaching the ceiling needs, in order of value.**
 
-1. **Train the agents on the radius.** Today they fit likelihood. Theorem C says the average error is $c$ times range, so $c$ is the loss to minimize. It is differentiable almost everywhere through the response map. This turns the theory into a method, and no result here tests it yet.
+1. **Make the agents earn their place: train them on the radius.** The prototype resamples past changes with no such target, and loses to agents who never act. The `wmcredit` agents fit likelihood. First find why the prototype forecasts cascades that are too large on MakerDAO. Theorem C says the average error is $c$ times range, so $c$ is the loss to minimize. It is differentiable almost everywhere through the response map. This turns the theory into a method, and no result here tests it yet.
 2. **Learn the impact curve.** At high $\lambda$ the second-order pole makes slope error dominate. Fit a concave, partly transient impact with an interval, and pass the interval into $\theta$.
-3. **Condition the radius.** One pooled $c$ undercovers when markets change. Weight past forecasts by similarity, or use online conformal updates.
+3. **Condition the radius.** In the test, 90% intervals covered 93 to 99%, so they are wider than they need to be. Weight past forecasts by similarity, or use online conformal updates.
 4. **A second real domain.** Theorem A needs order, not finance. Power-grid line overloads and bank-run data are candidates with published rules.
 
 ## What changes in the paper
@@ -58,7 +70,7 @@ Seven parts. The first three exist in [`wmcredit`](../ml-contributions/w1-w2-b1/
 | Section | Change |
 | --- | --- |
 | Title and abstract | From "exact rules and learned agents" to "one-step error is a shock error". DeFi becomes the test, not the topic |
-| 1 | Open with the puzzle the reviewers found: theory predicts $1/(1-\lambda)$ blow-up, average scores do not show it. Theorem C is the answer, with its two conditions stated at once |
+| 1 | Open with the puzzle the reviewers found: theory predicts $1/(1-\lambda)$ blow-up, average scores do not show it. Theorem C is a candidate answer, with its two conditions stated at once. The real books do not confirm it yet |
 | 3 | Half a page. The three layers stay, details move to the appendix |
 | 4 | Theorems A to C in the main text, D as the certificate, E in one paragraph. M1's Lemma 1 becomes a special case |
 | 5 | New benchmark first, then the existing Table 1. RQ2 and the RQ1 behavioral split go to the appendix |
@@ -82,11 +94,27 @@ ICML's abstract is due January 14 and the paper January 22, 2027 (AoE).
 | --- | --- | --- |
 | Jan 3 | Both authors read Theorems A to C, and decide on this framing. Repeat the novelty search on arXiv | Theorem C is found in prior work. Then keep the current paper with the fixes above |
 | Jan 8 | Same benchmark on Aave v2 and Compound v2 books. Add an independent check of the Maker and Liquity results | The average-error result fails there |
-| Jan 12 | Radius-trained agents (item 1), at least on Maker | No gain over likelihood training. Report it as a negative |
+| Jan 12 | Radius-trained agents (item 1), tuned on data to 2021 only | They still lose to frozen agents. Then drop learned agents from the claim and lead with the rules. MakerDAO and Liquity after 2021 are now used up as a test, so a new claim needs another protocol |
 | Jan 14 | Title and abstract | |
 | Jan 19 | Sections 1, 4 and 5 rewritten, every number author-checked | |
 | Jan 22 | Submission, with the AI-use disclosure covering this work | |
 
 ## Odds, and what is not claimed
 
-To be written once the results are in.
+These are judgments, not calculations. ICML main track accepts roughly a quarter of submissions.
+
+| Version | Chance of acceptance |
+| --- | --- |
+| Current paper, as written | About 12% (7 to 18) |
+| Current paper with the text fixes | About 17% |
+| This reframing, with today's results | About 20% (12 to 28) |
+| Reframing, plus agents that beat frozen ones on fresh data, plus a second real domain | About 35 to 40% |
+
+The reframing helps less than hoped, because the prototype's learned agents lost and the certificate failed as a warning.
+
+**Not claimed.**
+
+- **State of the art.** There is no shared benchmark for this task. The rivals are ours, with one seed each, and simple baselines tie with our intervals.
+- **Novelty.** The search did not reach arXiv or Semantic Scholar. Several pieces are known or short. A reviewer can fairly say that Theorem C is $W_1\le W_\infty$ applied well.
+- **Real crashes predicted.** Outcomes are stress tests computed on real books, with linear price impact.
+- **Independent verification.** One automated review of the code found 13 problems, all fixed before the test. No person has checked these proofs, scripts or numbers. Lean checks the proofs, not whether the statements are the right ones.
