@@ -1,0 +1,79 @@
+{
+ "title": "Month-ahead cascade forecasts on MakerDAO and Liquity v1: frozen before any outcome after 2021-12-31 was built or scored",
+ "frozen_at_utc": "2026-12-31T08:23+00:00",
+ "horizon_days": 28,
+ "alpha": 0.1,
+ "theta_grid": [
+  0.02,
+  0.1,
+  0.3,
+  1.0
+ ],
+ "rollouts": 20,
+ "train_steps": 3000,
+ "first_forecast": {
+  "maker": "2020-03-01",
+  "liquity": "2021-06-01"
+ },
+ "test_origins": "every Monday from 2022-01-03 to 2024-12-02 with a book on that day and 28 days later. No week is excluded for its outcome",
+ "impact_levels": [
+  0.1,
+  0.3,
+  1.0
+ ],
+ "impact_note": "multiples of the 30-day median L_phi for ETH from the repo's exchange data. On 2020-21 Maker books they give a median lambda of about 0.4, 1.8 and 9, so the three levels cover all regimes. All six cells (2 protocols x 3 levels) are reported with equal weight",
+ "outcome": "the cascade that the exact rules and the stated linear impact produce on the real book 28 days later, for 50 shocks from 1% to 50%, as a share of the total impact at the origin. It is a stress test of real books, not an observed price path",
+ "information": "every model sees data up to the origin, the impact slope included, and the realised collateral prices of the window. Agents, entrants and learned rivals are refit each January 1 on past data only; rivals train on every third past day. Rivals also get the window's returns and the total mass",
+ "seeds": "one per learned rival and cell",
+ "intervals": "95% t-intervals on about 8 batch means of 19 consecutive weeks. In simulation they cover 94% with overlapping windows and 92% with strong persistence. The interval for trust signals is a 19-week block bootstrap and is only indicative",
+ "primary": {
+  "R1": "mean absolute error, learned agents minus frozen agents: below 0",
+  "R1b": "mean absolute error, learned agents minus unchanged book: below 0",
+  "R2": "mean absolute error, exact rules with learned agents minus each of the four learned rivals: below 0",
+  "R3": "CRPS, shock-space law minus additive error law, both calibrated per shock: below 0",
+  "R4": "90% interval score, shock-space minus constant width, both calibrated per shock: below 0"
+ },
+ "secondary": [
+  "shock-space interval score against 1/(1-lambda) scaling, rollout spread and conformal quantile regression",
+  "coverage",
+  "trust: excess risk of the propagated shock error against lambda, 1/(1-lambda), mass within 10%, rollout spread, predicted size",
+  "average and worst-shock amplification by lambda regime"
+ ],
+ "decision_rule": "a cell supports a prediction if the whole interval is below 0, contradicts it if the whole interval is above 0, and is inconclusive otherwise. Counts over the six cells are reported whatever they are",
+ "what_dev_data_showed": {
+  "cells": "second half of 2021: Maker at 0.1, 0.3, 1 (22 weeks) and Liquity at 1 (9 weeks)",
+  "R1": "right sign on Maker, wrong sign on Liquity, almost never significant",
+  "R1b": "right sign on Maker (small), wrong sign on Liquity",
+  "R3": "right sign in 4 of 4, never significant, gains of 1 to 7%",
+  "R4": "right sign in 4 of 4, never significant",
+  "trust": "rollout spread beat the shock-space signals on Maker. We expect the same in the test",
+  "power": "8 batches give wide intervals, so we expect many inconclusive cells"
+ },
+ "code_sha256_16": {
+  "core.py": "bfccc0958f5b3b1e",
+  "conformal.py": "0a7508930442d2f1",
+  "learned.py": "8b14db3a0a600125",
+  "books.py": "0de87cdc09b46174",
+  "real.py": "76990f0e51880722"
+ },
+ "main_interval": "Shock-space, per shock (ours)",
+ "main_law": "Shock-space law, per shock (ours)",
+ "version": 2,
+ "sanity_check": "Theorem C: the exactly integrated error is at most c times the range, with c the radius that brackets the truth at every shock. It cannot fail unless the code is wrong, so it is not evidence",
+ "history": [
+  {
+   "at_utc": "2026-12-31T08:06",
+   "sha256_16": "ff099cc5a7f4dc64",
+   "change": "first freeze"
+  },
+  {
+   "at_utc": "2026-12-31T08:09",
+   "sha256_16": "c3e1c5911c38b84f",
+   "change": "added the unchanged-book baseline"
+  },
+  {
+   "at_utc": "2026-12-31T08:23+00:00",
+   "change": "version 2, after an independent read of the code, still before any book or outcome after 2021-12-31 was built. (1) No model sees the impact slope of the outcome date any more. (2) Learned rivals get returns, total mass and normalised features, and validate on whole months. (3) Entrants are frozen with the agents. (4) Per-shock calibration for the additive baseline and for ours; ours per shock was better in 4 of 4 dev cells and is now the main version. (5) Maker collateral is converted at the trigger price. (6) Batch-mean intervals replace an 8-week block bootstrap that undercovered. (7) Theorem C is integrated exactly and moved out of the primary results"
+  }
+ ]
+}
