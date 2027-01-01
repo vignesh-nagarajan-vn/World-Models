@@ -60,6 +60,9 @@ ml-contributions/
   shock-matching/          PROPOSAL (2027-01-01), not agreed by the authors: a loss that divides a rollout's error by its sensitivity to the shock.
                            train.py (six synthetic systems), discrete.py (exact cascades), certificate.py (intervals across regimes), epidemic.py,
                            onchain.py. protocol.json was frozen and committed before the test runs, each run once; summarize.py makes every number
+  fragility-memory/        PROPOSAL (2027-01-01), not agreed by the authors: a recurrent layer whose state is a conserved population over distance
+                           to failure. core.py (the layer, JAX), perp.py with rivals.py and trees.py (real liquidation orders, calm-to-crash),
+                           unseen.py (contracts nobody trained on), chain.py (hidden liquidation map of MakerDAO and Liquity), summarize.py
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
                            aave_chain.py, compound_chain.py rebuilding state from mainnet logs),
@@ -95,7 +98,9 @@ math-derivations/
   backward_error_checks.py    numerical checks for that file (numpy, seconds)
   shock-matching.md           PROPOSAL (2027-01-01), not agreed by the authors: the shock loss, nine theorems, limits, novelty log
   shock_matching_checks.py    numerical checks for that file (numpy, under a minute)
-  lean/                       Lean 4 proofs: BackwardError (Theorems A to F) and ShockMatching; README maps names to theorems and gives the status
+  fragility-memory.md         PROPOSAL (2027-01-01), not agreed by the authors: theory of the fragility-memory layer, calm-to-crash bound, novelty log
+  fragility_memory_checks.py  numerical checks for that file, and the layer against a simulated crowd (numpy, jax, seconds)
+  lean/                       Lean 4 proofs: BackwardError (Theorems A to F), ShockMatching and FragilityMemory; README maps names to theorems and gives the status
 paper/
   README.md               section plan with pages, sources, status; placeholder and citation rules
   0-abstract.md, 1-introduction.md, 2-related-work.md, 3-model.md, 4-theory.md, 5-experiments.md, 6-conclusion.md
