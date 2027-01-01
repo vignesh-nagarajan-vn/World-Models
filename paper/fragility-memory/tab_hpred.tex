@@ -1,1 +1,15 @@
-\pending
+\begin{tabular}{l>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}p{.38\linewidth}l}\toprule & Prediction & Ours, rival & \\ \midrule
+H1 & A, falls: ours calm beats the best rival trained on calm hours, interval above zero. & 0.51 and 0.30 (fpa, calm), gap 0.21 [0.13, 0.34] & held \\
+H2 & A, falls: ours calm is at least as good as the best rival in either mode (point estimate). & 0.51 and 0.46 (gru, all), gap 0.06 [0.01, 0.11] & held \\
+H3 & A, falls: ours all beats the best rival in either mode, interval above zero. & 0.50 and 0.46 (gru, all), gap 0.04 [0.00, 0.10] & held \\
+H4 & A, rises: ours calm beats the best rival in either mode, interval above zero. & 0.29 and 0.26 (gru, all), gap 0.03 [$-$0.07, 0.13] & failed \\
+H5 & B, falls: ours calm beats the best rival trained on calm hours, interval above zero. & 0.45 and 0.28 (fpa, calm), gap 0.17 [0.06, 0.34] & held \\
+H6 & B, falls: ours all is at least as good as the best rival in either mode (point estimate). & 0.44 and 0.40 (gru, all), gap 0.04 [$-$0.02, 0.10] & held \\
+H7 & B, rises: ours all beats the best rival in either mode, interval above zero. & 0.31 and 0.35 (gru, all), gap $-$0.05 [$-$0.15, 0.06] & failed \\
+H8 & C, falls: ours calm beats the best rival trained on calm hours (point estimate). & 0.31 and 0.21 (gru, calm), gap 0.10 [0.02, 0.19] & held \\
+H9 & C, rises: ours calm beats the best rival trained on calm hours (point estimate). & 0.28 and $-$0.19 (ssm, calm), gap 0.47 [0.38, 0.57] & held \\
+H10 & Short fit, A, falls: ours calm with one month beats every rival with the same month in either mode, interval above zero. & 0.36 and 0.16 (ssm, all), gap 0.20 [$-$0.02, 0.58] & failed \\
+H11 & Short fit, A, falls: ours calm with one month is at least as good as the best rival with all of 2025 in either mode (point estimate). & 0.36 and 0.46 (gru, all) & failed \\
+H12 & Twelve-hour paths, A, falls: ours all beats the GRU and the state-space model in either mode (point estimate). & 0.58 and 0.56 (gru, all) & held \\
+H13 & Falls, mean of A and B: redrawing the crowd and dropping the speed law each cost at least 0.03. Dropping the correction changes the score by less than 0.02. & cost: crowd redrawn 0.328, no speed law 0.072, no correction 0.037 & failed \\
+\bottomrule\end{tabular}
