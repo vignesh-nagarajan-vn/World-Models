@@ -1,0 +1,1 @@
+switch 0.9 shift mae_clip   lr 0.016 clean 0.0351 ±0.0013 noisy 0.1452 behav 0.441 spike 12 51s
