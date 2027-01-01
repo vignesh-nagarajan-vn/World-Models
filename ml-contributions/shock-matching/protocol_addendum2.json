@@ -1,0 +1,25 @@
+{
+ "frozen": "2027-01-01, before any run of addendum.py with --split test, after the first test results and an internal review of the draft were seen",
+ "hash": "564f8f1cd976b8e1",
+ "why": [
+  "Clipping was fixed at norm 1 in the first batch, where it was nearly inactive on contagion, so the main rival was not tuned.",
+  "The contagion shock acted only in the first five steps, so Theorem 1 did not cover it. contagion_rate shifts infectiousness at every step.",
+  "Predator and prey used the signed sensitivity, which flips the loss where it is negative.",
+  "The learned rival was compared only outside its training regime."
+ ],
+ "jobs": [
+  "tuned: spiral+, firesale+, switch+, contagion_rate at all three levels, 10 fresh training sets, 20 settings for the rival against 4 for shock matching",
+  "cert: contagion_rate; and DOMAIN@top for all four, trained and tested at the critical level",
+  "abs: predprey+",
+  "rivals of Table 1 on firesale 1.3 with the frozen train.py and the first test seeds (Table 1 left the fire sale out)"
+ ],
+ "statistics": "Ratio of geometric means over the 12 cells, and a paired t test over the ten training sets of each cell, Holm-corrected over the 12 cells.",
+ "predictions": {
+  "A1": "Shock matching has lower error than tuned clipping on average over the 12 cells, by less than 10%.",
+  "A2": "It is lower at the critical level of contagion_rate, spiral and switch, and not on firesale.",
+  "A3": "On contagion_rate the shock intervals, calibrated calm, cover at least 80% at every level.",
+  "A4": "Trained at the critical level, exact rules still have lower error than the graph network in all four systems, by a smaller factor than when trained calm.",
+  "A5": "On predator and prey the absolute sensitivity removes most of the failure, and the majorant is still at least as good.",
+  "A6": "On firesale 1.3 clipped absolute error or clipped Huber is within one standard error of shock matching."
+ }
+}
