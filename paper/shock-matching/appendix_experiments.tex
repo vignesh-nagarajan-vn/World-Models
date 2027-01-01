@@ -1,0 +1,25 @@
+\section{Experimental details}\label{app:exp}
+
+\paragraph{Protocol.} Methods, systems, seeds, splits, thirteen predictions and the hash of every script were fixed in \texttt{protocol.json} and committed before any test run. Each of the 122 test jobs ran once. Development runs used other seeds and earlier dates. What we knew from them is listed in the protocol, including the settings where shock matching did not win.
+
+\paragraph{Synthetic systems.} All have unknown behaviour that depends nonlinearly on two observed features per agent, known rules, and outcomes only.
+\begin{itemize}
+\item \emph{Fire sale.} Twelve borrowers hold a mix of three assets. A drop makes them sell, sales move all three prices. Unknown: the threshold and steepness of each borrower's selling. Outcome: a price index after 60 rounds. The \emph{one-asset spiral} has a single asset, so feedback is undiluted.
+\item \emph{Contagion.} Ten nodes on a random weighted network, 40 steps. Unknown: how infectious a contact is, as a function of both ends. Outcome: total infected at four times. Here the shock is the size of the initial outbreak, spread over the first five steps, while infectiousness acts at every step. So (P) fails and Theorem~\ref{thm:avg} gives no finite bound in this system.
+\item \emph{Cooperative switch.} Ten coupled units with sigmoidal activation, 80 steps. Unknown: each unit's activation threshold and gain. Outcome: mean activity at two times.
+\item \emph{Reservoirs.} Six in a chain, 60 steps. Unknown: release rules. Storage damps shocks, so this is a control.
+\item \emph{Predator and prey.} Five patches, not ordered.
+\end{itemize}
+Three levels of coupling take each from calm to critical. Shock errors are Laplace distributed. Error is measured against the outcome without noise, in units of its standard deviation.
+
+\paragraph{Training.} A tanh network with two layers of 32 units stands for the unknown behaviour. Adam, 1500 steps, batches of 64, cosine decay, 1000 training contexts, five training sets. Each method picks one of four learning rates by absolute \emph{outcome} error on 1500 validation contexts, a criterion that favours outcome losses.
+
+\paragraph{Discrete cascades.} Forty agents with all-or-nothing thresholds and 500 training cascades. Smoothing widths and the perturbation size of evolution strategies are chosen from three values.
+
+\paragraph{Certificates.} Train and calibrate at the calm level only, on 1000 contexts each. Test on 2000 contexts at every level. The fully learned rival is a three-round graph network that sees the same contexts and every constant of the system.
+
+\paragraph{COVID-19.} Weekly reported cases by US state and for the 300 largest counties \citep{dong2020interactive}, scaled by total reports. Next week's cases are a transmission rate times a fixed mix of the last three weeks. The rate is a network of recent growth, attack rate, season and national growth. Forecasts reach eight weeks. Models are refitted every thirteen weeks on the past. The shock is a constant shift of log transmission. In development we had first used extra imported cases, which did worse. Development covers December 2020 to June 2021, the test July 2021 to January 2023.
+
+\paragraph{On-chain lending.} Every loan of two Ethereum lending protocols, rebuilt day by day from public logs. A model forecasts the map from a price drop to forced sales one month ahead. Borrowers' repayments are learned through the exact cascade. Training stops in 2023, and the test runs from January 2025 to November 2026.
+
+\input{tab_score}
