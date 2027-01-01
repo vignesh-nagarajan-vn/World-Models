@@ -1,1 +1,201 @@
-\newcommand{\hseenfalldays}{\pending}
+% written by hidden_tables.py
+\newcommand{\hseenfallcalm}{0.51}
+\newcommand{\hseenfallcalmown}{0.21 [0.13, 0.34]}
+\newcommand{\hseenfallcalmownriv}{First Passage Attention}
+\newcommand{\hseenfallcalmownscore}{0.30}
+\newcommand{\hseenfallcalmany}{0.06 [0.01, 0.11]}
+\newcommand{\hseenfallcalmanyriv}{GRU}
+\newcommand{\hseenfallcalmanyscore}{0.46}
+\newcommand{\hseenfallall}{0.50}
+\newcommand{\hseenfallallown}{0.04 [0.00, 0.10]}
+\newcommand{\hseenfallallownriv}{GRU}
+\newcommand{\hseenfallallownscore}{0.46}
+\newcommand{\hseenfallallany}{0.04 [0.00, 0.10]}
+\newcommand{\hseenfallallanyriv}{GRU}
+\newcommand{\hseenfallallanyscore}{0.46}
+\newcommand{\hseenfallhours}{3{,}388}
+\newcommand{\hseenfalldays}{297}
+\newcommand{\hseendeepcalm}{0.40}
+\newcommand{\hseendeepcalmown}{0.32 [0.05, 0.73]}
+\newcommand{\hseendeepcalmownriv}{First Passage Attention}
+\newcommand{\hseendeepcalmownscore}{0.08}
+\newcommand{\hseendeepcalmany}{0.07 [$-$0.08, 0.17]}
+\newcommand{\hseendeepcalmanyriv}{GRU}
+\newcommand{\hseendeepcalmanyscore}{0.33}
+\newcommand{\hseendeepall}{0.36}
+\newcommand{\hseendeepallown}{0.03 [$-$0.10, 0.12]}
+\newcommand{\hseendeepallownriv}{GRU}
+\newcommand{\hseendeepallownscore}{0.33}
+\newcommand{\hseendeepallany}{0.03 [$-$0.10, 0.12]}
+\newcommand{\hseendeepallanyriv}{GRU}
+\newcommand{\hseendeepallanyscore}{0.33}
+\newcommand{\hseendeephours}{578}
+\newcommand{\hseendeepdays}{128}
+\newcommand{\hseenrisecalm}{0.29}
+\newcommand{\hseenrisecalmown}{0.19 [0.08, 0.32]}
+\newcommand{\hseenrisecalmownriv}{State-space model}
+\newcommand{\hseenrisecalmownscore}{0.10}
+\newcommand{\hseenrisecalmany}{0.03 [$-$0.07, 0.13]}
+\newcommand{\hseenrisecalmanyriv}{GRU}
+\newcommand{\hseenrisecalmanyscore}{0.26}
+\newcommand{\hseenriseall}{0.23}
+\newcommand{\hseenriseallown}{$-$0.03 [$-$0.12, 0.05]}
+\newcommand{\hseenriseallownriv}{GRU}
+\newcommand{\hseenriseallownscore}{0.26}
+\newcommand{\hseenriseallany}{$-$0.03 [$-$0.12, 0.05]}
+\newcommand{\hseenriseallanyriv}{GRU}
+\newcommand{\hseenriseallanyscore}{0.26}
+\newcommand{\hseenrisehours}{3{,}155}
+\newcommand{\hseenrisedays}{335}
+\newcommand{\hnewfallcalm}{0.45}
+\newcommand{\hnewfallcalmown}{0.17 [0.06, 0.34]}
+\newcommand{\hnewfallcalmownriv}{First Passage Attention}
+\newcommand{\hnewfallcalmownscore}{0.28}
+\newcommand{\hnewfallcalmany}{0.05 [$-$0.01, 0.13]}
+\newcommand{\hnewfallcalmanyriv}{GRU}
+\newcommand{\hnewfallcalmanyscore}{0.40}
+\newcommand{\hnewfallall}{0.44}
+\newcommand{\hnewfallallown}{0.04 [$-$0.02, 0.10]}
+\newcommand{\hnewfallallownriv}{GRU}
+\newcommand{\hnewfallallownscore}{0.40}
+\newcommand{\hnewfallallany}{0.04 [$-$0.02, 0.10]}
+\newcommand{\hnewfallallanyriv}{GRU}
+\newcommand{\hnewfallallanyscore}{0.40}
+\newcommand{\hnewfallhours}{5{,}349}
+\newcommand{\hnewfalldays}{362}
+\newcommand{\hnewdeepcalm}{0.40}
+\newcommand{\hnewdeepcalmown}{0.26 [0.02, 0.62]}
+\newcommand{\hnewdeepcalmownriv}{First Passage Attention}
+\newcommand{\hnewdeepcalmownscore}{0.14}
+\newcommand{\hnewdeepcalmany}{0.08 [$-$0.07, 0.27]}
+\newcommand{\hnewdeepcalmanyriv}{Transformer}
+\newcommand{\hnewdeepcalmanyscore}{0.31}
+\newcommand{\hnewdeepall}{0.36}
+\newcommand{\hnewdeepallown}{0.05 [$-$0.09, 0.21]}
+\newcommand{\hnewdeepallownriv}{Transformer}
+\newcommand{\hnewdeepallownscore}{0.31}
+\newcommand{\hnewdeepallany}{0.05 [$-$0.09, 0.21]}
+\newcommand{\hnewdeepallanyriv}{Transformer}
+\newcommand{\hnewdeepallanyscore}{0.31}
+\newcommand{\hnewdeephours}{1{,}172}
+\newcommand{\hnewdeepdays}{248}
+\newcommand{\hnewrisecalm}{0.33}
+\newcommand{\hnewrisecalmown}{0.10 [0.00, 0.21]}
+\newcommand{\hnewrisecalmownriv}{First Passage Attention}
+\newcommand{\hnewrisecalmownscore}{0.22}
+\newcommand{\hnewrisecalmany}{$-$0.03 [$-$0.10, 0.06]}
+\newcommand{\hnewrisecalmanyriv}{GRU}
+\newcommand{\hnewrisecalmanyscore}{0.35}
+\newcommand{\hnewriseall}{0.31}
+\newcommand{\hnewriseallown}{$-$0.05 [$-$0.15, 0.06]}
+\newcommand{\hnewriseallownriv}{GRU}
+\newcommand{\hnewriseallownscore}{0.35}
+\newcommand{\hnewriseallany}{$-$0.05 [$-$0.15, 0.06]}
+\newcommand{\hnewriseallanyriv}{GRU}
+\newcommand{\hnewriseallanyscore}{0.35}
+\newcommand{\hnewrisehours}{6{,}189}
+\newcommand{\hnewrisedays}{364}
+\newcommand{\hotherfallcalm}{0.31}
+\newcommand{\hotherfallcalmown}{0.10 [0.02, 0.19]}
+\newcommand{\hotherfallcalmownriv}{GRU}
+\newcommand{\hotherfallcalmownscore}{0.21}
+\newcommand{\hotherfallcalmany}{$-$0.05 [$-$0.11, 0.01]}
+\newcommand{\hotherfallcalmanyriv}{Boosted trees}
+\newcommand{\hotherfallcalmanyscore}{0.36}
+\newcommand{\hotherfallall}{0.36}
+\newcommand{\hotherfallallown}{0.00 [$-$0.05, 0.06]}
+\newcommand{\hotherfallallownriv}{Boosted trees}
+\newcommand{\hotherfallallownscore}{0.36}
+\newcommand{\hotherfallallany}{0.00 [$-$0.05, 0.06]}
+\newcommand{\hotherfallallanyriv}{Boosted trees}
+\newcommand{\hotherfallallanyscore}{0.36}
+\newcommand{\hotherfallhours}{3{,}997}
+\newcommand{\hotherfalldays}{305}
+\newcommand{\hotherdeepcalm}{0.27}
+\newcommand{\hotherdeepcalmown}{0.17 [0.02, 0.36]}
+\newcommand{\hotherdeepcalmownriv}{GRU}
+\newcommand{\hotherdeepcalmownscore}{0.10}
+\newcommand{\hotherdeepcalmany}{$-$0.05 [$-$0.16, 0.05]}
+\newcommand{\hotherdeepcalmanyriv}{Boosted trees}
+\newcommand{\hotherdeepcalmanyscore}{0.32}
+\newcommand{\hotherdeepall}{0.32}
+\newcommand{\hotherdeepallown}{0.00 [$-$0.10, 0.11]}
+\newcommand{\hotherdeepallownriv}{Boosted trees}
+\newcommand{\hotherdeepallownscore}{0.32}
+\newcommand{\hotherdeepallany}{0.00 [$-$0.10, 0.11]}
+\newcommand{\hotherdeepallanyriv}{Boosted trees}
+\newcommand{\hotherdeepallanyscore}{0.32}
+\newcommand{\hotherdeephours}{819}
+\newcommand{\hotherdeepdays}{177}
+\newcommand{\hotherrisecalm}{0.28}
+\newcommand{\hotherrisecalmown}{0.47 [0.38, 0.57]}
+\newcommand{\hotherrisecalmownriv}{State-space model}
+\newcommand{\hotherrisecalmownscore}{$-$0.19}
+\newcommand{\hotherrisecalmany}{0.23 [0.15, 0.30]}
+\newcommand{\hotherrisecalmanyriv}{Boosted trees}
+\newcommand{\hotherrisecalmanyscore}{0.06}
+\newcommand{\hotherriseall}{0.10}
+\newcommand{\hotherriseallown}{0.04 [$-$0.04, 0.13]}
+\newcommand{\hotherriseallownriv}{Boosted trees}
+\newcommand{\hotherriseallownscore}{0.06}
+\newcommand{\hotherriseallany}{0.04 [$-$0.04, 0.13]}
+\newcommand{\hotherriseallanyriv}{Boosted trees}
+\newcommand{\hotherriseallanyscore}{0.06}
+\newcommand{\hotherrisehours}{3{,}649}
+\newcommand{\hotherrisedays}{297}
+\newcommand{\hshortfallcalm}{0.36}
+\newcommand{\hshortfallcalmown}{1.32 [1.11, 1.53]}
+\newcommand{\hshortfallcalmownriv}{GRU}
+\newcommand{\hshortfallcalmownscore}{$-$0.96}
+\newcommand{\hshortfallcalmany}{0.20 [$-$0.02, 0.58]}
+\newcommand{\hshortfallcalmanyriv}{State-space model}
+\newcommand{\hshortfallcalmanyscore}{0.16}
+\newcommand{\hshortfallall}{0.37}
+\newcommand{\hshortfallallown}{0.21 [$-$0.01, 0.59]}
+\newcommand{\hshortfallallownriv}{State-space model}
+\newcommand{\hshortfallallownscore}{0.16}
+\newcommand{\hshortfallallany}{0.21 [$-$0.01, 0.59]}
+\newcommand{\hshortfallallanyriv}{State-space model}
+\newcommand{\hshortfallallanyscore}{0.16}
+\newcommand{\hshortrisecalm}{0.23}
+\newcommand{\hshortrisecalmown}{1.57 [1.35, 1.80]}
+\newcommand{\hshortrisecalmownriv}{GRU}
+\newcommand{\hshortrisecalmownscore}{$-$1.33}
+\newcommand{\hshortrisecalmany}{0.12 [0.01, 0.22]}
+\newcommand{\hshortrisecalmanyriv}{State-space model}
+\newcommand{\hshortrisecalmanyscore}{0.12}
+\newcommand{\hshortriseall}{0.24}
+\newcommand{\hshortriseallown}{0.12 [0.02, 0.23]}
+\newcommand{\hshortriseallownriv}{State-space model}
+\newcommand{\hshortriseallownscore}{0.12}
+\newcommand{\hshortriseallany}{0.12 [0.02, 0.23]}
+\newcommand{\hshortriseallanyriv}{State-space model}
+\newcommand{\hshortriseallanyscore}{0.12}
+\newcommand{\hlongfallcalm}{0.58}
+\newcommand{\hlongfallcalmown}{0.40 [0.21, 0.75]}
+\newcommand{\hlongfallcalmownriv}{GRU}
+\newcommand{\hlongfallcalmownscore}{0.18}
+\newcommand{\hlongfallcalmany}{0.02 [$-$0.00, 0.05]}
+\newcommand{\hlongfallcalmanyriv}{GRU}
+\newcommand{\hlongfallcalmanyscore}{0.56}
+\newcommand{\hlongfallall}{0.58}
+\newcommand{\hlongfallallown}{0.01 [$-$0.01, 0.05]}
+\newcommand{\hlongfallallownriv}{GRU}
+\newcommand{\hlongfallallownscore}{0.56}
+\newcommand{\hlongfallallany}{0.01 [$-$0.01, 0.05]}
+\newcommand{\hlongfallallanyriv}{GRU}
+\newcommand{\hlongfallallanyscore}{0.56}
+\newcommand{\hlongrisecalm}{0.40}
+\newcommand{\hlongrisecalmown}{0.29 [0.23, 0.33]}
+\newcommand{\hlongrisecalmownriv}{GRU}
+\newcommand{\hlongrisecalmownscore}{0.12}
+\newcommand{\hlongrisecalmany}{$-$0.03 [$-$0.08, 0.04]}
+\newcommand{\hlongrisecalmanyriv}{GRU}
+\newcommand{\hlongrisecalmanyscore}{0.43}
+\newcommand{\hlongriseall}{0.34}
+\newcommand{\hlongriseallown}{$-$0.09 [$-$0.17, $-$0.02]}
+\newcommand{\hlongriseallownriv}{GRU}
+\newcommand{\hlongriseallownscore}{0.43}
+\newcommand{\hlongriseallany}{$-$0.09 [$-$0.17, $-$0.02]}
+\newcommand{\hlongriseallanyriv}{GRU}
+\newcommand{\hlongriseallanyscore}{0.43}
