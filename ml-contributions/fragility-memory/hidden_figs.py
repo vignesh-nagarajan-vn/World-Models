@@ -1,0 +1,14 @@
+"""Figures of the sealed test.   python3 hidden_figs.py SCORES_DIR OUT_DIR GROUP=DIR[,DIR] ...
+fig_calm: models trained on calm hours only. Total predicted over total real liquidations by size of the fall. One is right on average. Band: 95% interval of ours, resampling days."""
+import sys,json,numpy as np,matplotlib;matplotlib.use('pdf');import matplotlib.pyplot as plt
+from hidden_score import load
+plt.rcParams.update({'font.size':8,'font.family':'serif','axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#9a9a95','axes.linewidth':.6,'xtick.color':'#52514e','ytick.color':'#52514e','axes.labelcolor':'#52514e','pdf.fonttype':42})
+root,out=sys.argv[1:3];G=[a.split('=') for a in sys.argv[3:]];T=dict(A='Contracts of the fit',B='New crypto contracts',C='Stocks, commodities');S=(('ours','Ours','#257de0'),('fpa','First Passage Attention','#f47230'),('gru','GRU','#00b894'),('gbm','Boosted trees','#f2a600'));E=np.array([.01,.02,.03,.045,.07,.1,.15,9]);n=len(E)-1;rng=np.random.default_rng(0);fig,ax=plt.subplots(1,len(G),figsize=(6.75,1.95),sharey=True,squeeze=False);J={}
+for a,(g,ds) in zip(ax[0],G):
+    ds=ds.split(',');R=load(root,ds);cat=lambda P:[np.concatenate([P[i][j] for i in range(len(ds))]) for j in range(4)];a.axvspan(.03,.4,color='#f3f2ef',lw=0);a.axhline(1,color='#1a1a19',lw=.9);J[g]={}
+    for m,nm,c in S:
+        if (m,'calm') not in R: continue
+        Z=[cat(P) for P in R[(m,'calm')].values()];h,_,y,dr=Z[0];q=h>0;p=np.mean([np.minimum(z[1][q,0],1) for z in Z],0);y=y[q,0];x=-dr[q,0];b=np.digitize(x,E)-1;ok=(b>=0)&(b<n);u,i=np.unique(h[q]//24,return_inverse=True);P,Y=np.zeros((len(u),n)),np.zeros((len(u),n));np.add.at(P,(i[ok],b[ok]),p[ok]);np.add.at(Y,(i[ok],b[ok]),y[ok]);r=P.sum(0)/np.maximum(Y.sum(0),1e-12);X=np.sqrt(E[:-1]*np.r_[E[1:-1],.25]);a.plot(X,r,color=c,lw=1.6,marker='o',ms=3.6,mec='white',mew=.5,label=nm,zorder=4 if m=='ours' else 3);J[g][nm]=r.round(2).tolist();J[g]['hours']=np.bincount(b[ok],minlength=n).tolist()
+        if m=='ours': W=rng.multinomial(len(u),np.ones(len(u))/len(u),2000);w=(W@P)/np.maximum(W@Y,1e-12);w[(W@Y)<=1e-9]=np.nan;a.fill_between(X,*np.nanquantile(w,(.025,.975),0),color=c,alpha=.18,lw=0)
+    a.set_xscale('log');a.set_yscale('log');a.set_ylim(.03,12);a.set_xlim(.0125,.25);a.set_title(T[g],fontsize=8,color='#1a1a19',pad=3);a.set_xticks([.015,.03,.05,.1,.2]);a.set_xticklabels(['1.5%','3%','5%','10%','20%']);a.minorticks_off();a.set_yticks([.1,1,10]);a.set_yticklabels(['0.1','1','10']);a.set_xlabel('fall within the hour');a.text(.0315,7.6,'never in the loss',fontsize=7,color='#52514e')
+ax[0,0].set_ylabel('predicted / real');fig.legend(*ax[0,0].get_legend_handles_labels(),frameon=False,ncol=4,loc='upper center',bbox_to_anchor=(.5,1.1),handlelength=1.4,fontsize=7.5);fig.savefig(f'{out}/fig_calm.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_calm.png',bbox_inches='tight',dpi=150);json.dump(J,open(f'{out}/fig_calm.json','w'));print(J)
