@@ -52,3 +52,7 @@ open BackwardError ShockMatching
 #print axioms ShockMatching.certificate_covers
 #print axioms ShockMatching.certificate_transfers
 #print axioms ShockMatching.constant_width_fails
+#print axioms ShockMatching.signedDistance_lipschitz
+#print axioms ShockMatching.loss_bounds_outcome
+#print axioms ShockMatching.spread_gain_bounded
+#print axioms BackwardError.roll_bracket
