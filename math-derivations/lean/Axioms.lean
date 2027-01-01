@@ -77,3 +77,7 @@ open BackwardError ShockMatching
 #print axioms FragilityMemory.correction_step
 #print axioms FragilityMemory.correction_product
 #print axioms FragilityMemory.correction_rate
+#print axioms FragilityMemory.evidence_capped
+#print axioms FragilityMemory.mismatch_fades
+#print axioms FragilityMemory.level_recovers
+#print axioms FragilityMemory.no_fading_is_stuck
