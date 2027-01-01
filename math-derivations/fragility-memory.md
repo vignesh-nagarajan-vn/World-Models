@@ -16,6 +16,7 @@ The hidden state is a population: $M_t(\ell)\ge0$ is the share of the open total
 | --- | --- | --- |
 | **Read** | Agents the signal crossed fail with probability $\pi$: $y_t=\pi_t\sum_{\ell\ \text{crossed}}M_t(\ell)$ | $\pi$: a scale, a speed exponent, and a Gamma-Poisson correction from past failures |
 | **Erase** | Exactly the mass that failed leaves | nothing |
+| **Correct** | What failed, $y$, against what should have, $o$, rescales the crowd near the level reached by $(a+y)/(a+o)$, fading with distance | the strength $a$ and the reach |
 | **Decay** | Survivors leave quietly | a rate per distance |
 | **Move** | The price moves; every distance changes with it | nothing |
 | **Write** | New mass enters so that the total matches the observed total | a kernel $K$ over distances |
@@ -65,6 +66,16 @@ Let failures push the signal by $L$ per unit of mass and let $D(d)$ be where the
 **Proof.** The bracket for amount errors in [Theorem B](backward-error.md). $\square$
 
 Near a wall the two ends can be far apart. That is honest: a small error in the map can decide whether the cascade runs. The exchange benchmark takes the price path as given, so this result is not tested there.
+
+### Theorem 5. Small failures in calm times repair a wrong crowd
+
+Let the true crowd be $\xi$ times the modelled one, for an unknown $\xi$. The layer expects $o_t$ to fail, sees $y_t=\xi_to_t$, and rescales by $(a+y_t)/(a+o_t)$. Then
+
+$$\xi_T-1=(\xi_0-1)\prod_{t<T}\frac{a}{a+y_t},\qquad|\xi_T-1|\le\frac{|\xi_0-1|}{1+\sum_ty_t/a}.$$
+
+**Proof.** $\xi\,\frac{a+o}{a+\xi o}-1=(\xi-1)\frac{a}{a+\xi o}$. Multiply over steps, and use $\prod(1+x_t)\ge1+\sum x_t$. $\square$
+
+Theorem 3 says the kernel learned in calm times carries over to a crash. Theorem 5 covers what Theorem 3 cannot: a crowd that has changed since training. Its error shrinks with everything that has failed since, and small falls are enough. The rule is the posterior mean of a Gamma-Poisson model, which is standard. The theorem treats the whole crowd as off by one factor, sees failures without noise and writes no new mass. The layer's correction fades with distance.
 
 ## What this is not
 

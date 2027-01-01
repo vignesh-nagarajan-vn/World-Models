@@ -1,0 +1,7 @@
+"""No model may see the step it predicts: change one step's outcome, and its own prediction and all earlier ones must not move.   leak_check.py"""
+import numpy as np,jax,jax.numpy as jnp,rivals,core,sys
+rng=np.random.default_rng(0);T,C,t0=300,3,200;X=rng.normal(size=(T,C,9)).astype('f');N=rng.normal(size=(T,C,9)).astype('f');X2=X.copy();X2[t0]+=3;bad=[]
+for m in('nomem','gru','ssm','transformer','preisach','fpa'):
+    p=rivals.init(m,jax.random.PRNGKey(0),9,9);p=jax.tree.map(lambda a:a+.2*jax.random.normal(jax.random.PRNGKey(1),a.shape),p);f=lambda X:np.asarray(rivals.predict(m,p,rivals.s0(m,C),jnp.array(X),jnp.array(N))[0]);a,b=f(X),f(X2);d=np.abs(np.log(a/b)).max((1,2));ok=d[:t0+1].max()<1e-4;after=d[t0+1:].max();print(m,'same or earlier step moves by',f'{d[:t0+1].max():.1e}','| later steps by',f'{after:.1e}','OK' if ok else 'LEAK');bad+=[m]*(not ok)
+cfg=core.Cfg(nx=0,ne=0);p=core.init(cfg,C);lp=np.cumsum(rng.normal(0,.02,(T+1,C)),0)/cfg.W;o=lambda a:jnp.array(a,jnp.float32);Y=np.abs(rng.normal(0,1e-3,(T,C,2)));Y2=Y.copy();Y2[t0]+=.05
+Z=lambda Y:(jnp.ones((T,C),bool),o(lp[:-1]),o(lp[1:]),o(np.minimum(lp[:-1],lp[1:])-.5),o(np.maximum(lp[:-1],lp[1:])+.5),jnp.ones((T,C)),.1*jnp.ones((T,C)),jnp.ones((T,C)),jnp.zeros((T,C,1)),o(Y));g=lambda Y:np.asarray(core.run(p,cfg,core.start(p,cfg,C),Z(Y))[1]);a,b=g(Y),g(Y2);d=np.abs(a-b).max((1,2));ok=d[:t0+1].max()==0 and d[t0+1:].max()>0;print('fragility','same or earlier',d[:t0+1].max(),'| later',d[t0+1:].max(),'OK' if ok else 'LEAK');bad+=['fragility']*(not ok);sys.exit(bool(bad))

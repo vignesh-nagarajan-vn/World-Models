@@ -50,10 +50,14 @@ def stop(u,G):
 for _ in range(300):
     h=np.sort(rng.uniform(0,1,40));mt=rng.dirichlet(np.ones(40));mh=np.clip(mt+rng.normal(0,.004,40),0,None);L=rng.uniform(.3,2.);G=lambda m:(lambda D:L*m[h<=D+1e-12].sum());e=L*np.abs(np.cumsum(mt-mh)).max();u=rng.uniform(0,.5);a,b_,c_=stop(u-e,G(mh)),stop(u,G(mt)),stop(u+e,G(mh));ok&=(a<=b_+1e-9)and(b_<=c_+1e-9);ex=max(ex,c_-a)
 check('4  the true cascade ends between the modelled ones at shocks -e and +e',ok,f'widest interval {ex:.2f}, so near a wall the bracket is honest but wide')
+# 5
+a=.3;xi=3.;x=xi;pr=1.;seen=0;ok=True
+for t in range(200): o=rng.uniform(0,.05);yy=x*o;x=x/((a+yy)/(a+o));pr*=a/(a+yy);seen+=yy;ok&=np.isclose(x-1,(xi-1)*pr) and abs(x-1)<=abs(xi-1)/(1+seen/a)+1e-12
+check('5  corrections shrink the error by the product a/(a+y), within the stated rate',ok,f'a crowd three times too large is off by {100*(x-1):.2f}% after 200 small failures')
 # the trained layer itself against a brute-force crowd
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../ml-contributions/fragility-memory'))
 import jax,jax.numpy as jnp,core
-cfg=core.Cfg(W=.01,G=100,KN=10,dmin=.02,dmax=.9,ne=0,flags=('certain','noadapt','flat'));par=core.init(cfg,1);par['k']=jnp.array(rng.normal(0,1,(2,10)),jnp.float32);par['h']=jnp.full((2,10),-4.);par['hv']=jnp.full((2,10),-30.);KP=np.asarray(core.kernel(par,cfg))[0];leave=1-np.exp(-float(core.sp(-4.)));T=300;N=400000
+cfg=core.Cfg(W=.01,G=100,KN=10,dmin=.02,dmax=.9,ne=0,flags=('certain','noadapt','flat','noassim'));par=core.init(cfg,1);par['k']=jnp.array(rng.normal(0,1,(2,10)),jnp.float32);par['h']=jnp.full((2,10),-4.);par['hv']=jnp.full((2,10),-30.);KP=np.asarray(core.kernel(par,cfg))[0];leave=1-np.exp(-float(core.sp(-4.)));T=300;N=400000
 u=np.r_[500.5,500.5+np.cumsum(rng.integers(-3,4,T)+rng.integers(-1,2,T)*rng.integers(0,8,T))];lo=np.minimum(u[:-1],u[1:])-rng.integers(0,3,T)-.5+1e-3;hi=np.maximum(u[:-1],u[1:])+rng.integers(0,3,T)+.5-1e-3
 one=lambda a:jnp.array(a,jnp.float32)[:,None];Z=(jnp.ones((T,1),bool),one(u[:-1]),one(u[1:]),one(lo),one(hi),one(np.ones(T)),one(np.zeros(T)),one(np.ones(T)),jnp.zeros((T,1,1)),jnp.zeros((T,1,2)))
 st=(jnp.array(KP,jnp.float32)[None],jnp.zeros((1,2,2)));_,o=core.run(par,cfg,st,Z);o=np.asarray(o)[:,0]

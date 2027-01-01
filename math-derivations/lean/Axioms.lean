@@ -74,3 +74,6 @@ open BackwardError ShockMatching
 #print axioms FragilityMemory.calm_to_crash
 #print axioms FragilityMemory.feedback_bracket
 #print axioms FragilityMemory.calm_to_cascade
+#print axioms FragilityMemory.correction_step
+#print axioms FragilityMemory.correction_product
+#print axioms FragilityMemory.correction_rate

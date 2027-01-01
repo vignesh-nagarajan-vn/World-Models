@@ -65,7 +65,7 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 
 ## Fragility memory
 
-**Status, 2027-01-01:** all 16 statements compile, with no `sorry` and no axioms beyond the standard three. They were compiled file by file, not with a full `lake build`.
+**Status, 2027-01-01:** all 19 statements compile, with no `sorry` and no axioms beyond the standard three. They were compiled file by file, not with a full `lake build`.
 
 | Paper | Lean name | File |
 | --- | --- | --- |
@@ -77,9 +77,11 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 | 3c, identification and stability of the kernel | `staircase_unique`, `staircase_stable` | `FragilityMemory/Calm.lean` |
 | 3, calm to crash | `transfer`, `calm_to_crash` | `FragilityMemory/Calm.lean` |
 | 4, with feedback | `feedback_bracket`, `calm_to_cascade` | `FragilityMemory/Feedback.lean` |
+| 5, the correction step and its rate | `correction_step`, `correction_product`, `correction_rate` | `FragilityMemory/Correct.lean` |
 
 **What Lean does not check here.**
 
 - Theorem 1: the special case with increments of the kernel at the running drawdown. It is checked numerically.
 - Theorem 3: that real failure probabilities are known. On exchange data they grow with speed, and that law is extrapolated.
+- Theorem 5: the fading of the correction with distance, and noise in what is seen.
 - That the code implements the layer. A simulated crowd of 400,000 agents matches it step by step in `../fragility_memory_checks.py`.

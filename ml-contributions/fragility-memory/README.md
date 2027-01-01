@@ -14,5 +14,8 @@
 | `rivals.py`, `trees.py` | GRU, state-space model, transformer, First Passage Attention, Preisach relays, a memoryless network, gradient boosting, log-linear regression. Same inputs |
 | `unseen.py` | The same trained models on contracts nobody trained on |
 | `chain_data.py`, `chain.py` | MakerDAO and Liquity: infer the hidden liquidation map from daily totals, compare it with the true one |
+| `leak_check.py` | No model may see the step it predicts |
 | `calm_range.py` | How much of a crash lies inside the calm training range |
+| `chain_score.py` | The on-chain benchmark in dollars: how much debt a given fall would liquidate |
 | `summarize.py` | Scores, day-block intervals, comparisons |
+| `protocol.json`, `freeze.py`, `queue_test.py` | The frozen protocol, its check, the test runs |
