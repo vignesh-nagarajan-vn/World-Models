@@ -48,8 +48,11 @@ flowchart LR
 | Claim | Support |
 | --- | --- |
 | A conserved population as the state of a trained recurrent layer is new | About 65 arXiv queries and three web searches, 2027-01-01. Closest: First Passage Attention, arXiv:2610.22714 |
-| Calm data bound the error in a crash | Theorem 3, Lean. Given the failure probabilities |
-| Trained on calm hours, it beats rivals trained on crashes | Two frozen tests on real liquidations |
+| Calm data bound the error in a crash | Theorem 3, Lean. Given the failure probabilities. A third of the crash volume lies outside the range it covers, and most of it at speeds no calm hour reached |
+| Trained on calm hours, it beats rivals trained on crashes | Two frozen tests on real liquidations: 0.70 against 0.65, and 0.87 against 0.81 |
+| It carries over to contracts nobody trained on | 0.59 against 0.44 (interval touches zero), and 0.85 against 0.64 |
+| Only this layer extrapolates from calm to crash | **Not claimed.** First Passage Attention gets the total about as right. Ours is better at which contract and when |
+| Spending each memory once matters in practice | **Not shown.** Keeping failed agents in the crowd changes nothing in these data |
 | It infers the true hidden crowd in dollars | **Failed on the test.** Reported as such |
 
 Not claimed: running extrema as memory, threshold models, liquidation maps, mean-field cascades. All are cited.
