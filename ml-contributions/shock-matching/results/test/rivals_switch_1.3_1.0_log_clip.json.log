@@ -1,0 +1,1 @@
+switch 1.3 shift log_clip   lr 0.004 clean 0.0347 ±0.0020 noisy 0.1135 behav 0.574 spike 17 52s
