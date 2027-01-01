@@ -4,7 +4,7 @@
 
 \paragraph{State.} For each side (agents hurt by falls, agents hurt by rises) the hidden state is a measure $M_t(\ell)\ge 0$ over signal levels $\ell$: the share of $B_t$ held by agents who fail at $\ell$. Distance to failure is $|u_t-\ell|$. In code the state is a histogram on a grid that moves with the signal.
 
-\paragraph{One step.} Six operations, in order.
+\paragraph{One step.} Six operations, in order (Figure~\ref{fig:layer}).
 \begin{enumerate}
 \item \textbf{Read.} The signal crosses a set $C_t$ of levels. The layer predicts
 \begin{equation}o_t=\pi_t\,m_t,\qquad m_t=\textstyle\sum_{\ell\in C_t}M_t(\ell).\label{eq:read}\end{equation}
@@ -13,7 +13,7 @@
 \begin{equation}\Big(\frac{a+y_t}{a+o_t}\Big)^{e^{-d(\ell)/r}},\label{eq:correct}\end{equation}
 where $d(\ell)$ is the distance beyond the level reached. Fewer failures than expected mean fewer people just below as well.
 \item \textbf{Decay.} Survivors leave quietly, at a rate that depends on distance, per unit of time and per unit of trading.
-\item \textbf{Move.} The signal moves, and every distance changes with it. Nothing is learned here.
+\item \textbf{Move.} The signal moves, and every distance changes with it. Agents who were crossed, did not fail, and now stand on the wrong side have stepped aside. They leave the state and come back through the next operation. Nothing is learned here.
 \item \textbf{Write.} New mass enters so that the state adds up to the observed total. A learned kernel $K$ places it over distances.
 \end{enumerate}
 
