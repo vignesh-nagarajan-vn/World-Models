@@ -4,6 +4,8 @@ The model, data, and experiment work the paper needs, with its status. The plan 
 
 Last updated: 2026-12-21.
 
+**Proposals outside the budget:** [`backward-error-bench/`](backward-error-bench/README.md) (2026-12-31) and [`shock-matching/`](shock-matching/README.md) (2027-01-01). Neither is agreed by the authors.
+
 ## What ICML needs from this work
 
 The target is the ICML 2027 main track: 8 pages, double-blind, abstract due January 14 and full paper January 22, 2027 (AoE). That sets the bar.
