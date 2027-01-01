@@ -48,6 +48,8 @@ Of 11 predictions for the first tests, 6 held. Of 4 for the second, 3 held. All 
 | `unseen.py`, `hole_test.py`, `trees_more.py` | The same fitted models on contracts nobody trained on, and on the second test |
 | `chain_data.py`, `chain.py`, `chain_score.py` | MakerDAO and Liquity: infer the hidden liquidation map from daily totals, compare it with the true one in dollars |
 | `leak_check.py`, `calm_range.py` | No model may see the step it predicts. How much of a crash lies inside the calm range |
+| `stress.py`, `stress_table.py` | The saved models scored again with the running hour hidden, and its intervals (`results/hidden/scores.json`). This is the fair stress test, and it replaces the claims above |
+| `hl_extract.py`, `hl_steps.py`, `hl_census.py` | Hyperliquid, a second exchange whose record names the trader of every fill: complete liquidations, model steps, and the real crowd by distance from entry. In development on 2025; 2026 is the sealed test, and its liquidations are not read before a protocol is frozen |
 | `summarize.py`, `rescore.py`, `hole_score.py` | Scores and intervals: first test as frozen, first test corrected, second test |
 | `after_checks.py` | Checks added after scoring: resampling, offsets, start date, listing days, extra seeds |
 | `paper_tables.py`, `figs.py` | Every number, table and figure of the draft |
