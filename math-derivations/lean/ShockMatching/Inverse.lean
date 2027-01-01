@@ -111,4 +111,17 @@ theorem reaches_is_least_equilibrium (N : ℕ) (h q : ℕ → ℝ) (L u : ℝ) (
     have := mul_le_mul_of_nonneg_left (sum_le_sum_of_subset_of_nonneg sub (fun m _ _ => hq m)) hL
     linarith
 
+/-- Signed distance from zero to the interval `[a, b]` of shock shifts that explain an outcome. -/
+noncomputable def signedDistance (a b : ℝ) : ℝ := max a 0 + min b 0
+
+/-- Theorem 3 for plateaus: if both ends of the explaining interval move by at most `ω`, so does the residual. -/
+theorem signedDistance_lipschitz {a b a' b' ω : ℝ} (hab : a ≤ b) (hab' : a' ≤ b')
+    (ha : |a - a'| ≤ ω) (hb : |b - b'| ≤ ω) : |signedDistance a b - signedDistance a' b'| ≤ ω := by
+  have h1 := abs_le.1 ha
+  have h2 := abs_le.1 hb
+  unfold signedDistance
+  rcases max_cases a 0 with ⟨e1, _⟩ | ⟨e1, _⟩ <;> rcases min_cases b 0 with ⟨e2, _⟩ | ⟨e2, _⟩ <;>
+    rcases max_cases a' 0 with ⟨e3, _⟩ | ⟨e3, _⟩ <;> rcases min_cases b' 0 with ⟨e4, _⟩ | ⟨e4, _⟩ <;>
+    rw [e1, e2, e3, e4, abs_le] <;> constructor <;> linarith
+
 end ShockMatching

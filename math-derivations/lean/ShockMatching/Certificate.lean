@@ -15,18 +15,19 @@ theorem certificate_covers {f : ℝ → ℝ} (hf : Monotone f) {u v y r : ℝ} (
   exact ⟨hy ▸ hf (by linarith), hy ▸ hf (by linarith)⟩
 
 /-- **Transfer.** Calibration contexts `i` and contexts `j` of any other regime share the law of the shock error, written as a
-bijection `σ` that preserves it. If the model's residual is within `ω` of that error in both regimes, every calibrated radius `r`
-covers, once enlarged by `2ω`, at least as many contexts in the new regime. Nothing is assumed about amplification. -/
+bijection `σ` that preserves it. In calibration the model's residual shows the shock error up to `ω` (this is where the truth has
+to increase strictly with the shock); in the new regime the residual is at most `ω` larger than the shock error. Then every
+calibrated radius `r`, once enlarged by `2ω`, covers at least as many contexts there. Nothing is assumed about amplification. -/
 theorem certificate_transfers {ι κ : Type*} [Fintype ι] [Fintype κ] (σ : ι ≃ κ) (xi v : ι → ℝ) (xi' v' : κ → ℝ)
-    {r ω : ℝ} (hσ : ∀ i, xi' (σ i) = xi i) (hv : ∀ i, |v i - xi i| ≤ ω) (hv' : ∀ j, |v' j - xi' j| ≤ ω)
+    {r ω : ℝ} (hσ : ∀ i, xi' (σ i) = xi i) (hv : ∀ i, |xi i| ≤ |v i| + ω) (hv' : ∀ j, |v' j| ≤ |xi' j| + ω)
     [DecidablePred fun i => |v i| ≤ r] [DecidablePred fun j => |v' j| ≤ r + 2 * ω] :
     Fintype.card {i // |v i| ≤ r} ≤ Fintype.card {j // |v' j| ≤ r + 2 * ω} := by
   refine Fintype.card_le_of_injective (fun i => ⟨σ i.1, ?_⟩) ?_
-  · have h1 := abs_le.1 (hv i.1)
-    have h2 := abs_le.1 (hv' (σ i.1))
-    have h3 := abs_le.1 i.2
+  · have h1 := hv i.1
+    have h2 := hv' (σ i.1)
+    have h3 := i.2
     rw [hσ] at h2
-    exact abs_le.2 ⟨by linarith, by linarith⟩
+    linarith
   · intro a b h
     exact Subtype.ext (σ.injective (Subtype.mk.inj h))
 

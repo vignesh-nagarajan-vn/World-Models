@@ -1,56 +1,77 @@
-\section{Why it works}\label{sec:theory}
+\section{Theory}\label{sec:theory}
 
-Proofs are in Appendix~\ref{app:proofs}. Theorems~\ref{thm:avg} to~\ref{thm:inverse} and the core of the others are machine-checked in Lean~4.
+Proofs are in Appendix~\ref{app:proofs}. The main inequality of every result is machine-checked in Lean~4. The appendix says what is not.
 
-\subsection{Gradients: the amplification cancels}
+\subsection{Gradients: one amplification cancels}
 
 Let $\rho_{t,j}=\partial_\theta F_{t,j}/\partial_cF_{t,j}$, the \emph{one-step ratio}: how much shock a parameter change is worth at step $t$.
 
 \begin{theorem}[The gradient is an average]\label{thm:avg}
-Under \textup{(M)}, for every horizon $T$ and every outcome with $s_\theta>0$,
+Let \textup{(M)} hold, and let $\partial_cF_{t,j}=0$ only where $\partial_\theta F_{t,j}=0$. For every horizon $T$ and every outcome with $s_\theta>0$,
 \[\frac{\partial_\theta y_\theta}{s_\theta}=\sum_{t<T}\sum_jw_{t,j}\,\rho_{t,j},\qquad w\ge0,\ \ \textstyle\sum w=1 .\]
-Under \textup{(P)} the gradient of \eqref{eq:loss} is therefore at most $\Lambda$, whatever the horizon and the Jacobians. The same holds when $x$ solves an equilibrium $x=g(x,c;\theta)$ with $(I-\partial_xg)^{-1}\ge0$.
+Under \textup{(P)} the gradient of \eqref{eq:loss} is at most $\Lambda$, whatever the horizon and the Jacobians. The same holds when $x$ solves an equilibrium $x=g(x,c;\theta)$ with $(I-\partial_xg)^{-1}\ge0$.
 \end{theorem}
 
 \emph{Idea.} Unrolled, both derivatives are sums over steps with the \emph{same} nonnegative factors: $\partial_\theta y=\sum_tG_t\,\partial_\theta F_t$ and $s=\sum_tG_t\,\partial_cF_t$. The products of Jacobians $G_t$ that make the first explode are in the second too.
 
-For a branching process with ratio $\lambda$, $x=\alpha u+\lambda x$, the ordinary gradients are $\partial_\alpha x=u/(1-\lambda)$ and $\partial_\lambda x=x/(1-\lambda)$. The shock gradients are $u/\alpha$ and $x/\alpha$. The multiplier is gone. What is left says what each error costs: a mistake in how cascades \emph{spread} counts $x/u$ times as much as a mistake in how they \emph{start}, where $x/u$ is the multiplier that occurred.
+\paragraph{Starting and spreading.} For a branching process $x=\alpha u+\lambda x$, the outcome gradients are $\partial_\alpha x=u/(1-\lambda)$ and $\partial_\lambda x=x/(1-\lambda)$. The shock gradients are $u/\alpha$ and $x/\alpha$. One factor $1/(1-\lambda)$ has cancelled from each. For $\alpha$, which governs how a cascade \emph{starts}, nothing is left. For $\lambda$, which governs how it \emph{spreads}, the size $x$ of the cascade stays, and it sits inside $\Lambda$. This asymmetry decides how much there is to gain (Corollary~\ref{cor:spread}).
 
 \begin{proposition}[Without order]\label{prop:maj}
-For Jacobians of any sign, let $m$ be the sensitivity of the majorant system, $m_{t+1}=|\partial_xF_t|\,m_t+|\partial_cF_t|$. Then $|\partial_\theta y|\le\Lambda\,m$. Dividing instead by the standard deviation $p$ of outcomes under independent shocks, as a Kalman-type likelihood does, gives only $|\partial_\theta y|\le\Lambda\sqrt T\,p$, and $\sqrt T$ is attained.
+For Jacobians of any sign, let $m$ be the sensitivity of the majorant system, $m_{t+1}=|\partial_xF_t|\,m_t+|\partial_cF_t|$, read out with $|\nabla h|$. Under \textup{(P)}, $|\partial_\theta y|\le\Lambda\,m$. Let $p$ be the standard deviation of outcomes under unit shocks drawn independently at each step, as in a Kalman-type likelihood. For a scalar ordered system $|\partial_\theta y|\le\Lambda\sqrt T\,p$, and $\sqrt T$ is attained.
 \end{proposition}
 
-\subsection{Jumps: the loss has none}
+\subsection{Jumps: the exact residual has none}
 
 \begin{theorem}[Continuity through tipping points]\label{thm:lip}
-Suppose a change $\theta\to\theta'$ moves every step by at most a shock shift of $\omega$. Under \textup{(M)}, $|v_\theta(u,y)-v_{\theta'}(u,y)|\le\omega$ for every outcome and horizon, however discontinuous the responses. The error $|y_\theta-y|$ can change by the full height of a jump for any $\omega>0$.
+Suppose a change $\theta\to\theta'$ moves every step by at most a shock shift of $\omega$. Under \textup{(M)}, $v_\theta(u,y)$ and $v_{\theta'}(u,y)$ are both infinite or at most $\omega$ apart, for every outcome and horizon, however discontinuous the responses. The outcome error can change by the full height of a jump for any $\omega>0$.
 \end{theorem}
+Order-preserving maps that commute with shifts are nonexpansive \citep{crandall1980some}. This is that fact for generalised inverses. The linearised loss \eqref{eq:loss} does not inherit it: it can still jump where $s_\theta$ does.
 
 \begin{theorem}[Cascades without simulation]\label{thm:inverse}
-Agents sorted by threshold $h_0\le h_1\le\dots$ sell $q_i\ge0$ each when the drop $u+L\cdot(\text{sales})$ reaches $h_i$. Let $Q_i=\sum_{j<i}q_j$. The cascade from shock $u$ contains the first $k$ agents if and only if
+Agents sorted by threshold $h_0\le h_1\le\dots$ sell $q_i\ge0$ each when the drop $u+L\cdot(\text{sales})$ reaches $h_i$, with $L\ge0$. Let $Q_i=\sum_{j<i}q_j$. The cascade from shock $u$ contains the first $k$ agents if and only if
 \[u\ \ge\ b_k:=\max_{i<k}\,(h_i-LQ_i).\]
 \end{theorem}
-So $b_k$, a sort and a running maximum, is the shock that explains $k$ sales. Its derivative is exact: one on the threshold of the agent who sets the maximum, $-Q_i$ on $L$. Differentiating the simulated outcome in the thresholds gives zero almost everywhere.
+So $b_k$, a sort and a running maximum, is the smallest shock that makes at least $k$ agents sell. Where the maximum is unique its derivative is exact: one on the threshold that sets it, $-Q_i$ on $L$. The simulated outcome has derivative zero in the thresholds almost everywhere.
 
-\subsection{Statistics: the weights are the efficient ones}
+\subsection{Guarantees: the training loss bounds the outcome error}
+
+\begin{theorem}[From loss to outcome]\label{thm:mean}
+Given everything else in the context, let the shock have density at most $\bar p$, and let $y_\theta$ be increasing and absolutely continuous in it with range $R$. If $|y_\theta-\obs|\le R$, then
+\[\E\,|y_\theta-\obs|\ \le\ R\,\sqrt{\bar p\;\mathcal L(\theta)} .\]
+No horizon, slope or branching ratio enters, and the bound is attained.
+\end{theorem}
+\emph{Idea.} Cauchy--Schwarz, $\E|e|\le(\E\frac{|e|}{s})^{1/2}(\E|e|s)^{1/2}$, and the slope integrates to the range. Dividing by $s$ therefore does not hide large errors: a model can only be very sensitive at few shocks. The same argument, with constant $2R$, covers the exact residual and discrete cascades (Appendix~\ref{app:proofs}).
+
+\subsection{Statistics: when the weights matter}
 
 \begin{theorem}[Efficiency]\label{thm:eff}
-Let outcomes be $y_{\theta_0}(\xi)$, where the shock error $\xi$ has median zero and density $f(0)>0$ at zero given the context. Under standard regularity, shock matching has the smallest asymptotic variance among weighted absolute-error losses, $\frac1{4f(0)^2}\E[\bar\rho\bar\rho^\top]^{-1}$ with $\bar\rho=\partial_\theta y/s$. For a scalar parameter, plain absolute error is worse by the factor
+Let a scalar outcome be $y_{\theta_0}(u+\xi)$, where the shock error $\xi$ has median zero and the same density $f(0)>0$ at zero in every context. Under standard regularity, shock matching has the smallest asymptotic variance among weighted absolute-error losses, $\frac1{4f(0)^2}\E[\bar\rho\bar\rho^\top]^{-1}$ with $\bar\rho=\partial_\theta y/s$. For a scalar parameter, plain absolute error is worse by the factor
 \begin{equation}\label{eq:re}
 \mathrm{RE}=\frac{\E[s^2\bar\rho^2]\;\E[\bar\rho^2]}{\E[s\bar\rho^2]^2}\ \ge\ 1 .
 \end{equation}
 \end{theorem}
-The outcome's density at its median is $f(0)/s$, and weighting by that density is efficient for median regression \citep{newey1990efficient}. In general the weight has to be estimated, which is hard. Here the simulator computes it. RE has no upper limit: if $\lambda$ is uniform on $[0,1-\epsilon]$ then $\E[(1-\lambda)^{-2}]$ grows like $1/\epsilon$, so near criticality ordinary gradients have unbounded variance. \textbf{RE also says when not to expect a gain}: if all contexts amplify shocks equally, RE is one.
+The outcome's density at its median is $f(0)/s$, and weighting by that density is efficient for median regression \citep{newey1990efficient}. Usually the weight has to be estimated, which is hard. Here the simulator computes it.
 
-\subsection{Guarantees: a small loss is enough}
-
-\begin{theorem}[Training loss to outcome error]\label{thm:mean}
-Let the shock $u$ have density at most $\bar p$ and let $y_\theta$ be nondecreasing in $u$ with range $R$. If the truth is explained by shock residuals with $\E|v|\le\varepsilon$, then
-\[\E\,|y_\theta-y^{\mathrm{true}}|\ \le\ 2R\sqrt{\bar p\,\varepsilon}.\]
-No horizon, slope or branching ratio enters. One misplaced jump attains it.
-\end{theorem}
+\begin{corollary}[Starting against spreading]\label{cor:spread}
+In the branching process with fixed $u$ and $\lambda$ uniform on $[0,1-1/t]$, $\mathrm{RE}=t(1-1/t)^2/\log^2t$ for $\alpha$, which has no upper limit, and $\mathrm{RE}=\frac43\,\frac{t^2+t+1}{(t+1)^2}<\frac43$ for $\lambda$.
+\end{corollary}
+\textbf{This says when to expect a gain.} Near-critical examples carry no extra information about how cascades start, and an outcome loss drowns in them. They do carry information about how cascades spread, and there the outcome loss is nearly efficient. And if every context amplifies equally, RE is one.
 
 \begin{proposition}[Accurate one-step fits can be wrong]\label{prop:onestep}
-Let $x=\alpha u+\lambda x+e$, with $e$ a shock error uncorrelated with $u$. Least squares on this one-step equation returns $\lambda+(1-\lambda)\,\E e^2/(\alpha^2\E u^2+\E e^2)$ at any sample size.
+Let $x=\alpha u+\lambda x+e$ with known $\alpha$ and a shock error $e$ uncorrelated with $u$. Least squares of $x-\alpha u$ on $x$ returns $\lambda+(1-\lambda)\,\E e^2/(\alpha^2\E u^2+\E e^2)$ at any sample size.
 \end{proposition}
 The error moves the outcome, and the outcome is also the regressor: simultaneity bias \citep{haavelmo1943statistical}. In \eqref{eq:loss} the gradient is taken at the model's own rollout, which does not contain $e$.
+
+\subsection{A certificate for new regimes}
+
+\begin{theorem}[Coverage that changes regime]\label{thm:cert}
+Fix a trained model. Let $r$ be the $\lceil(1-\alpha)(n+1)\rceil$-th smallest $|v|$ among $n$ held-out outcomes, infinite if that rank exceeds $n$. For a new shock $u$ report $I=[y_\theta(u-r),\,y_\theta(u+r)]$, with one-sided limits at jumps. Then $I$ covers with probability at least $1-\alpha$ in the same regime.
+
+Let the truth be $y^*(u+\xi)$, with $\xi$ drawn from the same law in another regime. Let the model be within shock distance $\omega$ of it in both, and let $y^*$ increase strictly in the shock in the regime used for calibration. Then the interval for $r+2\omega$ covers in the other regime with probability at least $1-\alpha$, \emph{whatever the amplification there}.
+\end{theorem}
+The first part is split conformal prediction \citep{vovk2005algorithmic} with $|v|$ as the score, which order turns into an interval. The second follows from Theorem~\ref{thm:lip}. The distance $\omega$ is not observed, so in practice we report $r$ and \emph{measure} what is lost. The width of $I$ says when to trust a prediction: it is narrow where a plausible shock error cannot start a cascade, and wide where it can.
+
+\begin{theorem}[Exact rules against learned ones]\label{thm:hybrid}
+Let the true outcome be nondecreasing in the shock and jump by $J$. A surrogate that is $L$-Lipschitz in the shock has total error at least $J^2/(4L)$ around the jump, and a shock residual of at least $J/(2L)$ next to it. A model with the exact rules and behaviour within shock distance $\omega$ has shock residual at most $\omega$.
+\end{theorem}
+More data does not lower the surrogate's floor. Only a larger $L$ does. The hybrid's slope comes from the rules, so it has no such floor, and its behaviour has to be wrong by about $J/(4L)$ before the surrogate can win.

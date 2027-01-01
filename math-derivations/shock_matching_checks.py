@@ -34,7 +34,17 @@ for _ in range(2000):
     k=rng.integers(1,N+1);v=h[:k]-L*Q[:k];i=v.argmax();e=1e-7
     if k>1 and np.partition(v,-2)[-1]-np.partition(v,-2)[-2]>1e-5: f2+=abs((np.max(h[:k]-(L+e)*Q[:k])-v.max())/e+Q[i])>1e-5
 check('Theorem 4, closed form equals the simulated cascade, and its derivative is exact',f1+f2==0,f'{f1},{f2} failures')
-# Theorem 5: random step models and truths on uniform shocks; and the extremal case
+# Theorem 5: the loss we train bounds the mean outcome error
+worst=0
+for _ in range(3000):
+    n=400;w=rng.gamma(rng.choice([.1,1,5]),size=n)+1e-9;s=w/w.mean()*rng.uniform(.3,3);R=s.mean();q=rng.gamma(rng.choice([.5,2,20]),size=n);q/=q.mean();a=rng.random(n)
+    e=R*[a,(a<rng.random())*1.,(s>np.quantile(s,rng.random()))*1.,(s<np.quantile(s,rng.random()))*1.][rng.integers(4)];b=R*np.sqrt(q.max()*(q*e/s).mean());worst=max(worst,(q*e).mean()/b if b>0 else 0)
+check('Theorem 5, training loss bounds mean outcome error',worst<=1+1e-9,f'largest ratio {worst:.3f}; 1 is attained at constant slope')
+# Corollary 1: relative efficiency for the start and the spread parameter
+for t in(10.,1000.):
+    z=1/(1-np.linspace(0,1-1/t,4_000_001));E=lambda f:np.trapezoid(f,dx=1)/(f.size-1);re=lambda r:E(z**2*r**2)*E(r**2)/E(z*r**2)**2;a,b=re(z*0+1),re(z);ta,tb=t*(1-1/t)**2/np.log(t)**2,4/3*(t*t+t+1)/(t+1)**2
+    check(f'Corollary 1, t={t:.0f}',abs(a/ta-1)<1e-3 and abs(b/tb-1)<1e-3,f'start {a:.3f} against {ta:.3f}, spread {b:.4f} against {tb:.4f}')
+# Theorem 5 for the exact residual: random step models and truths on uniform shocks; and the extremal case
 ok=True;close=0;g=np.linspace(0,1,4001);du=g[1]
 def gen(M,N,g):
     """|v|: least shift with N(u) between M(u-v) and M(u+v), on a grid of a monotone step function M."""

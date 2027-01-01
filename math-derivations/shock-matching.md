@@ -1,6 +1,6 @@
 # Shock matching: training world models in the space of their shocks
 
-**Status, 2026-12-31: proposal, not agreed by the authors.** A training method for partly known world models, with the results that explain it. Numerical checks: [`shock_matching_checks.py`](shock_matching_checks.py). Lean proofs: [`lean/`](lean/README.md). Benchmarks: [`ml-contributions/shock-matching/`](../ml-contributions/shock-matching/README.md).
+**Status, 2027-01-01: proposal, not agreed by the authors.** A training method for partly known world models, with the results that explain it. An independent review on 2027-01-01 found errors in an earlier version of Theorems 1, 2, 3, 5, 6, 8 and 9. This version has the corrections. Numerical checks: [`shock_matching_checks.py`](shock_matching_checks.py). Lean proofs: [`lean/`](lean/README.md). Benchmarks: [`ml-contributions/shock-matching/`](../ml-contributions/shock-matching/README.md).
 
 ## The problem
 
@@ -21,7 +21,7 @@ $$\mathcal L(\theta)=\mathbb E\,\frac{|y_\theta-y^{\rm obs}|}{\operatorname{sg}(
 
 $x_{t+1}=F_t(x_t,c,\theta)$ with $x\in\mathbb R^n$, and an outcome $y=h(x_T)$ with $\nabla h\ge0$. The step combines known rules with learned parts.
 
-- **(M) Order.** $\partial_xF\ge0$ and $\partial_cF\ge0$. More shock never lowers any state. This holds for fire sales, contagion, epidemics, congestion and cooperative circuits.
+- **(M) Order.** $\partial_xF\ge0$ and $\partial_cF\ge0$. More shock never lowers any state. This holds for the fire sales, contagion, epidemic and cooperative systems used here, once learned responses are built to be monotone. Check it from the signs of the Jacobians.
 - **(P) Ports.** $|\partial_{\theta}F_j|\le\Lambda\,\partial_cF_j$ for every coordinate $j$. A learned part acts only where a shock can act. The designer meets it by choosing which inputs $c$ shifts.
 
 Write $\rho_{r,j}=\partial_\theta F_{r,j}/\partial_cF_{r,j}$ for the **one-step ratio**: how much shock a change in $\theta$ is worth at step $r$.
@@ -30,11 +30,11 @@ Write $\rho_{r,j}=\partial_\theta F_{r,j}/\partial_cF_{r,j}$ for the **one-step 
 
 ### Theorem 1. The gradient is an average
 
-Under (M), for every outcome and horizon,
+Under (M), and if $\partial_cF_j=0$ only where $\partial_\theta F_j=0$, for every outcome with $\partial_cy>0$ and every horizon,
 
 $$\frac{\partial_\theta y}{\partial_c y}=\sum_{r<T}\sum_j w_{r,j}\,\rho_{r,j},\qquad w\ge0,\quad\sum w=1.$$
 
-So under (P) the gradient of the shock loss is at most $\Lambda$, **at every horizon and every branching ratio**. It cannot explode, and it cannot vanish unless the one-step ratios cancel.
+So under (P) the gradient of the shock loss is at most $\Lambda$, **at every horizon**. $\Lambda$ can still contain the size of the cascade (see "Starting against spreading").
 
 **Proof.** Both sensitivities obey the same linear recursion, $a_{t+1}=J_ta_t+\partial_\theta F$ and $s_{t+1}=J_ts_t+\partial_cF$ with $J_t\ge0$. Unrolling gives $a_T=\sum_rG_r\,\partial_\theta F_r$ and $s_T=\sum_rG_r\,\partial_cF_r$ with the same $G_r\ge0$. Put $w_{r,j}=G_{r,j}\partial_cF_{r,j}/s_T$. $\square$
 
@@ -42,51 +42,62 @@ So under (P) the gradient of the shock loss is at most $\Lambda$, **at every hor
 
 ### Theorem 2. Without order
 
-Drop (M). Let $m_t$ be the response of the *majorant* system, $m_{t+1}=|J_t|m_t+|\partial_cF|$. Then $|\partial_\theta y|\le\Lambda m$. Dividing by $m$ bounds the gradient for any model. For monotone systems $m=s$. Otherwise the bound can be loose, and the gradient can vanish.
+Drop (M). Let $m_t$ be the response of the *majorant* system, $m_{t+1}=|J_t|m_t+|\partial_cF|$. Read it out with $|\nabla h|$. Then $|\partial_\theta y|\le\Lambda m$. Dividing by $m$ bounds the gradient for any model. For monotone systems $m=s$. Otherwise the bound can be loose, and the gradient can vanish.
 
-**The likelihood alternative is worse.** With an independent shock at each step, a Kalman-type likelihood divides by $p=(\sum_rg_r^2)^{1/2}$, where $g_r$ is the response to shock $r$. That leaves $|\partial_\theta y|\le\Lambda\sqrt T\,p$, and $\sqrt T$ is attained.
+**The likelihood alternative.** With an independent shock at each step, a Kalman-type likelihood divides by $p=(\sum_rg_r^2)^{1/2}$, where $g_r$ is the response to shock $r$. For a scalar ordered system that leaves $|\partial_\theta y|\le\Lambda\sqrt T\,p$, and $\sqrt T$ is attained. With several coordinates and mixed signs, shocks can cancel in the outcome while a parameter change does not, and no such bound holds. If shocks really are independent at each step, $1/p$ is the efficient weight.
 
-### Theorem 3. No jumps in the loss
+### Theorem 3. The exact residual has no jumps
 
-Let $v_\theta(u,y)$ be the exact shock residual: the response reaches $y$ just above $u+v$ and not below. If a change $\theta\to\theta'$ moves each step by a shock shift of at most $\omega$, then
+The shifts that explain an outcome $y$ form an interval from $v^-=\inf\{c:y_\theta(u+c)\ge y\}$ to $v^+=\sup\{c:y_\theta(u+c)\le y\}$. Let $v_\theta(u,y)$ be its signed distance from zero: zero if the model already gives $y$, infinite if no shift does. If a change $\theta\to\theta'$ moves each step by a shock shift of at most $\omega$, then both residuals are infinite or
 
 $$|v_\theta(u,y)-v_{\theta'}(u,y)|\le\omega$$
 
 for every outcome, at every horizon, through every discontinuity. For the outcome loss no such bound exists: it can move by a full jump $J$ for any $\omega>0$.
 
-**Proof.** The one-step shift lifts to whole rollouts by [Theorem A](backward-error.md), giving $y_\theta(u-\omega)\le y_{\theta'}(u)\le y_\theta(u+\omega)$. Invert both monotone responses. $\square$
+**Proof.** The one-step shift lifts to whole rollouts by [Theorem A](backward-error.md), giving $y_\theta(u-\omega)\le y_{\theta'}(u)\le y_\theta(u+\omega)$. So both ends of the interval move by at most $\omega$, and so does its distance from zero. $\square$
+
+**Not claimed for the loss we train.** $|y_\theta-y|/s_\theta$ linearises $|v|$ and can still jump where $s_\theta$ does.
 
 ### Theorem 4. Exact cascades can be trained without simulating them
 
-Agents $i=0,1,\dots$ sorted by threshold $h_i$ sell $q_i$ each once the drop reaches $h_i$. Impact is $L$, and $Q_i=\sum_{j<i}q_j$. The first $k$ agents all sell if and only if
+Agents $i=0,1,\dots$ sorted by threshold $h_i$ sell $q_i$ each once the drop reaches $h_i$. Impact is $L\ge0$, and $Q_i=\sum_{j<i}q_j$. The first $k$ agents all sell if and only if
 
 $$u\ \ge\ \max_{i<k}\,(h_i-LQ_i).$$
 
-The right side is the shock that explains an outcome of $k$ sales. It is a sort and a running maximum. Its derivative is exact: $1$ on the threshold of the one agent who set the maximum, $-Q_i$ on $L$. The derivative of the simulated outcome is zero almost everywhere.
+The right side is the smallest shock that makes at least $k$ agents sell. It is a sort and a running maximum. Where the maximum is unique its derivative is exact: $1$ on the threshold of the agent who set it, $-Q_i$ on $L$. The derivative of the simulated outcome is zero almost everywhere.
 
-### Theorem 5. Small shock loss, small outcome error
+### Theorem 5. The training loss bounds the outcome error
 
-Let $u$ have density at most $\bar p$, and let the model's outcome be monotone in $u$ with range $R$. If the truth is explained by shock residuals with mean $\mathbb E|v|=\varepsilon$, then
+Given everything else in the context, let the shock $u$ have density at most $\bar p$, and let $y_\theta$ be increasing and absolutely continuous in $u$ with range $R$. If $|y_\theta-y^{\rm obs}|\le R$, then
 
-$$\mathbb E\,|y_\theta-y^{\rm true}|\ \le\ 2R\sqrt{\bar p\,\varepsilon}.$$
+$$\mathbb E\,|y_\theta-y^{\rm obs}|\ \le\ R\sqrt{\bar p\,\mathcal L(\theta)}.$$
 
-No horizon, branching ratio or slope appears. The bound is attained by one misplaced jump.
+No horizon, branching ratio or slope appears. Dividing by $s$ does not hide large errors, because a model can only be very sensitive at few shocks.
 
-**Proof.** Fix a level $\ell$ that the model crosses at shock $a_\ell$. Model and truth lie on different sides of $\ell$ only if $|u-a_\ell|\le|v(u)|$. If this happens with probability $m$, then $\varepsilon\ge\mathbb E[|u-a_\ell|;\text{it happens}]\ge m^2/(4\bar p)$, because a density of at most $\bar p$ cannot put more mass closer to $a_\ell$. So $m\le2\sqrt{\bar p\varepsilon}$. Integrate over the $R$ levels. $\square$
+**Proof.** Let $e$ be the error. The slope integrates to at most the range, so $\mathbb E[|e|s]\le R\,\bar p\int s\,du\le R^2\bar p$. By Cauchy-Schwarz $\mathbb E|e|\le(\mathbb E[|e|/s])^{1/2}(\mathbb E[|e|s])^{1/2}$. $\square$ A uniform shock, constant slope and an error of $R$ everywhere attain it.
 
-This improves [Theorem C](backward-error.md), which needs the *largest* residual. Here the training loss itself is enough.
+**For the exact residual**, which covers discrete cascades, $\mathbb E|v|\le\varepsilon$ gives $\mathbb E|y_\theta-y^{\rm true}|\le2R\sqrt{\bar p\,\varepsilon}$ when the truth lies in the model's range. Fix a level $\ell$ that the model crosses at $a_\ell$. Model and truth lie on different sides only if $|u-a_\ell|\le|v(u)|$. If that has probability $m$, then $\varepsilon\ge m^2/(4\bar p)$. Integrate over levels. This is the usual comparison of Kolmogorov and Wasserstein distances (Ross 2011). A truth that is wrong exactly on an interval around one step attains it. That truth is not monotone; for a monotone one the constant is $\sqrt2$.
 
 ### Theorem 6. The weights are the efficient ones
 
-Suppose outcomes are $y_{\theta_0}(\xi)$ with a shock error $\xi$ of median zero and density $f(0)$ at zero. Among all weighted absolute-error losses, shock matching has the smallest asymptotic variance, $\frac1{4f(0)^2}\mathbb E[\bar\rho\bar\rho^\top]^{-1}$ with $\bar\rho=\partial_\theta y/\partial_cy$.
+Suppose a scalar outcome is $y_{\theta_0}(u+\xi)$ with a shock error $\xi$ of median zero and the same density $f(0)>0$ at zero in every context. Among all weighted absolute-error losses, shock matching has the smallest asymptotic variance, $\frac1{4f(0)^2}\mathbb E[\bar\rho\bar\rho^\top]^{-1}$ with $\bar\rho=\partial_\theta y/\partial_cy$.
 
 **Why.** The outcome's density at its median is $f(0)/s$, and weighting by that density is efficient for median regression (Newey and Powell 1990). This is their theorem. Ours is that the known rules give the weight for free.
 
-**The loss is unbounded.** Take $y=\alpha u/(1-\lambda)$ with $\lambda$ uniform on $[0,1-\epsilon]$. The second moment of the outcome gradient is $1/\epsilon-1$, up to a constant. As $\epsilon\to0$ it diverges, and the outcome-loss estimator loses its $\sqrt n$ rate. The shock gradient stays at $u/\alpha$.
+**How much is lost.** For a scalar parameter plain absolute error is worse by $\mathrm{RE}=\mathbb E[s^2\bar\rho^2]\,\mathbb E[\bar\rho^2]/\mathbb E[s\bar\rho^2]^2$.
+
+**Corollary 1. Starting against spreading.** Take $x=\alpha u+\lambda x$ with fixed $u$ and $\lambda$ uniform on $[0,1-1/t]$.
+
+| Parameter | Governs | RE | As $t\to\infty$ |
+| --- | --- | --- | --- |
+| $\alpha$ | How a cascade starts | $t(1-1/t)^2/\log^2t$ | No limit |
+| $\lambda$ | How it spreads | $\frac43\frac{t^2+t+1}{(t+1)^2}$ | $4/3$ |
+
+Near-critical examples say nothing extra about how cascades start, and an outcome loss drowns in them. They do say a lot about how cascades spread, and there the outcome loss is nearly efficient.
 
 ### Theorem 7. Accurate one-step fits can be wrong
 
-Let $x=\alpha u+\lambda x+e$, where $e$ is noise in the shock. Fitting the one-step equation by least squares returns
+Let $x=\alpha u+\lambda x+e$, where $\alpha$ is known and $e$ is noise in the shock. Regressing $x-\alpha u$ on $x$ returns
 
 $$\hat\lambda=\lambda+(1-\lambda)\frac{\mathbb E e^2}{\alpha^2\mathbb Eu^2+\mathbb Ee^2},$$
 
@@ -99,22 +110,24 @@ Take held-out outcomes, compute their exact shock residuals $v_i$ (the shift at 
 $$I=\big[y_\theta(u-r),\;y_\theta(u+r)\big].$$
 
 - **Same regime.** $I$ covers with probability at least $1-\alpha$. This is split conformal prediction with $|v|$ as the score. Order makes the set of outcomes with $|v|\le r$ an interval.
-- **Any other regime.** Let the truth be $y^*(u+\xi)$, with $\xi$ of the same law in both regimes, and let the model be within shock distance $\omega$ of the truth in both. Then the interval for $r+2\omega$ covers with probability at least $1-\alpha$, whatever the amplification in the new regime.
+- **Any other regime.** Let the truth be $y^*(u+\xi)$, with $\xi$ of the same law in both regimes. Let the model be within shock distance $\omega$ of the truth in both, and let $y^*$ increase strictly with the shock in the calibration regime. Then the interval for $r+2\omega$ covers with probability at least $1-\alpha$, whatever the amplification in the new regime.
 
-**Why.** By Theorem 3, $|v-\xi|\le\omega$ in both regimes. So $|v|\le r$ in calibration implies $|\xi|\le r+\omega$, and $|\xi|\le r+\omega$ in the new regime implies $|v|\le r+2\omega$.
+**Why.** The shift $\xi$ explains the true outcome, so the true system's residual is at most $|\xi|$, and equal to it where $y^*$ increases strictly. By Theorem 3, $|\xi|\le|v|+\omega$ in calibration and $|v|\le|\xi|+\omega$ in the new regime.
+
+**What can go wrong.** On a plateau the calibrated residuals are zero while $\xi$ is not, so $r$ is too small. And $\omega$ is not observed: in practice we report $r$ and measure what is lost.
 
 A constant-width interval fails once amplification has grown enough. The width of $I$ is the certificate: it is narrow where the shock error cannot start a cascade and wide where it can.
 
 ### Theorem 9. Exact rules against a learned simulator
 
-Let the true outcome jump by $J$ at some shock. Let every surrogate be $L$-Lipschitz in the shock, as a network of bounded weights is.
+Let the true outcome be nondecreasing in the shock and jump by $J$. Let every surrogate be $L$-Lipschitz in the shock, as a network of bounded weights is.
 
 - Any such surrogate has an outcome that is wrong by at least $J^2/(4L)$ in total over the shocks around the jump, and an exact shock residual of at least $J/(2L)$ somewhere.
 - A model with the exact rules and behaviour within shock distance $\omega$ has shock residual at most $\omega$ everywhere, and it can jump.
 
-The two share everything but the rules. The first floor does not fall with more data. It falls only with $L$, which has to grow. Both floors are proved in [`backward-error.md`](backward-error.md) (Lean: `lipschitz_average_floor`, `radius_floor`).
+The surrogate's floor does not fall with more data, only with a larger $L$. The hybrid's slope comes from the rules, so it has no such floor. A threshold misplaced by $\omega$ costs it an outcome error of $J\omega$, so it wins while $\omega<J/(4L)$. Both floors are proved in [`backward-error.md`](backward-error.md) (Lean: `lipschitz_average_floor`, `radius_floor`).
 
-### Starting a cascade against spreading it
+### Starting against spreading
 
 In the same model, errors $\delta\alpha$ and $\delta\lambda$ move
 
@@ -123,9 +136,7 @@ In the same model, errors $\delta\alpha$ and $\delta\lambda$ move
 | the outcome | $\dfrac{u\,\delta\alpha+x\,\delta\lambda}{1-\lambda-\delta\lambda}$ |
 | the shock residual | $\dfrac{u\,\delta\alpha+x\,\delta\lambda}{\alpha+\delta\alpha}$ |
 
-The multiplier is gone from the second. A branching error costs $x/u$ times as much as a start error, where $x/u$ is the multiplier that *occurred*. Since $x=\alpha u/(1-\lambda)$, the outcome gradient in $\lambda$ grows like $(1-\lambda)^{-2}$ and the shock gradient like $(1-\lambda)^{-1}$, or stays bounded when the cascade is limited by what can be sold.
-
-**So the method removes the amplification, not the size of the event.** Its $\Lambda$ in Theorem 1 contains $x$.
+The outcome gradient in $\lambda$ grows like $(1-\lambda)^{-2}$. The shock gradient is $x/\alpha$, which grows like $(1-\lambda)^{-1}$ unless the cascade is limited by what can be sold. **One factor cancels, not both.** The method removes the amplification, not the size of the event.
 
 ## What it does not do
 
@@ -151,9 +162,11 @@ Searched on 2026-12-31: about 80 arXiv queries and several web searches, in mach
 | Bianchini et al., L4DC 2022 ([2112.06881](https://arxiv.org/abs/2112.06881)) | One-step error measured in inputs as well as outputs, near contact | One step, no rollout |
 | Newey and Powell 1990 | The efficient weight for median regression | **Theorem 6 is theirs.** Ours is that the simulator supplies the weight |
 | Haavelmo 1943 | Simultaneity bias | **Theorem 7 is his** |
+| Ross 2011 | Kolmogorov distance at most $\sqrt{2C\,W_1}$ under a density bound $C$ | The step behind Theorem 5 for the exact residual |
+| Lei et al. 2018 ([1604.04173](https://arxiv.org/abs/1604.04173)) | Conformal scores divided by a local scale | Our practical loss has that form as a score. The exact residual and the transfer do not appear there |
 | Crandall and Tartar 1980 | Order-preserving maps are nonexpansive | The tool behind Theorem 3 |
 | Gopakumar et al., ICML 2025 ([2502.04406](https://arxiv.org/abs/2502.04406)) | Conformal intervals from PDE residuals | The score is a violation of the equations, and the bounds stay in residual space. Ours is a shock, mapped back to outcomes |
 | Farzaneh et al. 2026 ([2601.20090](https://arxiv.org/abs/2601.20090)) | Conformal sets for counterfactuals by inferring exogenous noise | Same mechanism in a language-model setting; no order, no transfer |
 | Weak-constraint data assimilation, input-error identification | Explain data by the smallest input disturbance | They fit a disturbance per step. Theorem 2 shows what independent disturbances cost |
 
-**What may be claimed:** the loss, Theorems 1 to 4, Theorem 5 in this form, and the transfer part of Theorem 8. Each proof is short. The claim is the package and what it does, not hard mathematics.
+**What may be claimed:** the loss, Theorems 1 to 5 in this form, Corollary 1, and the transfer part of Theorem 8. Each proof is short. The claim is the package and what it does, not hard mathematics.
