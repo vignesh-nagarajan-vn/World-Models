@@ -1,0 +1,18 @@
+{
+ "frozen": "2027-01-01 16:30 UTC, before any model of the second version was applied to this exchange and before the sealed 2026 test was scored",
+ "status": "An addition to protocol_hidden.json. It is not part of the sealed test.",
+ "question": "Does a model fitted on one exchange carry over to another one, with the hour hidden and nothing refitted?",
+ "models": "The models of protocol_hidden.json, folder main, fitted on Hyperliquid from 2025-05-25 to 2025-12-31. Trees and log-linear regression likewise.",
+ "data": {
+  "T1": "Binance coin-margined perpetual contracts, 2024-06-10 to 2024-10-14 (the file of the first version's first test, after the hole in the archive)",
+  "T2": "The same contracts, 2024-03-10 to 2024-06-08, open interest filled from the sister market (the file of its second test)"
+ },
+ "what_was_seen": "Both files were scored with the first version of the layer and its rivals, and their results shaped the second version in general terms: predict the hour blind. No setting of the second version was chosen on them.",
+ "known_difference": "The Binance record lists at most one liquidation order per contract and second, so its amounts are too low. A model must find the level from the liquidations it sees.",
+ "metric": "As in protocol_hidden.json: falls and rises over 4%.",
+ "predictions": {
+  "X1": "T1 and T2, falls: ours all is at least as good as the best rival in either mode, mean of the two scores (point estimate).",
+  "X2": "T1 and T2, rises: the same."
+ },
+ "rule": "Run once after the sealed test. Reported whatever it shows."
+}
