@@ -1,0 +1,1 @@
+contagion 1.6 output mae_clip   lr 0.016 clean 0.0435 ±0.0016 noisy 0.3047 behav 0.133 spike 6 178s
