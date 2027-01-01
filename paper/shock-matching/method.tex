@@ -1,0 +1,20 @@
+\section{Shock matching}\label{sec:method}
+
+\paragraph{Setting.} A system evolves as $x_{t+1}=F_t(x_t,c;\theta)$ with state $x_t\in\R^n$. The scalar $c$ shifts its exogenous shocks: a price drop, imported infections, an input current. Known rules and learned parts are both inside $F_t$. We observe outcomes $y=h(x_T)$, not the states or the agents' decisions. Write $y_\theta(c)$ for the model's outcome.
+
+\begin{itemize}
+\item[\textbf{(M)}] \emph{Order.} $\partial_xF_t\ge0$, $\partial_cF_t\ge0$ and $\nabla h\ge0$, entrywise. More shock never lowers a state.
+\item[\textbf{(P)}] \emph{Ports.} $|\partial_{\theta}F_{t,j}|\le\Lambda\,\partial_cF_{t,j}$ in every coordinate $j$. Learned parts act where shocks can act.
+\end{itemize}
+
+(M) holds for fire sales, contagion, epidemics, and cooperative neural and gene circuits. It is a property of the known rules, so it can be checked. (P) is a choice: $c$ can be made to shift every input that a learned part feeds.
+
+\paragraph{The loss.} We ask how much the shock would have to change for the model to be right. To first order that is the error divided by the model's own sensitivity to the shock:
+\begin{equation}\label{eq:loss}
+\mathcal L(\theta)=\E\left[\frac{|y_\theta-\obs|}{\sg(s_\theta)}\right],\qquad s_\theta=\frac{\partial y_\theta}{\partial c}\Big|_{c=0},
+\end{equation}
+where $\sg$ stops the gradient. The sensitivity $s_\theta$ is one forward-mode derivative of the rollout. In JAX the method is
+\begin{center}\small\ttfamily y, s = jvp(rollout, (0.,), (1.,))\\ loss = abs(y - y\_obs) / stop\_gradient(s)\end{center}
+There is nothing to tune. Several outcomes are handled one by one.
+
+\paragraph{Exact cascades.} When finitely many agents act all-or-nothing, $y_\theta$ is piecewise constant and $s_\theta=0$ almost everywhere. We then use the exact shock residual $v_\theta(u,y)$: the shift of the shock $u$ at which the model's outcome reaches $y$. For threshold cascades it has a closed form (Theorem~\ref{thm:inverse}), so training needs \emph{no simulation}.

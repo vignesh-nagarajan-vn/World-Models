@@ -31,7 +31,7 @@ def day(d,out):
     f=f'{out}/{d}.parquet'
     if os.path.exists(f): return d,-1,0
     x=get(f'{B}?list-type=2&prefix=v1.0/eth/logs/date={d}/').decode(); tabs=[];rd=0
-    ks=re.findall('<Key>(.*?)</Key>',x);ns=[int(v) for v in re.findall('<Size>(\\d+)',x)]
+    ks=re.findall('<Key>(.*?)</Key>',x);ns=[int(v) for v in re.findall('<Size>(\\d+)',x)];ks,ns=zip(*[(k,n) for k,n in zip(ks,ns) if n]) if any(ns) else ((),())   # some days list an empty folder
     if not ks: return d,None,0
     with ThreadPoolExecutor(8) as ex:
         for k,n in zip(ks,ns):

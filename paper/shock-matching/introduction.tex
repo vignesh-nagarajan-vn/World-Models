@@ -1,0 +1,16 @@
+\section{Introduction}
+
+Many systems we want world models of are partly known. The rules of a lending market are code. The bookkeeping of an epidemic is arithmetic. What we do not know is how the agents inside behave, and usually we see only outcomes: how far prices fell, how many were infected. The natural plan is to put a network where the behaviour goes, roll the system out, and train on the outcome \citep{chopra2023differentiable,urzua2026multiagent}.
+
+Near a tipping point this fails. A small change in behaviour can turn a contained shock into a collapse. The gradient of the outcome then contains the system's own amplification, a product of Jacobians or a factor $1/(1-\lambda)$ in a cascade with branching ratio $\lambda$. A few near-critical examples dominate training, and at the tipping point the loss itself jumps. Clipping hides the symptom. It does not say how much each example should count.
+
+\textbf{We change the question.} Instead of asking how wrong the outcome is, we ask \emph{how much larger or smaller the shock would have had to be for the model to be right}. If a model predicts a 31\% fall and the market fell 40\%, and near this state a one-point larger shock adds nine points, then the model was wrong by one point of shock. This number is well behaved exactly where the outcome is not.
+
+To first order it is the outcome error divided by the model's own sensitivity to the shock, which one forward derivative provides. We call training with it \emph{shock matching}. It is a two-line change with nothing to tune. Our contributions:
+
+\begin{itemize}
+\item \textbf{The amplification cancels.} If more shock never lowers a state, the gradient of the shock loss is a weighted \emph{average} of one-step ratios, at every horizon and branching ratio (Theorem~\ref{thm:avg}). It stays continuous through jumps (Theorem~\ref{thm:lip}).
+\item \textbf{Exact cascades become trainable.} For discrete threshold cascades, where autodiff returns zero, the explaining shock is a sort and a running maximum (Theorem~\ref{thm:inverse}). Training needs no simulation.
+\item \textbf{The weights are optimal, and the theory says when they matter.} Shock matching is the efficient absolute-error loss when errors act through the shock. A single number, RE, predicts the gain from the spread of amplification (Theorem~\ref{thm:eff}). A small average loss bounds the average outcome error with no horizon in the bound (Theorem~\ref{thm:mean}).
+\item \textbf{Tests that could have failed.} \INTROTESTS
+\end{itemize}

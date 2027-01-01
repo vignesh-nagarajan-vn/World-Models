@@ -1,6 +1,7 @@
 import BackwardError
+import ShockMatching
 
-open BackwardError
+open BackwardError ShockMatching
 
 #print axioms roll_bracket
 #print axioms roll_mono
@@ -30,3 +31,24 @@ open BackwardError
 #print axioms lipschitz_average_floor
 #print axioms radius_floor
 #print axioms drop_le
+#print axioms ShockMatching.averaging
+#print axioms ShockMatching.gradient_bound
+#print axioms ShockMatching.majorant_bound
+#print axioms ShockMatching.equilibrium_bound
+#print axioms ShockMatching.independent_noise_factor
+#print axioms ShockMatching.independent_noise_factor_tight
+#print axioms ShockMatching.rollout_gradient
+#print axioms ShockMatching.residual_lipschitz
+#print axioms ShockMatching.output_loss_jumps
+#print axioms ShockMatching.breach_shock
+#print axioms ShockMatching.reaches_is_least_equilibrium
+#print axioms ShockMatching.tent_integral_le
+#print axioms ShockMatching.wrong_side_length
+#print axioms ShockMatching.wrong_side_length_tight
+#print axioms ShockMatching.shock_weights_optimal
+#print axioms ShockMatching.forward_second_moment
+#print axioms ShockMatching.channels
+#print axioms ShockMatching.one_step_bias
+#print axioms ShockMatching.certificate_covers
+#print axioms ShockMatching.certificate_transfers
+#print axioms ShockMatching.constant_width_fails
