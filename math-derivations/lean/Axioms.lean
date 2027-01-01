@@ -55,4 +55,5 @@ open BackwardError ShockMatching
 #print axioms ShockMatching.signedDistance_lipschitz
 #print axioms ShockMatching.loss_bounds_outcome
 #print axioms ShockMatching.spread_gain_bounded
+#print axioms ShockMatching.gain_unbounded
 #print axioms BackwardError.roll_bracket
