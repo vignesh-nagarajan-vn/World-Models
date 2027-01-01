@@ -1,0 +1,19 @@
+{
+ "gru": {"all": "lr .012, 12 passes", "calm": "lr .0015, 12 passes", "grid": "development score on falls over 4%, contracts of the fit, learning rates .0005, .0015, .004, .012"},
+ "ssm": {"all": "lr .0015, 12 passes", "calm": "lr .0015, 12 passes", "grid": "the same"},
+ "nomem": "lr .004, 12 passes",
+ "transformer": "lr .001 (tried: .001, .004), 3 passes",
+ "fpa": "lr .001, as the transformer, 3 passes. Its development run had not finished when this was written",
+ "short": "GRU lr .004, 12 passes. State-space model lr .0015, 48 passes. Each is the better of two settings on development",
+ "development": [
+  "Fit to 30 September 2025, scored October to December 2025, falls over 4%: ours calm .87, ours all .88 (three seeds), best rival trained on calm hours .82 (GRU), on all hours .84 (state-space model).",
+  "The same on 47 contracts never fitted: ours calm .80, ours all .83, GRU .71 and .78 to .84 by learning rate, state-space model .70 and .80 to .83.",
+  "Rises over 4%: ours .22 to .29, trees .17, every sequence model below zero.",
+  "One month of training: ours calm .88, GRU .76, state-space model .81. Twelve-hour paths: ours .83, GRU .81.",
+  "Ablations, falls, contracts of the fit: full .878, crowd redrawn .827, no speed law .645, level not learned .850, no evidence cap .874, no correction .876.",
+  "An option with a market-wide level was dropped: it let a model see liquidations of the hidden hour and of later dates, because steps of different contracts are not aligned in time. Scores with it are void.",
+  "A compartment for survivors and a second, faster level were tried and dropped.",
+  "The hidden crowd does not follow the real one: rank correlation with the share of longs under water .40 to .48, against .58 for the price move of the last four days. No claim is made that the state can be read.",
+  "10 October 2025 holds most of the liquidations of the development period."
+ ]
+}
