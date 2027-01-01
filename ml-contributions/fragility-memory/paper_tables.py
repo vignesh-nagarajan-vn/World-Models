@@ -1,13 +1,15 @@
-"""Every number, table and figure of paper/fragility-memory.   paper_tables.py SUMMARY.json CHAIN_SCORE.json CALM_RANGE.json LEAK_FREE_DEV_SUMMARY.json
-SUMMARY is written by summarize.py and CHAIN_SCORE by chain_score.py, both on the test runs."""
+"""Every number and table of paper/fragility-memory.   paper_tables.py FROZEN.json CORRECTED.json SECOND.json CHAIN_SCORE.json CALM_RANGE.json
+FROZEN: summarize.py on the first test, as the protocol says. CORRECTED: rescore.py, without the hour after each hole in the archive.
+SECOND: hole_score.py on the second test. CHAIN_SCORE: chain_score.py. Prints every prediction with its outcome."""
 import sys,json,os
-P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../paper/fragility-memory/');S,CS,CR=(json.load(open(a)) for a in sys.argv[1:4])
+P=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../paper/fragility-memory/');FR,S,H2,CS,CR=(json.load(open(a)) for a in sys.argv[1:6]);S1=S;HERE=os.path.dirname(os.path.abspath(__file__))
 NM={'fragility':'Fragility memory','gru':'GRU','ssm':'State-space model','transformer':'Transformer','fpa':'First Passage Attention','preisach':'Preisach relays','nomem':'No memory','gbm':'Boosted trees','loglinear':'Log-linear','mean':'Average training map$^\\dagger$'}
 AB={'fragility':'Full layer','fragility-fresh':'Crowd redrawn every step','fragility-noassim':'No correction','fragility-noadapt':'No rate update','fragility-noassim-noadapt':'Neither','fragility-norush':'No speed law','fragility-heatmap':'Industry heatmap','fragility-eraseall':'Crossed agents all leave','fragility-noerase':'Failed agents stay','fragility-flat':'One leaving rate'}
 def num(v,best=False,lo=-9.99): s=f'{v:.2f}' if v>lo else f'$<{lo:.0f}$';s=s.replace('-','$-$') if s[0]=='-' else s;return f'\\textbf{{{s}}}' if best else s
 tab=lambda cols,head,rows:'\\begin{tabular}{@{}'+cols+'@{}}\\toprule\n'+head+'\\\\\\midrule\n'+'\n'.join(rows)+'\n\\bottomrule\\end{tabular}\n'
-col=[('perp','long>0.02'),('perp','long>0.04'),('perp','long>0.07'),('perp','short>0.04'),('unseen','long>0.02'),('unseen','long>0.04'),('unseen','long>0.07')]
-def val(c,m,mo): a,b=c;e=S.get(a,{}).get(b,{}).get('events',{}).get(f'{m}|{mo}');return None if e is None else e['d2']
+ev4=[('perp','long>0.04'),('perp','long>0.07'),('perp','short>0.04'),('unseen','long>0.04')];col=[(1,)+c for c in ev4]+[(2,)+c for c in ev4]
+def val(c,m,mo):
+    a,b=c[-2:];J=S if len(c)==2 else {0:FR,1:S1,2:H2}[c[0]];e=J.get(a,{}).get(b,{}).get('events',{}).get(f'{m}|{mo}');return None if e is None else e['d2']
 def block(mo,ms):
     R=[]
     for m in ms:
@@ -16,48 +18,72 @@ def block(mo,ms):
         R.append(NM[m]+' & '+' & '.join('--' if x is None else num(x,x>=best[i]-5e-5) for i,x in enumerate(v))+'\\\\')
     return R
 allm=list(NM)[:-1];best=[max([x for m in allm for mo in('calm','all') if (x:=val(c,m,mo)) is not None] or [9]) for c in col]
-open(P+'tab_perp.tex','w').write(tab('lccccccc','& \\multicolumn{4}{c}{Contracts seen in training} & \\multicolumn{3}{c}{Contracts never seen}\\\\\\cmidrule(r){2-5}\\cmidrule(l){6-8}\n& fall $>$2\\% & $>$4\\% & $>$7\\% & rise $>$4\\% & fall $>$2\\% & $>$4\\% & $>$7\\%',['\\multicolumn{8}{@{}l}{\\emph{Trained on calm hours only}}\\\\']+block('calm',allm)+['\\midrule\\multicolumn{8}{@{}l}{\\emph{Trained on all hours, crashes included}}\\\\']+block('all',allm)))
+HD='& \\multicolumn{3}{c}{Contracts seen} & New & \\multicolumn{3}{c}{Contracts seen} & New\\\\\\cmidrule(r){2-4}\\cmidrule(r){5-5}\\cmidrule(r){6-8}\\cmidrule(l){9-9}\n& fall $>$4\\% & $>$7\\% & rise $>$4\\% & fall $>$4\\% & fall $>$4\\% & $>$7\\% & rise $>$4\\% & fall $>$4\\%'
+def big(name,c): 
+    global col,best;k=(col,best);col=c;best=[max([x for m in allm for mo in('calm','all') if (x:=val(q,m,mo)) is not None] or [9]) for q in col];n=len(col);h=HD if n==8 else HD.split(' & \\multicolumn{3}{c}{Contracts seen} & New\\\\')[0]+' & New\\\\\\cmidrule(r){2-4}\\cmidrule(l){5-5}\n& fall $>$4\\% & $>$7\\% & rise $>$4\\% & fall $>$4\\%'
+    top='& \\multicolumn{4}{c}{\\textbf{Test 1:} June to October 2024} & \\multicolumn{4}{c}{\\textbf{Test 2:} March to June 2024}\\\\\n' if n==8 else ''
+    open(P+name,'w').write(tab('l'+'c'*n,top+h,[f'\\multicolumn{{{n+1}}}{{@{{}}l}}{{\\emph{{Trained on calm hours only}}}}\\\\']+block('calm',allm)+[f'\\midrule\\multicolumn{{{n+1}}}{{@{{}}l}}{{\\emph{{Trained on all hours, crashes included}}}}\\\\']+block('all',allm)));col,best=k
+best=None;big('tab_perp.tex',col);big('tab_frozen.tex',[(0,)+c for c in ev4])
 R=[]
 for m,n in AB.items():
-    v=[val(c,m,'calm') for c in(col[1],col[2],col[3],col[5])]
+    v=[val(c,m,'calm') for c in col[:4]+col[4:6]+col[7:8]]
     if v[0] is not None: R.append(n+' & '+' & '.join('--' if x is None else num(x) for x in v)+'\\\\')
-open(P+'tab_abl.tex','w').write(tab('lcccc','& \\multicolumn{3}{c}{Seen} & Never seen\\\\\\cmidrule(r){2-4}\\cmidrule(l){5-5}\n& fall $>$4\\% & $>$7\\% & rise $>$4\\% & fall $>$4\\%',R))
+open(P+'tab_abl.tex','w').write(tab('lccccccc','& \\multicolumn{4}{c}{Test 1} & \\multicolumn{3}{c}{Test 2}\\\\\\cmidrule(r){2-5}\\cmidrule(l){6-8}\n& fall $>$4\\% & $>$7\\% & rise $>$4\\% & new, fall $>$4\\% & fall $>$4\\% & $>$7\\% & new, fall $>$4\\%',R))
 DR=['0.05','0.10','0.20','0.30','0.40'];ch=[('fragility','all'),('fragility','calm'),('gbm','all'),('gru','all'),('ssm','all'),('loglinear','all'),('mean','all')]
 e=lambda d,m,mo:CS[d]['models'].get(f'{m}|{mo}');b={d:min(e(d,m,mo)['err'] for m,mo in ch if m!='mean' and e(d,m,mo)) for d in DR};w=lambda m,mo:S['chain'][f'{m}|{mo}']['0.20']['within'];bw=max(w(m,mo) for m,mo in ch if m!='mean')
 R=[NM[m]+(', calm' if mo=='calm' else '')+' & '+' & '.join(num(e(d,m,mo)['err'],m!='mean' and e(d,m,mo)['err']<=b[d]+5e-5) for d in DR)+' & '+(num(w(m,mo),w(m,mo)>=bw-5e-5) if m!='mean' else '--')+'\\\\' for m,mo in ch if e('0.20',m,mo)]
 open(P+'tab_chain.tex','w').write(tab('lcccccc','& \\multicolumn{5}{c}{Error in dollars at risk, price fall of} & Timing\\\\\\cmidrule(r){2-6}\n& 5\\% & 10\\% & 20\\% & 30\\% & 40\\% & 20\\%',R))
-# further results: intervals of the gap, ablations on chain
-best4=lambda a,k:max(((m,mo) for m in allm if m!='fragility' for mo in('calm','all') if val((a,k),m,mo) is not None),key=lambda q:val((a,k),*q))
+# further results: every event size with intervals, both tests; ablations on-chain
+TT={1:S1,2:H2,0:FR};PC='\\%'
+def riv(j,a,k):
+    """Best rival in either mode: (model, mode), its entry."""
+    E=TT[j][a][k]['events'];m=max((q for q in E if not q.startswith('fragility')),key=lambda q:E[q]['d2']);return m.split('|'),E[m]
+ours=lambda j,a,k,mo='calm',m='fragility':TT[j][a][k]['events'][f'{m}|{mo}']['d2']
+iv=lambda e:f"{e['behind_ours']:.2f} [{e['behind_lo']:.2f}, {e['behind_hi']:.2f}]".replace('-','$-$')
+EV=(('long>0.02','fall $>$2\\%'),('long>0.04','fall $>$4\\%'),('long>0.07','fall $>$7\\%'),('short>0.02','rise $>$2\\%'),('short>0.04','rise $>$4\\%'),('short>0.07','rise $>$7\\%'))
 R=[]
-for a,nm in(('perp','seen'),('unseen','never seen')):
-    for k,t in(('long>0.02','fall $>$2\\%'),('long>0.04','fall $>$4\\%'),('long>0.07','fall $>$7\\%'),('short>0.02','rise $>$2\\%'),('short>0.04','rise $>$4\\%'),('short>0.07','rise $>$7\\%')):
-        if k not in S.get(a,{}): continue
-        q=S[a][k];o=q['events']['fragility|calm'];m=best4(a,k);r=q['events']['|'.join(m)];R.append(f"{nm}, {t} & {q['hours']} & {q['days']} & {100*q['top3_day_share']:.0f}\\% & {num(o['d2'])} [{o['lo']:.2f}, {o['hi']:.2f}] & {NM[m[0]]}, {m[1]} & {num(r['d2'])} & {r['behind_ours']:.2f} [{r['behind_lo']:.2f}, {r['behind_hi']:.2f}]\\\\")
-T1=tab('lccccccc','Contracts, event & Hours & Days & Top 3 days & Ours, calm & Best rival & Score & Gap',R)
+for j in(1,2):
+    if j==2: R.append('\\midrule')
+    for a,nm in(('perp','seen'),('unseen','new')):
+        for k,ti in EV:
+            q=TT[j][a][k]
+            if q['days']<10: continue
+            o=q['events']['fragility|calm'];m,r=riv(j,a,k);R.append(f"{j} & {nm}, {ti} & {q['hours']:,} & {q['days']} & {100*q['top3_day_share']:.0f}{PC} & {num(o['d2'])} [{o['lo']:.2f}, {o['hi']:.2f}] & {NM[m[0]]}, {m[1]} & {num(r['d2'])} & {iv(r)}\\\\".replace('[-','[$-$'))
+X1=tab('llccccccc','Test & Contracts, event & Hours & Days & Top 3 days & Ours, calm & Best rival & Score & Gap',R)
 R=[]
 for m,n in(('fragility','Full layer'),('fragility-fresh','Crowd redrawn every day'),('fragility-noassim','No correction'),('fragility-noerase','Failed agents stay'),('fragility-flat','One leaving rate')):
     if e('0.20',m,'all'): R.append(n+' & '+' & '.join(num(e(d,m,'all')['err']) for d in DR)+' & '+num(w(m,'all'))+'\\\\')
-T2=tab('lcccccc','& 5\\% & 10\\% & 20\\% & 30\\% & 40\\% & Timing, 20\\%',R)
-open(P+'tab_more.tex','w').write('\\begin{table}[h]\\centering\\small\n'+T1+'\\caption{Every event size on the exchange test: share of deviance explained, with 95\\% intervals from resampling days. \\emph{Top 3 days}: share of all liquidations in these hours that fell on the three largest days. \\emph{Gap}: ours trained on calm hours minus the best rival in either mode.}\\label{tab:events}\\end{table}\n\\begin{table}[h]\\centering\\small\n'+T2+'\\caption{Ablations on-chain: error in dollars at risk by price fall, and the rank correlation within a market.}\\label{tab:chainabl}\\end{table}\n')
-J=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'protocol.json')));g=lambda a,k,m,mo:val((a,k),m,mo);ev=lambda a,k,m,mo:S[a][k]['events'][f'{m}|{mo}']
-pr={}
-m=best4('unseen','long>0.04');x=ev('unseen','long>0.04',*m);pr['P1']=(g('unseen','long>0.04','fragility','calm')>x['d2'] and x['behind_lo']>0,f"{num(g('unseen','long>0.04','fragility','calm'))} against {num(x['d2'])} ({NM[m[0]]}, {m[1]}), gap {x['behind_ours']:.2f} [{x['behind_lo']:.2f}, {x['behind_hi']:.2f}]")
-for p,k in(('P2','long>0.04'),('P4','short>0.04')): m=best4('perp',k);x=ev('perp',k,*m);pr[p]=(g('perp',k,'fragility','calm')>x['d2'],f"{num(g('perp',k,'fragility','calm'))} against {num(x['d2'])} ({NM[m[0]]}, {m[1]}), gap {x['behind_ours']:.2f} [{x['behind_lo']:.2f}, {x['behind_hi']:.2f}]")
-a,b2=g('perp','long>0.04','fragility','calm'),g('perp','long>0.04','fragility','all');pr['P3']=(a>=b2-.03,f'{num(a)} and {num(b2)}')
-a,b2=g('perp','long>0.07','gbm','calm'),g('perp','long>0.07','loglinear','calm');pr['P5']=(max(a,b2)<0,f'trees {num(a)}, log-linear {num(b2)}')
-av=lambda m:(g('perp','long>0.04',m,'calm')+g('perp','short>0.04',m,'calm'))/2;q={m:av(m) for m in('fragility','fragility-fresh','fragility-noassim','fragility-noadapt')};pr['P6']=(all(q[m]<q['fragility'] for m in q if m!='fragility'),'full {}, fresh {}, noassim {}, noadapt {}'.format(*(num(v) for v in q.values())))
-a=g('perp','long>0.04','fragility-heatmap','calm');pr['P7']=(a<=g('perp','long>0.04','fragility','calm')-.1,f"{num(a)} against {num(g('perp','long>0.04','fragility','calm'))}")
-rv=[('gbm','all'),('gru','all'),('ssm','all'),('loglinear','all')];pr['P8']=(all(e(d,*m)['lo']>0 for d in('0.20','0.30') for m in rv),'; '.join(f"{int(float(d)*100)}\\%: ours {num(e(d,'fragility','all')['err'])}, best rival {num(min(e(d,*m)['err'] for m in rv))}, smallest lower end of a gap {num(min(e(d,*m)['lo'] for m in rv))}" for d in('0.20','0.30')))
-wi=lambda d,m,mo:S['chain'][f'{m}|{mo}'][d]['within'];pr['P9']=(all(wi(d,'fragility','all')>max(wi(d,*m) for m in rv) for d in('0.10','0.15','0.20','0.30')),', '.join(f"{int(round(float(d)*100))}\\%: {num(wi(d,'fragility','all'))} against {num(max(wi(d,*m) for m in rv))}" for d in('0.10','0.15','0.20','0.30')))
-pr['P10']=(all(e(d,'gbm','all')['lo']<=0 for d in('0.05','0.10')),', '.join(f"{int(float(d)*100)}\\%: ours {num(e(d,'fragility','all')['err'])}, trees {num(e(d,'gbm','all')['err'])}" for d in('0.05','0.10')))
-pr['P11']=(all(e(d,'fragility','calm')['err']<=e(d,'fragility','all')['err']+.05 for d in('0.20','0.30')),', '.join(f"{int(float(d)*100)}\\%: {num(e(d,'fragility','calm')['err'])} and {num(e(d,'fragility','all')['err'])}" for d in('0.20','0.30')))
-esc=lambda s:s.replace('%','\\%')
-open(P+'tab_predictions.tex','w').write('\\begin{center}\\small\\begin{tabular}{@{}lp{.47\\linewidth}lp{.38\\linewidth}@{}}\\toprule\n& Prediction & Held & Outcome\\\\\\midrule\n'+'\n'.join(f"{k} & {esc(J['predictions'][k])} & {'yes' if pr[k][0] else 'no'} & {pr[k][1]}\\\\" for k in J['predictions'])+'\n\\bottomrule\\end{tabular}\\end{center}\n')
-N={'nparamlayer':'96','nfeat':'67','npred':len(pr),'nheld':sum(v[0] for v in pr.values()),'covspeed':f"{100*CR['>0.04']['speed seen in calm']['volume']:.0f}\\%"}
-for a,t in(('perp','seen'),('unseen','new')):
-    for k,u in(('long>0.02','two'),('long>0.04','four'),('long>0.07','seven'),('short>0.04','up')):
-        if k in S.get(a,{}):
-            m=best4(a,k);x=ev(a,k,*m);N[t+u]=num(g(a,k,'fragility','calm'));N[t+u+'riv']=num(x['d2']);N[t+u+'rivname']=f"{NM[m[0]]}";N[t+u+'gap']=f"{x['behind_ours']:.2f} [{x['behind_lo']:.2f}, {x['behind_hi']:.2f}]".replace('-','$-$');N[t+u+'hours']=S[a][k]['hours'];N[t+u+'days']=S[a][k]['days'];N[t+u+'top']=f"{100*S[a][k]['top3_day_share']:.0f}\\%"
-for d,u in(('0.05','five'),('0.10','ten'),('0.20','twenty'),('0.30','thirty'),('0.40','forty')): N['ch'+u]=num(e(d,'fragility','all')['err']);N['ch'+u+'riv']=num(min(e(d,*m)['err'] for m in rv));N['ch'+u+'tot']=num(e(d,'fragility','all')['total']);N['ch'+u+'usd']=f"{CS[d]['true_usd']/1e6:.0f}"
+X2=tab('lcccccc','& 5\\% & 10\\% & 20\\% & 30\\% & 40\\% & Timing, 20\\%',R)
+open(P+'tab_more.tex','w').write('\\begin{table}[h]\\centering\\small\n'+X1+'\\caption{Every event size with at least ten days: share of deviance explained, with 95\\% intervals from resampling days. \\emph{Top 3 days}: share of all liquidations in these hours that fell on the three largest days. \\emph{Gap}: ours trained on calm hours minus the best rival in either mode.}\\label{tab:events}\\end{table}\n\\begin{table}[h]\\centering\\small\n\\input{tab_frozen}\\caption{The first test exactly as frozen, with the wrong hour after the hole in the archive included. Compare Table~\\ref{tab:perp}, left.}\\label{tab:frozen}\\end{table}\n\\begin{table}[h]\\centering\\small\n'+X2+'\\caption{Ablations on-chain: error in dollars at risk by price fall, and the rank correlation within a market.}\\label{tab:chainabl}\\end{table}\n')
+# predictions, judged on the frozen scores and on the corrected ones
+def judge(j):
+    p={};L4,S4,L7='long>0.04','short>0.04','long>0.07'
+    for n,a,k,ci in(('P1','unseen',L4,1),('P2','perp',L4,0),('P4','perp',S4,0)):
+        m,r=riv(j,a,k);o=ours(j,a,k);p[n]=(o>r['d2'] and(r['behind_lo']>0 or not ci),f"{num(o)} against {num(r['d2'])} ({NM[m[0]]}, {m[1]}), gap {iv(r)}")
+    a,b=ours(j,'perp',L4),ours(j,'perp',L4,'all');p['P3']=(a>=b-.03,f'{num(a)} and {num(b)}')
+    a,b=ours(j,'perp',L7,'calm','gbm'),ours(j,'perp',L7,'calm','loglinear');p['P5']=(max(a,b)<0,f'trees {num(a)}, log-linear {num(b)}')
+    q=[(ours(j,'perp',L4,'calm',m)+ours(j,'perp',S4,'calm',m))/2 for m in('fragility','fragility-fresh','fragility-noassim','fragility-noadapt')];p['P6']=(max(q[1:])<q[0],'full {}, fresh {}, noassim {}, noadapt {}'.format(*map(num,q)))
+    a,b=ours(j,'perp',L4,'calm','fragility-heatmap'),ours(j,'perp',L4);p['P7']=(a<=b-.1,f'{num(a)} against {num(b)}');return p
+rv=[('gbm','all'),('gru','all'),('ssm','all'),('loglinear','all')];wi=lambda d,m,mo:S1['chain'][f'{m}|{mo}'][d]['within'];pc=lambda d:f'{round(float(d)*100)}\\%';C={}
+C['P8']=(all(e(d,*m)['lo']>0 for d in('0.20','0.30') for m in rv),'; '.join(f"{pc(d)}: ours {num(e(d,'fragility','all')['err'])}, best rival {num(min(e(d,*m)['err'] for m in rv))}" for d in('0.20','0.30')))
+C['P9']=(all(wi(d,'fragility','all')>max(wi(d,*m) for m in rv) for d in('0.10','0.15','0.20','0.30')),', '.join(f"{pc(d)}: {num(wi(d,'fragility','all'))} against {num(max(wi(d,*m) for m in rv))}" for d in('0.10','0.15','0.20','0.30')))
+C['P10']=(all(e(d,'gbm','all')['lo']<=0 for d in('0.05','0.10')),', '.join(f"{pc(d)}: ours {num(e(d,'fragility','all')['err'])}, trees {num(e(d,'gbm','all')['err'])}" for d in('0.05','0.10')))
+C['P11']=(all(e(d,'fragility','calm')['err']<=e(d,'fragility','all')['err']+.05 for d in('0.20','0.30')),', '.join(f"{pc(d)}: {num(e(d,'fragility','calm')['err'])} and {num(e(d,'fragility','all')['err'])}" for d in('0.20','0.30')))
+H={};sq=[m for m in allm if m not in('fragility','gbm','loglinear')]
+for n,a in(('H1','perp'),('H2','unseen')):
+    E=H2[a]['long>0.04']['events'];m=max((f'{m}|{mo}' for m in sq for mo in('calm','all') if f'{m}|{mo}' in E),key=lambda q:E[q]['d2']);r=E[m];o=ours(2,a,'long>0.04');H[n]=(o>r['d2'] and r['behind_lo']>0,f"{num(o)} against {num(r['d2'])} ({NM[m.split('|')[0]]}, {m.split('|')[1]}), gap {iv(r)}")
+a,b=ours(2,'perp','long>0.04'),ours(2,'perp','long>0.04','all');H['H3']=(a>=b-.03,f'{num(a)} and {num(b)}')
+q=max(ours(2,'perp','long>0.04','calm',m) for m in sq if f'{m}|calm' in H2['perp']['long>0.04']['events']);H['H4']=(q<=a-.2,f'best {num(q)} against {num(a)}')
+J=json.load(open(HERE+'/protocol.json'))['predictions'];JH=json.load(open(HERE+'/protocol_hole.json'))['predictions'];F0,F1=judge(0),judge(1);yn=lambda b:'yes' if b else 'no';esc=lambda s:s.replace('%','\\%');R=[]
+for k in J: R.append(f"{k} & {esc(J[k])} & "+(f'{yn(F0[k][0])} & {yn(F1[k][0])} & {F1[k][1]}' if k in F1 else f'\\multicolumn{{2}}{{c}}{{{yn(C[k][0])}}} & {C[k][1]}')+'\\\\')
+R.append('\\midrule');R+=[f"{k} & {esc(JH[k])} & \\multicolumn{{2}}{{c}}{{{yn(H[k][0])}}} & {H[k][1]}\\\\" for k in JH]
+open(P+'tab_predictions.tex','w').write('\\begin{center}\\small\\begin{tabular}{@{}lp{.44\\linewidth}ccp{.34\\linewidth}@{}}\\toprule\n& Prediction & Frozen & Corrected & Outcome (corrected)\\\\\\midrule\n'+'\n'.join(R)+'\n\\bottomrule\\end{tabular}\\end{center}\n')
+al={**F0,**C};N={'nparamlayer':'96','nfeat':'67','npred':len(J),'nheldfrozen':sum(v[0] for v in al.values()),'nheldcorrected':sum(v[0] for v in {**F1,**C}.values()),'nheldsecond':sum(v[0] for v in H.values()),'covspeed':f"{100*CR['>0.04']['speed seen in calm']['volume']:.0f}\\%"}
+for j,tn in((0,'frozen'),(1,'first'),(2,'second')):
+    for a,an in(('perp','seen'),('unseen','new')):
+        for k,u in(('long>0.02','two'),('long>0.04','four'),('long>0.07','seven'),('short>0.04','up')):
+            m,r=riv(j,a,k);z=tn+an+u;N[z]=num(ours(j,a,k));N[z+'riv']=num(r['d2']);N[z+'rivname']=f'{NM[m[0]]}';N[z+'rivmode']=m[1];N[z+'gap']=iv(r);N[z+'hours']=f"{TT[j][a][k]['hours']:,}";N[z+'days']=TT[j][a][k]['days'];N[z+'top']=f"{100*TT[j][a][k]['top3_day_share']:.0f}\\%";N[z+'tot']=f"{TT[j][a][k]['events']['fragility|calm']['ratio']:.2f}"
+for d,u in(('0.05','five'),('0.10','ten'),('0.20','twenty'),('0.30','thirty'),('0.40','forty')): N['ch'+u]=num(e(d,'fragility','all')['err']);N['ch'+u+'riv']=num(min(e(d,*m)['err'] for m in rv));N['ch'+u+'tot']=num(e(d,'fragility','all')['total']);N['ch'+u+'usd']=f"{CS[d]['true_usd']/1e6:.0f}";N['ch'+u+'win']=num(wi(d,'fragility','all'));N['ch'+u+'rank']=num(e(d,'fragility','all')['corr'])
 open(P+'numbers.tex','w').write('% written by ml-contributions/fragility-memory/paper_tables.py\n'+'\n'.join(f'\\newcommand{{\\{k}}}{{{v}}}' for k,v in N.items())+'\n')
-for k,v in pr.items(): print(k,'HELD' if v[0] else 'FAILED',v[1])
+for k in J: print(k,*( ('frozen','HELD' if F0[k][0] else 'FAILED',F0[k][1],'| corrected','HELD' if F1[k][0] else 'FAILED',F1[k][1]) if k in F1 else ('HELD' if C[k][0] else 'FAILED',C[k][1])))
+for k,v in H.items(): print(k,'HELD' if v[0] else 'FAILED',v[1])
