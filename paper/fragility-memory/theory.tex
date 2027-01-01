@@ -1,6 +1,6 @@
 \section{What the layer guarantees}\label{sec:theory}
 
-Write $k_t(\ell)$ for the share of agents at $\ell$ that fails in step $t$ and $q_t(\ell)\le1-k_t(\ell)$ for the share that stays. Mass $w_s$ is written at step $s$, when the signal stands at $b_s$. Theorems~\ref{thm:attention} to \ref{thm:feedback} are for the layer without the correction step, which Theorem~\ref{thm:correct} covers. Proofs are in Appendix~\ref{app:proofs}. All main inequalities are also proved in Lean~4.
+Write $k_t(\ell)$ for the share of agents at $\ell$ that fails in step $t$ and $q_t(\ell)\le1-k_t(\ell)$ for the share that stays. Mass $w_s$ is written at step $s$, when the signal stands at $b_s$. Theorems~\ref{thm:attention} to \ref{thm:feedback} are for the layer without the two updates from failures, which Theorems~\ref{thm:correct} and~\ref{thm:evidence} cover. Proofs are in Appendix~\ref{app:proofs}. All main inequalities are also proved in Lean~4.
 
 \begin{theorem}[Attention that spends its memory]\label{thm:attention}
 The output is $o_t=\sum_{s<t}w_sA_{t,s}$ with
@@ -14,9 +14,9 @@ Let everyone who fails or leaves be replaced by a draw from $K$, and let at most
 \end{theorem}
 
 \begin{theorem}[Calm to crash]\label{thm:calm}
-Let the signal fall slowly through $m$ levels, and let a fitted kernel reproduce the failures of each step within $\varepsilon$. Assume the mass present at the top exceeds the mass added on the way down by $\gamma>0$. Then on every later path that presents distances $1,\dots,m$, including a fall of $n$ levels in a single step, the predicted failures are within
+Start from an empty state, let mass $w_0$ enter at the top, and let the signal fall through $m$ levels, one per step. Whoever is crossed fails and nobody leaves quietly. Let a fitted kernel reproduce the failures of each step within $\varepsilon$, and let $w_0$ exceed the mass added on the way down by $\gamma>0$. Then on every later path that presents distances $1,\dots,m$, including a fall of $n$ levels in a single step, the predicted failures are within
 \begin{equation}n\,\frac{\varepsilon}{\gamma}\,\sum_sw_s\end{equation}
-of the true ones, given the same failure probabilities.
+of the true ones. With a known constant failure probability $\pi$, $\varepsilon$ becomes $\varepsilon/\pi$.
 \end{theorem}
 The reason is simple. A crash is a composition of calm moves: a fall through $A\cup B$ makes the same people fail as a fall through $A$ and then $B$. The error grows with the size of the crash, not with how far it lies outside the training data. A model that maps the size of a move to an outcome has no such bound.
 
@@ -31,4 +31,11 @@ Let the true crowd be $\xi_0$ times the modelled one and correct it by $(a+y_t)/
 \end{theorem}
 Theorem~\ref{thm:calm} needs a crowd like the one seen in training. Theorem~\ref{thm:correct} handles a crowd that has changed: the error shrinks with everything that has failed since.
 
-\paragraph{Where the theory stops.} Theorem~\ref{thm:calm} takes failure probabilities as given. On exchanges they grow with speed, and crash speeds lie above every calm speed. Only \covspeed{} of the volume liquidated in hours with a fall of more than 4\% came in steps no faster than the fastest calm one, and \covdepth{} came at a distance below the recent high that calm hours had reached. So a third of the volume lies outside the range where the theorem pins down the crowd, and most of it relies on the power law in Equation~\eqref{eq:pi}. The experiments test both.
+\begin{theorem}[One crash does not decide the level]\label{thm:evidence}
+Let evidence fade as in Equation~\eqref{eq:evidence} with $\delta=0$. Then $B^{\ast}\le1/\kappa$ always. If the market has level $r$ from some time on, then after a further exposure of $E=\sum b_t$ the error of the level is at most
+\begin{equation}\frac{\alpha\,|1-r|+e^{-\kappa E}\,|Y^{\ast}_0-rB^{\ast}_0|}{\alpha+B^{\ast}}.\end{equation}
+With $\kappa=0$, after a crash of exposure $B^{\ast}_0$ at level one in a market that is calm from then on ($r=0$), the level stays above one half until $E$ exceeds $\alpha+B^{\ast}_0$.
+\end{theorem}
+Calm days expose little. Without fading by exposure, a crash is forgotten only after as much exposure as the crash itself had.
+
+\paragraph{Where the theory stops.} Theorem~\ref{thm:calm} takes failure probabilities as given. On exchanges they grow with speed, and crash speeds lie above every calm speed, so Equation~\eqref{eq:pi} is an extrapolation that no theorem covers. The bound of Theorem~\ref{thm:horizon} is loose at the turnover rates we fit. The experiments test both.
