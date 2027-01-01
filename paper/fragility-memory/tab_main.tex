@@ -1,1 +1,20 @@
-\pending
+\begin{tabular}{l*{7}{r}}\toprule & \multicolumn{3}{c}{In the fit} & \multicolumn{2}{c}{New crypto contracts} & \multicolumn{2}{c}{Stocks, commodities} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8} & falls $>$4\% & $>$7\% & rises $>$4\% & falls $>$4\% & rises $>$4\% & falls $>$4\% & rises $>$4\% \\ \midrule
+\multicolumn{8}{l}{\emph{Trained on calm hours only}} \\
+Fragility memory & \textbf{0.51} & \textbf{0.40} & \textbf{0.29} & \textbf{0.45} & 0.33 & 0.31 & \textbf{0.28} \\
+State-space model & $-$0.97 & $-$3.71 & 0.10 & $-$1.83 & 0.19 & 0.02 & $-$0.19 \\
+GRU & $-$0.28 & $-$1.71 & 0.01 & $-$0.90 & 0.15 & 0.21 & $-$0.20 \\
+Transformer & 0.05 & $-$0.64 & $-$0.13 & $-$0.10 & 0.10 & 0.16 & $-$0.25 \\
+First Passage Attention & 0.30 & 0.08 & 0.07 & 0.28 & 0.22 & 0.04 & $-$0.27 \\
+Boosted trees & 0.03 & $-$0.72 & $-$0.18 & 0.18 & $-$0.16 & $-$0.20 & $-$0.64 \\
+Log-linear & $-$1.97 & $-$5.10 & $-$1.22 & $-$1.20 & $-$1.92 & $-$0.85 & $-$0.44 \\
+No memory & $-$0.36 & $-$0.95 & $-$0.22 & 0.03 & 0.01 & $-$0.65 & $-$0.43 \\
+\midrule \multicolumn{8}{l}{\emph{Trained on all hours}} \\
+Fragility memory & 0.50 & 0.36 & 0.23 & 0.44 & 0.31 & \textbf{0.36} & 0.10 \\
+State-space model & 0.32 & 0.18 & 0.20 & 0.19 & 0.33 & 0.18 & $-$0.28 \\
+GRU & 0.46 & 0.33 & 0.26 & 0.40 & \textbf{0.35} & 0.25 & $-$0.10 \\
+Transformer & 0.35 & 0.19 & 0.05 & 0.38 & 0.21 & 0.12 & $-$0.27 \\
+First Passage Attention & 0.36 & 0.15 & 0.20 & 0.38 & 0.31 & 0.24 & $-$0.19 \\
+Boosted trees & 0.36 & 0.06 & 0.17 & 0.36 & 0.32 & 0.36 & 0.06 \\
+Log-linear & 0.14 & $-$0.51 & 0.12 & 0.20 & $-$0.07 & $-$0.16 & $-$0.12 \\
+No memory & 0.17 & 0.04 & $-$0.11 & 0.06 & 0.17 & $-$0.03 & $-$0.47 \\
+\bottomrule\end{tabular}
