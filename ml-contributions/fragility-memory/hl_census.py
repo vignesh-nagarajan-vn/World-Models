@@ -1,0 +1,16 @@
+"""The real crowd at midnight: open value by side and distance from entry, from Hyperliquid's daily position tables.   python3 -I hl_census.py DAY_DIR OUT.npz FIRST LAST CONTRACTS.txt
+
+Every fill names the trader and the position before it, so each trader's position and average entry price can be followed. Within a day the tables hold
+bought and sold totals, so the entry price is exact up to the order of trades inside one day. A trader who has not traded since the first day is unknown until the next
+trade; coverage is the tracked value over the real open interest and is stored. bins: loss so far as a log move against the position, in half percent steps,
+from a 40% gain to an 80% loss."""
+import sys,os,glob,datetime as dt,numpy as np,pandas as pd
+day,out,a,b,cf=sys.argv[1:6];a,b=dt.date.fromisoformat(a),dt.date.fromisoformat(b);D=[str(a+dt.timedelta(i)) for i in range((b-a).days+1)];C=open(cf).read().split();W=.005;LO,HI=-80,160;K=HI-LO;S=np.zeros((len(D),len(C),2,K),np.float32);AG=np.zeros((len(D),len(C),2),np.float32);ix={c:i for i,c in enumerate(C)};book=pd.DataFrame(dict(c=np.zeros(0,int),u=np.zeros(0,np.int64),q=[],e=[],g=[]));ref=np.full(len(C),np.nan)
+for k,d in enumerate(D):
+    t=pd.read_parquet(f'{day}/{d}.bars.parquet',columns=['coin','m','cl']);t['c']=t.coin.astype(str).map(ix);t=t[t.c.notna()];l=t.groupby('c').cl.last();ref[l.index.astype(int)]=l.values
+    p=pd.read_parquet(f'{day}/{d}.pos.parquet');p['c']=p.coin.astype(str).map(ix);p=p[p.c.notna()];p['c']=p.c.astype(int);m=p[['c','u','p0','p1','qb','nb','qs','ns','pnl']].merge(book,on=['c','u'],how='left');lg=m.p1>0
+    add=np.where(lg,m.qb,m.qs).astype(float);px=np.where(lg,m.nb/np.maximum(m.qb,1e-12),m.ns/np.maximum(m.qs,1e-12)).astype(float);had=np.where(np.sign(m.p0)==np.sign(m.p1),np.abs(m.p0),0.);known=np.where((np.sign(m.q)==np.sign(m.p1))&m.e.notna(),1,0);same=np.sign(m.p0)==np.sign(m.p1);cq=np.where(lg,m.qs,m.qb).astype(float);cn=np.where(lg,m.ns,m.nb).astype(float);back=np.where(same&(cq>0),cn/np.maximum(cq,1e-12)-np.where(lg,1,-1)*m.pnl/np.maximum(cq,1e-12),np.nan);back=np.where(back>0,back,np.nan);px0=np.where(known==1,m.e,back)   # realised profit reveals an entry price never seen
+    keep=np.minimum(had,np.maximum(np.abs(m.p1)-0*add,0));keep=np.where(add>0,np.minimum(keep,had),keep);new=np.maximum(np.abs(m.p1)-keep,0);new=np.where(add>0,np.maximum(new,np.minimum(add,np.abs(m.p1))*add/np.maximum(add+had,1e-12)),0);f=np.clip(new/np.maximum(np.abs(m.p1),1e-12),0,1)
+    e=np.where(f>=1-1e-9,px,(1-f)*px0+f*np.where(add>0,px,0));g=np.where(f>=1-1e-9,0,(1-f)*(m.g.fillna(0)+1));nb=pd.DataFrame(dict(c=m.c,u=m.u,q=m.p1.astype(float),e=e,g=g));old=book.merge(p[['c','u']],on=['c','u'],how='left',indicator=True);old=old[old._merge=='left_only'].drop(columns='_merge');old['g']+=1;book=pd.concat([old,nb[(nb.q.abs()>0)]],ignore_index=True)
+    w=book[(book.e>0)];sd=np.where(w.q>0,0,1);ls=np.where(w.q>0,1,-1)*np.log(w.e/ref[w.c.values]);j=np.clip(np.floor(ls/W).fillna(0).astype(int)-LO,0,K-1);v=w.q.abs().values;np.add.at(S[k],(w.c.values,sd,j),v);un=book[~(book.e>0)];np.add.at(AG[k],(un.c.values,np.where(un.q>0,0,1)),un.q.abs().values)
+np.savez_compressed(out,S=S,unknown=AG,days=np.array(D),s=np.array(C),W=W,LO=LO);print(S.shape,'open positions tracked at the end',len(book))
