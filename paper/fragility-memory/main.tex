@@ -1,0 +1,37 @@
+% Fragility Memory. Anonymous ICML build: latexmk -pdf main.tex. Numbers, tables and figures come from ml-contributions/fragility-memory/paper_tables.py.
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,amsthm,array,enumitem,xcolor}
+\usepackage{hyperref}
+\makeatletter\def\input@path{{../latex/}}\makeatother
+\usepackage{icml2027}
+\hypersetup{colorlinks=true,linkcolor=[rgb]{0,0.08,0.45},citecolor=[rgb]{0,0.08,0.45},urlcolor=[rgb]{0,0.08,0.45}}
+\setlist{nosep,leftmargin=1.3em}\setlength{\tabcolsep}{4pt}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\input{numbers}
+\icmltitlerunning{Fragility Memory}
+\begin{document}
+\twocolumn[
+\icmltitle{Fragility Memory: A World Model That Remembers Who Fails Next}
+\begin{icmlauthorlist}\icmlauthor{Anonymous}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@anonymous.org}
+\icmlkeywords{world models, recurrent networks, latent populations, extrapolation, cascades, financial stability}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\begin{abstract}\input{abstract}\end{abstract}
+\input{introduction}
+\input{method}
+\input{theory}
+\input{experiments}
+\input{related}
+\input{conclusion}
+\label{endofmain}
+\input{statements}
+\bibliography{refs}
+\bibliographystyle{../latex/icml2027}
+\newpage\appendix\onecolumn
+\input{appendix}
+\end{document}

@@ -20,11 +20,12 @@ def features(f,uk):
     return pd.concat(L).set_index('key').reindex(uk).replace([np.inf,-np.inf],np.nan)
 dev=lambda y,p:2*(y*np.log(np.maximum(y,1e-12)/np.maximum(p,1e-9))-(y-p)).sum()
 if __name__=='__main__':
-    f,split,out=sys.argv[1:4];D=Data(f,Cfg().W);F=features(f,D.uk);T0,T1,T2=SPLITS[split];os.makedirs(out,exist_ok=True);te=D.val&(D.hh>=T1)&(D.hh<T2)
+    f,split,out=sys.argv[1:4];D=Data(f,Cfg().W);F=features(f,D.uk);T0,T1,T2=SPLITS[split];TV=min(T1,int(D.hh[D.val&(D.hh<T1)].max())+1);   # amendment 1: last fit hour with data, the archive has no open interest from 2024-03-04 to 2024-06-08
+    os.makedirs(out,exist_ok=True);te=D.val&(D.hh>=T1)&(D.hh<T2)
     for mode in('calm','all'):
         R={'gbm':np.zeros_like(D.HY),'loglinear':np.zeros_like(D.HY)};info={}
         for sd in(0,1):
-            tr=D.val&(D.hh>=T0)&(D.hh<T1)&(D.HD[:,sd]<-.003);tr&=D.quiet if mode=='calm' else True;va=tr&(D.hh>=T1-24*45);tt=tr&~va;y=D.HY[:,sd]*1e3;best=None
+            tr=D.val&(D.hh>=T0)&(D.hh<T1)&(D.HD[:,sd]<-.003);tr&=D.quiet if mode=='calm' else True;va=tr&(D.hh>=TV-24*45);tt=tr&~va;y=D.HY[:,sd]*1e3;best=None
             for nl,mc,lr in((7,500,.05),(15,200,.03),(31,100,.05),(63,50,.03)):
                 m=lgb.LGBMRegressor(n_estimators=800,learning_rate=lr,num_leaves=nl,min_child_samples=mc,subsample=.7,subsample_freq=1,colsample_bytree=.7,objective='poisson',n_jobs=2,verbose=-1,random_state=0).fit(F[tt],y[tt],eval_set=[(F[va],y[va])],callbacks=[lgb.early_stopping(50,verbose=False)]);s=dev(y[va],m.predict(F[va]))
                 if best is None or s<best[0]: best=(s,m,(nl,mc,lr))

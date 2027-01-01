@@ -1,0 +1,32 @@
+\section{What the layer guarantees}\label{sec:theory}
+
+Write $k_t(\ell)$ for the share of agents at $\ell$ that fails in step $t$ and $q_t(\ell)\le1-k_t(\ell)$ for the share that stays. Mass $w_s$ is written at step $s$, when the signal stands at $b_s$. Theorems~\ref{thm:attention} to \ref{thm:feedback} are for the layer without the correction step, which Theorem~\ref{thm:correct} covers. Proofs are in Appendix~\ref{app:proofs}. All main inequalities are also proved in Lean~4.
+
+\begin{theorem}[Attention that spends its memory]\label{thm:attention}
+$o_t=\sum_{s<t}w_sA_{t,s}$ with $A_{t,s}=\sum_\ell K(b_s-\ell)\,k_t(\ell)\prod_{s<r<t}q_r(\ell)$, and $\sum_tA_{t,s}\le1$ for every $s$. If failure is certain and nobody leaves quietly, $A_{t,s}=F(D_{s,t})-F(D_{s,t-1})$, with $D_{s,t}$ the deepest fall since $s$ and $F$ the cumulative kernel.
+\end{theorem}
+Softmax attention sums to one over memories for each query. Here the sum runs over queries for each memory: whoever has failed cannot fail again.
+
+\begin{theorem}[Long rollouts stay accurate]\label{thm:horizon}
+Let everyone who fails or leaves be replaced by a draw from $K$, and let at most a share $\bar q<1$ stay in any step. If each step adds an error of at most $e$ to the state in $L_1$, the error is at most $e/(1-\bar q)$ at every horizon, up to a vanishing part of the initial error. The error of every stress test read from the state is at most that.
+\end{theorem}
+
+\begin{theorem}[Calm to crash]\label{thm:calm}
+Let the signal fall slowly through $m$ levels, and let a fitted kernel reproduce the failures of each step within $\varepsilon$. Assume the mass present at the top exceeds the mass added on the way down by $\gamma>0$. Then on every later path that presents distances $1,\dots,m$, including a fall of $n$ levels in a single step, the predicted failures are within
+\begin{equation}n\,\frac{\varepsilon}{\gamma}\,\sum_sw_s\end{equation}
+of the true ones, given the same failure probabilities.
+\end{theorem}
+The reason is simple. A crash is a composition of calm moves: a fall through $A\cup B$ makes the same people fail as a fall through $A$ and then $B$. The error grows with the size of the crash, not with how far it lies outside the training data. A model that maps the size of a move to an outcome has no such bound.
+
+\begin{theorem}[With feedback]\label{thm:feedback}
+Let failures push the signal further, by $L$ per unit of mass, and let $D(x)$ be where the cascade stops after a shock $x$. If the modelled push differs from the true one by at most $e$ at every depth, then $\hat D(x-e)\le D(x)\le\hat D(x+e)$.
+\end{theorem}
+Nothing is assumed about the branching ratio. Near a wall of agents the two ends can be far apart, which is the truth about such a state.
+
+\begin{theorem}[Small failures repair a wrong crowd]\label{thm:correct}
+Let the true crowd be $\xi_0$ times the modelled one and correct it by $(a+y_t)/(a+o_t)$ with $y_t=\xi_to_t$. After $T$ steps
+\begin{equation}\xi_T-1=(\xi_0-1)\prod_{t<T}\frac{a}{a+y_t},\qquad|\xi_T-1|\le\frac{|\xi_0-1|}{1+\sum_{t<T}y_t/a}.\end{equation}
+\end{theorem}
+Theorem~\ref{thm:calm} needs a crowd like the one seen in training. Theorem~\ref{thm:correct} handles a crowd that has changed: the error shrinks with everything that has failed since.
+
+\paragraph{Where the theory stops.} Theorem~\ref{thm:calm} takes failure probabilities as given. On exchanges they grow with speed, and crash speeds lie above every calm speed. Only \covspeed{} of the volume liquidated in hours with a fall of more than 4\% came in steps no faster than the fastest calm one, while all of it came at depths seen in calm times. Depth is covered by the theorem. Speed rests on the power law in Equation~\eqref{eq:pi}, and the experiments test it.

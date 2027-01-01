@@ -1,0 +1,21 @@
+"""Figures of paper/fragility-memory.   figs.py STEPS.npz RUN.pkl CONTRACT_INDEX NAME FROM TO CHAIN.npz CHAIN_RUNS OUT_DIR
+fig_state: the hidden crowd of one contract over time, with the price and what was really liquidated.  fig_chain: debt that a 20% fall would liquidate, day by day."""
+import sys,pickle,os,numpy as np,jax,jax.numpy as jnp;f,run,ci,name,a,b,ch,cr,out=sys.argv[1:10];ci=int(ci);sys.argv=['x']
+import matplotlib;matplotlib.use('pdf');import matplotlib.pyplot as plt,matplotlib.dates as md;from matplotlib.colors import LinearSegmentedColormap
+import core,chain;from perp import Data;from core import Cfg
+plt.rcParams.update({'font.size':8,'font.family':'serif','axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#9a9a95','axes.linewidth':.6,'xtick.color':'#52514e','ytick.color':'#52514e','axes.labelcolor':'#52514e','pdf.fonttype':42})
+BLUE,ORANGE,GREY='#2a78d6','#eb6834','#8a8a85';cm=LinearSegmentedColormap.from_list('b',['#ffffff','#cde2fb','#6aa5ea','#2a78d6','#123f78'])
+def state():
+    D=Data(f,Cfg().W);cfg=Cfg(nx=0,ne=0);p=jax.tree.map(jnp.array,pickle.load(open(run,'rb')));_,M=jax.lax.scan(lambda S,z:(lambda r:(r[0],(r[0][0][ci],r[1][ci])))(core.cell(p,cfg)(S,z)),core.start(p,cfg,D.C),D.Z);M,O=(np.asarray(x) for x in M)
+    hr=D.hr[ci];H=lambda d:int(np.datetime64(d).astype('datetime64[h]').astype(int));k=np.where(D.ok[ci]&(hr>=H(a))&(hr<H(b)))[0];last=np.r_[hr[k][1:]!=hr[k][:-1],True];k=k[last];lev=np.asarray(D.lev)[:,ci];c=np.asarray(D.Z[2])[:,ci]*cfg.W;n=len(k);lo,hi=c[k].min()-.28,c[k].max()+.02;ny=240;yy=np.linspace(lo,hi,ny);I=np.zeros((ny,n))
+    for i,t in enumerate(k): d=(c[t]-yy)/cfg.W;j=d.astype(int);g=(d>=0)&(j<cfg.G);I[g,i]=M[t,0][j[g]]/cfg.W
+    t=hr[k].astype('datetime64[h]').astype('datetime64[s]').astype(object);y=D.hourly(np.swapaxes(np.broadcast_to(np.asarray(D.Yt),np.asarray(D.Yt).shape),0,1));ix={int(u):q for q,u in enumerate(D.uk)};Y=100*np.array([y[ix[ci*10**7+int(h)],0] for h in hr[k]])
+    o=D.hourly(np.swapaxes(np.asarray(core.run(p,cfg,core.start(p,cfg,D.C),D.Z)[1]),0,1));PO=100*np.array([o[ix[ci*10**7+int(h)],0] for h in hr[k]])
+    fig,(x,z)=plt.subplots(2,1,figsize=(6.75,2.75),height_ratios=(3,1),sharex=True);im=x.pcolormesh(t,np.exp(yy),np.sqrt(I),cmap=cm,rasterized=True,vmin=0,vmax=np.quantile(np.sqrt(I),.995));x.plot(t,np.exp(c[k]),color='#1a1a19',lw=1.1);x.set_yscale('log');x.minorticks_off();P=np.exp(c[k]);tk=[v for v in np.linspace(np.exp(lo)*1.05,np.exp(hi)*.98,4)];st=10**np.floor(np.log10(tk[-1]));tk=sorted({round(v/st*5)/5*st for v in tk});x.set_yticks(tk);x.set_yticklabels([f'{v:,.0f}' if v>=10 else f'{v:.2f}' for v in tk]);x.set_ylabel(f'{name} price')
+    cb=fig.colorbar(im,ax=[x,z],pad=.01,aspect=30,ticks=[]);cb.set_label('long positions that fail there',color='#52514e');cb.outline.set_visible(False)
+    z.bar(t,Y,width=.045,color=ORANGE,label='liquidated');z.plot(t,PO,color=BLUE,lw=1,label='predicted');z.set_ylabel('% of open\ninterest');z.legend(frameon=False,ncol=2,loc='upper left',handlelength=1.2,fontsize=7);z.xaxis.set_major_locator(md.AutoDateLocator(maxticks=8));z.xaxis.set_major_formatter(md.DateFormatter('%d %b'));fig.savefig(f'{out}/fig_state.pdf',bbox_inches='tight',dpi=250);fig.savefig(f'{out}/fig_state.png',bbox_inches='tight',dpi=130)
+def onchain(d=.2):
+    D=chain.Data(ch);i=int(np.argmin(np.abs(D.DEL-d)));L=lambda m:np.load(f'{cr}/{m}_all_0.npz');te=L('fragility')['te'];B=np.where(te,np.nan_to_num(D.B),0);k=te.any(0);day=D.D[k].astype('datetime64[D]').astype(object);tot=lambda F:(np.where(te,np.minimum(F[...,i],1),0)*B).sum(0)[k]/1e6;fig,x=plt.subplots(figsize=(3.25,1.9));x.fill_between(day,tot(D.T),color='#dcdbd6',lw=0);S={'True':(tot(D.T),'#1a1a19'),'Ours':(tot(L('fragility')['F']),BLUE),'Trees':(tot(L('gbm')['F']),ORANGE)}
+    for n,(y,c) in S.items(): x.plot(day,y,color=c,lw=1.1 if n!='True' else .9,label=n)
+    x.set_ylabel('\\$m liquidated by\na 20% fall'.replace('\\$','\\$'));x.set_ylim(0);x.legend(frameon=False,fontsize=7,handlelength=1.2,ncol=3,loc='upper right');x.xaxis.set_major_locator(md.AutoDateLocator(maxticks=6));x.xaxis.set_major_formatter(md.ConciseDateFormatter(x.xaxis.get_major_locator()));fig.savefig(f'{out}/fig_chain.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_chain.png',bbox_inches='tight',dpi=200)
+state();onchain()

@@ -1,0 +1,13 @@
+{
+ "written": "2027-01-01 06:22 UTC",
+ "seen_before_writing": "Test scores of fragility (calm seeds 0 and 1, all seed 0) on exchange data, and on-chain scores of fragility, trees and log-linear. No test score of any exchange rival.",
+ "cause": "The public archive has no open interest for coin-margined futures from 2024-03-04 to 2024-06-08. perp_data.py carries the last value forward for up to three days, so the data end on 2024-03-06T23 UTC and resume on 2024-06-09. Development scoring therefore covers 2024-01-01 to early March 2024, its last three days with open interest carried forward, and test models are fitted on data up to the same hour. This was not noticed before the protocol was frozen.",
+ "changes": [
+  "trees.py: the validation window of 45 days ended on 2024-05-31 and was empty, so the run crashed. It now ends at the last fit hour with data. Nothing else changes.",
+  "Scores are reported twice: as frozen, and without the hours whose first step follows a hole of more than one hour (rescore.py). The same rule applies to every model. Predictions are judged on both."
+ ],
+ "hashes": {
+  "trees.py": "de8bb461c04cf159",
+  "rescore.py": "5c2b6a8fa2ac9653"
+ }
+}

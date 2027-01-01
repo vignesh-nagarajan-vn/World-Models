@@ -1,0 +1,32 @@
+\section{Proofs}\label{app:proofs}
+Lean names are in brackets. The library uses no axioms beyond Lean's standard three and no \texttt{sorry}.
+
+\paragraph{Theorem~\ref{thm:attention}} [\texttt{attention\_form}, \texttt{output\_attention}, \texttt{spent\_once}, \texttt{attention\_mass\_le\_one}]. Unrolling $M_{t+1}(\ell)=q_t(\ell)M_t(\ell)+w_tK(b_t-\ell)$ gives $M_t(\ell)=\sum_{s<t}w_sK(b_s-\ell)\prod_{s<r<t}q_r(\ell)$. Multiply by $k_t(\ell)$ and sum over $\ell$. For one level, $\sum_{t>s}k_t\prod_{s<r<t}q_r\le\sum_{t>s}(1-q_t)\prod_{s<r<t}q_r\le1$ by telescoping, and $\sum_\ell K\le1$. If failure is certain and nobody leaves, the product is one exactly when level $\ell$ has not been crossed since $s$, so the mass failing at $t$ lies between the old and the new running minimum. The last step is checked numerically, not in Lean.
+
+\paragraph{Theorem~\ref{thm:horizon}} [\texttt{forgetting}, \texttt{horizon\_free}, \texttt{stress\_error}]. The step is $M\mapsto qM+(1-\sum qM)K$. For two states with difference $d$, $\sum_\ell d=0$. Let $\sigma=\sum q d$ and take $\sigma\ge0$, otherwise swap the states. Then
+$\sum|qd-\sigma K|\le\sum q|d|+\sigma=\sum q(|d|+d)\le\bar q\sum(|d|+d)=\bar q\sum|d|$.
+Adding an error $e$ per step and summing the geometric series gives the claim. A stress test sums $M$ over a set of levels, so its error is at most the $L_1$ distance.
+
+\paragraph{Theorem~\ref{thm:calm}} [\texttt{crash\_is\_composition}, \texttt{slow\_decline\_staircase}, \texttt{staircase\_stable}, \texttt{transfer}, \texttt{calm\_to\_crash}]. Let the signal stand at level $-t$ after step $t$. By Theorem~\ref{thm:attention}, step $i+1$ shows $\sum_{j\le i}w_{i-j}K(j+1)$: distance $i+1$ appears for the first time, multiplied by $w_0$. Let $\eta_j=\hat K(j+1)-K(j+1)$. Then $|\sum_{j\le i}w_{i-j}\eta_j|\le\varepsilon$ for each $i<m$. Assume $|\eta_j|\le\varepsilon/\gamma$ for $j<i$. Then $w_0|\eta_i|\le\varepsilon+\sum_{j<i}w_{i-j}\varepsilon/\gamma\le\varepsilon+(w_0-\gamma)\varepsilon/\gamma=w_0\varepsilon/\gamma$. On any other path each crossed level adds at most $\sum_sw_s\,|\hat K-K|$, since the survival products are at most one and do not depend on the kernel. In Lean the theorem is stated with the two kernels exchanged freely. The composition property is that erasing on $A$ leaves the mass on $B$ untouched.
+
+\paragraph{Theorem~\ref{thm:feedback}} [\texttt{feedback\_bracket}, \texttt{calm\_to\_cascade}]. $D(x)$ is the least $D\ge x+P(D)$ with $P$ monotone. If $\hat P\le P+e$, then $D(x)$ satisfies $D\ge x-e+\hat P(D)$, so $\hat D(x-e)\le D(x)$. The other side is the same with the roles exchanged. With Theorem~\ref{thm:calm}, $e=Ln\varepsilon/\gamma\cdot\sum_sw_s$ if the cascade stays within $n$ levels.
+
+\paragraph{Theorem~\ref{thm:correct}} [\texttt{correction\_step}, \texttt{correction\_product}, \texttt{correction\_rate}]. $\xi_{t+1}=\xi_t(a+o_t)/(a+\xi_to_t)$, so $\xi_{t+1}-1=(\xi_t-1)\,a/(a+y_t)$. Multiply, and use $\prod_t(1+y_t/a)\ge1+\sum_ty_t/a$. The theorem treats the crowd as off by one factor, without noise and without new mass. In the layer the correction fades with distance.
+
+\section{Checks}\label{app:checks}
+\textbf{Layer against a crowd.} We simulated 400{,}000 agents that enter, fail and leave by the rules of Section~\ref{sec:method} along a random path of 300 steps. The layer's output matches the simulated failures step by step, with a correlation of 0.99998 and 99\% of the differences below 2.5 standard errors. \textbf{No leaks.} For every sequence model we changed the outcome of one step and verified that no prediction for that step or an earlier one moved. The first versions of our transformer and First Passage Attention failed this test and were repaired before the protocol was frozen.
+
+\section{Protocol and rivals}\label{app:protocol}
+Development used the fit period up to the end of 2023 and was scored on January to May 2024. The protocol, with \npred{} predictions, was committed before any file with test data was built. Each test run was made once.
+
+\textbf{Exchange data.} The public archive of one exchange holds every liquidation order on its coin-margined futures from 25 June 2023 to 14 October 2024, when the series ends. Amounts are divided by open interest. Five-minute bars are merged until the price range exceeds 0.4\% or the hour ends. Every model sees the same inputs for the past and for the current step: the price range, its speed, volume, volatility, the change of open interest, and past liquidations.
+
+\textbf{Sequence rivals.} GRU and diagonal state-space model with width 64, two-layer transformer and First Passage Attention with a window of 256 steps, a bank of 96 Preisach relays, and a network without memory. All end in the same two-layer head with a log link and use the same loss. The learning rate was chosen on development data from two or three values by validation loss. On the test they were refitted on the whole fit period. \textbf{Tabular rivals.} Boosted trees with a Poisson loss and log-linear Poisson regression on \nfeat{} features per contract and hour, including past liquidations over six windows, tuned on the last 45 days of the fit period and refitted.
+
+\textbf{On-chain data.} For MakerDAO we use 24 collateral types, and Liquity v1. Each model sees the daily price, the total debt, and the share of debt whose liquidation price was crossed. The truth is computed from every open position. Trees are constrained to be monotone in the price fall. Days with a fall below 1\% and markets with fewer than 15 positions carry no loss.
+
+\section{Predictions and outcomes}\label{app:predictions}
+\input{tab_predictions}
+
+\section{Further results}\label{app:more}
+\input{tab_more}
