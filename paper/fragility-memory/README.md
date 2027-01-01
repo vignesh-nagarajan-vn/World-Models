@@ -6,6 +6,8 @@
 - Theory and novelty log: [`fragility-memory.md`](../../math-derivations/fragility-memory.md). Lean proofs: [`lean/FragilityMemory/`](../../math-derivations/lean/README.md).
 - Experiments: [`ml-contributions/fragility-memory/`](../../ml-contributions/fragility-memory/README.md).
 
+> **Correction, 2027-01-01: the scores below do not measure a stress test.** Hours are scored by adding up predictions of about five minutes each, and every sequence model sees the liquidations earlier in the same hour. A check found this after scoring. With the running hour hidden, as a stress test needs, our score on the development data falls from 0.76 to about 0.67 on falls of more than 4%, and a gated recurrent network trained on all hours scores 0.69. Read the results as short-range forecasts. Do not quote them as stress tests. A new version, trained and scored with the hour hidden, is in progress; the rescoring script is [`stress.py`](../../ml-contributions/fragility-memory/stress.py).
+
 ## The idea
 
 Most world models remember the past as a free vector. This one remembers a crowd: agents nobody can see, sorted by how far each is from failing.
