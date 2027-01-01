@@ -65,7 +65,7 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 
 ## Fragility memory
 
-**Status, 2027-01-01:** all 19 statements compile, with no `sorry` and no axioms beyond the standard three. They were compiled file by file, not with a full `lake build`.
+**Status, 2027-01-01:** all 23 statements compile, with no `sorry` and no axioms beyond the standard three. They were compiled file by file, not with a full `lake build`.
 
 | Paper | Lean name | File |
 | --- | --- | --- |
@@ -78,6 +78,9 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 | 3, calm to crash | `transfer`, `calm_to_crash` | `FragilityMemory/Calm.lean` |
 | 4, with feedback | `feedback_bracket`, `calm_to_cascade` | `FragilityMemory/Feedback.lean` |
 | 5, the correction step and its rate | `correction_step`, `correction_product`, `correction_rate` | `FragilityMemory/Correct.lean` |
+| 6a, no event can dominate the level | `evidence_capped` | `FragilityMemory/Evidence.lean` |
+| 6b, recovery after a crash | `mismatch_fades`, `level_recovers` | `FragilityMemory/Evidence.lean` |
+| 6c, without fading the level stays wrong | `no_fading_is_stuck` | `FragilityMemory/Evidence.lean` |
 
 **What Lean does not check here.**
 

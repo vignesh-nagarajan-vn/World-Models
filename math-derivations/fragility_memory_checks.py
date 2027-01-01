@@ -68,4 +68,15 @@ for side in(0,1):
         d=(lev+1>lo[t])&(lev<=np.floor(u[t])) if side==0 else (lev<hi[t])&(lev>=np.floor(u[t]));fr=np.clip((lev+1)-lo[t],0,1) if side==0 else np.clip(hi[t]-lev,0,1);d&=rng.random(N)<fr;f.append(d.mean());g=d|(rng.random(N)<leave)|(np.abs(lev-np.floor(u[t+1]))>=cfg.G);lev[g]=np.floor(u[t+1])-sg*rng.choice(cfg.G,g.sum(),p=KP[side]/KP[side].sum())
     sim.append(f)
 sim=np.array(sim).T;z=np.abs(sim-o)/np.sqrt(np.maximum(o*(1-o),1e-7)/N+1e-12);check('layer = crowd of 400,000 simulated agents, step by step over 300 steps',np.quantile(z,.99)<4 and np.corrcoef(sim.ravel(),o.ravel())[0,1]>.9999,f'correlation {np.corrcoef(sim.ravel(),o.ravel())[0,1]:.6f}, 99% of errors under {np.quantile(z,.99):.1f} standard errors')
+# Theorem 6: evidence that fades with exposure
+rng6=np.random.default_rng(6);w1=w2=w3=True
+for _ in range(300):
+    c,a6,r=rng6.uniform(.5,20),rng6.uniform(1e-3,.1),rng6.uniform(0,3);b6=rng6.exponential(rng6.uniform(.001,.5),60);Y0,B0=rng6.uniform(0,1/c,2);Y,B,E=Y0,B0,0.
+    for x in b6:
+        Y,B,E=np.exp(-c*x)*(Y+r*x),np.exp(-c*x)*(B+x),E+x;w1&=B<=1/c+1e-12;w2&=abs((a6+Y)/(a6+B)-r)<=(a6*abs(1-r)+np.exp(-c*E)*abs(Y0-r*B0))/(a6+B)+1e-9
+    C0=rng6.uniform(0,2);E=0.
+    for x in b6:
+        E+=x
+        if E<=a6+C0: w3&=(a6+C0)/(a6+C0+E)>=.5-1e-12
+check('6a evidence never exceeds 1/c',w1);check('6b recovery after a crash',w2);check('6c without fading the level stays above one half',w3)
 print('all checks passed' if not bad else f'{len(bad)} FAILED: {bad}');sys.exit(bool(bad))
