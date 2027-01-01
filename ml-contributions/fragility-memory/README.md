@@ -4,9 +4,10 @@
 
 A recurrent layer whose hidden state is a population of unseen agents, sorted by how far each is from failing. Theory: [`math-derivations/fragility-memory.md`](../../math-derivations/fragility-memory.md). Paper draft: [`paper/fragility-memory/`](../../paper/fragility-memory/README.md).
 
-> **Correction, 2027-01-01: the scores below do not measure a stress test.** Hours are scored by adding up predictions of about five minutes each, and every sequence model sees the liquidations earlier in the same hour. A check found this after scoring. With the running hour hidden, as a stress test needs, our score on the development data falls from 0.76 to about 0.67 on falls of more than 4%, and a gated recurrent network trained on all hours scores 0.69. Read the results as short-range forecasts. Do not quote them as stress tests. A new version, trained and scored with the hour hidden, is in progress; the rescoring script is [`stress.py`](stress.py).
+> **Two versions.** The results below are those of the first version and **do not measure a stress test**: hours are scored by adding up predictions of about five minutes each, and every sequence model sees the liquidations earlier in the same hour. With the running hour hidden, the first version's lead is gone in test 1 (0.55 against 0.60) and small in test 2 (0.79 against 0.77). The second version (`hidden*.py`) is trained and scored with the hour hidden. Its sealed test on 2026 is running.
+<!-- v2 results -->
 
-## Results
+## Results of the first version: short-range forecasts
 
 Share of Poisson deviance explained in hours with a price fall of more than 4%. One is perfect.
 
