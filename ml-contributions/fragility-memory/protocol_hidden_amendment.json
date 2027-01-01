@@ -1,6 +1,6 @@
 {
  "written": "2027-01-01 16:31 UTC",
- "status": "Before any model was applied to a 2026 file and before any 2026 score existed. Six fits on 2025 had finished or were running. They were stopped and are not used.",
+ "status": "Before any model was applied to a 2026 file and before any 2026 score existed. Four fits on 2025 had finished and four were running. They were stopped and none is used.",
  "what": "A leak in hidden.py. A one-day running mean of trading volume kept updating inside the hidden hour. It was an input of the GRU, the state-space model, the network without memory, the transformer and First Passage Attention, and it set the quiet exits of our layer. So volume of the hidden hour reached later steps of the same hour, which the protocol forbids. Boosted trees and log-linear regression were not affected.",
  "size": "Multiplying the volume of a hidden hour by five moved predictions for that hour by about 0.001 of open interest in the rivals and by 0.0000001 in our layer.",
  "how_found": "By changing raw data inside a busy hour and comparing predictions. The earlier check changed prepared inputs and missed it.",
