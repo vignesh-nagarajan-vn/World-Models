@@ -1,0 +1,63 @@
+# Proposal: Fragility Memory, a new paper
+
+**Status, 2027-01-01: a proposal. Neither author has agreed to it, and it does not replace the paper in [`../`](../README.md).** Shriraghav asked for a new method in the same field: cascades in finance, with crypto only as the data that tests it. Every number is a candidate until an author checks it.
+
+- PDF: [`main.pdf`](main.pdf). Text: `*.tex`. Sentences that depend on results are in `claims.tex`. Tables and `numbers.tex` come from [`paper_tables.py`](../../ml-contributions/fragility-memory/paper_tables.py), figures from `figs.py`.
+- Theory and novelty log: [`fragility-memory.md`](../../math-derivations/fragility-memory.md). Lean proofs: [`lean/FragilityMemory/`](../../math-derivations/lean/README.md).
+- Experiments: [`ml-contributions/fragility-memory/`](../../ml-contributions/fragility-memory/README.md).
+
+## The idea
+
+Most world models remember the past as a free vector. This one remembers a crowd: agents nobody can see, sorted by how far each is from failing.
+
+A crash is many small falls at once. It makes the same agents fail. So a model of the crowd, fitted in calm times, already contains the crash.
+
+## System architecture
+
+```mermaid
+flowchart LR
+  P[Price path of the step] --> R
+  subgraph L[Fragility memory: one step]
+    M[(Crowd M<br/>mass by distance<br/>to failure)] --> R[Read<br/>mass crossed times<br/>failure probability]
+    R --> E[Erase<br/>who failed is gone]
+    E --> C[Correct<br/>by what really failed]
+    C --> D[Decay<br/>quiet exits]
+    D --> V[Move<br/>every distance shifts<br/>with the price]
+    V --> W[Write<br/>new agents, so the<br/>total matches]
+    W --> M
+  end
+  R --> O[Predicted failures]
+  Y[Observed failures] --> C
+  B[Observed total] --> W
+  M --> S[Stress test<br/>who fails if the price<br/>falls by x now]
+```
+
+| Part | Learned or exact | Parameters |
+| --- | --- | --- |
+| Read, erase, move, write total | Exact bookkeeping | 0 |
+| Where new agents set their limits | Learned curve per side | 28 |
+| How fast agents leave, by distance, per unit of time and of trading | Two learned curves per side | 56 |
+| Chance that a crossed agent fails, by speed | Learned power law | 4, and two offsets per market |
+| Update of that chance by past failures | Gamma-Poisson posterior, strength and memory learned | 4 |
+| Correction of the crowd by observed failures | Form fixed, strength and reach learned | 4 |
+
+96 parameters in all, plus two per market.
+
+## What is claimed, and what is not
+
+| Claim | Support |
+| --- | --- |
+| A conserved population as the state of a trained recurrent layer is new | About 65 arXiv queries and three web searches, 2027-01-01. Closest: First Passage Attention, arXiv:2610.22714 |
+| Calm data bound the error in a crash | Theorem 3, Lean. Given the failure probabilities |
+| Trained on calm hours, it beats rivals trained on crashes | Two frozen tests on real liquidations |
+| It infers the true hidden crowd in dollars | **Failed on the test.** Reported as such |
+
+Not claimed: running extrema as memory, threshold models, liquidation maps, mean-field cascades. All are cited.
+
+## What is still needed
+
+1. **Both authors must agree**, and check every number against `results/`.
+2. **The AI disclosure** in `statements.tex` is a draft that both authors must confirm.
+3. **A second venue.** All liquidation data come from one exchange.
+4. **The on-chain level.** The crowd is too large near the price after 2022. Any repair must be designed on data before July 2022 and tested on a protocol not used here, for example Aave v2.
+5. **Dates**, read on 2026-12-22: abstract January 14, paper January 22, 2027 (AoE).
