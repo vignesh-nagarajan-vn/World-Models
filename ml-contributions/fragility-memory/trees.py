@@ -28,10 +28,11 @@ if __name__=='__main__':
             for nl,mc,lr in((7,500,.05),(15,200,.03),(31,100,.05),(63,50,.03)):
                 m=lgb.LGBMRegressor(n_estimators=800,learning_rate=lr,num_leaves=nl,min_child_samples=mc,subsample=.7,subsample_freq=1,colsample_bytree=.7,objective='poisson',n_jobs=2,verbose=-1,random_state=0).fit(F[tt],y[tt],eval_set=[(F[va],y[va])],callbacks=[lgb.early_stopping(50,verbose=False)]);s=dev(y[va],m.predict(F[va]))
                 if best is None or s<best[0]: best=(s,m,(nl,mc,lr))
-            R['gbm'][:,sd]=best[1].predict(F)/1e3;med=F[tt].median();X=F.fillna(med);bl=None
+            nl,mc,lr=best[2];n=max(best[1].best_iteration_,20);R['gbm'][:,sd]=lgb.LGBMRegressor(n_estimators=n,learning_rate=lr,num_leaves=nl,min_child_samples=mc,subsample=.7,subsample_freq=1,colsample_bytree=.7,objective='poisson',n_jobs=2,verbose=-1,random_state=0).fit(F[tr],y[tr]).predict(F)/1e3;   # refit on the whole fit period
+            med=F[tt].median();X=F.fillna(med);bl=None
             for al in(1e-3,1e-2,.1,1.,10.):
                 m=make_pipeline(StandardScaler(),PoissonRegressor(alpha=al,max_iter=300)).fit(X[tt],y[tt]);s=dev(y[va],np.minimum(m.predict(X[va]),1e3))
                 if bl is None or s<bl[0]: bl=(s,m,al)
-            R['loglinear'][:,sd]=np.minimum(bl[1].predict(X)/1e3,1);info[sd]=dict(gbm=best[2],loglinear=bl[2])
+            bl=(bl[0],make_pipeline(StandardScaler(),PoissonRegressor(alpha=bl[2],max_iter=300)).fit(X[tr],y[tr]),bl[2]);R['loglinear'][:,sd]=np.minimum(bl[1].predict(X)/1e3,1);info[sd]=dict(gbm=best[2],loglinear=bl[2])
         for n,HR in R.items():
             tab=table(D,HR,T1,T2);json.dump(dict(model=n,mode=mode,seed=0,split=split,info=info,table=tab),open(f'{out}/{n}_{mode}_0.json','w'),indent=1);np.savez_compressed(f'{out}/{n}_{mode}_0.npz',key=D.uk[te],pred=HR[te].astype(np.float32),y=D.HY[te].astype(np.float32),drop=D.HD[te].astype(np.float32));print(n,mode,{k:(v['n'],round(v['d2'],3),round(v['mae'],3),round(v['ratio'],2)) for k,v in tab.items()},flush=True)
