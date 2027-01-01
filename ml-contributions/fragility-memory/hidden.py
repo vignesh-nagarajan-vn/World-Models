@@ -38,6 +38,7 @@ class Data:
         if hz>1: s.calm=(G_((~s.calm&ok).astype(float),'max')==0)[inv]
         tn=z(np.minimum(v/o0,50)/10);w=np.exp(-z(n)/288);sw=lambda a,t=jnp.float32:jnp.array(np.swapaxes(a,0,1),t);mt=np.zeros_like(tn);mr=np.zeros_like(tn);a=np.full(s.C,.02);b=np.full(s.C,1e-5);r=z(c-c0)   # one-day running means of turnover and of squared return, past only
         for t in range(s.N): mt[:,t]=a;mr[:,t]=b;o=ok[:,t];a=np.where(o,w[:,t]*a+(1-w[:,t])*tn[:,t]/np.maximum(n[:,t],1),a);b=np.where(o,w[:,t]*b+(1-w[:,t])*r[:,t]**2/np.maximum(n[:,t],1),b)
+        mt=G_(mt,'first')[inv]   # held at its value before the hidden hour: volume inside it must not reach any model
         mt=mt.clip(1e-5);rat=z(o0/np.where(ok,oi,1),1.);s.F=sw(first,bool);s.Yt=sw(Y);s.Q=sw(np.where(ok,np.where(ok,oi,1)/o1[inv],1.))
         y=np.stack([z(qL),z(qS)],-1)/o0[...,None];s.Z=(sw(ok,bool),sw(c0/W),sw(z(c)/W),sw(z(lo/W,np.floor(c0/W)+9)),sw(z(hi/W,np.floor(c0/W)-9)),sw(rat),sw(tn),sw(z(n)),sw(mt*z(n)),sw(y))
         dn,up=z(c0-lo).clip(0),z(hi-c0).clip(0);ld=lambda a:np.log(np.maximum(a,2e-4))+5;nn=np.maximum(z(n),1);k=ok[...,None];now=[r*50,dn*50,up*50,ld(dn),ld(up),np.log(nn),np.log(np.sqrt(mr)+1e-5)+6,ld(dn/np.sqrt(nn)),ld(up/np.sqrt(nn)),np.log(mt+1e-5)/3+1]
