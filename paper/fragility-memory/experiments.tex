@@ -1,47 +1,41 @@
-\section{Real crashes}\label{sec:perp}
+\section{A sealed stress test}\label{sec:test}
 
-\paragraph{Data.} One large exchange published every forced liquidation on its coin-margined futures until October 2024. We use its 44 perpetual contracts from June 2023, 41 of them in the training period. For each hour and side the task is to predict the share of open interest that is liquidated, given the past and the price path of the hour. This is the stress-test question: the path is given, the damage is not. The score is the share of Poisson deviance explained among hours in which the price fell by more than a threshold. One is perfect. Zero is what the average of those hours, which no model knows, would score.
+\paragraph{Data.} Hyperliquid is a futures exchange that publishes every trade, names the account behind it, and marks forced ones. The record of liquidations is therefore complete. We read it from a public archive: \hdays{} days of 2025 for fitting, all of 2026 for the test. Three groups of contracts are scored. \textbf{In the fit:} 61 crypto contracts. \textbf{New crypto:} 50 contracts that no model was fitted on. \textbf{Other assets:} 124 contracts on stocks, indices, commodities and currencies, also never fitted.
 
-\paragraph{Calm training.} Every model is trained twice: on all hours, and on \emph{calm} hours only. An hour is calm if its whole price range is below 3\%. Other hours stay in the input but carry no loss.
+\paragraph{Task and score.} For each contract, hour and side, predict the share of open interest that is liquidated, given everything before the hour and the price path of the hour. The score is the share of Poisson deviance explained among hours in which the price moved by more than 4\% against the side. One is perfect. Zero is what the average of those hours would score, which no model knows. Intervals resample days.
 
-\paragraph{Protocol.} Development ended before March 2024. We then froze the code, the settings and \npred{} predictions, and ran the first test once (June to October 2024, with the crash of 5 August). Scoring it exposed a hole in the public archive: open interest is missing from 4 March to 8 June 2024. In the first hour after it, each contract shows a price change of three months and no liquidations. We report the first test without that hour, and exactly as frozen in Table~\ref{tab:frozen}. The hole is also an opportunity. Prices and liquidations exist for those three months, and no model had used them. We froze a \textbf{second test}, filled open interest from the same coin's larger sister market, and applied the fitted models unchanged. Appendix~\ref{app:protocol} has the details.
+\paragraph{Two ways to train.} On \emph{all} hours, and on \emph{calm} hours only, whose whole price range is below 3\%. Other hours stay in the input but carry no loss. A model trained on calm hours has never been corrected on anything like the hours it is scored on.
+
+\paragraph{Rivals.} A GRU and a diagonal state-space model with three seeds each, a two-layer transformer, First Passage Attention, a network without memory, boosted trees and log-linear regression. They see the same price paths and the same past. Learning rates were chosen for each rival and each way of training by its development score, with more values tried for the rivals than for the layer. In every comparison the rival is the one with the best \emph{test} score, which favours the rivals.
+
+\paragraph{Protocol.} All choices were made on 2025. Code, settings, contract lists and \hpred{} predictions were hashed and committed before any 2026 file was built. Each run was made once. Appendix~\ref{app:protocol} lists the three hours of 2026 we had seen, and what failed in development.
 
 \begin{table*}[t]\centering\small
-\input{tab_perp}
-\caption{Share of deviance explained on real liquidations, out of time. Higher is better, one is perfect, and the best of each column is bold. \emph{New}: contracts of other maturities that no model was trained on. \perpseeds}\label{tab:perp}
+\input{tab_main}
+\caption{The sealed test. Share of deviance explained in hours with large moves, all of 2026, the hour hidden. Higher is better, one is perfect, and the best of each column is bold. Ours, GRU and state-space model: three seeds.}\label{tab:main}
 \end{table*}
 
 \begin{figure*}[t]\centering
-\includegraphics[width=.96\linewidth]{fig_calm}
-\caption{From calm to crash. Every model is trained on calm hours only, and the shaded falls never occurred there. Total predicted over total real liquidations, by size of the hourly fall, all contracts seen in training. One is right on average. Band: 95\% interval for our layer, resampling days. The left panel starts on 10 June, the day after the archive resumes.}\label{fig:calm}
+\pending %FIG
+\caption{From calm to crash. Every model is trained on calm hours only, and falls in the shaded area carried no loss. Total predicted over total real liquidations, by size of the hourly fall. One is right on average. Band: 95\% interval for our layer, resampling days.}\label{fig:calm}
 \end{figure*}
 
-\begin{figure*}[t]\centering
-\includegraphics[width=\linewidth]{fig_state}
-\caption{The hidden state around the crash of 5 August 2024 (\figstatename). Colour: where the layer believes long positions fail. The price (black) cuts into the crowd, the crossed part disappears, and new positions form below the new price. Bottom: real and predicted liquidations. The layer was trained on calm hours that ended five months earlier. \figover.}\label{fig:state}
-\end{figure*}
+\mainresult{}
 
-\perpresult{}
-
-\paragraph{What carries the result.} \ablresult{}
-
-\begin{table*}[t]\centering\small
-\input{tab_abl}
-\caption{Ablations, trained on calm hours. Share of deviance explained.}\label{tab:abl}
-\end{table*}
-
-\section{The crowd against the truth}\label{sec:chain}
-
-On an exchange the crowd is never revealed. On a blockchain it is. We rebuilt every loan of two lending protocols from public Ethereum records: 24 collateral types of MakerDAO, and Liquity. For each day this gives the true debt that a fall of any size would liquidate. The models never see it. They see daily prices, total debt, and the debt liquidated. They are fitted up to June 2022 and tested to December 2026.
-
-\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
-\input{tab_chain}
-\caption{Inferring the hidden crowd. Error: mean absolute error of dollars at risk over the mean true amount, lower is better. Timing: rank correlation over days within a market, higher is better. $^\dagger$Uses the true maps of the training period, which no other row sees.}\label{tab:chain}
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tab_short}
+\caption{Little data and long paths. Contracts of the fit, moves over 4\%, all of 2026. Left: December 2025 is the only month with loss. Right: the hidden path is twelve hours long.}\label{tab:short}
 \end{table}
 
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig_chain}
-\caption{Debt that a fall of 20\% would liquidate, day by day, summed over all lending markets. The layer and the trees are trained on all days up to June 2022.}\label{fig:chain}
-\end{figure}
+\shortresult{}
 
-\chainresult{}
+\begin{table*}[t]\centering\small
+\input{tab_ablation}
+\caption{What carries the result. Trained on all hours, moves over 4\%.}\label{tab:abl}
+\end{table*}
+
+\ablresult{}
+
+\section{Is the hidden crowd the real one?}\label{sec:crowd}
+
+\crowdresult{}
