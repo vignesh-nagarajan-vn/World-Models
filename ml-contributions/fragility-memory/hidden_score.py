@@ -9,7 +9,7 @@ def load(root,dirs):
     R={}
     for i,d in enumerate(dirs):
         for f in sorted(glob.glob(f'{root}/{d}/*.npz')):
-            m,mode,seed=os.path.basename(f)[:-4].rsplit('_',2);z=np.load(f);R.setdefault((m,mode),{}).setdefault(int(seed),{})[i]=(z['key']%10**7,z['pred'],z['y'],z['drop'],z['key']//10**7+1000*i)
+            m,mode,seed=os.path.basename(f)[:-4].rsplit('_',2);m=m.split('_')[0];z=np.load(f);R.setdefault((m,mode),{}).setdefault(int(seed),{})[i]=(z['key']%10**7,z['pred'],z['y'],z['drop'],z['key']//10**7+1000*i)
     return R
 def score(R,nd,sides=(0,1),thr=(.04,.07),B=None):
     """per model: deviance by day, for each side and threshold"""
