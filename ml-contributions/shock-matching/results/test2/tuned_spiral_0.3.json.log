@@ -1,0 +1,8 @@
+spiral+ 0.3 shift shock      lr 0.004 clean 0.0459 ±0.0023 noisy 0.3166 behav 0.550 spike 5 304s
+spiral+ 0.3 shift mae@0.01_clip lr 0.004 clean 0.0467 ±0.0023 noisy 0.3164 behav 0.645 spike 775 271s
+spiral+ 0.3 shift mae@0.03_clip lr 0.004 clean 0.0468 ±0.0023 noisy 0.3165 behav 0.651 spike 460 325s
+spiral+ 0.3 shift mae@0.1_clip lr 0.004 clean 0.0476 ±0.0022 noisy 0.3167 behav 0.637 spike 711 239s
+spiral+ 0.3 shift mae@0.3_clip lr 0.004 clean 0.0476 ±0.0021 noisy 0.3166 behav 0.638 spike 131 163s
+spiral+ 0.3 shift mae@1.0_clip lr 0.004 clean 0.0474 ±0.0020 noisy 0.3164 behav 0.605 spike 129 173s
+spiral+ 0.3 shock 0.0459 tuned 0.0467 mae@0.01_clip ratio 0.982
+1531 s

@@ -44,6 +44,16 @@ check('Theorem 5, training loss bounds mean outcome error',worst<=1+1e-9,f'large
 for t in(10.,1000.):
     z=1/(1-np.linspace(0,1-1/t,4_000_001));E=lambda f:np.trapezoid(f,dx=1)/(f.size-1);re=lambda r:E(z**2*r**2)*E(r**2)/E(z*r**2)**2;a,b=re(z*0+1),re(z);ta,tb=t*(1-1/t)**2/np.log(t)**2,4/3*(t*t+t+1)/(t+1)**2
     check(f'Corollary 1, t={t:.0f}',abs(a/ta-1)<1e-3 and abs(b/tb-1)<1e-3,f'start {a:.3f} against {ta:.3f}, spread {b:.4f} against {tb:.4f}')
+# Corollary 1 for a density (1-l)^a: growth of both efficiencies between t=1e4 and t=1e8, and the finite limit for -1<a<1
+wrong=[];worst=0.
+for a in(-.5,.25,.5,1.25,1.5,2.,2.5,2.75,3.5,4.):
+    V=[]
+    for t in(1e4,1e8):
+        x=np.linspace(-np.log(t),0,2_000_001);I=lambda p:np.trapezoid(np.exp((p+1)*x),x);V.append((I(a-2)*I(a)/I(a-1)**2,I(a-4)*I(a-2)/I(a-3)**2))
+    grow=[V[1][i]/V[0][i]>3 for i in(0,1)]
+    if grow!=[a<=1,1<=a<=3]: wrong.append(a)
+    if a<1: worst=max(worst,abs(V[1][1]/((2-a)**2/((3-a)*(1-a)))-1))
+check('Corollary 1, unbounded for the start iff a<=1 and for the spread iff 1<=a<=3',not wrong and worst<.02,f'failures {wrong}, limit off by at most {worst:.4f}')
 # Theorem 5 for the exact residual: random step models and truths on uniform shocks; and the extremal case
 ok=True;close=0;g=np.linspace(0,1,4001);du=g[1]
 def gen(M,N,g):

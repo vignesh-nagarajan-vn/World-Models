@@ -53,9 +53,9 @@ Let a scalar outcome be $y_{\theta_0}(u+\xi)$, where the shock error $\xi$ has m
 The outcome's density at its median is $f(0)/s$, and weighting by that density is efficient for median regression \citep{newey1990efficient}. Usually the weight has to be estimated, which is hard. Here the simulator computes it.
 
 \begin{corollary}[Starting against spreading]\label{cor:spread}
-In the branching process with fixed $u$ and $\lambda$ uniform on $[0,1-1/t]$, $\mathrm{RE}=t(1-1/t)^2/\log^2t$ for $\alpha$, which has no upper limit, and $\mathrm{RE}=\frac43\,\frac{t^2+t+1}{(t+1)^2}<\frac43$ for $\lambda$.
+In the branching process with fixed $u$, let $\lambda$ have density proportional to $(1-\lambda)^a$ on $[0,1-1/t]$, with $a>-1$. As $t\to\infty$, $\mathrm{RE}$ is unbounded for $\alpha$ exactly when $a\le1$, and for $\lambda$ exactly when $1\le a\le3$. For uniform $\lambda$ it is $t(1-1/t)^2/\log^2t$ for $\alpha$ and $\frac43\,\frac{t^2+t+1}{(t+1)^2}<\frac43$ for $\lambda$.
 \end{corollary}
-\textbf{This says when to expect a gain.} Near-critical examples carry no extra information about how cascades start, and an outcome loss drowns in them. They do carry information about how cascades spread, and there the outcome loss is nearly efficient. And if every context amplifies equally, RE is one.
+\textbf{This says when to expect a gain.} An outcome loss fails when near-critical cases dominate its gradient but not the information. For how cascades \emph{start}, that happens when such cases are common. For how they \emph{spread}, common near-critical cases also hold most of the information, so little is lost. It fails there when they are rarer ($1\le a\le3$). If they are very rare, or every context amplifies equally, there is little to gain.
 
 \begin{proposition}[Accurate one-step fits can be wrong]\label{prop:onestep}
 Let $x=\alpha u+\lambda x+e$ with known $\alpha$ and a shock error $e$ uncorrelated with $u$. Least squares of $x-\alpha u$ on $x$ returns $\lambda+(1-\lambda)\,\E e^2/(\alpha^2\E u^2+\E e^2)$ at any sample size.

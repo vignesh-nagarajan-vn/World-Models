@@ -1,0 +1,4 @@
+predprey+ 1.3 shift shock_l2   lr 0.001 clean 0.6678 ±0.0077 noisy 0.7339 behav 0.772 spike 3357 59s
+predprey+ 1.3 shift shock_maj  lr 0.016 clean 0.0144 ±0.0005 noisy 0.1834 behav 0.017 spike 6 112s
+predprey+ 1.3 shift mae_clip   lr 0.016 clean 0.0110 ±0.0002 noisy 0.1824 behav 0.013 spike 4 60s
+243 s

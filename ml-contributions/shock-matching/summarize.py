@@ -40,17 +40,18 @@ for d,l in(('contagion',1.6),('spiral',.8),('switch',1.3)):
 S['P6']=dict(cells=out,ratio=gm([v[0]/v[1] for v in out.values()]) if out else None);say('P6 output noise',S['P6'])
 # ---------- rivals
 RV=('mse','log_clip','huber_clip','laplace_clip','trunc','hig','gauss_ind_clip','pernorm');LAB=dict(shock='\\textbf{Shock matching}',mae_clip='Absolute error, clipped',mae='Absolute error',mse_clip='Squared error, clipped',mse='Squared error',log_clip='Log error, clipped',huber_clip='Huber, clipped',laplace_clip='Laplace likelihood, clipped',trunc='Truncated gradient, 5 steps',hig='Half-inverse gradients',gauss_ind_clip='Kalman-type likelihood, clipped',pernorm='Per-example normalised');V={}
-for d,l in(('contagion',1.6),('spiral',.8),('switch',1.3)):
+TD=('contagion','spiral','switch','firesale');J2=lambda n:(lambda f:json.load(open(f)) if os.path.exists(f) else None)('results/test2/'+n+'.json')
+for d,l in(('contagion',1.6),('spiral',.8),('switch',1.3),('firesale',1.3)):
     for m in RV:
-        r=J(f'rivals_{d}_{l}_1.0_{m}')
+        r=J(f'rivals_{d}_{l}_1.0_{m}') or J2(f'rivals_{d}_{l}_1.0_{m}')
         if r: V[m,d]=(float(np.mean(r[m]['clean'])),se(r[m]['clean']))
     for m in M:
         if (d,l,m) in G: V[m,d]=(float(G[d,l,m].mean()),se(G[d,l,m]))
-S['rivals']={f'{m}|{d}':v for (m,d),v in V.items()};ms=[m for m in LAB if all((m,d) in V for d in('contagion','spiral','switch'))]
+S['rivals']={f'{m}|{d}':v for (m,d),v in V.items()};ms=[m for m in LAB if all((m,d) in V for d in TD)]
 if 'shock' in ms:
-    rel={m:gm([V[m,d][0]/V['shock',d][0] for d in('contagion','spiral','switch')]) for m in ms};S['rivals_mean']=rel;ms.sort(key=lambda m:rel[m]);say('rivals, error relative to shock',{m:round(rel[m],2) for m in ms})
-    bd={d:min(V[m,d][0] for m in ms) for d in('contagion','spiral','switch')};f=lambda v,b:(f'\\textbf{{{100*v[0]:.1f}}}' if v[0]<=b+1e-9 else f'{100*v[0]:.1f}')+f'\\,{{\\scriptsize$\\pm${100*v[1]:.1f}}}'
-    open(P+'tab_rivals.tex','w').write('\\begin{tabular}{@{}lcccc@{}}\\toprule\nTrained with & Contagion & Spiral & Switch & Mean ratio\\\\\\midrule\n'+'\n'.join(f"{LAB[m]} & "+' & '.join(f(V[m,d],bd[d]) for d in('contagion','spiral','switch'))+f' & {rel[m]:.2f}\\\\' for m in ms)+'\n\\bottomrule\\end{tabular}\n')
+    rel={m:gm([V[m,d][0]/V['shock',d][0] for d in TD]) for m in ms};S['rivals_mean']=rel;ms.sort(key=lambda m:rel[m]);say('rivals, error relative to shock',{m:round(rel[m],2) for m in ms})
+    bd={d:min(V[m,d][0] for m in ms) for d in TD};f=lambda v,b:(f'\\textbf{{{100*v[0]:.1f}}}' if v[0]<=b+1e-9 else f'{100*v[0]:.1f}')+f'\\,{{\\scriptsize$\\pm${100*v[1]:.1f}}}'
+    open(P+'tab_rivals.tex','w').write('\\begin{tabular}{@{}lccccc@{}}\\toprule\nTrained with & Contagion & Spiral & Switch & Fire sale & Mean ratio\\\\\\midrule\n'+'\n'.join(f"{LAB[m]} & "+' & '.join(f(V[m,d],bd[d]) for d in TD)+f' & {rel[m]:.2f}\\\\' for m in ms)+'\n\\bottomrule\\end{tabular}\n')
 # ---------- discrete
 D={};DL=(.5,1.,1.5);DM=('exact shock residual','evolution strategies','smoothed, shock loss','straight-through','smoothed','exact simulator, autodiff')
 for f in glob.glob(T+'discrete_*.json'):
@@ -128,6 +129,51 @@ if len(cells)==15 and len(C)==4 and S['P6']['ratio'] and 'discrete_mean' in S an
     add('P12','On-chain: no significant difference from nobody acting',all(S['onchain_'+p]['minus']['shock'][1]<0<S['onchain_'+p]['minus']['shock'][2] for p in('maker','liquity')),'two of two');v=S['P13'];add('P13','Not ordered: the majorant beats the plain sensitivity',v['shock_maj'][0]<v['shock'][0],f"{100*v['shock_maj'][0]:.1f}\\% and {100*v['shock'][0]:.1f}\\%")
     S['scorecard']=K;n['HELD']=sum(k[2]=='held' for k in K);say('scorecard',*[f'\n  {k[0]} {k[2]} {k[3]}' for k in K])
     open(P+'tab_score.tex','w').write('\\begin{table}[h]\\caption{\\textbf{The thirteen predictions}, fixed before the test.}\\label{tab:score}\\centering\\small\n\\begin{tabular}{@{}lp{9.2cm}lp{4.3cm}@{}}\\toprule\n& Prediction & Result & Measured\\\\\\midrule\n'+'\n'.join(' & '.join(k)+'\\\\' for k in K)+'\n\\bottomrule\\end{tabular}\\end{table}\n')
+B={}
+for d in('spiral','switch','firesale','contagion_rate'):
+    for l in(L.get(d) or L['contagion']):
+        z=J2(f'tuned_{d}_{l}')
+        if z: B[d,l]=(np.array(z['shock']['clean']),np.array(z['mae_tuned']['clean']),z['mae_tuned']['chosen'],z['shock']['spike'],z['mae@1.0_clip']['spike'])
+if B:
+    from scipy.stats import ttest_rel
+    pv={k:float(ttest_rel(np.log(a),np.log(b)).pvalue) for k,(a,b,*_) in B.items()};o=sorted(pv,key=pv.get);h,c={},0.
+    for i,k in enumerate(o): c=max(c,min(1.,(len(o)-i)*pv[k]));h[k]=c
+    S['tuned']={f'{d}_{l}':dict(shock=float(a.mean()),shock_se=se(a),tuned=float(b.mean()),tuned_se=se(b),ratio=float(a.mean()/b.mean()),p=pv[d,l],holm=h[d,l],clip=c_,spikes=[s1,s2]) for (d,l),(a,b,c_,s1,s2) in B.items()};S['tuned_ratio']=gm([v['ratio'] for v in S['tuned'].values()])
+    say('second batch, tuned clipping, cells',len(B),'ratio',round(S['tuned_ratio'],3))
+    for k,v in S['tuned'].items(): say(f"   {k:20s} shock {v['shock']:.4f} ±{v['shock_se']:.4f} tuned {v['tuned']:.4f} ±{v['tuned_se']:.4f} {v['clip']:16s} ratio {v['ratio']:.3f} p {v['p']:.3f} Holm {v['holm']:.3f}")
+CR=J2('cert_contagion_rate')
+if CR:
+    S['cert2']={l:dict({m:{k:float(np.mean([z[k] for z in e[m]])) for k in('coverage','hot','width')} for m in('shock','scaled','output','learned')},hybrid=float(np.mean(e['error_hybrid'])),surrogate=float(np.mean(e['error_learned']))) for l,e in CR.items() if isinstance(e,dict) and 'error_hybrid' in e};say('second batch, contagion_rate intervals',S['cert2'])
+S['top']={}
+for d in('spiral','firesale','switch','contagion_rate'):
+    z=J2(f'cert_{d}@top')
+    if z: e=next(e for e in z.values() if isinstance(e,dict) and 'error_hybrid' in e);S['top'][d]=[float(np.mean(e['error_hybrid'])),float(np.mean(e['error_learned']))]
+say('second batch, both trained at the critical level, error hybrid and learned',S['top'])
+ab=J2('abs')
+if ab: S['abs']={m:[float(np.mean(ab[m]['clean'])),se(ab[m]['clean'])] for m in('shock_abs','shock_maj','mae_clip')};say('second batch, predator and prey',S['abs'])
+K2={'exact':'\\textbf{Exact shock residual}','smoothed':'Smoothed','smoothedshock':'Smoothed, shock loss','st':'Straight-through','es':'Evolution strategies'};Q2={(k,l):J2(f'd2_{k}_{l}') for k in K2 for l in DL}
+Q3={(k,l):J2(f'd3_{k}_{l}') for k in K2 for l in DL}
+for k in Q2:
+    if Q2[k] and Q3[k]: a_,b_=Q2[k],Q3[k];Q2[k]=dict(min((a_,b_),key=lambda r:min(r['val'].values())),settings=len(set(a_['val'])|set(b_['val'])))
+if all(Q2.values()) and all(Q3.values()):
+    me={k:gm([np.mean(Q2[k,l]['clean']) for l in DL]) for k in K2};sc={k:float(np.median([Q2[k,l]['seconds_per_setting'] for l in DL])) for k in K2};o=sorted(K2,key=me.get);bd={l:min(np.mean(Q2[k,l]['clean']) for k in K2) for l in DL};S['discrete2']={k:dict(mean=me[k],by_level={str(l):[float(np.mean(Q2[k,l]['clean'])),se(Q2[k,l]['clean'])] for l in DL},settings=Q2[k,1.]['settings'],chosen={str(l):Q2[k,l]['setting'] for l in DL}) for k in K2}
+    rv=next(k for k in o if k!='exact');S['discrete2_p']={k:float(ttest_rel(np.log(np.concatenate([Q2['exact',l]['clean'] for l in DL])),np.log(np.concatenate([Q2[k,l]['clean'] for l in DL]))).pvalue) for k in K2 if k!='exact'};say('second batch, exact cascades',{k:round(v,4) for k,v in me.items()},S['discrete2_p'],{k:v['chosen'] for k,v in S['discrete2'].items()})
+    TM=json.load(open('results/timing.json')) if os.path.exists('results/timing.json') else None
+    c=lambda k,l:(lambda v,e:(f'\\textbf{{{100*v:.1f}}}' if v<=bd[l]+1e-9 else f'{100*v:.1f}')+f'\\,{{\\scriptsize$\\pm${100*e:.1f}}}')(float(np.mean(Q2[k,l]['clean'])),se(Q2[k,l]['clean']))
+    open(P+'tab_discrete.tex','w').write('\\begin{tabular}{@{}lccccc@{}}\\toprule\n& \\multicolumn{3}{c}{Impact up to} & Settings & Time\\\\\nTrained with & 0.5 & 1.0 & 1.5 & tried & per run\\\\\\midrule\n'+'\n'.join(K2[k]+' & '+' & '.join(c(k,l) for l in DL)+f" & {Q2[k,1.]['settings']} & {TM[k] if TM else sc[k]:.0f}\\,s\\\\" for k in o)+'\n\\bottomrule\\end{tabular}\n')
+    pct=lambda v:f'{100*(1-v):.0f}';n['DLESS']=pct(me['exact']/me[rv]);n['DBEST']={'es':'evolution strategies','smoothed':'the smoothed simulator','smoothedshock':'the smoothed simulator with our loss','st':'straight-through gradients'}[rv];n['DP']=f"{S['discrete2_p'][rv]:.1g}";n['DFIRST']=pct(S['discrete_mean']['exact shock residual']/S['discrete_mean']['evolution strategies']);n['DSMOOTHFIRST']=f"{100*S['discrete_mean']['smoothed']:.1f}";n['DSMOOTHNOW']=f"{100*me['smoothed']:.1f}";n['DESNOW']=f"{100*me['es']:.1f}";n['DSHOCK']=f"{100*me['exact']:.1f}"
+    if TM: n['DTIME']=f"{TM['es']/TM['exact']:.0f}"
+if len(B)==12:
+    n['TRATIO']=f"{S['tuned_ratio']:.2f}";n['TLOWER']=sum(v['ratio']<1 for v in S['tuned'].values());n['TSIG']=sum(v['holm']<.05 and v['ratio']<1 for v in S['tuned'].values());n['TSIGWORSE']=sum(v['holm']<.05 and v['ratio']>1 for v in S['tuned'].values());t_=[S['tuned'][f'{d}_{l}']['ratio'] for d,l in(('spiral',.8),('switch',1.3),('firesale',1.3),('contagion_rate',1.6))];n['TTOPMIN'],n['TTOPMAX']=f'{min(t_):.2f}',f'{max(t_):.2f}'
+    nm2=dict(spiral='One-asset spiral',switch='Cooperative switch',firesale='Fire sale',contagion_rate='Contagion, rate shock');open(P+'tab_tuned.tex','w').write('\\begin{tabular}{@{}llcccc@{}}\\toprule\nSystem & Level & Shock matching & Tuned clipping & Ratio & $p$\\\\\\midrule\n'+'\n'.join(f"{nm2[d] if i==0 else ''} & {('calm','middle','critical')[i]} & {100*v['shock']:.1f}\\,{{\\scriptsize$\\pm${100*v['shock_se']:.1f}}} & {100*v['tuned']:.1f}\\,{{\\scriptsize$\\pm${100*v['tuned_se']:.1f}}} & {v['ratio']:.2f} & {v['holm']:.2f}\\\\" for d in nm2 for i,l in enumerate(L.get(d) or L['contagion']) for v in[S['tuned'][f'{d}_{l}']])+'\n\\bottomrule\\end{tabular}\n')
+if CR: w=[S['cert2'][str(l)]['shock']['coverage'] for l in L['contagion']];n['RCMIN'],n['RCMAX']=pc(min(w)),pc(max(w));n['RSCMIN']=pc(min(S['cert2'][str(l)]['scaled']['coverage'] for l in L['contagion']));n['RCTOP']=pc(w[-1])
+if len(S['top'])==4: w=[a/b for a,b in S['top'].values()];n['TOPHYBMIN'],n['TOPHYBMAX']=pc(min(w)),pc(max(w))
+if 'abs' in S: n['NMABS']=f"{100*S['abs']['shock_abs'][0]:.0f}"
+W_=[S['cert'][d][str(l)] for d in C for l in L[d]];n['SHOTMIN']=pc(min(e['scaled']['hot'] for e in W_));n['SCMIN']=pc(min(e['scaled']['coverage'] for e in W_));n['WSHOCK']=f"{S['cert']['contagion']['1.6']['shock']['width']:.1f}"
+for lv,k in(('state','STATE'),('county','COUNTY')):
+    a,b=(np.array(E[lv,m]['mae_week']) for m in('shock','mae_clip'));k_=np.r_[0:65,78:len(a)];n['EPINOQ'+k]=pc(a[k_].mean()/b[k_].mean()-1);m=Y[lv]['median_shock_by_lead'];n['EPIFALL'+k]=pc(1-m[-1]/m[0])
+for d,k in(('spiral','SPIRAL'),('switch','SWITCH')): n['HIG'+k]=f"{100*V['hig',d][0]:.1f}"
+bc=[v['bound']/v['error'] for v in json.load(open('results/bound_check.json')).values()];n['BOUNDMIN'],n['BOUNDMAX']=f'{min(bc):.0f}',f'{max(bc):.0f}'
 n['IDEAOUT'],n['IDEASHOCK']='18{,}006','6';S['quoted']=n
 open(P+'numbers.tex','w').write('% written by ml-contributions/shock-matching/summarize.py; do not edit\n'+''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k,v in n.items()))
 json.dump(S,open('results/summary.json','w'),indent=1,default=float);open('results/summary.txt','w').write('\n'.join(O)+'\n')
@@ -147,7 +193,7 @@ if len(C)==4:
     for j,d in enumerate(C):
         for i,k in enumerate(('coverage','hot')):
             a=ax[i,j];a.axhline(90,color=GREY,lw=.7,ls=(0,(3,3)))
-            for m,cl,mk,lb in(('learned',AQUA,'s','fully learned, constant width'),('output',ORANGE,'D','exact rules, constant width'),('shock',BLUE,'o','exact rules, shock interval (ours)')): a.plot(range(3),[100*S['cert'][d][str(l)][m][k] for l in L[d]],'-',color=cl,lw=2,marker=mk,ms=5,mec='white',mew=.7,label=lb if i==j==0 else None,clip_on=False)
+            for m,cl,mk,lb in(('learned',AQUA,'s','fully learned, constant width'),('output',ORANGE,'D','exact rules, constant width'),('scaled','#6a4ce2','^','exact rules, width scaled by sensitivity'),('shock',BLUE,'o','exact rules, shock interval (ours)')): a.plot(range(3),[100*S['cert'][d][str(l)][m][k] for l in L[d]],':' if m=='scaled' else '-',color=cl,lw=1.4 if m=='scaled' else 2,marker=mk,ms=5,mec='white',mew=.7,label=lb if i==j==0 else None,clip_on=False)
             a.set_ylim(0,100);a.set_xlim(-.2,2.2);a.grid(axis='y',color='#e6e6e6',lw=.5);a.set_axisbelow(True);a.tick_params(length=2,labelsize=7)
         ax[0,j].set_title(NAME[d]);ax[1,j].set_xticks(range(3),['calm','middle','critical'])
-    ax[0,0].set_ylabel('coverage (%)\nall contexts',fontsize=7);ax[1,0].set_ylabel('coverage (%)\nmost amplified 10%',fontsize=7);fig.legend(loc='lower center',ncol=3,fontsize=7,bbox_to_anchor=(.5,-.02));fig.tight_layout(rect=(0,.06,1,1),w_pad=.6,h_pad=.5);fig.savefig(P+'fig_cert.pdf',bbox_inches='tight',pad_inches=.02);plt.close(fig)
+    ax[0,0].set_ylabel('coverage (%)\nall contexts',fontsize=7);ax[1,0].set_ylabel('coverage (%)\nmost amplified 10%',fontsize=7);fig.legend(loc='lower center',ncol=4,fontsize=6.4,handlelength=1.6,columnspacing=1.,bbox_to_anchor=(.5,-.02));fig.tight_layout(rect=(0,.06,1,1),w_pad=.6,h_pad=.5);fig.savefig(P+'fig_cert.pdf',bbox_inches='tight',pad_inches=.02);plt.close(fig)

@@ -26,7 +26,7 @@ Three things follow:
 | When accurate one-step predictions fail | Proposition 7 (simultaneity bias), and the floor in Theorem 9 |
 | A computable certificate | Theorem 8 |
 | Theory that predicts real error across regimes | The RE number, fixed for 15 settings before the test. Coverage across three regimes |
-| Starting errors against branching errors | Section 3.1 and Corollary 1: shock gradients $u/\alpha$ and $x/\alpha$, with no $1/(1-\lambda)^2$. The gain is unbounded for starting errors and at most 4/3 in variance for branching errors |
+| Starting errors against branching errors | Section 3.1 and Corollary 1: shock gradients $u/\alpha$ and $x/\alpha$, with no $1/(1-\lambda)^2$. How common near-critical cases are decides which of the two an outcome loss learns badly |
 | A general framework beyond finance | Contagion, epidemics, cooperative circuits, reservoirs |
 
 ## System architecture

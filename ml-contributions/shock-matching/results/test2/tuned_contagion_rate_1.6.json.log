@@ -1,0 +1,8 @@
+contagion_rate 1.6 shift shock      lr 0.004 clean 0.0900 ±0.0035 noisy 0.3071 behav 0.229 spike 5 631s
+contagion_rate 1.6 shift mae@0.01_clip lr 0.004 clean 0.0919 ±0.0027 noisy 0.3080 behav 0.238 spike 6 1108s
+contagion_rate 1.6 shift mae@0.03_clip lr 0.004 clean 0.0919 ±0.0029 noisy 0.3080 behav 0.238 spike 4 914s
+contagion_rate 1.6 shift mae@0.1_clip lr 0.004 clean 0.0921 ±0.0029 noisy 0.3080 behav 0.239 spike 4 798s
+contagion_rate 1.6 shift mae@0.3_clip lr 0.004 clean 0.0938 ±0.0030 noisy 0.3085 behav 0.243 spike 4 840s
+contagion_rate 1.6 shift mae@1.0_clip lr 0.004 clean 0.1003 ±0.0030 noisy 0.3105 behav 0.262 spike 4 1099s
+contagion_rate 1.6 shock 0.09 tuned 0.0919 mae@0.03_clip ratio 0.98
+5433 s

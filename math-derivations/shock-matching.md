@@ -86,14 +86,16 @@ Suppose a scalar outcome is $y_{\theta_0}(u+\xi)$ with a shock error $\xi$ of me
 
 **How much is lost.** For a scalar parameter plain absolute error is worse by $\mathrm{RE}=\mathbb E[s^2\bar\rho^2]\,\mathbb E[\bar\rho^2]/\mathbb E[s\bar\rho^2]^2$.
 
-**Corollary 1. Starting against spreading.** Take $x=\alpha u+\lambda x$ with fixed $u$ and $\lambda$ uniform on $[0,1-1/t]$.
+**Corollary 1. Starting against spreading.** Take $x=\alpha u+\lambda x$ with fixed $u$, and let $\lambda$ have density proportional to $(1-\lambda)^a$ on $[0,1-1/t]$, $a>-1$. A larger $a$ means that near-critical cases are rarer.
 
-| Parameter | Governs | RE | As $t\to\infty$ |
+| Parameter | Governs | RE for uniform $\lambda$ ($a=0$) | Unbounded as $t\to\infty$ exactly when |
 | --- | --- | --- | --- |
-| $\alpha$ | How a cascade starts | $t(1-1/t)^2/\log^2t$ | No limit |
-| $\lambda$ | How it spreads | $\frac43\frac{t^2+t+1}{(t+1)^2}$ | $4/3$ |
+| $\alpha$ | How a cascade starts | $t(1-1/t)^2/\log^2t$ | $a\le1$ |
+| $\lambda$ | How it spreads | $\frac43\frac{t^2+t+1}{(t+1)^2}<\frac43$ | $1\le a\le3$ |
 
-Near-critical examples say nothing extra about how cascades start, and an outcome loss drowns in them. They do say a lot about how cascades spread, and there the outcome loss is nearly efficient.
+**Proof.** With $\zeta=1-\lambda$, $\mathrm{RE}_\alpha=\mathbb E\zeta^{-2}/(\mathbb E\zeta^{-1})^2$ and $\mathrm{RE}_\lambda=\mathbb E\zeta^{-4}\,\mathbb E\zeta^{-2}/(\mathbb E\zeta^{-3})^2$. Each moment is a truncated power integral. Absorbing $\zeta^{-2}$ into the density gives $\mathrm{RE}_\lambda(a)=\mathrm{RE}_\alpha(a-2)$ as a formula. For $-1<a<1$, $\mathrm{RE}_\lambda\to(2-a)^2/((3-a)(1-a))$. $\square$
+
+An outcome loss fails when near-critical cases dominate its gradient but not the information. Starting errors: that happens when such cases are common. Spreading errors: common near-critical cases also hold most of the information, so little is lost, and it fails when they are rarer. An earlier version of this file gave only the uniform case and read it as a general cap of 4/3. That was wrong.
 
 ### Theorem 7. Accurate one-step fits can be wrong
 

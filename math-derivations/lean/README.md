@@ -33,7 +33,7 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 
 ## Shock matching
 
-**Status, 2027-01-01:** all 24 statements compile, with no `sorry` and no axioms beyond the standard three. They prove the main inequality of each result. What stays on paper is listed below.
+**Status, 2027-01-01:** all 25 statements compile, with no `sorry` and no axioms beyond the standard three. They prove the main inequality of each result. What stays on paper is listed below.
 
 | Paper | Lean name | File |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 | 5, the training loss bounds the outcome error | `loss_bounds_outcome` | `ShockMatching/Guarantee.lean` |
 | 5, exact residual: the mass on the wrong side of one level, attained | `wrong_side_length`, `wrong_side_length_tight` | `ShockMatching/Guarantee.lean` |
 | 6, the efficient weights; the diverging second moment | `shock_weights_optimal`, `forward_second_moment` | `ShockMatching/Guarantee.lean` |
-| Corollary 1, the bound of 4/3 for spreading errors | `spread_gain_bounded` | `ShockMatching/Guarantee.lean` |
+| Corollary 1, uniform case: 4/3 for spreading errors, no limit for starting errors | `spread_gain_bounded`, `gain_unbounded` | `ShockMatching/Guarantee.lean` |
 | 7, bias of one-step fits | `one_step_bias` | `ShockMatching/Guarantee.lean` |
 | 8, the certificate covers, and transfers to any regime | `certificate_covers`, `certificate_transfers`, `constant_width_fails` | `ShockMatching/Certificate.lean` |
 | Two channels | `channels` | `ShockMatching/Guarantee.lean` |
@@ -59,5 +59,6 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 - Theorem 4: the derivative of the closed form.
 - Theorem 5: for the exact residual, a general density and the integral over levels. The proof in Lean is for a uniform shock and one level.
 - Theorem 6: Lean proves the inequality between variances for one parameter and finitely many contexts. That these *are* the asymptotic variances is standard median regression theory, cited and not formalized.
+- Corollary 1: the integrals behind the two expressions, and general densities.
 - Theorem 7: Lean proves the algebra of the population limit, given the two second moments.
 - Theorem 8: Lean proves the covering step where the residual explains the outcome exactly, and a counting version of the transfer from the two inequalities between residual and shock error. Split conformal coverage is cited.
