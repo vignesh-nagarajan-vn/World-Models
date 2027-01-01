@@ -1,5 +1,7 @@
 # Proposal: Shock Matching, a new paper
 
+**Superseded on 2027-01-01 by [fragility memory](../fragility-memory/README.md).** The second batch was stopped with 36 of 55 runs finished. In it the best ordinary loss also tuned its clipping norm. In the 9 of 12 settings that finished, shock matching has the lower error in 5, and the mean ratio of errors is 1.00. That removes most of the advantage over ordinary losses, so this is not a basis for a submission. `main.pdf` is the first-batch draft and is stamped as such. The `.tex` files are ahead of it and do not build without the missing runs.
+
 **Status, 2027-01-01: a proposal. Neither author has agreed to it, and it does not replace the paper in [`../`](../README.md).** It was drafted at Shriraghav's request for a new method rather than classical tools. Every number is a candidate until an author checks it.
 
 - PDF: [`main.pdf`](main.pdf). Source: `*.tex`. Tables, figures and numbers are written by [`summarize.py`](../../ml-contributions/shock-matching/summarize.py).

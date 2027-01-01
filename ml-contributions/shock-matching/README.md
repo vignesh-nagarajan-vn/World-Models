@@ -1,5 +1,7 @@
 # Shock matching: experiments
 
+**Superseded on 2027-01-01 by [fragility memory](../fragility-memory/README.md).** The second batch was stopped with 36 of 55 runs finished. In it the best ordinary loss also tuned its clipping norm. In the 9 of 12 settings that finished, shock matching has the lower error in 5, and the mean ratio of errors is 1.00. That removes most of the advantage over ordinary losses, so this is not a basis for a submission. The results below are from the first batch.
+
 **Proposal, 2027-01-01. Not agreed by the authors.** A new way to train partly known world models: score a rollout by the shock that would explain its error. Theory: [`math-derivations/shock-matching.md`](../../math-derivations/shock-matching.md). Draft paper: [`paper/shock-matching/`](../../paper/shock-matching/README.md).
 
 ## Results
