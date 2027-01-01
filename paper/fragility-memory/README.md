@@ -6,11 +6,17 @@
 - Theory and novelty log: [`fragility-memory.md`](../../math-derivations/fragility-memory.md). Lean proofs: [`lean/FragilityMemory/`](../../math-derivations/lean/README.md).
 - Experiments: [`ml-contributions/fragility-memory/`](../../ml-contributions/fragility-memory/README.md).
 
-**This is the second version.** The first one beat its rivals at a task easier than the one it claimed: every model saw the liquidations earlier in the same hour. With the hour hidden its lead was gone in one test and small in the other. The second version is trained and scored with the hour hidden. Appendix E of the draft tells the story with numbers.
+**This is the second version.** The first one beat its rivals at a task easier than the one it claimed: every model saw the liquidations earlier in the same hour. With the hour hidden its lead was gone in one test and small in the other. The second version is trained and scored with the hour hidden. Appendix F of the draft tells the story with numbers.
 
-<!-- results -->
-**Results: the sealed 2026 test is running. None yet.**
-<!-- /results -->
+**Results of the sealed 2026 test.** 8 of 13 frozen predictions held, the primary one among them. Share of deviance explained in falls over 4%:
+
+| | Contracts of the fit | New crypto | Stocks, commodities |
+| --- | --- | --- | --- |
+| Ours, trained on calm hours only | **0.51** | **0.45** | 0.31 |
+| Best rival, trained on calm hours only | 0.30 | 0.28 | 0.21 |
+| Best rival, trained on all hours | 0.46 | 0.40 | 0.36 |
+
+The lead over calm-trained rivals is clear in all three groups. Against rivals trained on crashes it is clear only on the contracts of the fit. In crypto rises there is no clear lead, and carried unchanged to a second exchange the layer fails, as all sequence models do. Details and failures: [experiments README](../../ml-contributions/fragility-memory/README.md).
 
 ## The idea
 
@@ -62,8 +68,10 @@ Two copies run side by side. The **true run** sees what happens. At the start of
 | A population sorted by distance to failure, swept by a known signal and run blind, is new as the state of a trained recurrent layer | About 85 arXiv queries and three web searches, 2027-01-01. Closest: First Passage Attention (arXiv:2610.22714) and MC-LSTM (arXiv:2101.05186), which already conserves mass |
 | Calm data bound the error in a crash | Theorem 3, Lean. Given the failure probabilities. Crash speeds lie above every calm speed, and no theorem covers that |
 | One crash cannot distort the level for long | Theorem 6, Lean |
-| It predicts liquidations in large moves better than rivals | The sealed 2026 test decides. See above |
+| Trained in calm times, it predicts liquidations in large falls better than rivals trained the same way | Sealed 2026 test, all three groups |
+| It beats rivals trained on crashes | Only for falls on the contracts of the fit, by 0.06 [0.01, 0.11] |
+| It carries over to another exchange | **No.** Both predictions failed |
 | The state is a readable map of who holds what | **Not claimed.** On development data a plain four-day price move follows the real crowd better |
-| The correction step matters | **Not shown.** Removing it changes nothing in development |
+| The correction step matters | Weak. It adds 0.04 in crypto falls and nothing on other assets |
 
 Not claimed: conserved recurrent states, running extrema as memory, threshold models, liquidation maps, mean-field cascades, discounted evidence. All are cited.
