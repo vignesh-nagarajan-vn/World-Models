@@ -1,5 +1,5 @@
 """Figures of paper/fragility-memory.   figs.py STEPS.npz RUN.pkl CONTRACT_INDEX NAME FROM TO CHAIN.npz CHAIN_RUNS OUT_DIR
-fig_state: the hidden crowd of one contract over time, with the price and what was really liquidated.  fig_chain: debt that a 20% fall would liquidate, day by day."""
+fig_calm: predicted over real by size of fall.  fig_layer: one step, schematic (alone: pass 'layer' as STEPS).  fig_state: the hidden crowd of one contract over time, with the price and what was really liquidated.  fig_chain: debt that a 20% fall would liquidate, day by day."""
 import sys,pickle,os,numpy as np,jax,jax.numpy as jnp;f,run,ci,name,a,b,ch,cr,out=sys.argv[1:10];ci=int(ci);sys.argv=['x']
 import matplotlib;matplotlib.use('pdf');import matplotlib.pyplot as plt,matplotlib.dates as md;from matplotlib.colors import LinearSegmentedColormap
 import core,chain;from perp import Data;from core import Cfg
@@ -17,5 +17,27 @@ def state():
 def onchain(d=.2):
     D=chain.Data(ch);i=int(np.argmin(np.abs(D.DEL-d)));L=lambda m:np.load(f'{cr}/{m}_all_0.npz');te=L('fragility')['te'];B=np.where(te,np.nan_to_num(D.B),0);k=te.any(0);day=D.D[k].astype('datetime64[D]').astype(object);tot=lambda F:(np.where(te,np.minimum(F[...,i],1),0)*B).sum(0)[k]/1e6;fig,x=plt.subplots(figsize=(3.25,1.9));x.fill_between(day,tot(D.T),color='#dcdbd6',lw=0);S={'True':(tot(D.T),'#1a1a19'),'Ours':(tot(L('fragility')['F']),BLUE),'Trees':(tot(L('gbm')['F']),ORANGE)}
     for n,(y,c) in S.items(): x.plot(day,y,color=c,lw=1.1 if n!='True' else .9,label=n)
-    x.set_ylabel('\\$m liquidated by\na 20% fall'.replace('\\$','\\$'));x.set_ylim(0);x.legend(frameon=False,fontsize=7,handlelength=1.2,ncol=3,loc='upper right');x.xaxis.set_major_locator(md.YearLocator());x.xaxis.set_major_formatter(md.DateFormatter('%Y'));fig.savefig(f'{out}/fig_chain.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_chain.png',bbox_inches='tight',dpi=200)
-state();onchain()
+    x.set_ylabel('\\$m liquidated by\na 20% fall'.replace('\\$','\\$'));x.set_ylim(0,1.22*tot(D.T).max());x.legend(frameon=False,fontsize=7,handlelength=1.2,ncol=3,loc='upper right');x.xaxis.set_major_locator(md.YearLocator());x.xaxis.set_major_formatter(md.DateFormatter('%Y'));fig.savefig(f'{out}/fig_chain.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_chain.png',bbox_inches='tight',dpi=200)
+def layer():
+    """One step of the layer, drawn with made-up numbers (the caption says schematic)."""
+    x=np.arange(26);d=lambda c:np.where(x<c,np.exp(-((c-x-7)/5.)**2)+.25*np.exp(-((c-x-15)/5.)**2),0);M=d(24)+.15*(x<24);lo=15;hit=(x>=lo)&(x<24);pi=.45;fl=np.where(hit,pi*M,0);A=(M-fl)*np.where(x<lo,.85+.15*np.clip((lo-x)/10,0,1),1)*.93;S=np.where(x<lo,A,0);gap=M.sum()-fl.sum()-S.sum();K=d(lo+1);K=K/K.sum()*gap;fig,ax=plt.subplots(1,4,figsize=(6.75,1.45),sharey=True);top=1.75
+    def bars(a,y,c,b=0,**k): a.bar(x,y,.84,b,color=c,lw=0,**k)
+    def price(a,p,t='price',old=None):
+        a.axvline(p-.5,color='#1a1a19',lw=1.2,ymax=.8);a.text(p-.5,1.47,t,ha='center',fontsize=7,color='#1a1a19')
+        if old: a.axvline(old-.5,color='#9a9a95',lw=.8,ls=(0,(2,2)),ymax=.8);a.annotate('',(p-.1,1.33),(old-.7,1.33),arrowprops=dict(arrowstyle='->',color='#52514e',lw=.8))
+    bars(ax[0],M,BLUE);price(ax[0],24);bars(ax[1],M,BLUE);bars(ax[1],fl,ORANGE);price(ax[1],lo,old=24);ax[1].text(24.3,.95,'crossed:\na share\nfails',fontsize=6.5,color='#52514e',ha='left',va='center');bars(ax[2],A,BLUE);ax[2].step(np.r_[x-.5,x[-1]+.5],np.r_[M,M[-1]],where='post',color='#9a9a95',lw=.7);price(ax[2],lo);bars(ax[3],S,BLUE);bars(ax[3],K,'#9cc6f5',S);price(ax[3],lo);ax[3].text(16.5,.8,'light: entered now,\nso that the sum\nis the total',fontsize=6.5,color='#52514e',ha='left',va='center');ax[2].text(24.3,.95,'grey:\nbefore',fontsize=6.5,color='#52514e',ha='left',va='center')
+    for a,t in zip(ax,('1. The crowd','2. Read and erase','3. Correct and decay','4. Move and write')): a.set_title(t,fontsize=8,color='#1a1a19',pad=3);a.set_ylim(0,top);a.set_xlim(-1,31.5);a.set_yticks([]);a.set_xticks([]);a.spines['left'].set_visible(False);a.set_xlabel('price at which agents fail',fontsize=7)
+    fig.tight_layout(w_pad=.6);fig.savefig(f'{out}/fig_layer.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_layer.png',bbox_inches='tight',dpi=150)
+def calm(runs=None):
+    """Predicted over real liquidations by size of fall, models trained on calm hours. First test without the hours after a hole, as in rescore.py, and from 10 June on, because the wrong hour stays in the rivals' memory for a day."""
+    import summarize as sm,rescore as rs;root=os.path.dirname(os.path.dirname(os.path.dirname(run)));R0=sm.load(root+'/test/perp');k=next(iter(R0.values()))[0];kp=~np.isin(k[0],rs.gaps(f))&(k[0]%10**7>=int(np.datetime64('2024-06-10').astype('datetime64[h]').astype(int)));R0={m:[tuple(q[kp] for q in v) for v in V] for m,V in R0.items()};R1=sm.load(root+'/hole/perp');E=np.array([.01,.02,.03,.045,.07,.1,.15,1]);S=(('fragility','Ours','#257de0'),('fpa','First Passage Attention','#f47230'),('gru','GRU','#00b894'),('gbm','Boosted trees','#f2a600'));fig,ax=plt.subplots(1,2,figsize=(6.75,1.95),sharey=True);rng=np.random.default_rng(0);tab={}
+    for a,R,t in zip(ax,(R0,R1),('Test 1: June to October 2024','Test 2: March to June 2024')):
+        K=R[('fragility','calm')][0];dr=-K[3][:,0];y=K[2][:,0];b=np.digitize(dr,E)-1;n=len(E)-1;ok=(b>=0)&(b<n);sm_=lambda v:np.bincount(b[ok],v[ok],n);x=np.sqrt(E[:-1]*np.r_[E[1:-1],.25]);a.axvspan(.03,.3,color='#f3f2ef',lw=0);a.axhline(1,color='#1a1a19',lw=.9)
+        for m,nm,c in S:
+            p=np.mean([v[1][:,0] for v in R[(m,'calm')]],0);r=sm_(p)/sm_(y);a.plot(x,r,color=c,lw=1.6,marker='o',ms=3.6,mec='white',mew=.5,label=nm,zorder=3);tab[t,nm]=r.round(2).tolist()
+            if m=='fragility':
+                day=(K[0]%10**7)//24;u,i=np.unique(day,return_inverse=True);P=np.zeros((len(u),n));Y=P.copy();np.add.at(P,(i[ok],b[ok]),p[ok]);np.add.at(Y,(i[ok],b[ok]),y[ok]);W=rng.multinomial(len(u),np.ones(len(u))/len(u),2000);q=(W@P)/np.maximum(W@Y,1e-12);q[(W@Y)<=0]=np.nan;a.fill_between(x,*np.nanquantile(q,(.025,.975),0),color=c,alpha=.18,lw=0)
+        a.set_xscale('log');a.set_yscale('log');a.set_ylim(.03,12);a.set_xlim(.0125,.25);a.set_title(t,fontsize=8,color='#1a1a19',pad=3);a.set_xticks([.015,.03,.05,.1,.2]);a.set_xticklabels(['1.5%','3%','5%','10%','20%']);a.minorticks_off();a.set_yticks([.1,1,10]);a.set_yticklabels(['0.1','1','10']);a.set_xlabel('fall within the hour');a.text(.0315,7.6,'never seen in training',fontsize=7,color='#52514e');tab[t,'hours']=np.bincount(b[ok],minlength=n).tolist()
+    ax[0].set_ylabel('predicted / real');h,l=ax[0].get_legend_handles_labels();fig.legend(h,l,loc='upper center',bbox_to_anchor=(.53,1.1),ncol=4,frameon=False,fontsize=7.5,handlelength=1.4);fig.tight_layout(w_pad=1);fig.savefig(f'{out}/fig_calm.pdf',bbox_inches='tight');fig.savefig(f'{out}/fig_calm.png',bbox_inches='tight',dpi=170);[print(k,v) for k,v in tab.items()]
+if f=='layer': layer()
+else: calm();layer();state();onchain()
