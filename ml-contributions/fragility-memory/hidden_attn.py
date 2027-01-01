@@ -12,27 +12,26 @@ CTX,B=256,int(os.environ.get('AB',128))
 def init(name,key,nin,nnow,d=64):
     k=jax.random.split(key,14);return dict(a=dense(k[0],nnow+d,64),b=dense(k[1],64,64),c=dense(k[2],64,2,.01),s=dense(k[0],nnow,2,.01),i=dense(k[3],nin,d),hid=jnp.zeros(d),l=[dict(q=dense(k[4+j],d,3*d),o=dense(k[6+j],d,d),f=dense(k[8+j],d,2*d),g=dense(k[10+j],2*d,d),rel=jnp.zeros((4,10)),wk=dense(k[12+j],d,12,.1),be=jnp.zeros(4)) for j in(0,1)])
 def run(name,p,S,now,obs,hob,okj,first):
-    """S: last CTX rows of every input. Returns predictions [T,C,2] and the new S."""
-    A=[jnp.concatenate([s,x]) for s,x in zip(S,(now,obs,hob,okj,first))];new=[a[-CTX:] for a in A];T=len(now);Nw,ob,ho,ok,fi=[a[:-1] for a in A];n=len(Nw);K=CTX-1
+    """S: last CTX rows of every input, and the second layer's input at the context tokens, kept from the chunk before (Transformer-XL). Returns predictions [T,C,2] and the new S."""
+    raw,cF,cH=S;A=[jnp.concatenate([s,x]) for s,x in zip(raw,(now,obs,hob,okj,first))];new=[a[-CTX:] for a in A];T=len(now);Nw,ob,ho,ok,fi=[a[:-1] for a in A];n=len(Nw);K=CTX-1
     uF=ap(p['i'],jnp.concatenate([Nw,ob],-1)*ok).swapaxes(0,1);uH=(ap(p['i'],jnp.concatenate([Nw,ho],-1)*ok)+p['hid']).swapaxes(0,1);C,_,d=uF.shape;nh=4;dh=d//nh;ix=jnp.arange(n)
     st=jax.lax.cummax(jnp.where(fi.T,ix[None],0),1)                                   # first step of the hour each token belongs to
-    dist=ix[:,None]-ix[None];vis=(dist>=0)&(dist<CTX)&ok[:,:,0].T[:,None,:].astype(bool);old=ix[None,None]<st[:,:,None];visH1,visH2=vis&old,vis&~old;q1=slice(K-1,n) ;rb=jnp.clip(jnp.floor(jnp.log2(jnp.maximum(dist,1).astype(jnp.float32))),0,9).astype(int)
+    dist=ix[K:,None]-ix[None];vis=(dist>=0)&(dist<CTX)&ok[:,:,0].T[:,None,:].astype(bool);old=ix[None,None]<st[:,K:,None];visH1,visH2=vis&old,vis&~old;rb=jnp.clip(jnp.floor(jnp.log2(jnp.maximum(dist,1).astype(jnp.float32))),0,9).astype(int)
     @jax.checkpoint
-    def layer(l,uF,uH):
+    def layer(l,uF,uH):                                                               # queries: the T new tokens. keys: context and new tokens
         sp=lambda u:jnp.split(ap(l['q'],norm(u)).reshape(C,n,nh,3*dh),3,-1);(qF,kF,vF),(qH,kH,vH)=sp(uF),sp(uH);bias=l['rel'][:,rb][None]
-        lg=lambda q,k:jnp.einsum('cthd,cshd->chts',q,k)/np.sqrt(dh)+bias;FF,HF,HH=lg(qF,kF),lg(qH,kF),lg(qH,kH)
+        lg=lambda q,k:jnp.einsum('cthd,cshd->chts',q[:,K:],k)/np.sqrt(dh)+bias;FF,HF,HH=lg(qF,kF),lg(qH,kF),lg(qH,kH)
         if name=='fpa':
-            w=lambda u:jnp.split(ap(l['wk'],norm(u)),3,-1);(dF,gF,hF),(dH,gH,hH)=w(uF),w(uH);WF=jnp.cumsum(dF,1);cH=jnp.cumsum(dH,1);prev=lambda c:jnp.take_along_axis(jnp.concatenate([jnp.zeros((C,1,nh)),c],1),st[...,None],1);WH=prev(WF)+cH-prev(cH);pF,sF,pH,sH=WF+gF,WF+hF,WH+gH,WH+hH
+            w=lambda u:jnp.split(ap(l['wk'],norm(u)),3,-1);(dF,gF,hF),(dH,gH,hH)=w(uF),w(uH);WF=jnp.cumsum(dF,1);cu=jnp.cumsum(dH,1);prev=lambda c:jnp.take_along_axis(jnp.concatenate([jnp.zeros((C,1,nh)),c],1),st[...,None],1);WH=prev(WF)+cu-prev(cu);pF,sF,pH,sH=WF+gF,WF+hF,WH+gH,WH+hH
             def f(c,t):                                                               # lowest point of the walk since each key was written
-                cf,ch=c;ch=jnp.where(fi.T[:,t][:,None,None],cf,ch);cf=jnp.minimum(cf,pF[:,t][:,None]).at[:,t].set(1e6);ch=jnp.minimum(ch,pH[:,t][:,None]).at[:,t].set(1e6);return (cf,ch),(cf,ch)
-            big=jnp.full((C,n,nh),1e6);_,(mF,mH)=jax.lax.scan(f,(big,big),ix);be=jax.nn.softplus(l['be']);pen=lambda m,s:(be*jnp.minimum(0,m.swapaxes(0,1)-s[:,None])).transpose(0,3,1,2);FF=FF+pen(mF,sF);HF=HF+pen(mH,sF);HH=HH+pen(mH,sH)
+                cf,ch=c;ch=jnp.where(fi.T[:,t][:,None,None],cf,ch);cf=jnp.minimum(cf,pF[:,t][:,None]).at[:,t].set(1e6);ch=jnp.minimum(ch,pH[:,t][:,None]).at[:,t].set(1e6);return cf,ch
+            big=jnp.full((C,n,nh),1e6);c,_=jax.lax.scan(lambda c,t:(f(c,t),None),(big,big),ix[:K]);_,(mF,mH)=jax.lax.scan(lambda c,t:(f(c,t),)*2,c,ix[K:]);be=jax.nn.softplus(l['be']);pen=lambda m,s:(be*jnp.minimum(0,m.swapaxes(0,1)-s[:,None])).transpose(0,3,1,2);FF=FF+pen(mF,sF);HF=HF+pen(mH,sF);HH=HH+pen(mH,sH)
         m=lambda a,v:jnp.where(v[:,None],a,-1e9);aF=jax.nn.softmax(m(FF,vis),-1);aH=jax.nn.softmax(jnp.concatenate([m(HF,visH1),m(HH,visH2)],-1),-1)
-        up=lambda u,x:(lambda z:z+ap(l['g'],jax.nn.silu(ap(l['f'],norm(z)))))(u+ap(l['o'],x.reshape(C,n,d)));uF,uH=up(uF,jnp.einsum('chts,cshd->cthd',aF,vF)),up(uH,jnp.einsum('chts,cshd->cthd',aH,jnp.concatenate([vF,vH],1)))
-        return uF,uH
-    for l in p['l']: uF,uH=layer(l,uF,uH)
-    F,Hh=uF[:,K:].swapaxes(0,1),uH[:,K:].swapaxes(0,1);h=jnp.where(first[...,None],F,Hh);x=jnp.concatenate([h,now],-1);a=jax.nn.silu(ap(p['a'],x));a=a+jax.nn.silu(ap(p['b'],a));return jnp.exp(jnp.clip(ap(p['c'],a)+ap(p['s'],now)-6,-25,0))*okj,new
+        up=lambda u,x:(lambda z:z+ap(l['g'],jax.nn.silu(ap(l['f'],norm(z)))))(u[:,K:]+ap(l['o'],x.reshape(C,T,d)));return up(uF,jnp.einsum('chts,cshd->cthd',aF,vF)),up(uH,jnp.einsum('chts,cshd->cthd',aH,jnp.concatenate([vF,vH],1)))
+    a,b=layer(p['l'][0],uF,uH);uF,uH=jnp.concatenate([cF,a],1),jnp.concatenate([cH,b],1);keep=(uF[:,-K:],uH[:,-K:]);F,Hh=layer(p['l'][1],uF,uH)
+    h=jnp.where(first[...,None],F.swapaxes(0,1),Hh.swapaxes(0,1));x=jnp.concatenate([h,now],-1);a=jax.nn.silu(ap(p['a'],x));a=a+jax.nn.silu(ap(p['b'],a));return jnp.exp(jnp.clip(ap(p['c'],a)+ap(p['s'],now)-6,-25,0))*okj,(new,)+keep
 def inputs(D): return (D.now,D.obs,D.hid,D.okj,D.F)
-def zero(D): return [jnp.zeros((CTX,)+x.shape[1:],x.dtype) for x in inputs(D)]
+def zero(D,d=64): return [jnp.zeros((CTX,)+x.shape[1:],x.dtype) for x in inputs(D)],jnp.zeros((D.C,CTX-1,d)),jnp.zeros((D.C,CTX-1,d))
 def pad(Z,a): return Z[a:a+B] if a+B<=len(Z) else jnp.concatenate([Z[a:],jnp.zeros((a+B-len(Z),)+Z.shape[1:],Z.dtype)])
 def whole(name,p,D):
     fw=jax.jit(lambda p,S,X:run(name,p,S,*X));S=zero(D);R=[]

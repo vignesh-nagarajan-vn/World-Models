@@ -2,23 +2,23 @@
 
 In a financial crash, people sell because they must. A trader who borrowed to buy is sold out when the price reaches a level fixed by the loan. Each sale pushes the price toward the next level. How bad a fall gets depends on who is waiting below, and nobody can see that. Exchanges publish prices and totals. The levels are private.
 
-A model of such a market should answer one question: \emph{if the price fell this much now, who would be forced out?} The hard part is that the answer is needed for falls that are rare or have never happened.
+A world model of such a market should answer a stress test: \emph{if the price took this path in the next hour, how much would be force-sold?} Two things make this hard. The answer is needed for falls that are rare or have never happened. And it must be given \emph{blind}: when the test is run, nobody has traded yet, and nobody has been sold out.
 
-Sequence models answer it from experience. They compress past prices into a vector and map a fall to an amount. What they say about a crash depends on the crashes they have seen.
+Sequence models answer from experience. They compress the past into a vector and map a fall to an amount. What they say about a crash depends on the crashes they have seen.
 
-We change what the model remembers. The hidden state of our layer is a \textbf{population}: a distribution of unseen agents over their distance to failure. When the price falls, it sweeps through the distribution, and whoever is crossed can fail. Those who fail are gone. New agents enter at the current price, and how many is known because the total is published. The layer learns a few curves: how far from the price people set their limits, how fast they leave, and how likely a crossed agent is to fail. It learns them from totals alone.
+We change what the model remembers. The hidden state of our layer is a \textbf{population}: a distribution of unseen agents over their distance to failure. A falling price sweeps through the distribution. Whoever is crossed can fail, and the less time the price leaves them to react, the more of them do. Those who fail are gone. New agents enter at the current price, and how many is known because the total is published. The layer learns a few curves and nothing about single markets. It learns them from totals.
 
-This has a consequence that a free-form memory lacks. A crash is a sequence of small falls taken at once. It makes the same people fail. So calm data, where many small falls each reveal a part of the distribution, determine what a crash does, once we know how likely a crossed agent is to fail. Theorem~\ref{thm:calm} makes this exact.
+The population can be run forward without data. In a blind hour the layer lives with its own predictions: the crowd it has already sold out does not fail twice, and open interest shrinks by what it sold. A crash is a sequence of small falls taken at once, and it makes the same people fail. So calm data, where many small falls each reveal a part of the distribution, say what a crash does, once we know how likely a crossed agent is to fail. Theorem~\ref{thm:calm} makes this exact.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\linewidth]{fig_layer}
-\caption{One step of the layer (schematic). The price falls through part of the crowd. A share of those crossed fails and is removed. The rest is corrected by what was really observed, some leave quietly, and new positions enter at the new price so that the state adds up to the published total.}\label{fig:layer}
+\caption{One step of the layer (schematic). The price falls through part of the crowd. A share of those crossed fails and is removed. The rest is corrected by what was really observed, some leave quietly, and new positions enter at the new price so that the state adds up to the total. In a blind hour the correction is off and the total is the layer's own.}\label{fig:layer}
 \end{figure*}
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{A layer.} Fragility memory is a recurrent layer whose state is a conserved population by distance to failure. Its output is the mass that fails. It has about a hundred parameters (Section~\ref{sec:method}).
-\item \textbf{Guarantees.} It spends each memory at most once, its error does not grow with the horizon, a model fitted in calm times has a bounded error in a crash, and small failures repair a crowd that has changed. The main inequalities are checked in Lean (Section~\ref{sec:theory}).
-\item \textbf{Real crashes.} \contribperp{}
-\item \textbf{A check against the truth.} \contribchain{}
+\item \textbf{A layer.} Fragility memory is a recurrent layer whose state is a conserved population by distance to failure, and whose output is the mass that fails. It has \nparamlayer{} parameters and is trained blind (Section~\ref{sec:method}).
+\item \textbf{Guarantees.} Each memory is spent at most once, errors do not grow with the horizon, a kernel fitted in calm times has a bounded error in a crash, and no single crash can dominate what the layer believes afterwards. The main inequalities are checked in Lean (Section~\ref{sec:theory}).
+\item \textbf{A sealed test.} \contribtest{}
+\item \textbf{Where it fails.} \contribfail{}
 \end{itemize}

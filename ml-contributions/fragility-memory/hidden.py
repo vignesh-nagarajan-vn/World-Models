@@ -1,7 +1,8 @@
 """The stress-test layer and its recurrent rivals, all trained and scored with the running hour hidden.
 
-  python3 hidden.py STEPS.npz FIT_FROM FIT_TO SCORE_FROM SCORE_TO MODEL calm|all SEED OUT_DIR [new=STEPS.npz:OUT_DIR ...] [lr=X] [hz=HOURS]
-  MODEL: ours | gru | ssm | nomem, or an ablation of ours: ours-nocap, ours-nocorrect, ours-noadapt, ours-nospeed
+  python3 hidden.py STEPS.npz FIT_FROM FIT_TO SCORE_FROM SCORE_TO MODEL calm|all SEED OUT_DIR [new=STEPS.npz:OUT_DIR ...] [lr=X] [ep=PASSES] [hz=HOURS]
+  MODEL: ours | gru | ssm | nomem, or an ablation of ours: ours-nocap, ours-nocorrect, ours-noadapt, ours-nospeed,
+         ours-fresh (the crowd is redrawn at every step, so it remembers nobody)
 
 A stress test asks: given everything up to now and a price path for the next hour, how much is force-sold? Every model is run twice side by side.
 The TRUE run sees what happens. At the start of each hour the HIDDEN run copies its state, then lives on the price path alone: volume, open interest and
@@ -56,7 +57,7 @@ def ours(p,C,abl=''):
         M=M*jnp.exp(-(hz*n[:,None,None]+hv*(mt if hid else tn)[:,None,None]));tot=1.;Q=jnp.ones_like(Qh)
         if hid: Q=jnp.maximum(Qh-jax.nn.sigmoid(p['kf'])*out.sum(-1)-jax.nn.sigmoid(p['ks'])*((1-pi)*hit).sum(-1),.02*Qh);tot=Q[:,None,None]
         else: M=M*rat[:,None,None]
-        d=(b-b0).astype(jnp.int32);i=jnp.stack([J[None]-d[:,None],J[None]+d[:,None]],1);M=jnp.where((i>=0)&(i<G),jnp.take_along_axis(M,jnp.clip(i,0,G-1),-1),0.);t=M.sum(-1,keepdims=True);M=jnp.where(t<tot,M+(tot-t)*K,M*tot/jnp.maximum(t,1e-9));o3=ok[:,None,None]
+        d=(b-b0).astype(jnp.int32);i=jnp.stack([J[None]-d[:,None],J[None]+d[:,None]],1);M=jnp.where((i>=0)&(i<G),jnp.take_along_axis(M,jnp.clip(i,0,G-1),-1),0.);t=M.sum(-1,keepdims=True);M=jnp.where(t<tot,M+(tot-t)*K,M*tot/jnp.maximum(t,1e-9)) if abl!='fresh' else tot*K*jnp.ones_like(M);o3=ok[:,None,None]
         if not hid: g=jnp.where(o3,jnp.exp(-dl*n[:,None]-cap*base)[...,None]*(g+jnp.stack([y,base],-1)),g)
         k=jnp.exp(-n[:,None]/jnp.array([1.,6.]));E=jnp.where(ok[:,None],k*E1+(1-k)*u[:,None],E);Q=jnp.where(ok,Q,Qh);return (jnp.where(o3,M,S[0]),g,E,Q),(jnp.where(ok[:,None],out,0.),Q)
     def step(S,x): T,U=S;z,fi=x;U=pick(fi,T,U);U,(o,q)=one(U,z,True);T,_=one(T,z,False);return (T,U),(o,q)
@@ -115,6 +116,6 @@ def save(D,R,T0,T1,path):
     HR=D.hourly(R);te=D.val&(D.hh>=T0)&(D.hh<T1);os.makedirs(os.path.dirname(path) or '.',exist_ok=True);np.savez_compressed(path,key=D.uk[te],pred=HR[te].astype(np.float32),y=D.HY[te].astype(np.float32),drop=D.HD[te].astype(np.float32));return table(D,HR,T0,T1)
 if __name__=='__main__':
     f,F0,F1,S0,S1,name,mode,seed,out=sys.argv[1:10];op=[a.split('=',1) for a in sys.argv[10:]];o=dict(op);hz=int(o.get('hz',1));t=time.time();D=Data(f,hz);tag='_'.join([name]+([f'hz{hz}'] if hz>1 else [])+([f"lr{o['lr']}"] if 'lr' in o else [])+[mode,seed])
-    p=fit(D,name,mode,int(seed),H(F0),H(F1),float(o['lr']) if 'lr' in o else None,log='v' in o);os.makedirs(out,exist_ok=True);pickle.dump(p,open(f'{out}/{tag}.pkl','wb'));r=save(D,predict(D,name,p),H(S0),H(S1),f'{out}/{tag}.npz');print(tag,'numbers',sum(x.size for x in jax.tree.leaves(p)),*([] if 'quiet' in o else ['HIDDEN',r]),'| data 0 s, all %.0f s'%(time.time()-t),flush=True);del D
+    p=fit(D,name,mode,int(seed),H(F0),H(F1),float(o['lr']) if 'lr' in o else None,int(o['ep']) if 'ep' in o else None,log='v' in o);os.makedirs(out,exist_ok=True);pickle.dump(p,open(f'{out}/{tag}.pkl','wb'));r=save(D,predict(D,name,p),H(S0),H(S1),f'{out}/{tag}.npz');print(tag,'numbers',sum(x.size for x in jax.tree.leaves(p)),*([] if 'quiet' in o else ['HIDDEN',r]),'| data 0 s, all %.0f s'%(time.time()-t),flush=True);del D
     for k,v in op:
         if k=='new': g,o2=v.split(':');E=Data(g,hz);r=save(E,predict(E,name,p),H(S0),H(S1),f'{o2}/{tag}.npz');print(tag,o2,*(['scored'] if 'quiet' in o else ['HIDDEN',r]),flush=True);del E
