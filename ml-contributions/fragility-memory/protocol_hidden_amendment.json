@@ -31,5 +31,11 @@
   "ssm all": "0.0015 (0.845, against 0.826 at 0.004)",
   "ssm calm": "0.0015 (0.816, against 0.750 at 0.0005)",
   "when": "2027-01-01 17:06 UTC"
+ },
+ "second_note": {
+  "written": "2027-01-01 19:20 UTC, before any model was applied to a 2026 file",
+  "what": "The two attention rivals have a flaw at the first usable step of a contract. With no earlier step to look at, their attention weights are equal over the whole chunk, later steps included. It was found by leak_check_raw.py on First Passage Attention, which fails the check at that step and at no other.",
+  "size": "61 of 1,782,330 steps of the fit. In 2026, 108 contract-hours of groups B and C and none of group A. None of the 108 has a move above 4%, so no hour of the main metric is touched.",
+  "decision": "The code stays as frozen. Counting used which steps exist and prices, never a liquidation."
  }
 }
