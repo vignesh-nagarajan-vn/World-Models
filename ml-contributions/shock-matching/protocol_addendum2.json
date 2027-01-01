@@ -21,5 +21,11 @@
   "A4": "Trained at the critical level, exact rules still have lower error than the graph network in all four systems, by a smaller factor than when trained calm.",
   "A5": "On predator and prey the absolute sensitivity removes most of the failure, and the majorant is still at least as good.",
   "A6": "On firesale 1.3 clipped absolute error or clipped Huber is within one standard error of shock matching."
+ },
+ "part_two": {
+  "frozen": "2027-01-01, before any run of discrete2.py, after the tuned-clipping cells spiral 0.8, firesale 1.3 and switch 1.3 and the predator-prey check had finished",
+  "hash": "b2ca85c52b595edb",
+  "why": "In the first batch the rivals for exact cascades often chose the smallest width or learning rate and were not clipped.",
+  "prediction": "A7: with rivals searched over 27 settings on fresh seeds, the exact residual still has the lowest error on average over the three levels, by at least 5% against the best rival."
  }
 }
