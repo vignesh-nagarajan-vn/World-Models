@@ -24,5 +24,12 @@
   "leak_check_raw.py": "021cd5d41ddda79c",
   "hidden_predictions.py": "2f683a91050a9e35",
   "hidden_tables.py": "e692c977d35edf2c"
+ },
+ "rates_chosen": {
+  "gru all": "0.012 (0.832, against 0.821 at 0.004)",
+  "gru calm": "0.0015 (0.816, against 0.761 at 0.004)",
+  "ssm all": "0.0015 (0.845, against 0.826 at 0.004)",
+  "ssm calm": "0.0015 (0.816, against 0.750 at 0.0005)",
+  "when": "2027-01-01 17:06 UTC"
  }
 }
