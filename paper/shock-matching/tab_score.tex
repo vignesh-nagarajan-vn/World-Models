@@ -1,0 +1,17 @@
+\begin{table}[h]\caption{\textbf{The thirteen predictions}, fixed before the test.}\label{tab:score}\centering\small
+\begin{tabular}{@{}lp{9.2cm}lp{4.3cm}@{}}\toprule
+& Prediction & Result & Measured\\\midrule
+P1 & Below clipped absolute error over the 12 amplifying settings & held & ratio 0.92, 11 of 12\\
+P2 & Below all three ordinary losses at the critical level of contagion, spiral and switch & held & 9 of 9\\
+P3 & No gain over clipped absolute error on fire sales & held & 1\% less error\\
+P4 & Reservoirs: no difference beyond 10\% & \textbf{failed} & largest 12\%\\
+P5 & RE ranks the gain over absolute error, correlation above 0.5 & held & 0.84\\
+P6 & No gain when noise is added to outcomes, ratio at least 0.95 & held & 1.22\\
+P7 & Largest gradient below 20 medians for shock matching, above 500 for absolute error & held & 8 and 3{,}707\\
+P8 & Exact residual beats smoothing and straight-through, and ties with evolution strategies within 15\% & \textbf{failed} & beats both, the latter by 22\%\\
+P9 & Shock intervals cover at least 80\% everywhere, learned ones below 60\% at the critical level & \textbf{failed} & 74\% in one of 12\\
+P10 & At most a third of the learned model's error at the critical level & held & 1\% to 17\%\\
+P11 & States: below four ordinary losses and within 5\% of the log loss & \textbf{failed} & 22\% above the log loss, above all four\\
+P12 & On-chain: no significant difference from nobody acting & held & two of two\\
+P13 & Not ordered: the majorant beats the plain sensitivity & held & 1.3\% and 105.0\%\\
+\bottomrule\end{tabular}\end{table}
