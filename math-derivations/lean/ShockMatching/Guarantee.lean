@@ -149,4 +149,57 @@ theorem one_step_bias (α l U V : ℝ) (hl : l < 1) (hpos : 0 < α ^ 2 * U + V) 
   field_simp
   ring
 
+/-- **Theorem 5 for the loss that is trained.** `s` is the slope of the model's outcome in the shock `u`, so its integral is at most
+the range `R`; `q ≤ p` is the density of the shock; `e` is any outcome error, against the truth or against noisy data. A training
+loss of `ε` bounds the mean error by `R * sqrt (p * ε)`. -/
+theorem loss_bounds_outcome {a b R p ε : ℝ} (hab : a ≤ b) (hR : 0 ≤ R) (hp : 0 < p) (hε : 0 < ε) {e s q : ℝ → ℝ}
+    (hs : ∀ u, 0 < s u) (he : ∀ u, |e u| ≤ R) (hq : ∀ u, 0 ≤ q u) (hqp : ∀ u, q u ≤ p)
+    (is : IntervalIntegrable s MeasureTheory.volume a b)
+    (ie : IntervalIntegrable (fun u => q u * |e u|) MeasureTheory.volume a b)
+    (il : IntervalIntegrable (fun u => q u * (|e u| / s u)) MeasureTheory.volume a b)
+    (hrange : ∫ u in a..b, s u ≤ R) (hloss : ∫ u in a..b, q u * (|e u| / s u) ≤ ε) :
+    ∫ u in a..b, q u * |e u| ≤ R * Real.sqrt (p * ε) := by
+  rcases hR.eq_or_lt with hR0 | hR0
+  · have h0 : ∀ u, |e u| = 0 := fun u => le_antisymm (by simpa [← hR0] using he u) (abs_nonneg _)
+    simp [h0, ← hR0]
+  set c := Real.sqrt (p * ε) with hc
+  have hc0 : 0 < c := Real.sqrt_pos.2 (mul_pos hp hε)
+  have hcc : c * c = p * ε := Real.mul_self_sqrt (mul_pos hp hε).le
+  -- pointwise arithmetic-geometric mean with the best constant
+  have key : ∀ u, q u * |e u| ≤ (R * c / (2 * ε)) * (q u * (|e u| / s u)) + (c / 2) * s u := by
+    intro u
+    have h1 := hs u
+    have h2 := abs_nonneg (e u)
+    have hk : 0 < R * c / (2 * ε) := by positivity
+    have h3 : q u * |e u| ≤ (R * c / (2 * ε)) * (q u * (|e u| / s u)) + (ε / (2 * R * c)) * (q u * |e u| * s u) := by
+      have h4 : 0 ≤ q u * |e u| / s u := by have := hq u; positivity
+      have h5 : (R * c / (2 * ε)) * (q u * (|e u| / s u)) + (ε / (2 * R * c)) * (q u * |e u| * s u) - q u * |e u|
+          = (q u * |e u| / s u) * (R * c - ε * s u) ^ 2 / (2 * ε * R * c) := by field_simp; ring
+      have h6 : 0 ≤ (q u * |e u| / s u) * (R * c - ε * s u) ^ 2 / (2 * ε * R * c) := by positivity
+      linarith
+    have h7 : q u * |e u| ≤ p * R := mul_le_mul (hqp u) (he u) h2 hp.le
+    have h8 : (ε / (2 * R * c)) * (q u * |e u| * s u) ≤ (ε / (2 * R * c)) * (p * R * s u) := by gcongr
+    have h9 : (ε / (2 * R * c)) * (p * R * s u) = (c / 2) * s u := by
+      field_simp
+      nlinarith [hcc]
+    linarith
+  have hint := intervalIntegral.integral_mono_on hab ie ((il.const_mul (R * c / (2 * ε))).add (is.const_mul (c / 2)))
+    (fun u _ => key u)
+  rw [intervalIntegral.integral_add (il.const_mul _) (is.const_mul _), intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul] at hint
+  have h1 : (R * c / (2 * ε)) * (∫ u in a..b, q u * (|e u| / s u)) ≤ (R * c / (2 * ε)) * ε := by gcongr
+  have h2 : (c / 2) * (∫ u in a..b, s u) ≤ (c / 2) * R := by gcongr
+  have h3 : (R * c / (2 * ε)) * ε + (c / 2) * R = R * c := by field_simp; ring
+  linarith
+
+/-- Corollary 1, the branching ratio. With `λ` uniform on `[0, 1 - 1/t]` the relative efficiency for `λ` is
+`4/3 * (t^2 + t + 1) / (t + 1)^2`: at least one and always below `4/3`, however close to criticality. -/
+theorem spread_gain_bounded {t : ℝ} (ht : 1 ≤ t) :
+    1 ≤ 4 / 3 * ((t ^ 2 + t + 1) / (t + 1) ^ 2) ∧ 4 / 3 * ((t ^ 2 + t + 1) / (t + 1) ^ 2) < 4 / 3 := by
+  have h : 0 < (t + 1) ^ 2 := by positivity
+  constructor
+  · rw [← mul_div_assoc, le_div_iff₀ h]; nlinarith [sq_nonneg (t - 1)]
+  · have : (t ^ 2 + t + 1) / (t + 1) ^ 2 < 1 := by rw [div_lt_one h]; nlinarith
+    linarith
+
 end ShockMatching
