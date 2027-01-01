@@ -1,4 +1,5 @@
 import BackwardError
+import FragilityMemory
 import ShockMatching
 
 open BackwardError ShockMatching
@@ -57,3 +58,19 @@ open BackwardError ShockMatching
 #print axioms ShockMatching.spread_gain_bounded
 #print axioms ShockMatching.gain_unbounded
 #print axioms BackwardError.roll_bracket
+#print axioms FragilityMemory.attention_form
+#print axioms FragilityMemory.output_attention
+#print axioms FragilityMemory.spent_once
+#print axioms FragilityMemory.attention_mass_le_one
+#print axioms FragilityMemory.forgetting
+#print axioms FragilityMemory.horizon_free
+#print axioms FragilityMemory.stress_error
+#print axioms FragilityMemory.crash_is_composition
+#print axioms FragilityMemory.slow_decline_output
+#print axioms FragilityMemory.slow_decline_staircase
+#print axioms FragilityMemory.staircase_unique
+#print axioms FragilityMemory.staircase_stable
+#print axioms FragilityMemory.transfer
+#print axioms FragilityMemory.calm_to_crash
+#print axioms FragilityMemory.feedback_bracket
+#print axioms FragilityMemory.calm_to_cascade
