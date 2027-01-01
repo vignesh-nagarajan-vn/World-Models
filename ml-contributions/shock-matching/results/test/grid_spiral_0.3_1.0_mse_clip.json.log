@@ -1,0 +1,1 @@
+spiral 0.3 shift mse_clip   lr 0.001 clean 0.0638 ±0.0029 noisy 0.3096 behav 0.952 spike 42 50s

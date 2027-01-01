@@ -1,0 +1,18 @@
+/home/user/World-Models/ml-contributions/shock-matching/../backward-error-bench/real.py:31: RuntimeWarning: divide by zero encountered in log
+  M=np.log(M/M[0]);return np.nan_to_num(M[-1]),np.nan_to_num(np.nanmin(M,0))
+/home/user/World-Models/ml-contributions/shock-matching/onchain.py:23: RuntimeWarning: overflow encountered in multiply
+  m=coll*np.minimum(1,1.13/A[:,6]) if D.name=='maker' else coll;f=np.column_stack([np.clip(A[:,1],0,3)-1,r[c]*2,lo[c]*2,np.clip(A[:,1]+lo[c],-1,3)-.7,np.log(A[:,2]*D.eth[a]+1)/5-2.5,np.clip(h,-1,3)-.7]);k=np.flatnonzero(alive);k=k[np.argsort(-m[k])]
+/home/user/World-Models/ml-contributions/shock-matching/../backward-error-bench/real.py:31: RuntimeWarning: divide by zero encountered in divide
+  M=np.log(M/M[0]);return np.nan_to_num(M[-1]),np.nan_to_num(np.nanmin(M,0))
+/home/user/World-Models/ml-contributions/shock-matching/../backward-error-bench/real.py:31: RuntimeWarning: invalid value encountered in divide
+  M=np.log(M/M[0]);return np.nan_to_num(M[-1]),np.nan_to_num(np.nanmin(M,0))
+maker 0.3 621 146 100 items 4 s
+shock {'lr': 0.0003, 'val': 0.023597201332449913, 'seconds': 98.67851853370667} 0.0394 0.0382 nobody acts 0.0458
+smoothed {'lr': 0.001, 'val': 0.02238289639353752, 'seconds': 352.1026542186737} 0.0371 0.0363 nobody acts 0.0458
+nobody acts                                   0.0458  minus nobody acts +0.0000 [+0.0000, +0.0000]
+nobody acts, last month's entrants            0.0455  minus nobody acts -0.0002 [-0.0010, +0.0005]
+no cascade                                    0.0730  minus nobody acts +0.0272 [-0.0134, +0.0678]
+shock                                         0.0394  minus nobody acts -0.0063 [-0.0148, +0.0021]
+shock, averaged                               0.0382  minus nobody acts -0.0076 [-0.0171, +0.0019]
+smoothed                                      0.0371  minus nobody acts -0.0087 [-0.0223, +0.0049]
+smoothed, averaged                            0.0363  minus nobody acts -0.0095 [-0.0237, +0.0048]

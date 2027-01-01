@@ -1,0 +1,4 @@
+contagion 0.35 error hybrid 0.042 learned 0.085 | shock cov 0.919 hot 0.912 width 1.12; scaled cov 0.874 hot 0.872 width 1.02; output cov 0.874 hot 0.778 width 1.01; learned cov 0.875 hot 0.765 width 1.06;
+contagion 0.8 error hybrid 0.106 learned 0.326 | shock cov 0.873 hot 0.852 width 0.84; scaled cov 0.827 hot 0.813 width 0.78; output cov 0.574 hot 0.268 width 0.37; learned cov 0.491 hot 0.196 width 0.38;
+contagion 1.6 error hybrid 0.175 learned 1.016 | shock cov 0.740 hot 0.875 width 0.89; scaled cov 0.667 hot 0.848 width 0.73; output cov 0.211 hot 0.080 width 0.11; learned cov 0.112 hot 0.061 width 0.12;
+521 s

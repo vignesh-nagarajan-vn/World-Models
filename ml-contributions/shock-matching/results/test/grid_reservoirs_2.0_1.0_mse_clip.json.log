@@ -1,0 +1,1 @@
+reservoirs 2.0 shift mse_clip   lr 0.001 clean 0.1308 ±0.0108 noisy 1.1722 behav 0.730 spike 8 26s

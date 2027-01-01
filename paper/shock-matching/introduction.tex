@@ -13,5 +13,5 @@ To first order it is the outcome error divided by the model's own sensitivity to
 \item \textbf{Exact cascades become trainable.} For discrete threshold cascades, where autodiff returns zero, the explaining shock is a sort and a running maximum (Theorem~\ref{thm:inverse}). Training needs no simulation.
 \item \textbf{The theory says when it matters.} When errors act through the shock, these are the efficient weights, and one number predicts the gain (Theorem~\ref{thm:eff}). Near criticality it is unbounded for errors in how cascades \emph{start} and at most $4/3$ for errors in how they \emph{spread} (Corollary~\ref{cor:spread}).
 \item \textbf{A certificate that survives a change of regime.} Shock errors measured in calm times, pushed through the simulator, give intervals that widen where a cascade is possible. Their coverage does not depend on amplification (Theorem~\ref{thm:cert}).
-\item \textbf{Tests that could have failed.} \INTROTESTS
+\item \textbf{Tests that could have failed.} We fixed thirteen predictions before the test runs, and \HELD{} held. The loss wins on synthetic systems, most clearly against unclipped losses, for exact cascades and at critical levels. It loses to clipped absolute error on real epidemics, and a new virus variant breaks every interval we tried.
 \end{itemize}

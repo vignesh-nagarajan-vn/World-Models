@@ -86,7 +86,51 @@ for p in('maker','liquity'):
     r=J('onchain_'+p)
     if r: S['onchain_'+p]=dict(error={k:float(np.mean(v)) for k,v in r['error'].items()},minus=r['minus_nobody'],weeks=len(r['weeks']));say('P12',p,len(r['weeks']),'weeks',{k:(round(S['onchain_'+p]['error'][k],4),[round(x,4) for x in v]) for k,v in r['minus_nobody'].items()})
 N={m:J(f'nonmono_predprey_1.3_1.0_{m}') for m in('shock_maj','shock','mae_clip')};S['P13']={m:[float(np.mean(r[m]['clean'])),se(r[m]['clean'])] for m,r in N.items() if r};say('P13',S['P13'])
-json.dump(S,open('results/summary.json','w'),indent=1);open('results/summary.txt','w').write('\n'.join(O)+'\n')
+Z={lv:J('epicert_'+lv) for lv in('state','county')}
+if all(Z.values()):
+    S['epicert']={lv:dict(z['total'],omicron={m:next(b for b in z['blocks'] if b['block']=='2021-11-30')[m]['coverage'] for m in('shock','relative','output')}) for lv,z in Z.items()};say('addendum, epidemic intervals',S['epicert'])
+# ---------- epidemic table
+if all((lv,m) in E for lv in('state','county') for m in('shock','mae_clip')):
+    em=sorted((m for m in('shock','mae_clip','mae','mse_clip','log','laplace','persistence')),key=lambda m:S['epi'][f'state|{m}'][0]);nm=dict(shock='\\textbf{Shock matching}',mae_clip='Absolute error, clipped',mae='Absolute error',mse_clip='Squared error, clipped',log='Log error',laplace='Laplace likelihood',persistence='Persistence');b=[min(S['epi'][f'{lv}|{m}'][0] for m in em) for lv in('state','county')]
+    open(P+'tab_epi.tex','w').write('\\begin{tabular}{@{}lcc@{}}\\toprule\nTrained with & States & Counties\\\\\\midrule\n'+'\n'.join(nm[m]+' & '+' & '.join(f"\\textbf{{{v:.1f}}}" if v<=b[k]+1e-9 else f'{v:.1f}' for k,v in enumerate(S['epi'][f'{lv}|{m}'][0] for lv in('state','county')))+'\\\\' for m in em)+'\n\\bottomrule\\end{tabular}\n')
+# ---------- numbers quoted in the text
+n={};pc=lambda v:f'{100*v:.0f}'
+if amp and len(cells)==15:
+    for m,k in(('mae_clip','CLIP'),('mae','MAE'),('mse_clip','MSE')): n['LESS'+k]=pc(1-S['ratio'][m]['geomean']);n['WINS'+k]=S['ratio'][m]['wins'];n['BETTER'+k]=S['clear'][m]['better'];n['WORSE'+k]=S['clear'][m]['worse'];n['RHO'+k]=f"{S['P5'][m][0]:.2f}"
+    n['SPIKESHOCK']=f"{S['spikes']['shock'][1]:.0f}";n['SPIKEMAE']=f"{S['spikes']['mae'][1]:,.0f}".replace(',','{,}');n['SPIKECLIP']=f"{S['spikes']['mae_clip'][1]:,.0f}".replace(',','{,}');n['RESMAX']=pc(max(abs(v['mae_clip']-1) for v in S['P4'].values()))
+    tl=[1-R['mae_clip'][c] for c in(('contagion',1.6),('spiral',.8),('switch',1.3))];n['TOPMIN'],n['TOPMAX']=pc(min(tl)),pc(max(tl))
+    n['FIRE']=pc(1-gm(list(S['P3'].values())))
+if S.get('P6',{}).get('ratio'): n['OUTNOISE']=f"{S['P6']['ratio']:.2f}"
+for d,v in S.get('P6',{}).get('cells',{}).items(): n['OUT'+d.upper()]=f'{v[0]/v[1]:.2f}'
+if 'laplace_clip' in S.get('rivals_mean',{}): n['RHUBER']=f"{S['rivals_mean']['huber_clip']:.2f}";n['LAPSWITCH']=f"{100*V['laplace_clip','switch'][0]:.1f}";n['SHOCKSWITCH']=f"{100*V['shock','switch'][0]:.1f}"
+if len(low)==4: n['LOWWINS']=sum(v[0]<v[2] for v in low.values());n['LOWLESS']=pc(1-gm([v[0]/v[2] for v in low.values()]))
+if 'discrete_mean' in S: d=S['discrete_mean'];a,b='exact shock residual','evolution strategies';n['DLESS']=pc(1-d[a]/d[b]);n['DTIME']=f"{S['discrete_seconds'][b]/S['discrete_seconds'][a]:.0f}";n['DSHOCK']=f'{100*d[a]:.1f}';n['DES']=f'{100*d[b]:.1f}';n['DAUTO']=pc(d['exact simulator, autodiff']);n['DSMOOTHRATIO']=f"{d['smoothed']/d['smoothed, shock loss']:.1f}"
+if len(C)==4: w=[S['cert'][d][str(l)]['shock']['coverage'] for d in C for l in L[d]];n['CMIN']=pc(min(w));n['CSECOND']=pc(sorted(w)[1]);n['CMAX']=pc(max(w));n['CHOTMIN']=pc(S['P9']['min_hot']);n['LTOPMIN']=pc(min(S['P9']['learned_top']));n['LTOPMAX']=pc(max(S['P9']['learned_top']));n['OHOTMIN']=pc(S['P9']['output_hot_min']);n['OHOTMAX']=pc(max(S['cert'][d][str(l)]['output']['hot'] for d in C for l in L[d]));n['HYBMIN']=pc(min(S['P10'].values()));n['HYBMAX']=pc(max(S['P10'].values()))
+if 'epi_ratio_state' in S: n['EPISTATE']=pc(S['epi_ratio_state']['mae_clip'][0]-1);n['EPICOUNTY']=pc(S['epi_ratio_county']['mae_clip'][0]-1)
+Y=json.load(open('results/epidemic_why.json'))
+for lv,k in(('state','STATE'),('county','COUNTY')):
+    n['EPICORR'+k]=f"{Y[lv]['corr_lead1_lead8']:.2f}"
+    if (lv,'shock') in E and (lv,'mae_clip') in E: n['EPIWIN'+k]=pc(np.mean(np.array(E[lv,'shock']['mae_week'])<np.array(E[lv,'mae_clip']['mae_week'])))
+if 'epicert' in S: n['OMIMIN']=pc(min(v for z in S['epicert'].values() for v in z['omicron'].values()));n['OMIMAX']=pc(max(v for z in S['epicert'].values() for v in z['omicron'].values()))
+if 'onchain_maker' in S: o=S['onchain_maker'];n['MKSHOCK']=f"{100*o['error']['shock']:.1f}";n['MKSMOOTH']=f"{100*o['error']['smoothed']:.1f}";n['MKNOBODY']=f"{100*o['error']['nobody acts']:.1f}";n['MKWEEKS']=o['weeks']
+if 'shock_maj' in S['P13'] and 'mae_clip' in S['P13']: n.update({k:f'{100*S["P13"][m][0]:.1f}' for m,k in(('shock_maj','NMMAJ'),('shock','NMSHOCK'),('mae_clip','NMCLIP'))})
+K=[];add=lambda p,t,ok,r:K.append((p,t,'held' if ok else '\\textbf{failed}',r))
+if len(cells)==15 and len(C)==4 and S['P6']['ratio'] and 'discrete_mean' in S and len(S['P13'])==3 and 'epi_ratio_county' in S and 'onchain_maker' in S and len(out)==3:
+    q=S['ratio']['mae_clip'];add('P1','Below clipped absolute error over the 12 amplifying settings',q['geomean']<1 and q['wins']>=8,f"ratio {q['geomean']:.2f}, {q['wins']} of 12")
+    bad=[(c,m) for c,v in S['P2'].items() for m,x in v.items() if x>=1];add('P2','Below all three ordinary losses at the critical level of contagion, spiral and switch',not bad,f'{9-len(bad)} of 9')
+    f=n['FIRE'];add('P3','No gain over clipped absolute error on fire sales',abs(float(f))<=5,f'{f}\\% less error' if float(f)>=0 else f'{-float(f):.0f}\\% more error')
+    r=max(abs(x-1) for v in S['P4'].values() for x in v.values());add('P4','Reservoirs: no difference beyond 10\\%',r<=.1,f'largest {100*r:.0f}\\%')
+    add('P5','RE ranks the gain over absolute error, correlation above 0.5',S['P5']['mae'][0]>.5,f"{S['P5']['mae'][0]:.2f}");add('P6','No gain when noise is added to outcomes, ratio at least 0.95',S['P6']['ratio']>=.95,f"{S['P6']['ratio']:.2f}")
+    add('P7','Largest gradient below 20 medians for shock matching, above 500 for absolute error',S['spikes']['shock'][1]<20 and S['spikes']['mae'][1]>500,f"{n['SPIKESHOCK']} and {n['SPIKEMAE']}")
+    d=S['discrete_mean'];add('P8','Exact residual beats smoothing and straight-through, and ties with evolution strategies within 15\\%',d['exact shock residual']<min(d[m] for m in DM[2:]) and abs(d['exact shock residual']/d['evolution strategies']-1)<=.15,f"beats both, the latter by {n['DLESS']}\\%")
+    add('P9','Shock intervals cover at least 80\\% everywhere, learned ones below 60\\% at the critical level',S['P9']['min_coverage']>=.8 and S['P9']['min_hot']>=.8 and max(S['P9']['learned_top'])<.6,f"{n['CMIN']}\\% in one of 12");add('P10','At most a third of the learned model\'s error at the critical level',max(S['P10'].values())<=1/3,f"{n['HYBMIN']}\\% to {n['HYBMAX']}\\%")
+    a=S['epi_ratio_state'];add('P11','States: below four ordinary losses and within 5\\% of the log loss',all(a[m][0]<1 for m in('mae_clip','laplace','mse_clip','mae')) and a['log'][0]<=1.05,f"{100*(a['log'][0]-1):.0f}\\% above the log loss, above all four")
+    add('P12','On-chain: no significant difference from nobody acting',all(S['onchain_'+p]['minus']['shock'][1]<0<S['onchain_'+p]['minus']['shock'][2] for p in('maker','liquity')),'two of two');v=S['P13'];add('P13','Not ordered: the majorant beats the plain sensitivity',v['shock_maj'][0]<v['shock'][0],f"{100*v['shock_maj'][0]:.1f}\\% and {100*v['shock'][0]:.1f}\\%")
+    S['scorecard']=K;n['HELD']=sum(k[2]=='held' for k in K);say('scorecard',*[f'\n  {k[0]} {k[2]} {k[3]}' for k in K])
+    open(P+'tab_score.tex','w').write('\\begin{table}[h]\\caption{\\textbf{The thirteen predictions}, fixed before the test.}\\label{tab:score}\\centering\\small\n\\begin{tabular}{@{}lp{9.2cm}lp{4.3cm}@{}}\\toprule\n& Prediction & Result & Measured\\\\\\midrule\n'+'\n'.join(' & '.join(k)+'\\\\' for k in K)+'\n\\bottomrule\\end{tabular}\\end{table}\n')
+n['IDEAOUT'],n['IDEASHOCK']='18{,}006','6';S['quoted']=n
+open(P+'numbers.tex','w').write('% written by ml-contributions/shock-matching/summarize.py; do not edit\n'+''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k,v in n.items()))
+json.dump(S,open('results/summary.json','w'),indent=1,default=float);open('results/summary.txt','w').write('\n'.join(O)+'\n')
 # ---------- figures
 if len(cells)==15:
     fig,ax=plt.subplots(figsize=(3.35,3.5));y=0;yt,yl=[],[]

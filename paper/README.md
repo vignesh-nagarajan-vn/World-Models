@@ -4,6 +4,8 @@ The ICML 2027 main-track submission, drafted section by section in Markdown. The
 
 Last updated: 2026-12-22.
 
+**A second draft exists.** [`shock-matching/`](shock-matching/README.md) (2027-01-01) is a proposed separate paper about a new training method. The authors have not agreed to it, and nothing below changes because of it.
+
 ## Sections
 
 | # | Section | Pages | Source | Status |

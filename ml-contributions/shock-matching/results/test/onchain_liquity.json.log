@@ -1,0 +1,10 @@
+liquity 0.3 405 146 59 items 1 s
+shock {'lr': 0.003, 'val': 0.0006783136632293463, 'seconds': 76.47355794906616} 0.0001 0.0001 nobody acts 0.0002
+smoothed {'lr': 0.003, 'val': 0.0006415746174752712, 'seconds': 346.9700458049774} 0.0001 0.0001 nobody acts 0.0002
+nobody acts                                   0.0002  minus nobody acts +0.0000 [+0.0000, +0.0000]
+nobody acts, last month's entrants            0.0002  minus nobody acts +0.0000 [-0.0000, +0.0000]
+no cascade                                    0.0001  minus nobody acts -0.0002 [-0.0005, +0.0002]
+shock                                         0.0001  minus nobody acts -0.0001 [-0.0003, +0.0001]
+shock, averaged                               0.0001  minus nobody acts -0.0001 [-0.0003, +0.0001]
+smoothed                                      0.0001  minus nobody acts -0.0001 [-0.0003, +0.0001]
+smoothed, averaged                            0.0001  minus nobody acts -0.0001 [-0.0003, +0.0001]

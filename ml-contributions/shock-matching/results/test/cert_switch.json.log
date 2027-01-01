@@ -1,0 +1,4 @@
+switch 0.5 error hybrid 0.015 learned 0.036 | shock cov 0.873 hot 0.873 width 0.26; scaled cov 0.876 hot 0.880 width 0.26; output cov 0.875 hot 0.672 width 0.27; learned cov 0.880 hot 0.625 width 0.31;
+switch 0.9 error hybrid 0.015 learned 0.256 | shock cov 0.884 hot 0.877 width 0.21; scaled cov 0.885 hot 0.876 width 0.21; output cov 0.871 hot 0.451 width 0.18; learned cov 0.443 hot 0.325 width 0.21;
+switch 1.3 error hybrid 0.008 learned 0.719 | shock cov 0.883 hot 0.847 width 0.15; scaled cov 0.883 hot 0.846 width 0.15; output cov 0.908 hot 0.544 width 0.16; learned cov 0.198 hot 0.369 width 0.18;
+424 s

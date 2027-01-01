@@ -1,0 +1,1 @@
+contagion 1.6 shift huber_clip lr 0.004 clean 0.0970 ±0.0068 noisy 0.4515 behav 0.264 spike 4 183s

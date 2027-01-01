@@ -1,0 +1,3 @@
+L<0.5 noise 0.01 exact shock residual       tau 0.01 lr 0.016 clean 0.0428 ±0.0050 threshold err 0.0284 50s
+L<0.5 noise 0.01 exact simulator, autodiff  tau 0.01 lr 0.001 clean 0.3420 ±0.0038 threshold err 0.0791 5s
+L<0.5 noise 0.01 smoothed                   tau 0.003 lr 0.001 clean 0.0858 ±0.0026 threshold err 0.0516 114s

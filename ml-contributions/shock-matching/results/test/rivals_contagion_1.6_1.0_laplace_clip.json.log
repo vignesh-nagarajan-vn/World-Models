@@ -1,0 +1,1 @@
+contagion 1.6 shift laplace_clip lr 0.004 clean 0.1492 ±0.0132 noisy 0.4680 behav 0.286 spike 192 214s

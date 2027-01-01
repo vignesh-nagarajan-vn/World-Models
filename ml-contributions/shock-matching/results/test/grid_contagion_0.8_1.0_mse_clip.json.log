@@ -1,0 +1,1 @@
+contagion 0.8 shift mse_clip   lr 0.001 clean 0.1134 ±0.0042 noisy 0.4771 behav 0.559 spike 11 172s

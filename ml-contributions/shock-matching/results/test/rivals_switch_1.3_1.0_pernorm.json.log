@@ -1,0 +1,1 @@
+switch 1.3 shift pernorm    lr 0.004 clean 0.0446 ±0.0051 noisy 0.1209 behav 0.677 spike 6 114s

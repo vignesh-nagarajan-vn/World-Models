@@ -1,0 +1,1 @@
+switch 1.3 shift gauss_ind_clip lr 0.004 clean 0.0378 ±0.0036 noisy 0.1154 behav 0.523 spike 288 252s

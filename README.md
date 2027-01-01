@@ -42,8 +42,9 @@ World-Models/
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
 │   ├── backward-error-bench/      proposal, 2026-12-31: tests of the backward-error theory on synthetic, network, MakerDAO and Liquity data
 │   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices
+│   ├── shock-matching/            proposal, 2027-01-01: a loss that scores rollouts by the shock that explains them; synthetic systems, COVID-19, on-chain data
 │   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
 │   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, and the synthetic and real-data experiments
-├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees, and the proposed backward-error theory with Lean proofs (lean/)
-└── paper/                         ICML draft by section, appendices, section tracker, LaTeX build (latex/), and anonymized supplement (supplement/)
+├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees, and the proposed backward-error and shock-matching theories with Lean proofs (lean/)
+└── paper/                         ICML draft by section, appendices, section tracker, LaTeX build (latex/), anonymized supplement (supplement/), and a proposed second paper (shock-matching/)
 ```

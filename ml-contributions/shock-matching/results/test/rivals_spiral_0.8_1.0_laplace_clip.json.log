@@ -1,0 +1,1 @@
+spiral 0.8 shift laplace_clip lr 0.004 clean 0.0606 ±0.0037 noisy 0.2347 behav 0.728 spike 2084 72s
