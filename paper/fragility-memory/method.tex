@@ -1,28 +1,30 @@
 \section{The layer}\label{sec:method}
 
-\paragraph{Setting.} A signal $u_t$ (a log price) moves. Agents enter at different times. Each holds a position and fails when the signal crosses a private level. We observe the signal's path, the total $B_t$ held by everyone, and, after each step, the amount $Y_t$ that failed. We never see an agent, a level, or an entry.
+\paragraph{The question.} A stress test asks: given everything known now and a price path for the next hour, how much will be force-sold? The path is given. Everything else about the hour is not: no volume, no open interest, no liquidations. A model that is fed the liquidations of ten minutes ago answers an easier question. We made that mistake first (Appendix~\ref{app:history}).
 
-\paragraph{State.} For each side (agents hurt by falls, agents hurt by rises) the hidden state is a measure $M_t(\ell)\ge 0$ over signal levels $\ell$: the share of $B_t$ held by agents who fail at $\ell$. Distance to failure is $|u_t-\ell|$. In code the state is a histogram on a grid that moves with the signal.
+\paragraph{Setting.} A signal $u_t$ (a log price) moves. Agents enter at different times. Each holds a position and may fail when the signal crosses a private level. We observe the signal, the total $B_t$ held by everyone, and the amount $Y_t$ that failed. We never see an agent, a level, or an entry.
+
+\paragraph{State.} For each side (agents hurt by falls, agents hurt by rises) the hidden state is a measure $M_t(\ell)\ge 0$ over signal levels $\ell$: the share of $B_t$ that fails at $\ell$. In code it is a histogram on a grid that moves with the signal. Three small memories go with it: failures seen and failures expected, and running means of the price.
 
 \paragraph{One step.} Six operations, in order (Figure~\ref{fig:layer}).
 \begin{enumerate}
 \item \textbf{Read.} The signal crosses a set $C_t$ of levels. The layer predicts
 \begin{equation}o_t=\pi_t\,m_t,\qquad m_t=\textstyle\sum_{\ell\in C_t}M_t(\ell).\label{eq:read}\end{equation}
-\item \textbf{Erase.} Exactly the mass that failed leaves: $M_t(\ell)\leftarrow(1-\pi_t)M_t(\ell)$ on $C_t$.
-\item \textbf{Correct.} The step shows $y_t=Y_t/B_{t-1}$. The crowd still standing is rescaled by
-\begin{equation}\Big(\frac{a+y_t}{a+o_t}\Big)^{e^{-d(\ell)/r}},\label{eq:correct}\end{equation}
-where $d(\ell)$ is the distance beyond the level reached. Fewer failures than expected mean fewer people just below as well.
-\item \textbf{Decay.} Survivors leave quietly, at a rate that depends on distance, per unit of time and per unit of trading.
-\item \textbf{Move.} The signal moves, and every distance changes with it. Agents who were crossed, did not fail, and now stand on the wrong side have stepped aside. They leave the state and come back through the next operation. Nothing is learned here.
+\item \textbf{Erase.} The mass that failed leaves: $M_t(\ell)\leftarrow(1-\pi_t)M_t(\ell)$ on $C_t$.
+\item \textbf{Correct.} If the step shows $y_t=Y_t/B_{t-1}$, the crowd near the level reached is rescaled by $(a+y_t)/(a+o_t)$, fading with distance. Fewer failures than expected mean fewer people just below as well.
+\item \textbf{Decay.} Survivors leave quietly, at a rate that depends on distance, per unit of time and of trading.
+\item \textbf{Move.} The signal moves, and every distance changes with it. Nothing is learned here.
 \item \textbf{Write.} New mass enters so that the state adds up to the observed total. A learned kernel $K$ places it over distances.
 \end{enumerate}
 
-\paragraph{Failure probability.} Where rules force failure, as in on-chain lending, $\pi_t=1$. On exchanges most crossed agents step aside in time, and fewer manage to when the crossing is fast. We use
-\begin{equation}\pi_t=e^{\mu+c}\,s_t^{\rho}\;\frac{\alpha+\sum_{r<t}\delta^{t-r}y_r}{\alpha+\sum_{r<t}\delta^{t-r}o_r},\label{eq:pi}\end{equation}
-capped smoothly at one. Here $s_t$ is the speed of the crossing and $c$ an offset per market. The fraction is the posterior mean of a failure rate under a discounted Gamma-Poisson model, so a market that fails more often than expected is corrected within days.
+\paragraph{Failure probability.} Most agents who are crossed step aside in time. Fewer manage to when the price leaves them no time. We use
+\begin{equation}\pi_t=e^{\mu}\;\underbrace{\Big(1+\textstyle\sum_{j}w_j\,(\bar u^{(j)}_t-u_t)_+^{\,r_j}\Big)}_{\text{speed}}\;\underbrace{\frac{\alpha+Y^{\ast}_t}{\alpha+B^{\ast}_t}}_{\text{level}},\label{eq:pi}\end{equation}
+capped smoothly at one. The speed term is a floor plus the distance the price has run from its own mean over the last 5 and 30 minutes, so it knows how long people had to react. The level compares failures seen, $Y^{\ast}$, with failures expected, $B^{\ast}$. Both gain the amounts of the step and then fade:
+\begin{equation}(Y^{\ast},B^{\ast})\leftarrow e^{-\delta n_t-\kappa b_t}\,(Y^{\ast}+y_t,\;B^{\ast}+b_t),\label{eq:evidence}\end{equation}
+with $n_t$ the time passed and $b_t$ the failures expected at level one. The term $\kappa b_t$ makes evidence fade with exposure. Without it one crash fills the memory and the layer stays wrong for days (Theorem~\ref{thm:evidence}).
 
-\paragraph{Training.} The loss is the Poisson deviance between $o_t$ and $y_t$. Gradients flow through the recurrence. The layer has \nparamlayer{} parameters plus two offsets per market. It trains on a laptop processor in minutes.
+\paragraph{Two runs, one of them blind.} The layer runs twice side by side. The \emph{true run} sees what happens. At the start of each hour the \emph{blind run} copies its state and then sees the price path alone. It lives with its own predictions: those who fail leave the crowd, the crowd meets the rest of the fall without them, and open interest shrinks by a learned share of what was sold. Training and scoring use the blind run only. Gradients flow through both. Rivals with a recurrent state get the same two runs and are fed their own predictions.
 
-\paragraph{Stress tests.} The state can be asked a question that no observed path answers: if the signal fell by $x$ now, who would fail? The answer is the mass within distance $x$.
+\paragraph{Size.} The layer has \nparamlayer{} parameters, none of which belongs to a market, and trains on a laptop processor in minutes. The loss is the Poisson deviance between predicted and real failures, plus a small robust loss on open interest at the end of the blind hour.
 
-\paragraph{What is new and what is not.} Reading thresholds from a running extremum exists \citep{liu2026firstpassage,frydrych2026preisach}. So does the picture of a map of liquidation levels, which trading sites draw with assumed leverage. The new object is a \emph{conserved population} as the hidden state of a trained recurrent layer: mass enters because the total says so, leaves exactly when it fails, and is corrected by what failed. Everything is learned from totals.
+\paragraph{What is new and what is not.} Reading thresholds from a running extremum exists \citep{liu2026firstpassage,frydrych2026preisach}. So does the picture of a map of liquidation levels, which trading sites draw with assumed leverage. Discounting old evidence is standard. The new object is a \emph{conserved population} as the hidden state of a trained recurrent layer, which can be run blind through a crash: mass enters because the total says so, leaves when it fails, and is learned from totals alone.
