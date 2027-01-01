@@ -14,14 +14,14 @@ The hidden state is a population: $M_t(\ell)\ge0$ is the share of the open total
 
 | Operation | Rule | Learned |
 | --- | --- | --- |
-| **Read** | Agents the signal crossed fail with probability $\pi$: $y_t=\pi_t\sum_{\ell\ \text{crossed}}M_t(\ell)$ | $\pi$: a scale, a speed exponent, and a Gamma-Poisson correction from past failures |
+| **Read** | Agents the signal crossed fail with probability $\pi$: $y_t=\pi_t\sum_{\ell\ \text{crossed}}M_t(\ell)$ | $\pi$: a scale, a speed law against the running price of the last 5 and 30 minutes, and a level learned from past failures (Theorem 6) |
 | **Erase** | Exactly the mass that failed leaves | nothing |
 | **Correct** | What failed, $y$, against what should have, $o$, rescales the crowd near the level reached by $(a+y)/(a+o)$, fading with distance | the strength $a$ and the reach |
 | **Decay** | Survivors leave quietly | a rate per distance |
 | **Move** | The price moves; every distance changes with it | nothing |
 | **Write** | New mass enters so that the total matches the observed total | a kernel $K$ over distances |
 
-It has about 100 parameters plus two scales per market. Distances are not stored per agent: they follow from where the agent entered and where the signal is now.
+It has 106 parameters and none belongs to a single market. Distances are not stored per agent: they follow from where the agent entered and where the signal is now.
 
 ## Results
 
@@ -49,7 +49,7 @@ Let those who fail or leave be replaced by fresh draws from $K$, and let at most
 
 **(b) What a slow decline shows.** If the signal falls one level per step, the failures are $y_t=\sum_{s<t}w_sK(t-s)$: step $i$ shows distance $i$ for the first time.
 
-**(c) Calm to crash.** Fit $\hat K$ on one slow decline of $m$ levels with an error of at most $\varepsilon$ per step. Let the mass present at the top outweigh the mass added on the way down by $\gamma>0$. Then on **every** later path that presents distances $1,\dots,m$, including a fall of $n$ levels in one step,
+**(c) Calm to crash.** Fit $\hat K$ on one slow decline of $m$ levels with an error of at most $\varepsilon$ per step. The decline starts from an empty state into which $w_0$ enters at the top, moves one level per step, failure is certain when a level is crossed, and nobody leaves quietly. Let $w_0$ outweigh the mass added on the way down by $\gamma>0$. Then on **every** later path that presents distances $1,\dots,m$, including a fall of $n$ levels in one step,
 
 $$|\hat y-y|\ \le\ n\,\frac{\varepsilon}{\gamma}\,\sum_sw_s .$$
 
@@ -57,7 +57,7 @@ $$|\hat y-y|\ \le\ n\,\frac{\varepsilon}{\gamma}\,\sum_sw_s .$$
 
 The error grows with the *size* of the crash, not with how far it lies outside the training data. A free-form model has no such bound: calm data say nothing about what it does at a step size it never saw.
 
-**What the theorem needs and what the data give.** It assumes that the failure probability is known or constant. On the exchange data $\pi$ grows with crossing speed and crash speeds are above every calm speed, so the speed law is an extrapolation that the theorem does not cover. Depth is covered. The condition on $\gamma$ is sufficient, not necessary, and is not checked on real data.
+**What the theorem needs and what the data give.** Failure is certain in the theorem. With a known constant failure probability $\pi$ for those crossed, $\varepsilon$ becomes $\varepsilon/\pi$. On the exchange data $\pi$ grows with crossing speed and crash speeds are above every calm speed, so the speed law is an extrapolation that the theorem does not cover. Depth is covered. The condition on $\gamma$ is sufficient, not necessary, and is not checked on real data.
 
 ### Theorem 4. With feedback
 
@@ -76,6 +76,19 @@ $$\xi_T-1=(\xi_0-1)\prod_{t<T}\frac{a}{a+y_t},\qquad|\xi_T-1|\le\frac{|\xi_0-1|}
 **Proof.** $\xi\,\frac{a+o}{a+\xi o}-1=(\xi-1)\frac{a}{a+\xi o}$. Multiply over steps, and use $\prod(1+x_t)\ge1+\sum x_t$. $\square$
 
 Theorem 3 says the kernel learned in calm times carries over to a crash. Theorem 5 covers what Theorem 3 cannot: a crowd that has changed since training. Its error shrinks with everything that has failed since, and small falls are enough. The rule is the posterior mean of a Gamma-Poisson model, which is standard. The theorem treats the whole crowd as off by one factor, sees failures without noise and writes no new mass. The layer's correction fades with distance.
+
+### Theorem 6. One crash must not decide the level for months
+
+The layer scales its failure probability by a level, $\rho=(a+Y)/(a+B)$: failures seen over failures expected. Both sums gain $y_t$ and $b_t$ at each step and are then multiplied by $e^{-cb_t}$, so evidence fades with *exposure*, not only with time.
+
+- **(a)** $B\le1/c$ always. No event can outweigh everything else.
+- **(b)** If the market has level $r$ from now on, then after an exposure of $E$
+$$|\rho-r|\ \le\ \frac{a\,|1-r|+e^{-cE}\,|Y_0-rB_0|}{a+B}.$$
+- **(c)** With $c=0$ and a crash of exposure $B_0$ at level one, in a market whose level is zero from then on, $\rho\ge\frac12$ until the exposure since reaches $a+B_0$.
+
+**Proof.** (a) $(1/c+b)\,e^{-cb}\le1/c$ because $1+cb\le e^{cb}$. (b) $Y-rB$ gains nothing and is multiplied by $e^{-cb_t}$ at each step. (c) $Y$ stays at $B_0$ and $B$ grows by the exposure. $\square$
+
+This came from a failure. In the first version one crash filled the evidence, and the layer went on predicting forced sales for days in a market that had none. The statement is elementary, and discounting evidence is standard. What it explains is why the discount has to run in exposure.
 
 ## What this is not
 
