@@ -27,5 +27,6 @@
   "hash": "b2ca85c52b595edb",
   "why": "In the first batch the rivals for exact cascades often chose the smallest width or learning rate and were not clipped.",
   "prediction": "A7: with rivals searched over 27 settings on fresh seeds, the exact residual still has the lowest error on average over the three levels, by at least 5% against the best rival."
- }
+ },
+ "amendment": "2027-01-01: the job cert contagion_rate crashed before giving any result, because surrogate.py looks up node features by class name. One line in addendum.py names the new class. Hash after the fix: 907dd58b246de733"
 }
