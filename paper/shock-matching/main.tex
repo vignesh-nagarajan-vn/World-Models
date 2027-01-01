@@ -1,0 +1,37 @@
+% Shock Matching. Anonymous ICML build: latexmk -pdf main.tex. Numbers come from numbers.tex, written by ml-contributions/shock-matching/summarize.py.
+\documentclass{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,amsthm,array,enumitem,xcolor}
+\usepackage{hyperref}
+\makeatletter\def\input@path{{../latex/}}\makeatother
+\usepackage{icml2027}
+\hypersetup{colorlinks=true,linkcolor=[rgb]{0,0.08,0.45},citecolor=[rgb]{0,0.08,0.45},urlcolor=[rgb]{0,0.08,0.45}}
+\setlist{nosep,leftmargin=1.3em}\setlength{\tabcolsep}{4pt}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\newcommand{\sg}{\operatorname{sg}}\newcommand{\obs}{y^{\mathrm{obs}}}
+\input{numbers}
+\icmltitlerunning{Shock Matching}
+\begin{document}
+\twocolumn[
+\icmltitle{Shock Matching: Training World Models Through Tipping Points}
+\begin{icmlauthorlist}\icmlauthor{Anonymous}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@anonymous.org}
+\icmlkeywords{world models, differentiable simulation, hybrid models, cascades, exploding gradients}
+\vskip 0.3in]
+\printAffiliationsAndNotice{}
+\begin{abstract}\input{abstract}\end{abstract}
+\input{introduction}
+\input{method}
+\input{theory}
+\input{experiments}
+\input{related}
+\input{conclusion}
+\label{endofmain}
+\input{statements}
+\bibliography{refs}
+\bibliographystyle{../latex/icml2027}
+\newpage\appendix\onecolumn
+\input{appendix}
+\end{document}
