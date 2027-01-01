@@ -1,0 +1,32 @@
+{
+ "longs | crowd within 5% of failing": {
+  "n": 10067,
+  "rank": 0.4,
+  "within_day": 0.23
+ },
+ "longs | crowd within 12% of failing": {
+  "n": 10067,
+  "rank": 0.48,
+  "within_day": 0.28
+ },
+ "longs | price move of the last 4 days": {
+  "n": 10063,
+  "rank": 0.58,
+  "within_day": 0.49
+ },
+ "shorts | crowd within 5% of failing": {
+  "n": 9469,
+  "rank": 0.33,
+  "within_day": 0.21
+ },
+ "shorts | crowd within 12% of failing": {
+  "n": 9469,
+  "rank": 0.2,
+  "within_day": 0.14
+ },
+ "shorts | price move of the last 4 days": {
+  "n": 9465,
+  "rank": 0.6,
+  "within_day": 0.51
+ }
+}
