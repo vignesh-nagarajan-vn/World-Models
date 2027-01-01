@@ -14,7 +14,8 @@ class ContagionRate(M.Contagion):
     name='Network contagion, rate shock';su=.06
     def step(s,B,x,v,w,t):
         h=(x['W']*jnp.maximum(B[...,0]+w,0))@v[0]+jnp.where(t<5,.2,0.)*x['b']*x['u'];return jnp.stack([1-(1-.75*v[0])*jnp.exp(-h),1-(1-v[1])*jnp.exp(-h)])
-D=M.DOMAINS;base=list(D);D['contagion_rate']=ContagionRate()
+ContagionRate.__name__='Contagion'                        # surrogate.py looks up node features by class name
+D=M.DOMAINS;D['contagion_rate']=ContagionRate()
 for d in('spiral','firesale','switch'): D[d+'+']=D[d]
 for d in('spiral','firesale','switch','contagion_rate'):
     c=type(D[d]);o=object.__new__(c);o.__dict__.update(D[d].__dict__);o.levels=(D[d].levels[-1],);D[d+'@top']=o
