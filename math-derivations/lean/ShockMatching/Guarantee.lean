@@ -202,4 +202,17 @@ theorem spread_gain_bounded {t : ℝ} (ht : 1 ≤ t) :
   · have : (t ^ 2 + t + 1) / (t + 1) ^ 2 < 1 := by rw [div_lt_one h]; nlinarith
     linarith
 
+/-- Corollary 1, the unbounded half. With `t = x ^ 4`, the relative efficiency `t (1 - 1/t)^2 / (log t)^2` is at least
+`x ^ 2 (1 - 1/t)^2 / 16`, so it has no upper limit. It is the value for starting errors when `l` is uniform on `[0, 1 - 1/t]`, and for
+spreading errors when `l` has density proportional to `(1 - l)^2` there. -/
+theorem gain_unbounded {x : ℝ} (hx : 1 < x) :
+    x ^ 2 * (1 - 1 / x ^ 4) ^ 2 / 16 ≤ x ^ 4 * (1 - 1 / x ^ 4) ^ 2 / (Real.log (x ^ 4)) ^ 2 := by
+  have h0 : 0 < Real.log x := Real.log_pos hx
+  have h1 : Real.log x ≤ x := by linarith [Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < x)]
+  have h2 : Real.log (x ^ 4) = 4 * Real.log x := by rw [Real.log_pow]; norm_num
+  have h3 : (Real.log x) ^ 2 ≤ x ^ 2 := by nlinarith
+  rw [h2, div_le_div_iff₀ (by norm_num) (by positivity)]
+  have h4 : 0 ≤ x ^ 2 * (1 - 1 / x ^ 4) ^ 2 := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left h3 h4]
+
 end ShockMatching
