@@ -1,0 +1,19 @@
+\small\begin{tabular}{@{}lp{.44\linewidth}ccp{.34\linewidth}@{}}\toprule
+& Prediction & Frozen & Corrected & Outcome (corrected)\\\midrule
+P1 & Unseen contracts, falls over 4\%: ours calm is above every rival in either mode and the 95\% interval of the gap to the best one excludes zero. & yes & no & 0.59 against 0.44 (State-space model, all), gap 0.16 [0.00, 0.24]; lower end $-$0.0034 to $-$0.0001 with 20,000 resamples\\
+P2 & Trained contracts, falls over 4\%: ours calm is above every rival in either mode. The interval of the gap to the best one may include zero. & yes & yes & 0.70 against 0.65 (State-space model, all), gap 0.06 [0.04, 0.15]\\
+P3 & Calm is enough: ours calm is within 0.03 of ours all on falls over 4\%, trained contracts. & no & yes & 0.70 and 0.67\\
+P4 & Short side, rises over 4\%, trained contracts: ours calm is above every rival in either mode. & yes & yes & 0.37 against 0.34 (GRU, calm), gap 0.03 [$-$0.11, 0.38]\\
+P5 & Trees and log-linear regression trained on calm hours score below zero on falls over 7\%. & yes & yes & trees $-$2.64, log-linear $<-10$\\
+P6 & Redrawing the crowd every step (fresh), dropping the correction (noassim) and dropping the rate update (noadapt) each lower the score of ours calm, averaged over falls and rises over 4\%. & yes & yes & full 0.54, fresh 0.40, noassim 0.46, noadapt 0.45\\
+P7 & The industry heatmap (fixed leverage, no learned kernel) is at least 0.1 below ours calm on falls over 4\%. & no & no & 0.67 against 0.70\\
+P8 & On-chain, dollars at risk: ours all has a lower error than trees, GRU, SSM and log-linear at drops of 20\% and 30\%, and the 95\% interval excludes zero for each of them. & \multicolumn{2}{c}{no} & 20\%: ours 1.25, best rival 0.75; 30\%: ours 1.14, best rival 0.73\\
+P9 & On-chain, mean rank correlation within a market over days: ours all is above every rival at drops of 10\%, 15\%, 20\% and 30\%. & \multicolumn{2}{c}{no} & 10\%: 0.33 against 0.34, 15\%: 0.38 against 0.36, 20\%: 0.38 against 0.36, 30\%: 0.32 against 0.29\\
+P10 & On-chain: no advantage over trees at drops of 5\% and 10\%. & \multicolumn{2}{c}{yes} & 5\%: ours 2.20, trees 1.57, 10\%: ours 1.50, trees 0.95\\
+P11 & On-chain: ours calm has an error within 0.05 of ours all at drops of 20\% and 30\%. & \multicolumn{2}{c}{no} & 20\%: 0.86 and 1.25, 30\%: 0.67 and 1.14\\
+\midrule
+H1 & Seen contracts, falls over 4\%: ours calm is above every sequence rival in either mode, and the interval of the gap to the best one excludes zero. & \multicolumn{2}{c}{yes} & 0.87 against 0.81 (First Passage Attention, all), gap 0.06 [0.03, 0.13]\\
+H2 & Unseen contracts, falls over 4\%: the same. & \multicolumn{2}{c}{yes} & 0.85 against 0.64 (State-space model, all), gap 0.21 [0.09, 0.47]\\
+H3 & Ours calm is at most 0.03 below ours all on falls over 4\%, seen contracts. & \multicolumn{2}{c}{yes} & 0.87 and 0.82\\
+H4 & Every rival trained on calm hours is at least 0.2 below ours calm on falls over 4\%, seen contracts. & \multicolumn{2}{c}{no} & best 0.74 against 0.87\\
+\bottomrule\end{tabular}

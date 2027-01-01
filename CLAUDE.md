@@ -62,7 +62,8 @@ ml-contributions/
                            onchain.py. protocol.json was frozen and committed before the test runs, each run once; summarize.py makes every number
   fragility-memory/        PROPOSAL (2027-01-01), not agreed by the authors: a recurrent layer whose state is a conserved population over distance
                            to failure. core.py (the layer, JAX), perp.py with rivals.py and trees.py (real liquidation orders, calm-to-crash),
-                           unseen.py (contracts nobody trained on), chain.py (hidden liquidation map of MakerDAO and Liquity), summarize.py
+                           unseen.py (contracts nobody trained on), chain.py (hidden liquidation map of MakerDAO and Liquity). Two frozen tests, run once
+                           (protocol.json with its amendment, protocol_hole.json); results/ holds scores, after_checks.py the post hoc checks. README: results and failures
   w1-w2-b1/                Shriraghav's model build for W1, W2, B1: README with status
     wmcredit/              Python package: protocol/ (exact Aave v2, Compound v2, replay, and
                            aave_chain.py, compound_chain.py rebuilding state from mainnet logs),

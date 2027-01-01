@@ -1,0 +1,15 @@
+P1 frozen HELD 0.50 against 0.24 (State-space model, all), gap 0.26 [0.04, 0.63] | corrected FAILED 0.59 against 0.44 (State-space model, all), gap 0.16 [0.00, 0.24]; lower end $-$0.0034 to $-$0.0001 with 20,000 resamples
+P2 frozen HELD 0.20 against 0.01 (Boosted trees, all), gap 0.20 [$-$5.11, 0.85] | corrected HELD 0.70 against 0.65 (State-space model, all), gap 0.06 [0.04, 0.15]
+P3 frozen FAILED 0.20 and $-$0.11 | corrected HELD 0.70 and 0.67
+P4 frozen HELD 0.31 against 0.31 (Boosted trees, all), gap 0.00 [$-$0.19, 0.35] | corrected HELD 0.37 against 0.34 (GRU, calm), gap 0.03 [$-$0.11, 0.38]
+P5 frozen HELD trees $-$2.12, log-linear $<-10$ | corrected HELD trees $-$2.64, log-linear $<-10$
+P6 frozen HELD full 0.26, fresh $-$0.08, noassim 0.18, noadapt 0.12 | corrected HELD full 0.54, fresh 0.40, noassim 0.46, noadapt 0.45
+P7 frozen FAILED 0.51 against 0.20 | corrected FAILED 0.67 against 0.70
+P8 FAILED 20\%: ours 1.25, best rival 0.75; 30\%: ours 1.14, best rival 0.73
+P9 FAILED 10\%: 0.33 against 0.34, 15\%: 0.38 against 0.36, 20\%: 0.38 against 0.36, 30\%: 0.32 against 0.29
+P10 HELD 5\%: ours 2.20, trees 1.57, 10\%: ours 1.50, trees 0.95
+P11 FAILED 20\%: 0.86 and 1.25, 30\%: 0.67 and 1.14
+H1 HELD 0.87 against 0.81 (First Passage Attention, all), gap 0.06 [0.03, 0.13]
+H2 HELD 0.85 against 0.64 (State-space model, all), gap 0.21 [0.09, 0.47]
+H3 HELD 0.87 and 0.82
+H4 FAILED best 0.74 against 0.87

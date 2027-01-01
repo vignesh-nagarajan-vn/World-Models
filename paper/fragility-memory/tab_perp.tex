@@ -1,0 +1,25 @@
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+& \multicolumn{4}{c}{\textbf{Test 1:} June to October 2024} & \multicolumn{4}{c}{\textbf{Test 2:} March to June 2024}\\
+& \multicolumn{3}{c}{Contracts seen} & New & \multicolumn{3}{c}{Contracts seen} & New\\\cmidrule(r){2-4}\cmidrule(r){5-5}\cmidrule(r){6-8}\cmidrule(l){9-9}
+& fall $>$4\% & $>$7\% & rise $>$4\% & fall $>$4\% & fall $>$4\% & $>$7\% & rise $>$4\% & fall $>$4\%\\\midrule
+\multicolumn{9}{@{}l}{\emph{Trained on calm hours only}}\\
+Fragility memory & \textbf{0.70} & \textbf{0.48} & 0.37 & \textbf{0.59} & \textbf{0.87} & \textbf{0.72} & \textbf{0.58} & \textbf{0.85}\\
+GRU & 0.41 & $-$0.10 & 0.34 & $-$0.18 & 0.54 & $-$0.14 & $-$0.06 & 0.13\\
+State-space model & 0.34 & $-$0.22 & 0.24 & $-$0.10 & $-$0.53 & $-$3.07 & 0.13 & 0.48\\
+Transformer & 0.56 & 0.23 & 0.08 & 0.02 & 0.72 & 0.36 & $-$0.36 & 0.24\\
+First Passage Attention & 0.55 & 0.18 & 0.13 & 0.07 & 0.74 & 0.41 & $-$0.47 & 0.43\\
+Preisach relays & $-$0.05 & $-$0.95 & 0.03 & $-$0.94 & 0.29 & $-$0.71 & 0.05 & $-$0.29\\
+No memory & $-$0.65 & $-$2.25 & $-$0.00 & $-$1.45 & $-$0.67 & $-$3.34 & 0.17 & $-$0.92\\
+Boosted trees & $-$0.83 & $-$2.64 & $-$0.02 & $-$1.27 & $-$1.67 & $-$6.00 & 0.24 & $-$1.71\\
+Log-linear & $<-10$ & $<-10$ & $-$7.15 & $-$3.86 & $<-10$ & $<-10$ & $<-10$ & 0.34\\
+\midrule\multicolumn{9}{@{}l}{\emph{Trained on all hours, crashes included}}\\
+Fragility memory & 0.67 & 0.47 & \textbf{0.38} & 0.48 & 0.82 & 0.62 & 0.39 & 0.76\\
+GRU & 0.63 & 0.36 & 0.27 & 0.35 & 0.80 & 0.54 & 0.13 & 0.58\\
+State-space model & 0.65 & 0.40 & 0.24 & 0.44 & 0.79 & 0.53 & 0.07 & 0.64\\
+Transformer & 0.62 & 0.34 & 0.12 & 0.21 & 0.81 & 0.58 & $-$0.24 & 0.50\\
+First Passage Attention & 0.62 & 0.31 & 0.15 & 0.26 & 0.81 & 0.60 & $-$0.36 & 0.55\\
+Preisach relays & 0.53 & 0.25 & 0.10 & $-$0.16 & 0.73 & 0.44 & $-$0.18 & 0.26\\
+No memory & 0.54 & 0.28 & 0.14 & $-$0.14 & 0.72 & 0.41 & $-$0.19 & 0.31\\
+Boosted trees & $-$0.01 & $-$1.04 & 0.31 & 0.18 & 0.48 & $-$0.26 & 0.02 & 0.19\\
+Log-linear & 0.28 & $-$0.20 & 0.15 & $-$0.52 & 0.32 & $-$0.59 & $-$0.12 & 0.38\\
+\bottomrule\end{tabular}

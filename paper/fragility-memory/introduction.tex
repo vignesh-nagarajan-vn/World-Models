@@ -8,7 +8,12 @@ Sequence models answer it from experience. They compress past prices into a vect
 
 We change what the model remembers. The hidden state of our layer is a \textbf{population}: a distribution of unseen agents over their distance to failure. When the price falls, it sweeps through the distribution, and whoever is crossed can fail. Those who fail are gone. New agents enter at the current price, and how many is known because the total is published. The layer learns a few curves: how far from the price people set their limits, how fast they leave, and how likely a crossed agent is to fail. It learns them from totals alone.
 
-This has a consequence that a free-form memory lacks. A crash is a sequence of small falls taken at once. It makes the same people fail. So calm data, where many small falls each reveal a part of the distribution, determine what a crash does. Theorem~\ref{thm:calm} makes this exact.
+This has a consequence that a free-form memory lacks. A crash is a sequence of small falls taken at once. It makes the same people fail. So calm data, where many small falls each reveal a part of the distribution, determine what a crash does, once we know how likely a crossed agent is to fail. Theorem~\ref{thm:calm} makes this exact.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\linewidth]{fig_layer}
+\caption{One step of the layer (schematic). The price falls through part of the crowd. A share of those crossed fails and is removed. The rest is corrected by what was really observed, some leave quietly, and new positions enter at the new price so that the state adds up to the published total.}\label{fig:layer}
+\end{figure*}
 
 \paragraph{Contributions.}
 \begin{itemize}

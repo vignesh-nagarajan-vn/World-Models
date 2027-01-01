@@ -3,7 +3,9 @@
 Write $k_t(\ell)$ for the share of agents at $\ell$ that fails in step $t$ and $q_t(\ell)\le1-k_t(\ell)$ for the share that stays. Mass $w_s$ is written at step $s$, when the signal stands at $b_s$. Theorems~\ref{thm:attention} to \ref{thm:feedback} are for the layer without the correction step, which Theorem~\ref{thm:correct} covers. Proofs are in Appendix~\ref{app:proofs}. All main inequalities are also proved in Lean~4.
 
 \begin{theorem}[Attention that spends its memory]\label{thm:attention}
-$o_t=\sum_{s<t}w_sA_{t,s}$ with $A_{t,s}=\sum_\ell K(b_s-\ell)\,k_t(\ell)\prod_{s<r<t}q_r(\ell)$, and $\sum_tA_{t,s}\le1$ for every $s$. If failure is certain and nobody leaves quietly, $A_{t,s}=F(D_{s,t})-F(D_{s,t-1})$, with $D_{s,t}$ the deepest fall since $s$ and $F$ the cumulative kernel.
+The output is $o_t=\sum_{s<t}w_sA_{t,s}$ with
+\begin{equation}A_{t,s}=\textstyle\sum_\ell K(b_s-\ell)\,k_t(\ell)\prod_{s<r<t}q_r(\ell),\end{equation}
+and $\sum_tA_{t,s}\le1$ for every $s$. If failure is certain and nobody leaves quietly, $A_{t,s}=F(D_{s,t})-F(D_{s,t-1})$, with $D_{s,t}$ the deepest fall since $s$ and $F$ the cumulative kernel.
 \end{theorem}
 Softmax attention sums to one over memories for each query. Here the sum runs over queries for each memory: whoever has failed cannot fail again.
 
@@ -25,8 +27,8 @@ Nothing is assumed about the branching ratio. Near a wall of agents the two ends
 
 \begin{theorem}[Small failures repair a wrong crowd]\label{thm:correct}
 Let the true crowd be $\xi_0$ times the modelled one and correct it by $(a+y_t)/(a+o_t)$ with $y_t=\xi_to_t$. After $T$ steps
-\begin{equation}\xi_T-1=(\xi_0-1)\prod_{t<T}\frac{a}{a+y_t},\qquad|\xi_T-1|\le\frac{|\xi_0-1|}{1+\sum_{t<T}y_t/a}.\end{equation}
+\begin{equation}\begin{aligned}\xi_T-1&=(\xi_0-1)\textstyle\prod_{t<T}\frac{a}{a+y_t},\\|\xi_T-1|&\le\frac{|\xi_0-1|}{1+\sum_{t<T}y_t/a}.\end{aligned}\end{equation}
 \end{theorem}
 Theorem~\ref{thm:calm} needs a crowd like the one seen in training. Theorem~\ref{thm:correct} handles a crowd that has changed: the error shrinks with everything that has failed since.
 
-\paragraph{Where the theory stops.} Theorem~\ref{thm:calm} takes failure probabilities as given. On exchanges they grow with speed, and crash speeds lie above every calm speed. Only \covspeed{} of the volume liquidated in hours with a fall of more than 4\% came in steps no faster than the fastest calm one, while all of it came at depths seen in calm times. Depth is covered by the theorem. Speed rests on the power law in Equation~\eqref{eq:pi}, and the experiments test it.
+\paragraph{Where the theory stops.} Theorem~\ref{thm:calm} takes failure probabilities as given. On exchanges they grow with speed, and crash speeds lie above every calm speed. Only \covspeed{} of the volume liquidated in hours with a fall of more than 4\% came in steps no faster than the fastest calm one, and \covdepth{} came at a distance below the recent high that calm hours had reached. So a third of the volume lies outside the range where the theorem pins down the crowd, and most of it relies on the power law in Equation~\eqref{eq:pi}. The experiments test both.

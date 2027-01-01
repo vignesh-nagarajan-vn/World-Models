@@ -1,6 +1,6 @@
 \section{Real crashes}\label{sec:perp}
 
-\paragraph{Data.} One large exchange published every forced liquidation on its coin-margined futures until October 2024. We use 45 perpetual contracts from June 2023. For each hour and side the task is to predict the share of open interest that is liquidated, given the past and the price path of the hour. This is the stress-test question: the path is given, the damage is not. The score is the share of Poisson deviance explained among hours in which the price fell by more than a threshold. One is perfect. Zero is what the average of those hours, which no model knows, would score.
+\paragraph{Data.} One large exchange published every forced liquidation on its coin-margined futures until October 2024. We use its 44 perpetual contracts from June 2023, 41 of them in the training period. For each hour and side the task is to predict the share of open interest that is liquidated, given the past and the price path of the hour. This is the stress-test question: the path is given, the damage is not. The score is the share of Poisson deviance explained among hours in which the price fell by more than a threshold. One is perfect. Zero is what the average of those hours, which no model knows, would score.
 
 \paragraph{Calm training.} Every model is trained twice: on all hours, and on \emph{calm} hours only. An hour is calm if its whole price range is below 3\%. Other hours stay in the input but carry no loss.
 
@@ -12,8 +12,13 @@
 \end{table*}
 
 \begin{figure*}[t]\centering
+\includegraphics[width=.96\linewidth]{fig_calm}
+\caption{From calm to crash. Every model is trained on calm hours only, and the shaded falls never occurred there. Total predicted over total real liquidations, by size of the hourly fall, all contracts seen in training. One is right on average. Band: 95\% interval for our layer, resampling days. The left panel starts on 10 June, the day after the archive resumes.}\label{fig:calm}
+\end{figure*}
+
+\begin{figure*}[t]\centering
 \includegraphics[width=\linewidth]{fig_state}
-\caption{The hidden state around the crash of 5 August 2024 (\figstatename). Colour: where the layer believes long positions fail. The price (black) cuts into the crowd, the crossed part disappears, and new positions form below the new price. Bottom: real and predicted liquidations. The layer was trained on calm hours that ended five months earlier.}\label{fig:state}
+\caption{The hidden state around the crash of 5 August 2024 (\figstatename). Colour: where the layer believes long positions fail. The price (black) cuts into the crowd, the crossed part disappears, and new positions form below the new price. Bottom: real and predicted liquidations. The layer was trained on calm hours that ended five months earlier. \figover.}\label{fig:state}
 \end{figure*}
 
 \perpresult{}
@@ -29,9 +34,14 @@
 
 On an exchange the crowd is never revealed. On a blockchain it is. We rebuilt every loan of two lending protocols from public Ethereum records: 24 collateral types of MakerDAO, and Liquity. For each day this gives the true debt that a fall of any size would liquidate. The models never see it. They see daily prices, total debt, and the debt liquidated. They are fitted up to June 2022 and tested to December 2026.
 
-\begin{table}[t]\centering\small
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{2.6pt}
 \input{tab_chain}
 \caption{Inferring the hidden crowd. Error: mean absolute error of dollars at risk over the mean true amount, lower is better. Timing: rank correlation over days within a market, higher is better. $^\dagger$Uses the true maps of the training period, which no other row sees.}\label{tab:chain}
 \end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_chain}
+\caption{Debt that a fall of 20\% would liquidate, day by day, summed over all lending markets. The layer and the trees are trained on all days up to June 2022.}\label{fig:chain}
+\end{figure}
 
 \chainresult{}
