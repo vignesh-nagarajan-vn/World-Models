@@ -1,9 +1,9 @@
-"""Liquidation benchmark.   perp.py STEPS.npz SPLIT MODEL calm|all SEED OUT_DIR [--quick]
+"""Liquidation benchmark.   perp.py STEPS.npz SPLIT MODEL calm|all SEED OUT_DIR [--quick] [--lr X]
 
 SPLIT dev : fit 2023-06-26..2023-12-31, score 2024-01-01..2024-05-31.   SPLIT test : fit 2023-06-26..2024-05-31, score 2024-06-01..2024-10-14.
 Every model predicts, for each step, the share of open interest liquidated on each side, given history up to the previous step and the
 step's own price range. calm: an hour whose whole range, highest to lowest price including the previous close, is 3% or more carries no loss. Models still see prices.
-Models: fragility (ablations as suffixes, e.g. fragility-flat: flat, noerase, eraseall, norush, noadapt, heatmap, emb), and the sequence models of rivals.py."""
+Models: fragility (ablations as suffixes, e.g. fragility-flat: flat, noerase, eraseall, norush, noassim, noadapt, heatmap, fresh, emb), and the sequence models of rivals.py."""
 import sys,time,json,pickle,os,numpy as np,jax,jax.numpy as jnp,pandas as pd,core
 from core import Cfg
 H=lambda d:int(np.datetime64(d).astype('datetime64[h]').astype(int));CAP=.03
@@ -36,6 +36,6 @@ def table(D,HR,lo,hi):
 if __name__=='__main__':
     f,split,model,mode,seed,out=sys.argv[1:7];seed=int(seed);quick='--quick' in sys.argv;t0=time.time();D=Data(f,Cfg().W);T0,T1,T2=SPLITS[split];trn=(D.hr>=T0)&(D.hr<T1)&D.ok;use=trn[...,None]&(D.calm if mode=='calm' else True)*np.ones(2,bool)
     if model.startswith('fragility'): p,R=fragility(D,tuple(model.split('-')[1:]),use,4,True,seed);info={}
-    else: import rivals;p,R,info=rivals.fit(D,model,use,T1-24*45,seed,quick)
+    else: import rivals;p,R,info=rivals.fit(D,model,use,T1-24*45,seed,quick,float(sys.argv[sys.argv.index('--lr')+1]) if '--lr' in sys.argv else None)
     HR=D.hourly(R);tab=table(D,HR,T1,T2);os.makedirs(out,exist_ok=True);tag=f'{out}/{model}_{mode}_{seed}';te=D.val&(D.hh>=T1)&(D.hh<T2);np.savez_compressed(tag+'.npz',key=D.uk[te],pred=HR[te].astype(np.float32),y=D.HY[te].astype(np.float32),drop=D.HD[te].astype(np.float32));pickle.dump(jax.tree.map(np.asarray,p),open(tag+'.pkl','wb'));json.dump(dict(model=model,mode=mode,seed=seed,split=split,seconds=round(time.time()-t0),nparam=int(sum(np.size(x) for x in jax.tree.leaves(p))),info=info,table=tab),open(tag+'.json','w'),indent=1)
     print(model,mode,seed,{k:(v['n'],round(v['d2'],3),round(v['mae'],3),round(v['ratio'],2)) for k,v in tab.items()},round(time.time()-t0),'s')
