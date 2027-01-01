@@ -1,6 +1,6 @@
 # Lean proofs
 
-Two libraries: `BackwardError` for [`../backward-error.md`](../backward-error.md) and `ShockMatching` for [`../shock-matching.md`](../shock-matching.md).
+Three libraries: `BackwardError` for [`../backward-error.md`](../backward-error.md), `ShockMatching` for [`../shock-matching.md`](../shock-matching.md) and `FragilityMemory` for [`../fragility-memory.md`](../fragility-memory.md).
 
 Machine-checked statements of Theorems A to F in [`../backward-error.md`](../backward-error.md), in Lean 4.24.0 with mathlib 4.24.0. Theorem G (conformal coverage) is standard and is not formalized.
 
@@ -62,3 +62,24 @@ cd math-derivations/lean && lake exe cache get && lake build && lake env lean Ax
 - Corollary 1: the integrals behind the two expressions, and general densities.
 - Theorem 7: Lean proves the algebra of the population limit, given the two second moments.
 - Theorem 8: Lean proves the covering step where the residual explains the outcome exactly, and a counting version of the transfer from the two inequalities between residual and shock error. Split conformal coverage is cited.
+
+## Fragility memory
+
+**Status, 2027-01-01:** all 16 statements compile, with no `sorry` and no axioms beyond the standard three. They were compiled file by file, not with a full `lake build`.
+
+| Paper | Lean name | File |
+| --- | --- | --- |
+| 1, attention form of the state and of the output | `attention_form`, `output_attention` | `FragilityMemory/Population.lean` |
+| 1, every entry is spent at most once | `spent_once`, `attention_mass_le_one` | `FragilityMemory/Population.lean` |
+| 2, forgetting, error at any horizon, stress tests | `forgetting`, `horizon_free`, `stress_error` | `FragilityMemory/Population.lean` |
+| 3a, a crash is a composition of calm moves | `crash_is_composition` | `FragilityMemory/Calm.lean` |
+| 3b, what a slow decline shows | `slow_decline_output`, `slow_decline_staircase` | `FragilityMemory/Calm.lean` |
+| 3c, identification and stability of the kernel | `staircase_unique`, `staircase_stable` | `FragilityMemory/Calm.lean` |
+| 3, calm to crash | `transfer`, `calm_to_crash` | `FragilityMemory/Calm.lean` |
+| 4, with feedback | `feedback_bracket`, `calm_to_cascade` | `FragilityMemory/Feedback.lean` |
+
+**What Lean does not check here.**
+
+- Theorem 1: the special case with increments of the kernel at the running drawdown. It is checked numerically.
+- Theorem 3: that real failure probabilities are known. On exchange data they grow with speed, and that law is extrapolated.
+- That the code implements the layer. A simulated crowd of 400,000 agents matches it step by step in `../fragility_memory_checks.py`.

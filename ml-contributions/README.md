@@ -4,7 +4,7 @@ The model, data, and experiment work the paper needs, with its status. The plan 
 
 Last updated: 2026-12-21.
 
-**Proposals outside the budget:** [`backward-error-bench/`](backward-error-bench/README.md) (2026-12-31) and [`shock-matching/`](shock-matching/README.md) (2027-01-01). Neither is agreed by the authors.
+**Proposals outside the budget:** [`backward-error-bench/`](backward-error-bench/README.md) (2026-12-31), [`shock-matching/`](shock-matching/README.md) and [`fragility-memory/`](fragility-memory/README.md) (2027-01-01). None is agreed by the authors.
 
 ## What ICML needs from this work
 

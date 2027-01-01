@@ -1,5 +1,5 @@
 name = "BackwardError"
-defaultTargets = ["BackwardError", "ShockMatching"]
+defaultTargets = ["BackwardError", "ShockMatching", "FragilityMemory"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "BackwardError"
 
 [[lean_lib]]
 name = "ShockMatching"
+
+[[lean_lib]]
+name = "FragilityMemory"

@@ -1,0 +1,4 @@
+firesale+ 0.3 shift shock      lr 0.004 clean 0.0504 ±0.0024 noisy 0.3226 behav 0.744 spike 4 230s
+firesale+ 0.3 shift mae@0.01_clip lr 0.004 clean 0.0506 ±0.0026 noisy 0.3224 behav 0.726 spike 649 195s
+firesale+ 0.3 shift mae@0.03_clip lr 0.004 clean 0.0497 ±0.0025 noisy 0.3222 behav 0.725 spike 1121 193s
+firesale+ 0.3 shift mae@0.1_clip lr 0.004 clean 0.0519 ±0.0027 noisy 0.3229 behav 0.752 spike 644 237s

@@ -1,2 +1,3 @@
 contagion_rate 0.8 shift shock      lr 0.004 clean 0.0541 ±0.0026 noisy 0.1804 behav 0.211 spike 5 1047s
 contagion_rate 0.8 shift mae@0.01_clip lr 0.004 clean 0.0724 ±0.0025 noisy 0.1886 behav 0.299 spike 6 1100s
+contagion_rate 0.8 shift mae@0.03_clip lr 0.004 clean 0.0724 ±0.0026 noisy 0.1887 behav 0.300 spike 6 759s
