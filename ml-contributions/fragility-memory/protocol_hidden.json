@@ -1,0 +1,89 @@
+{
+ "frozen": "2027-01-01 16:05 UTC, before any file with 2026 model steps was built",
+ "question": "Given everything up to now and the price path of the next hour, which share of open interest is force-sold? Volume, open interest and liquidations of that hour are withheld from every model.",
+ "rule": "Each run is made once. A crashed run may be repeated unchanged. Nothing is retuned after a 2026 score is seen. Anything else is reported as post hoc.",
+ "data": "Hyperliquid fills from AWS Open Data. They name the trader and mark every liquidation, so the record is complete. Fit: 2025-05-25 to 2025-12-31. Test: 2026-01-01 to 2026-12-31. States warm up from 2025-11-15.",
+ "groups": {
+  "A": "the 61 contracts of the fit, those that still trade",
+  "B": "crypto contracts never used in a fit, traded for more than $1.5m on at least 20 days of 2026",
+  "C": "stocks, indices, commodities and currencies under the same rule. Four crypto copies listed under another prefix are left out"
+ },
+ "contracts": {
+  "A": 61,
+  "B": 50,
+  "C": 124
+ },
+ "chosen_how": "Groups B and C are picked by traded value in 2026. No liquidation was read for it. Of these, 18 of B and 15 of C were scored in development on October to December 2025.",
+ "seen_of_2026": [
+  "Total liquidations by coin in three single hours, while checking file formats: 2026-02-05 15h, 2026-08-10 14h, 2026-12-15 14h.",
+  "How many contract-hours per day moved more than 4% and 7%, from prices.",
+  "Traded value per contract and day."
+ ],
+ "metric": "Share of Poisson deviance explained over contract-hours whose price moved more than 4% against the side. Falls: longs. Rises: shorts. Seeds: mean deviance. Predictions are capped at one. Intervals: 4,000 resamples of whole days. The best rival is the one with the best test score in its pool, which favours the rivals.",
+ "models": {
+  "ours": "hidden.py, 2 passes, rate .15, seeds 0 to 2",
+  "rivals": "GRU and state-space model (12 passes, seeds 0 to 2), no memory (1 seed), transformer and First Passage Attention (3 passes, 1 seed), boosted trees, log-linear regression",
+  "modes": "calm: only hours with a price range below 3% carry loss. all: every hour does",
+  "settings": {
+   "gru": {
+    "all": "lr .012, 12 passes",
+    "calm": "lr .0015, 12 passes",
+    "grid": "development score on falls over 4%, contracts of the fit, learning rates .0005, .0015, .004, .012"
+   },
+   "ssm": {
+    "all": "lr .0015, 12 passes",
+    "calm": "lr .0015, 12 passes",
+    "grid": "the same"
+   },
+   "nomem": "lr .004, 12 passes",
+   "transformer": "lr .001 (tried: .001, .004), 3 passes",
+   "fpa": "lr .001, as the transformer, 3 passes. Its development run had not finished when this was written",
+   "short": "GRU lr .004, 12 passes. State-space model lr .0015, 48 passes. Each is the better of two settings on development"
+  },
+  "short": "The same with December 2025 as the only month of loss, seed 0. State-space model only in mode all",
+  "long": "Twelve-hour paths instead of one hour, group A, seed 0: ours and GRU in both modes, state-space model in mode all",
+  "ablations": "ours with the crowd redrawn at every step, and ours without speed law, level, evidence cap, correction: mode all, seed 0"
+ },
+ "primary": "H1",
+ "predictions": {
+  "H1": "A, falls: ours calm beats the best rival trained on calm hours, interval above zero.",
+  "H2": "A, falls: ours calm is at least as good as the best rival in either mode (point estimate).",
+  "H3": "A, falls: ours all beats the best rival in either mode, interval above zero.",
+  "H4": "A, rises: ours calm beats the best rival in either mode, interval above zero.",
+  "H5": "B, falls: ours calm beats the best rival trained on calm hours, interval above zero.",
+  "H6": "B, falls: ours all is at least as good as the best rival in either mode (point estimate).",
+  "H7": "B, rises: ours all beats the best rival in either mode, interval above zero.",
+  "H8": "C, falls: ours calm beats the best rival trained on calm hours (point estimate).",
+  "H9": "C, rises: ours calm beats the best rival trained on calm hours (point estimate).",
+  "H10": "Short fit, A, falls: ours calm with one month beats every rival with the same month in either mode, interval above zero.",
+  "H11": "Short fit, A, falls: ours calm with one month is at least as good as the best rival with all of 2025 in either mode (point estimate).",
+  "H12": "Twelve-hour paths, A, falls: ours all beats the GRU and the state-space model in either mode (point estimate).",
+  "H13": "Falls, mean of A and B: redrawing the crowd and dropping the speed law each cost at least 0.03. Dropping the correction changes the score by less than 0.02."
+ },
+ "development": [
+  "Fit to 30 September 2025, scored October to December 2025, falls over 4%: ours calm .87, ours all .88 (three seeds), best rival trained on calm hours .82 (GRU), on all hours .84 (state-space model).",
+  "The same on 47 contracts never fitted: ours calm .80, ours all .83, GRU .71 and .78 to .84 by learning rate, state-space model .70 and .80 to .83.",
+  "Rises over 4%: ours .22 to .29, trees .17, every sequence model below zero.",
+  "One month of training: ours calm .88, GRU .76, state-space model .81. Twelve-hour paths: ours .83, GRU .81.",
+  "Ablations, falls, contracts of the fit: full .878, crowd redrawn .827, no speed law .645, level not learned .850, no evidence cap .874, no correction .876.",
+  "An option with a market-wide level was dropped: it let a model see liquidations of the hidden hour and of later dates, because steps of different contracts are not aligned in time. Scores with it are void.",
+  "A compartment for survivors and a second, faster level were tried and dropped.",
+  "The hidden crowd does not follow the real one: rank correlation with the share of longs under water .40 to .48, against .58 for the price move of the last four days. No claim is made that the state can be read.",
+  "10 October 2025 holds most of the liquidations of the development period."
+ ],
+ "hashes": {
+  "core.py": "6d15f928a807d1cc",
+  "rivals.py": "e2888419fb5bb9d4",
+  "hl_extract.py": "6c5967c23b5e1886",
+  "hl_steps.py": "21a58e52ef64f39c",
+  "hidden.py": "74dbfe0166a2839c",
+  "hidden_attn.py": "51b72fd6c85eb60a",
+  "hidden_trees.py": "8fe3bd80d3c09810",
+  "hidden_apply.py": "8d5613fc3732342a",
+  "hidden_score.py": "1844d3df6d560322",
+  "hidden_test.sh": "9045a1d1881177ed",
+  "contracts_A.txt": "206bbd4771e44f7c",
+  "contracts_B.txt": "1e457cac3b02a538",
+  "contracts_C.txt": "a5eeae3337c821e3"
+ }
+}
