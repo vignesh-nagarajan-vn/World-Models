@@ -1,0 +1,23 @@
+{
+ "frozen": "2027-01-01 06:31 UTC, before the filled data were built and before any liquidation in the hole was looked at",
+ "why": "The exchange archive has no open interest from 2024-03-04 to 2024-06-08, so the first test and the development runs never used these three months. Prices and every liquidation order exist. The window holds the falls of mid-March and of 12 and 13 April 2024.",
+ "data": "hole_data.py fills open interest from the USDT-margined market of the same coin. Scored hours: 2024-03-10 00:00 to 2024-06-08 23:00.",
+ "models": "Exactly the parameters fitted for the first test, on data up to 2024-03-06. Nothing is refitted. Trees and log-linear regression are left out because their scripts do not save a model.",
+ "seen_before_writing": "First-test scores of fragility and of the GRU, seed 0.",
+ "metric": "As in protocol.json: share of Poisson deviance explained on falls over 4%, intervals by day.",
+ "predictions": {
+  "H1": "Seen contracts, falls over 4%: ours calm is above every sequence rival in either mode, and the interval of the gap to the best one excludes zero.",
+  "H2": "Unseen contracts, falls over 4%: the same.",
+  "H3": "Ours calm is at most 0.03 below ours all on falls over 4%, seen contracts.",
+  "H4": "Every rival trained on calm hours is at least 0.2 below ours calm on falls over 4%, seen contracts."
+ },
+ "hashes": {
+  "hole_data.py": "7ebda6a615934771",
+  "hole_test.py": "02d996568b959ef5",
+  "perp_data.py": "0f45e5bd28619f5e",
+  "core.py": "6d15f928a807d1cc",
+  "rivals.py": "e2888419fb5bb9d4",
+  "perp.py": "797a575556457773",
+  "summarize.py": "77080bb9c577ebb9"
+ }
+}
