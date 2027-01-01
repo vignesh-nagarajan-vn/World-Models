@@ -1,0 +1,5 @@
+\section{Limitations and conclusion}\label{sec:conclusion}
+
+\textbf{The method needs a shock.} Someone has to choose where errors enter, and nothing guarantees that real errors enter there, as the epidemic data show. \textbf{It needs order} for its guarantees. Without it only the majorant bound holds, which can be loose. On a predator--prey system that is not ordered, plain shock matching fails (\NMSHOCK\% error), while the majorant version (\NMMAJ\%) comes close to clipped absolute error (\NMCLIP\%). \textbf{The gain over clipping is small} on smooth systems, and near criticality theory caps it at $4/3$ in variance for errors in how cascades spread. \textbf{Real data do not yet support the loss.} The synthetic systems were built by us, and their errors enter as the theory assumes.
+
+What holds up is a way to measure. Near a tipping point, outcome error says little about how wrong a model is. The shock that would explain the error says it plainly. It gives exact gradients where simulators have none, and intervals that carry over from calm to crisis as long as the shocks themselves do not change.
