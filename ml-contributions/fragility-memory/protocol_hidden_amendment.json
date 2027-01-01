@@ -1,0 +1,28 @@
+{
+ "written": "2027-01-01 16:31 UTC",
+ "status": "Before any model was applied to a 2026 file and before any 2026 score existed. Six fits on 2025 had finished or were running. They were stopped and are not used.",
+ "what": "A leak in hidden.py. A one-day running mean of trading volume kept updating inside the hidden hour. It was an input of the GRU, the state-space model, the network without memory, the transformer and First Passage Attention, and it set the quiet exits of our layer. So volume of the hidden hour reached later steps of the same hour, which the protocol forbids. Boosted trees and log-linear regression were not affected.",
+ "size": "Multiplying the volume of a hidden hour by five moved predictions for that hour by about 0.001 of open interest in the rivals and by 0.0000001 in our layer.",
+ "how_found": "By changing raw data inside a busy hour and comparing predictions. The earlier check changed prepared inputs and missed it.",
+ "fix": "One line: inside a hidden block the mean keeps its value from before the block. leak_check_raw.py tests every model on raw data, and all pass.",
+ "settings": "Development runs of the rivals are repeated with the fix for the two best learning rates of each rival and mode, and the better one is used. Ours, transformer, First Passage Attention and the short fits keep their settings. Predictions stay as frozen.",
+ "hashes": {
+  "core.py": "6d15f928a807d1cc",
+  "rivals.py": "e2888419fb5bb9d4",
+  "hl_extract.py": "6c5967c23b5e1886",
+  "hl_steps.py": "21a58e52ef64f39c",
+  "hidden.py": "8db84cbc49db67b8",
+  "hidden_attn.py": "51b72fd6c85eb60a",
+  "hidden_trees.py": "8fe3bd80d3c09810",
+  "hidden_apply.py": "8d5613fc3732342a",
+  "hidden_score.py": "1844d3df6d560322",
+  "hidden_test.sh": "9045a1d1881177ed",
+  "contracts_A.txt": "206bbd4771e44f7c",
+  "contracts_B.txt": "1e457cac3b02a538",
+  "contracts_C.txt": "a5eeae3337c821e3",
+  "hidden_parts.py": "015fd4d16453aabc",
+  "leak_check_raw.py": "021cd5d41ddda79c",
+  "hidden_predictions.py": "2f683a91050a9e35",
+  "hidden_tables.py": "e692c977d35edf2c"
+ }
+}
