@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/World-Models/ml-contributions/shock-matching/addendum.py", line 28, in <module>
+    elif a.job=='cert': import certificate as C;d,out=a.rest;R=C.run(d,4,1000,1500,a.split,.33);print(d,{l:(np.mean(e['error_hybrid']).round(3),np.mean(e['error_learned']).round(3),*[np.mean([z['coverage'] for z in e[m]]).round(3) for m in('shock','scaled','output','learned')]) for l,e in R.items()})
+                                                               ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/World-Models/ml-contributions/shock-matching/certificate.py", line 38, in run
+    Q=jax.vmap(lambda k,x,o:G.train(D,k,(x,o),'direct',h,steps,lr,64))(ks,X,O);v=float(jnp.mean(jnp.array([jnp.abs(jax.vmap(lambda x:G.f(D,jax.tree.map(lambda a:a[i],Q[0]),x,'direct'))(va[0])*Q[2][i]+Q[1][i]-va[1]).mean() for i in range(seeds)])))
+  File "/home/user/World-Models/ml-contributions/shock-matching/certificate.py", line 38, in <lambda>
+    Q=jax.vmap(lambda k,x,o:G.train(D,k,(x,o),'direct',h,steps,lr,64))(ks,X,O);v=float(jnp.mean(jnp.array([jnp.abs(jax.vmap(lambda x:G.f(D,jax.tree.map(lambda a:a[i],Q[0]),x,'direct'))(va[0])*Q[2][i]+Q[1][i]-va[1]).mean() for i in range(seeds)])))
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/World-Models/ml-contributions/shock-matching/surrogate.py", line 32, in train
+    x,o=data;n=o.shape[0];x0=jax.tree.map(lambda v:v[0],x);v,E,g=graph(D,x0);k0,k1=jax.random.split(k);p=init(k0,D,v.shape[-1],g.shape[0],h,kind);mu0,sy=o.mean(0),o.std(0)+1e-6;z=jax.tree.map(jnp.zeros_like,p)
+                                                           ^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
