@@ -14,7 +14,7 @@ class Data:
         z=np.load(f);s.D,s.P,s.B,s.T,s.L,s.N,s.DEL=(z[k] for k in('D','P','B','T','L','N','DEL'));s.C,s.n=s.P.shape;lp=np.log(s.P);ok=np.isfinite(lp)&np.isfinite(s.B);ok[:,1:]&=np.isfinite(lp[:,:-1])&np.isfinite(s.B[:,:-1]);ok[:,0]=False;s.ok=ok;s.lp=np.where(np.isfinite(lp),lp,0);z=lambda a,d=0.:np.where(ok,a,d);s.r=z(s.lp-np.roll(s.lp,1,1));s.rat=z(np.roll(s.B,1,1)/np.where(ok,s.B,1),1.)
 def fragility(D,flags,use,cfgk):
     cfg=Cfg(W=.02,G=160,KN=12,dmin=.02,dmax=3.,h0=-4.,hv0=-3.,ne=2,flags=('certain','noadapt')+flags,**cfgk);ok=D.ok;p0=np.where(ok,np.roll(D.lp,1,1),0)/cfg.W;p1=np.where(ok,D.lp,0)/cfg.W;lo=np.where(ok,np.minimum(p0,p1),np.floor(p0)+2);hi=np.floor(p0)-2;T=lambda a:jnp.array(a.T,jnp.float32)
-    Z=(jnp.array(ok.T),T(p0),T(p1),T(lo),T(hi),T(D.rat),T(np.abs(np.log(D.rat))),T(np.where(ok,1.,0)),jnp.zeros((D.n,D.C,1)),jnp.zeros((D.n,D.C,2)));Y,U=T(D.L),T(use)
+    Z=(jnp.array(ok.T),T(p0),T(p1),T(lo),T(hi),T(D.rat),T(np.abs(np.log(D.rat))),T(np.where(ok,1.,0)),jnp.zeros((D.n,D.C,1)),jnp.stack([T(D.L),0*T(D.L)],-1));Y,U=T(D.L),T(use)
     def loss(p): _,o=core.run(p,cfg,core.start(p,cfg,D.C),Z);return (core.poisson(o[...,0],Y)*U).sum()+5e-3*core.rough(p)+.3*(p['e']**2).sum(),0
     p=core.init(cfg,D.C);upd=core.adam(loss);m=jax.tree.map(jnp.zeros_like,p);u=m;E=120
     for k in range(1,E+1): p,m,u,l,_=upd(p,m,u,k,.15*(.5+.5*np.cos(np.pi*k/E))+.003)
@@ -32,9 +32,13 @@ def tabular(D,name,use):
     X=frame(D);fe=[a for a in X.columns if a not in('c','t','y','use')];nx=np.zeros_like(use);nx[:,:-1]=use[:,1:];tr=nx.ravel();va=tr&(X.t%7<2).values;tt=tr&~va;y=X.y.values*1e3;dev=lambda y,p:2*(y*np.log(np.maximum(y,1e-9)/np.maximum(p,1e-9))-(y-p)).sum();best=None;med=X[tr][fe].median();aug=lambda Q:np.c_[Q[fe].fillna(med).values,np.log(np.maximum(-Q['drop'],1e-3))]
     if name=='gbm':
         for nl,mc in((7,20),(15,50),(31,20)):
-            m=lgb.LGBMRegressor(n_estimators=600,learning_rate=.03,num_leaves=nl,min_child_samples=mc,subsample=.7,subsample_freq=1,colsample_bytree=.6,objective='poisson',monotone_constraints=[-1 if a=='drop' else 0 for a in fe],verbose=-1,n_jobs=2).fit(X[tt][fe],y[tt],eval_set=[(X[va][fe],y[va])],callbacks=[lgb.early_stopping(40,verbose=False)]);s=dev(y[va],m.predict(X[va][fe]));best=(s,lambda Q,m=m:m.predict(Q[fe])) if best is None or s<best[0] else best
+            m=lgb.LGBMRegressor(n_estimators=600,learning_rate=.03,num_leaves=nl,min_child_samples=mc,subsample=.7,subsample_freq=1,colsample_bytree=.6,objective='poisson',monotone_constraints=[-1 if a=='drop' else 0 for a in fe],verbose=-1,n_jobs=2).fit(X[tt][fe],y[tt],eval_set=[(X[va][fe],y[va])],callbacks=[lgb.early_stopping(40,verbose=False)]);s=dev(y[va],m.predict(X[va][fe]));
+            if best is None or s<best[0]: best=(s,);bp=m.get_params();bi=m.best_iteration_
     else:
-        for al in(1e-2,.1,1.,10.): m=make_pipeline(StandardScaler(),PoissonRegressor(alpha=al,max_iter=500)).fit(aug(X[tt]),y[tt]);s=dev(y[va],np.minimum(m.predict(aug(X[va])),1e3));best=(s,lambda Q,m=m:m.predict(aug(Q))) if best is None or s<best[0] else best
+        for al in(1e-2,.1,1.,10.):
+            m=make_pipeline(StandardScaler(),PoissonRegressor(alpha=al,max_iter=500)).fit(aug(X[tt]),y[tt]);s=dev(y[va],np.minimum(m.predict(aug(X[va])),1e3));
+            if best is None or s<best[0]: best=(s,);ba=al
+    best=(0,(lambda m:(lambda Q:m.predict(Q[fe])))(lgb.LGBMRegressor(**{**bp,'n_estimators':max(bi,20)}).fit(X[tr][fe],y[tr]))) if name=='gbm' else (0,(lambda m:(lambda Q:m.predict(aug(Q))))(make_pipeline(StandardScaler(),PoissonRegressor(alpha=ba,max_iter=500)).fit(aug(X[tr]),y[tr])))   # refit on every fit day
     o=[]
     for d in D.DEL: X['drop']=np.log(1-d);o.append(np.minimum(best[1](X)/1e3,1).reshape(D.C,D.n))
     return np.stack(o,-1)
