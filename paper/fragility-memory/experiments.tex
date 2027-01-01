@@ -1,6 +1,6 @@
 \section{A sealed stress test}\label{sec:test}
 
-\paragraph{Data.} Hyperliquid is a futures exchange that publishes every trade, names the account behind it, and marks forced ones. The record of liquidations is therefore complete. We read it from a public archive: \hdays{} days of 2025 for fitting, all of 2026 for the test. Three groups of contracts are scored. \textbf{In the fit:} 61 crypto contracts. \textbf{New crypto:} 50 contracts that no model was fitted on. \textbf{Other assets:} 124 contracts on stocks, indices, commodities and currencies, also never fitted.
+\paragraph{Data.} Hyperliquid is a futures exchange that publishes every trade, names the account behind it, and marks forced ones. The record of liquidations is therefore complete. We read it from a public archive: \hdays{} days of 2025 for fitting, all of 2026 for the test. Three groups of contracts are scored. \textbf{In the fit:} 61 crypto contracts, of which 58 still trade in 2026. \textbf{New crypto:} 50 contracts that no model was fitted on. \textbf{Other assets:} 124 contracts on stocks, indices, commodities and currencies, also never fitted.
 
 \paragraph{Task and score.} For each contract, hour and side, predict the share of open interest that is liquidated, given everything before the hour and the price path of the hour. The score is the share of Poisson deviance explained among hours in which the price moved by more than 4\% against the side. One is perfect. Zero is what the average of those hours would score, which no model knows. Intervals resample days.
 
@@ -8,9 +8,9 @@
 
 \paragraph{Rivals.} A GRU and a diagonal state-space model with three seeds each, a two-layer transformer, First Passage Attention, a network without memory, boosted trees and log-linear regression. They see the same price paths and the same past. Learning rates were chosen for each rival and each way of training by its development score, with more values tried for the rivals than for the layer. In every comparison the rival is the one with the best \emph{test} score, which favours the rivals.
 
-\paragraph{Protocol.} All choices were made on 2025. Code, settings, contract lists and \hpred{} predictions were hashed and committed before any 2026 file was built. Each run was made once. Appendix~\ref{app:protocol} lists the three hours of 2026 we had seen, and what failed in development.
+\paragraph{Protocol.} All choices were made on 2025. Code, settings, contract lists and \hpred{} predictions were hashed and committed before any 2026 file was built. Each run was made once. One data leak was found while the models were fitted, and fixed by a dated amendment before any model was applied to 2026. Appendix~\ref{app:protocol} lists the three hours of 2026 we had seen, and what failed in development.
 
-\begin{table*}[t]\centering\small
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}
 \input{tab_main}
 \caption{The sealed test. Share of deviance explained in hours with large moves, all of 2026, the hour hidden. Higher is better, one is perfect, and the best of each column is bold. Ours, GRU and state-space model: three seeds.}\label{tab:main}
 \end{table*}
@@ -22,7 +22,7 @@
 
 \mainresult{}
 
-\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{table}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \input{tab_short}
 \caption{Little data and long paths. Contracts of the fit, moves over 4\%, all of 2026. Left: December 2025 is the only month with loss. Right: the hidden path is twelve hours long.}\label{tab:short}
 \end{table}
@@ -35,6 +35,8 @@
 \end{table*}
 
 \ablresult{}
+
+\crosstext{}
 
 \section{Is the hidden crowd the real one?}\label{sec:crowd}
 

@@ -42,7 +42,7 @@ World-Models/
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
 │   ├── backward-error-bench/      proposal, 2026-12-31: tests of the backward-error theory on synthetic, network, MakerDAO and Liquity data
 │   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices
-│   ├── fragility-memory/          proposal, 2027-01-01: a memory of hidden agents by distance to failure, trained on calm data and tested on crashes
+│   ├── fragility-memory/          proposal, 2027-01-01: a memory of hidden agents by distance to failure, trained on calm data and tested on crashes in a sealed year (2026)
 │   ├── shock-matching/            proposal, 2027-01-01: superseded: a loss that scores rollouts by the shock that explains them; synthetic systems, COVID-19, on-chain data
 │   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
 │   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, and the synthetic and real-data experiments

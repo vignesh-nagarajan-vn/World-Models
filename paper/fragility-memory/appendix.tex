@@ -29,11 +29,27 @@ Adding an error $e$ per step and summing the geometric series gives the claim. A
 
 \textbf{A leak, fixed before the test.} The frozen code held a one-day running mean of volume that kept updating inside the hidden hour. It reached every sequence model. Multiplying the volume of the hour by five moved the rivals' predictions by about 0.001 of open interest and ours by $10^{-7}$. We found it while the models were being refitted, before any was applied to 2026. We stopped the fits, held the mean at its value before the hour, chose the learning rates of the GRU and the state-space model again on development data, and wrote an amendment. The predictions did not change.
 
+\textbf{A flaw we left in.} At the first step of a contract the two attention rivals have nothing to look at, and their weights then spread over later steps too. This touches 61 of 1.8 million steps of the fit and no scored hour with a move over 4\%. We found it before the test, recorded it, and left the code as frozen.
+
 \textbf{Dropped in development.} A level shared by the whole market raised all scores, and then proved to leak: steps of different contracts are not aligned in time, so it carried liquidations of the hidden hour and of later dates. We removed it and its scores. A compartment for agents who survived a crossing, and a second level with faster fading, did not help.
 
 \section{Predictions and outcomes}\label{app:predictions}
 \begin{table}[h]\centering\small
 \input{tab_hpred}\caption{Every prediction as frozen, and its outcome.}\label{tab:predictions}\end{table}
+
+\section{After the test}\label{app:after}
+Everything in this section was done after the scores were known.
+
+\textbf{A missing value.} The first record of one contract of the third group has no open interest. Every neural model, ours included, returned no number for that contract, so the group had no score. Before any score of the group was seen we set the rule: the contract is left out for every model. Starting it one step later and scoring all 124 contracts moves the scores by at most 0.015 and changes no conclusion.
+
+\textbf{What carries the lead.} Table~\ref{tab:after} removes the days with the most liquidations, splits the year, sets every model's total right, and resamples contracts instead of days. In falls on the contracts of the fit, the calm-trained layer is ahead of the best rival in every quarter, in the first and the last by only 0.01. On new crypto contracts it is ahead in three quarters of four. On stocks and commodities boosted trees are ahead in the first half of the year and the layer trained on all hours in the second.
+
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\input{tab_after}\caption{Checks after the test, moves over 4\%. Three numbers in a cell: ours trained on calm hours, ours trained on all hours, best rival of either mode. The best rival is the one with the best score on all days, except in the row with totals set right, where it is the best there. Gaps are ours minus the best rival.}\label{tab:after}\end{table}
+
+\textbf{A second exchange.} Table~\ref{tab:transfer} has the scores behind the last paragraph of Section~\ref{sec:test}.
+
+\crosstable{}
 
 \section{How we got here}\label{app:history}
 This layer is the second version. The first was tested on another exchange, which published liquidations of its coin-margined futures until October 2024. Its protocol was frozen too, and it beat all eight rivals. The scores were real but did not answer the question we claimed: each hour was predicted in steps of about five minutes, and every model saw the liquidations of the earlier steps. We found this afterwards. Table~\ref{tab:history} scores the same saved models with the hour hidden. The lead is gone in the first test and small in the second.
