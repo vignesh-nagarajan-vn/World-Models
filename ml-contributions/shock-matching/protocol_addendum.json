@@ -1,0 +1,6 @@
+{
+ "frozen": "2027-01-01, before running epidemic_cert.py with --split test, after the other epidemic test results were seen",
+ "hash": "1d03113335628d88",
+ "development": "Shock intervals were no better than log-scale ones (interval score 62 against 59 on counties or states, 130 against 120), and covered 64% when the Delta variant arrived.",
+ "prediction": "Shock and log-scale intervals score within 15% of each other. Both fall below 80% coverage in at least one block, because a new variant changes the law of the shocks, which Theorem 8 assumes fixed. Constant-width intervals cover least in the Omicron block."
+}
