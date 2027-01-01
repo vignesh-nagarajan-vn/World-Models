@@ -1,0 +1,4 @@
+spiral 0.3 error hybrid 0.025 learned 0.054 | shock cov 0.894 hot 0.886 width 0.47; scaled cov 0.897 hot 0.864 width 0.48; output cov 0.890 hot 0.626 width 0.46; learned cov 0.887 hot 0.615 width 0.50;
+spiral 0.55 error hybrid 0.029 learned 0.185 | shock cov 0.900 hot 0.923 width 0.38; scaled cov 0.887 hot 0.841 width 0.54; output cov 0.896 hot 0.661 width 0.29; learned cov 0.626 hot 0.497 width 0.32;
+spiral 0.8 error hybrid 0.030 learned 0.389 | shock cov 0.891 hot 0.865 width 0.33; scaled cov 0.880 hot 0.778 width 0.24; output cov 0.901 hot 0.635 width 0.23; learned cov 0.436 hot 0.440 width 0.25;
+532 s
