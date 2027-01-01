@@ -1,0 +1,2 @@
+L<1.0 noise 0.01 smoothed, shock loss       tau 0.003 lr 0.004 clean 0.0564 ±0.0026 threshold err 0.0471 124s
+L<1.0 noise 0.01 straight-through           tau 0.003 lr 0.001 clean 0.0657 ±0.0061 threshold err 0.0687 119s
