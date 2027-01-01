@@ -1,0 +1,19 @@
+\section{Introduction}
+
+In a financial crash, people sell because they must. A trader who borrowed to buy is sold out when the price reaches a level fixed by the loan. Each sale pushes the price toward the next level. How bad a fall gets depends on who is waiting below, and nobody can see that. Exchanges publish prices and totals. The levels are private.
+
+A model of such a market should answer one question: \emph{if the price fell this much now, who would be forced out?} The hard part is that the answer is needed for falls that are rare or have never happened.
+
+Sequence models answer it from experience. They compress past prices into a vector and map a fall to an amount. What they say about a crash depends on the crashes they have seen.
+
+We change what the model remembers. The hidden state of our layer is a \textbf{population}: a distribution of unseen agents over their distance to failure. When the price falls, it sweeps through the distribution, and whoever is crossed can fail. Those who fail are gone. New agents enter at the current price, and how many is known because the total is published. The layer learns a few curves: how far from the price people set their limits, how fast they leave, and how likely a crossed agent is to fail. It learns them from totals alone.
+
+This has a consequence that a free-form memory lacks. A crash is a sequence of small falls taken at once. It makes the same people fail. So calm data, where many small falls each reveal a part of the distribution, determine what a crash does. Theorem~\ref{thm:calm} makes this exact.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{A layer.} Fragility memory is a recurrent layer whose state is a conserved population by distance to failure. Its output is the mass that fails. It has about a hundred parameters (Section~\ref{sec:method}).
+\item \textbf{Guarantees.} It spends each memory at most once, its error does not grow with the horizon, a model fitted in calm times has a bounded error in a crash, and small failures repair a crowd that has changed. The main inequalities are checked in Lean (Section~\ref{sec:theory}).
+\item \textbf{Real crashes.} \contribperp{}
+\item \textbf{A check against the truth.} \contribchain{}
+\end{itemize}
