@@ -83,6 +83,8 @@ for j,tn in((0,'frozen'),(1,'first'),(2,'second')):
     for a,an in(('perp','seen'),('unseen','new')):
         for k,u in(('long>0.02','two'),('long>0.04','four'),('long>0.07','seven'),('short>0.04','up')):
             m,r=riv(j,a,k);z=tn+an+u;N[z]=num(ours(j,a,k));N[z+'riv']=num(r['d2']);N[z+'rivname']=f'{NM[m[0]]}';N[z+'rivmode']=m[1];N[z+'gap']=iv(r);N[z+'hours']=f"{TT[j][a][k]['hours']:,}";N[z+'days']=TT[j][a][k]['days'];N[z+'top']=f"{100*TT[j][a][k]['top3_day_share']:.0f}\\%";N[z+'tot']=f"{TT[j][a][k]['events']['fragility|calm']['ratio']:.2f}"
+N['nrivals']={6:'six',7:'seven',8:'eight'}.get(len({q.split('|')[0] for q in S1['perp']['long>0.04']['events'] if not q.startswith('fragility')}),'several')
+for j,tn in((1,'first'),(2,'second')): N[tn+'calmriv']=num(max(v['d2'] for q,v in TT[j]['perp']['long>0.04']['events'].items() if q.endswith('|calm') and not q.startswith('fragility')))
 for d,u in(('0.05','five'),('0.10','ten'),('0.20','twenty'),('0.30','thirty'),('0.40','forty')): N['ch'+u]=num(e(d,'fragility','all')['err']);N['ch'+u+'riv']=num(min(e(d,*m)['err'] for m in rv));N['ch'+u+'tot']=num(e(d,'fragility','all')['total']);N['ch'+u+'usd']=f"{CS[d]['true_usd']/1e6:.0f}";N['ch'+u+'win']=num(wi(d,'fragility','all'));N['ch'+u+'rank']=num(e(d,'fragility','all')['corr'])
 open(P+'numbers.tex','w').write('% written by ml-contributions/fragility-memory/paper_tables.py\n'+'\n'.join(f'\\newcommand{{\\{k}}}{{{v}}}' for k,v in N.items())+'\n')
 for k in J: print(k,*( ('frozen','HELD' if F0[k][0] else 'FAILED',F0[k][1],'| corrected','HELD' if F1[k][0] else 'FAILED',F1[k][1]) if k in F1 else ('HELD' if C[k][0] else 'FAILED',C[k][1])))
