@@ -27,7 +27,7 @@ The repository holds two lines of work:
   - *Method:* train policies only on per-address actions, with no loss on tails.
   - *Method:* test how tails shift with the distribution of liquidation prices.
 
-## Model
+## Model of the main paper
 
 The world model simulates a lending market one day at a time: interest accrues, borrowers act, prices move, liquidators step in on unsafe loans, and arbitrageurs carry the price impact back to the wider market. The rules are known code, so the only things to learn are agent behavior and external dynamics. The full design is in [`methodology/`](methodology/README.md), and the code is in [`w1-w2-b1/`](ml-contributions/w1-w2-b1/README.md).
 
@@ -79,12 +79,17 @@ World-Models/
 │   ├── vignesh-literature/        15 selected papers, writeup, BibTeX, prior-art boundaries
 │   └── shriraghav-literature/     Shriraghav's review (empty)
 ├── ml-contributions/              model, data, and experiment work: tracker and one folder per item
+│   ├── w1-w2-b1/                  main paper: exact protocol layer, learned agents, baselines, tests, synthetic and real-data experiments
+│   ├── d1-data-pipeline/          main paper: chain data from AWS Open Data, gas prices, exchange prices
+│   ├── rq1-governance-events/     main paper: the 77 clean governance proposals for RQ1, and the G1 outcome pilot
+│   ├── fragility-memory/          proposal, 2027-01-01: the layer, its rivals, the frozen protocols and the sealed 2026 test
 │   ├── backward-error-bench/      proposal, 2026-12-31: tests of the backward-error theory on synthetic, network, MakerDAO and Liquity data
-│   ├── d1-data-pipeline/          chain-data extraction from AWS Open Data, gas prices, and exchange prices
-│   ├── fragility-memory/          proposal, 2027-01-01: a memory of hidden agents by distance to failure, trained on calm data and tested on crashes in a sealed year (2026)
-│   ├── shock-matching/            proposal, 2027-01-01: superseded: a loss that scores rollouts by the shock that explains them; synthetic systems, COVID-19, on-chain data
-│   ├── rq1-governance-events/     on-chain count of the 77 clean governance proposals for RQ1, and the G1 outcome pilot
-│   └── w1-w2-b1/                  model code: exact protocol layer, learned agents, baselines, tests, and the synthetic and real-data experiments
-├── math-derivations/              proofs and derivations: tracker, cascade error, intervention evaluation, model-layer guarantees, and the proposed backward-error, shock-matching and fragility-memory theories with Lean proofs (lean/)
-└── paper/                         ICML draft by section, appendices, section tracker, LaTeX build (latex/), anonymized supplement (supplement/), and two proposed drafts (fragility-memory/, and shock-matching/, which it supersedes)
+│   └── shock-matching/            superseded proposal, 2027-01-01: a loss that scores rollouts by the shock that explains them
+├── math-derivations/              proofs: cascade error, intervention evaluation, model-layer guarantees, and the three proposed theories
+│   └── lean/                      Lean 4 proofs of the proposed theories
+└── paper/                         ICML draft by section, appendices, section tracker
+    ├── latex/                     ICML build of the main paper
+    ├── supplement/                anonymized supplement
+    ├── fragility-memory/          proposed second paper, with the 2026 results
+    └── shock-matching/            superseded draft
 ```
