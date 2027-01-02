@@ -47,7 +47,7 @@ Numbers are candidates until both authors have checked them. Each links to its s
 
 - The exact rule layer reproduces at least 99.6% of 53,000 real liquidations to the smallest token unit ([replay](ml-contributions/w1-w2-b1/docs/W1_real_replay.md)).
 - Against a strong hand-coded simulator, ours cuts the cascade forecast error by 13% on one lending protocol. On the other the two are level once they share a liquidation rule.
-- At 54 real rule changes, a classifier with 97.6% accuracy on past data finds none of the 504 borrowers the new rules expose. Running the rules finds all of them by construction.
+- At 54 real rule changes, a classifier with 97.6% accuracy on past data finds none of the 504 borrowers the new rules expose. A network built to treat every asset alike finds 81%, and running the rules finds all of them by construction.
 - The largest losses are still off: 28% too small on one protocol, 64% too large on the other.
 
 ## Proposal: fragility memory
