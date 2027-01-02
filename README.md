@@ -50,6 +50,25 @@ Numbers are candidates until both authors have checked them. Each links to its s
 - At 54 real rule changes, a classifier with 97.6% accuracy on past data finds none of the 504 borrowers the new rules expose. Running the rules finds all of them by construction.
 - The largest losses are still off: 28% too small on one protocol, 64% too large on the other.
 
+## Proposal: fragility memory
+
+A recurrent layer whose hidden state is a crowd of unseen traders, sorted by how far each is from being liquidated. A price move sweeps through the crowd: those it crosses can fail, those who fail are gone, and new ones enter so that the total matches what is observed. It has 106 parameters and learns from totals alone.
+
+**The test.** Given only the price path of the next hour, how much is force-sold? Code, settings and 13 predictions were fixed first. Then all of 2026 on a futures exchange was scored once. Share of deviance explained in falls of more than 4%, where one is perfect:
+
+| | Contracts of the fit | New crypto contracts | Stocks, commodities, currencies |
+| --- | --- | --- | --- |
+| Ours, trained on calm hours only | **0.51** | **0.45** | 0.31 |
+| Best rival, trained on calm hours only | 0.30 | 0.28 | 0.21 |
+| Best rival, trained on all hours | 0.46 | 0.40 | 0.36 |
+
+![Predicted over real liquidations by size of the fall, for models trained on calm hours only](paper/fragility-memory/fig_calm.png)
+
+- **What holds:** 8 of 13 predictions, the main one included. Trained in calm times, it beats every rival trained the same way in all three groups.
+- **What does not:** no clear lead when crypto prices rise, and only a narrow lead over rivals trained on crashes. Moved unchanged to a second exchange it predicts far too much, as all sequence models do.
+- **Theory:** six theorems, with the main inequalities checked in Lean ([derivation](math-derivations/fragility-memory.md), [proofs](math-derivations/lean/README.md)).
+- **Everything else,** every failure included: [experiments](ml-contributions/fragility-memory/README.md) and [draft PDF](paper/fragility-memory/main.pdf).
+
 ## Repo Roadmap
 
 ```
