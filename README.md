@@ -4,7 +4,16 @@
   - **Deadlines:** Abstract January 14, 2027 and full paper with supplement January 22, 2027, both AoE. The site opens January 8, and the author list is fixed after the abstract deadline.
   - **Format:** 8-page main text, plus one page for camera-ready. References, impact statement, and appendix are unlimited. Uses the official style file ([sample PDF](https://media.icml.cc/Conferences/ICML2026/Styles/example_paper.pdf)), double-blind.
 
-Credit risk models are usually fit to historical outcomes and break when conditions shift, which is exactly when they matter most. This project builds world models for credit: learned simulators of how a lending system evolves given its current state and the external factors acting on it (interest rates, collateral prices, liquidity, network congestion). Instead of only predicting outcomes, a world model can run scenarios that have not happened yet, which makes it useful for stress testing. We use decentralized (on-chain) lending as the testbed, because every loan, collateral position, liquidation, and protocol rule change is public and timestamped. That level of observability is not available for traditional credit.
+World models for financial cascades: learned simulators that can be asked what a crash would do before it happens.
+
+When prices fall, leveraged positions are closed by force, the forced sales push prices further down, and the next positions follow. Models fitted to past outcomes break exactly then, because crashes are rare in the data. We study this where everything can be checked: on-chain lending and crypto futures, where loans, positions, liquidations and rule changes are public and timestamped. The methods are general machine learning. Crypto is the testbed.
+
+The repository holds two lines of work:
+
+| | Question | Status |
+| --- | --- | --- |
+| **Main paper: exact rules, learned agents** | Can a simulator that runs the published rules exactly, and learns only the agents, predict cascades and rule changes? | Full ICML draft in [`paper/`](paper/README.md) |
+| **Proposal: fragility memory** | Can a model trained only in calm times predict a crash, if it remembers who is close to failing? | Draft in [`paper/fragility-memory/`](paper/fragility-memory/README.md), January 2027. Not yet agreed by both authors |
 
 ## Research Questions
 
