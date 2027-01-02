@@ -39,6 +39,17 @@ The world model simulates a lending market one day at a time: interest accrues, 
 - **External interface.** A sparse learned gate that picks which outside factors (gas prices, stablecoin peg, volatility) each part of the model may read.
 - **Baselines.** Hand-coded agents, single-agent versions of the same model, sequence models (RSSM, transformer), and statistical models (Hawkes, GARCH), all with the same tuning budget.
 
+## Results so far
+
+Numbers are candidates until both authors have checked them. Each links to its source.
+
+**Main paper** ([abstract](paper/0-abstract.md), [experiments](paper/5-experiments.md)):
+
+- The exact rule layer reproduces at least 99.6% of 53,000 real liquidations to the smallest token unit ([replay](ml-contributions/w1-w2-b1/docs/W1_real_replay.md)).
+- Against a strong hand-coded simulator, ours cuts the cascade forecast error by 13% on one lending protocol. On the other the two are level once they share a liquidation rule.
+- At 54 real rule changes, a classifier with 97.6% accuracy on past data finds none of the 504 borrowers the new rules expose. Running the rules finds all of them by construction.
+- The largest losses are still off: 28% too small on one protocol, 64% too large on the other.
+
 ## Repo Roadmap
 
 ```
